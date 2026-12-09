@@ -6,6 +6,7 @@ import Heading from '@theme/Heading';
 import MDXContent from '@theme/MDXContent';
 import ShareButton from '@site/src/components/ShareButton';
 import CheckpointResume from '@site/src/components/Checkpoint/Resume';
+import LeetCodeLink from '@site/src/components/LeetCodeLink';
 import MarkComplete from '@site/src/components/MarkComplete';
 
 function useSyntheticTitle() {
@@ -37,7 +38,16 @@ export default function DocItemContent({children}) {
           <Heading as="h1" className="csf-question-header__title">
             {syntheticTitle}
           </Heading>
-          <ShareButton title={syntheticTitle} permalink={metadata.permalink} />
+          {/* Beside the title rather than down with the answer: somebody who
+              means to try it first should meet the way out before they have
+              read any of the solution. */}
+          <div className="csf-question-header__actions">
+            <LeetCodeLink />
+            <ShareButton
+              title={syntheticTitle}
+              permalink={metadata.permalink}
+            />
+          </div>
         </header>
       )}
       {/* Above the page, not below it: it exists to be seen before the

@@ -2310,6 +2310,18 @@ li.tabs__item--active {
   line-height: 1.25;
 }
 
+/* The two things you can do from the top of a question, in one group, so
+   the title's flex: 1 pushes the pair together rather than spreading them
+   to opposite ends of the row. */
+.csf-question-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: none;
+  /* The title sets the row's height; these sit on its first line. */
+  margin-top: 0.15rem;
+}
+
 @media screen and (max-width: 640px) {
   .csf-question-header {
     gap: 0.85rem;

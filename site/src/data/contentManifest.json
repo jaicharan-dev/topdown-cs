@@ -1378,7 +1378,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "url": "/docs/dsa/arrays-hashing/1-two-sum"
+      "url": "/docs/dsa/arrays-hashing/1-two-sum",
+      "leetcode": {
+        "number": 1,
+        "slug": "two-sum"
+      }
     },
     {
       "id": "2-contains-duplicate",
@@ -1388,7 +1392,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "url": "/docs/dsa/arrays-hashing/2-contains-duplicate"
+      "url": "/docs/dsa/arrays-hashing/2-contains-duplicate",
+      "leetcode": {
+        "number": 217,
+        "slug": "contains-duplicate"
+      }
     },
     {
       "id": "3-majority-element",
@@ -1398,7 +1406,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
-      "url": "/docs/dsa/arrays-hashing/3-majority-element"
+      "url": "/docs/dsa/arrays-hashing/3-majority-element",
+      "leetcode": {
+        "number": 169,
+        "slug": "majority-element"
+      }
     },
     {
       "id": "4-group-anagrams",
@@ -1408,7 +1420,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "url": "/docs/dsa/arrays-hashing/4-group-anagrams"
+      "url": "/docs/dsa/arrays-hashing/4-group-anagrams",
+      "leetcode": {
+        "number": 49,
+        "slug": "group-anagrams"
+      }
     },
     {
       "id": "5-product-of-array-except-self",
@@ -1418,7 +1434,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "url": "/docs/dsa/arrays-hashing/5-product-of-array-except-self"
+      "url": "/docs/dsa/arrays-hashing/5-product-of-array-except-self",
+      "leetcode": {
+        "number": 238,
+        "slug": "product-of-array-except-self"
+      }
     },
     {
       "id": "6-subarray-sum-equals-k",
@@ -1428,7 +1448,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "url": "/docs/dsa/arrays-hashing/6-subarray-sum-equals-k"
+      "url": "/docs/dsa/arrays-hashing/6-subarray-sum-equals-k",
+      "leetcode": {
+        "number": 560,
+        "slug": "subarray-sum-equals-k"
+      }
     },
     {
       "id": "7-next-permutation",
@@ -1438,7 +1462,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "url": "/docs/dsa/arrays-hashing/7-next-permutation"
+      "url": "/docs/dsa/arrays-hashing/7-next-permutation",
+      "leetcode": {
+        "number": 31,
+        "slug": "next-permutation"
+      }
     },
     {
       "id": "8-longest-consecutive-sequence",
@@ -1448,7 +1476,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "url": "/docs/dsa/arrays-hashing/8-longest-consecutive-sequence"
+      "url": "/docs/dsa/arrays-hashing/8-longest-consecutive-sequence",
+      "leetcode": {
+        "number": 128,
+        "slug": "longest-consecutive-sequence"
+      }
     },
     {
       "id": "9-rotate-image",
@@ -1458,7 +1490,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
-      "url": "/docs/dsa/arrays-hashing/9-rotate-image"
+      "url": "/docs/dsa/arrays-hashing/9-rotate-image",
+      "leetcode": {
+        "number": 48,
+        "slug": "rotate-image"
+      }
     },
     {
       "id": "10-spiral-matrix",
@@ -1468,7 +1504,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
-      "url": "/docs/dsa/arrays-hashing/10-spiral-matrix"
+      "url": "/docs/dsa/arrays-hashing/10-spiral-matrix",
+      "leetcode": {
+        "number": 54,
+        "slug": "spiral-matrix"
+      }
     },
     {
       "id": "11-set-matrix-zeroes",
@@ -1478,7 +1518,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
-      "url": "/docs/dsa/arrays-hashing/11-set-matrix-zeroes"
+      "url": "/docs/dsa/arrays-hashing/11-set-matrix-zeroes",
+      "leetcode": {
+        "number": 73,
+        "slug": "set-matrix-zeroes"
+      }
     },
     {
       "id": "12-first-missing-positive",
@@ -1488,7 +1532,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 12,
-      "url": "/docs/dsa/arrays-hashing/12-first-missing-positive"
+      "url": "/docs/dsa/arrays-hashing/12-first-missing-positive",
+      "leetcode": {
+        "number": 41,
+        "slug": "first-missing-positive"
+      }
     },
     {
       "id": "1-implement-trie-prefix-tree",
@@ -1498,7 +1546,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
-      "url": "/docs/dsa/tries/1-implement-trie-prefix-tree"
+      "url": "/docs/dsa/tries/1-implement-trie-prefix-tree",
+      "leetcode": {
+        "number": 208,
+        "slug": "implement-trie-prefix-tree"
+      }
     },
     {
       "id": "2-design-add-and-search-words-data-structure",
@@ -1508,7 +1560,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "url": "/docs/dsa/tries/2-design-add-and-search-words-data-structure"
+      "url": "/docs/dsa/tries/2-design-add-and-search-words-data-structure",
+      "leetcode": {
+        "number": 211,
+        "slug": "design-add-and-search-words-data-structure"
+      }
     },
     {
       "id": "3-word-search-ii",
@@ -1518,7 +1574,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 3,
-      "url": "/docs/dsa/tries/3-word-search-ii"
+      "url": "/docs/dsa/tries/3-word-search-ii",
+      "leetcode": {
+        "number": 212,
+        "slug": "word-search-ii"
+      }
     },
     {
       "id": "1-top-k-frequent-elements",
@@ -1528,7 +1588,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
-      "url": "/docs/dsa/heaps-priority-queues/1-top-k-frequent-elements"
+      "url": "/docs/dsa/heaps-priority-queues/1-top-k-frequent-elements",
+      "leetcode": {
+        "number": 347,
+        "slug": "top-k-frequent-elements"
+      }
     },
     {
       "id": "2-k-closest-points-to-origin",
@@ -1538,7 +1602,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "url": "/docs/dsa/heaps-priority-queues/2-k-closest-points-to-origin"
+      "url": "/docs/dsa/heaps-priority-queues/2-k-closest-points-to-origin",
+      "leetcode": {
+        "number": 973,
+        "slug": "k-closest-points-to-origin"
+      }
     },
     {
       "id": "3-kth-largest-element-in-an-array",
@@ -1548,7 +1616,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "url": "/docs/dsa/heaps-priority-queues/3-kth-largest-element-in-an-array"
+      "url": "/docs/dsa/heaps-priority-queues/3-kth-largest-element-in-an-array",
+      "leetcode": {
+        "number": 215,
+        "slug": "kth-largest-element-in-an-array"
+      }
     },
     {
       "id": "4-kth-smallest-element-in-a-sorted-matrix",
@@ -1558,7 +1630,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "url": "/docs/dsa/heaps-priority-queues/4-kth-smallest-element-in-a-sorted-matrix"
+      "url": "/docs/dsa/heaps-priority-queues/4-kth-smallest-element-in-a-sorted-matrix",
+      "leetcode": {
+        "number": 378,
+        "slug": "kth-smallest-element-in-a-sorted-matrix"
+      }
     },
     {
       "id": "5-task-scheduler",
@@ -1568,7 +1644,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "url": "/docs/dsa/heaps-priority-queues/5-task-scheduler"
+      "url": "/docs/dsa/heaps-priority-queues/5-task-scheduler",
+      "leetcode": {
+        "number": 621,
+        "slug": "task-scheduler"
+      }
     },
     {
       "id": "6-reorganize-string",
@@ -1578,7 +1658,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "url": "/docs/dsa/heaps-priority-queues/6-reorganize-string"
+      "url": "/docs/dsa/heaps-priority-queues/6-reorganize-string",
+      "leetcode": {
+        "number": 767,
+        "slug": "reorganize-string"
+      }
     },
     {
       "id": "7-find-median-from-data-stream",
@@ -1588,7 +1672,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 7,
-      "url": "/docs/dsa/heaps-priority-queues/7-find-median-from-data-stream"
+      "url": "/docs/dsa/heaps-priority-queues/7-find-median-from-data-stream",
+      "leetcode": {
+        "number": 295,
+        "slug": "find-median-from-data-stream"
+      }
     },
     {
       "id": "1-subsets",
@@ -1598,7 +1686,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
-      "url": "/docs/dsa/recursion-backtracking/1-subsets"
+      "url": "/docs/dsa/recursion-backtracking/1-subsets",
+      "leetcode": {
+        "number": 78,
+        "slug": "subsets"
+      }
     },
     {
       "id": "2-subsets-ii",
@@ -1608,7 +1700,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "url": "/docs/dsa/recursion-backtracking/2-subsets-ii"
+      "url": "/docs/dsa/recursion-backtracking/2-subsets-ii",
+      "leetcode": {
+        "number": 90,
+        "slug": "subsets-ii"
+      }
     },
     {
       "id": "3-combination-sum",
@@ -1618,7 +1714,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "url": "/docs/dsa/recursion-backtracking/3-combination-sum"
+      "url": "/docs/dsa/recursion-backtracking/3-combination-sum",
+      "leetcode": {
+        "number": 39,
+        "slug": "combination-sum"
+      }
     },
     {
       "id": "4-combination-sum-ii",
@@ -1628,7 +1728,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "url": "/docs/dsa/recursion-backtracking/4-combination-sum-ii"
+      "url": "/docs/dsa/recursion-backtracking/4-combination-sum-ii",
+      "leetcode": {
+        "number": 40,
+        "slug": "combination-sum-ii"
+      }
     },
     {
       "id": "5-permutations",
@@ -1638,7 +1742,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "url": "/docs/dsa/recursion-backtracking/5-permutations"
+      "url": "/docs/dsa/recursion-backtracking/5-permutations",
+      "leetcode": {
+        "number": 46,
+        "slug": "permutations"
+      }
     },
     {
       "id": "6-word-search",
@@ -1648,7 +1756,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "url": "/docs/dsa/recursion-backtracking/6-word-search"
+      "url": "/docs/dsa/recursion-backtracking/6-word-search",
+      "leetcode": {
+        "number": 79,
+        "slug": "word-search"
+      }
     },
     {
       "id": "7-palindrome-partitioning",
@@ -1658,7 +1770,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "url": "/docs/dsa/recursion-backtracking/7-palindrome-partitioning"
+      "url": "/docs/dsa/recursion-backtracking/7-palindrome-partitioning",
+      "leetcode": {
+        "number": 131,
+        "slug": "palindrome-partitioning"
+      }
     },
     {
       "id": "8-letter-combinations-of-a-phone-number",
@@ -1668,7 +1784,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "url": "/docs/dsa/recursion-backtracking/8-letter-combinations-of-a-phone-number"
+      "url": "/docs/dsa/recursion-backtracking/8-letter-combinations-of-a-phone-number",
+      "leetcode": {
+        "number": 17,
+        "slug": "letter-combinations-of-a-phone-number"
+      }
     },
     {
       "id": "9-generate-parentheses",
@@ -1678,7 +1798,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
-      "url": "/docs/dsa/recursion-backtracking/9-generate-parentheses"
+      "url": "/docs/dsa/recursion-backtracking/9-generate-parentheses",
+      "leetcode": {
+        "number": 22,
+        "slug": "generate-parentheses"
+      }
     },
     {
       "id": "10-n-queens",
@@ -1688,7 +1812,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 10,
-      "url": "/docs/dsa/recursion-backtracking/10-n-queens"
+      "url": "/docs/dsa/recursion-backtracking/10-n-queens",
+      "leetcode": {
+        "number": 51,
+        "slug": "n-queens"
+      }
     },
     {
       "id": "1-meeting-rooms",
@@ -1698,7 +1826,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "url": "/docs/dsa/intervals/1-meeting-rooms"
+      "url": "/docs/dsa/intervals/1-meeting-rooms",
+      "leetcode": {
+        "number": 252,
+        "slug": "meeting-rooms"
+      }
     },
     {
       "id": "2-merge-intervals",
@@ -1708,7 +1840,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "url": "/docs/dsa/intervals/2-merge-intervals"
+      "url": "/docs/dsa/intervals/2-merge-intervals",
+      "leetcode": {
+        "number": 56,
+        "slug": "merge-intervals"
+      }
     },
     {
       "id": "3-insert-interval",
@@ -1718,7 +1854,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "url": "/docs/dsa/intervals/3-insert-interval"
+      "url": "/docs/dsa/intervals/3-insert-interval",
+      "leetcode": {
+        "number": 57,
+        "slug": "insert-interval"
+      }
     },
     {
       "id": "4-non-overlapping-intervals",
@@ -1728,7 +1868,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "url": "/docs/dsa/intervals/4-non-overlapping-intervals"
+      "url": "/docs/dsa/intervals/4-non-overlapping-intervals",
+      "leetcode": {
+        "number": 435,
+        "slug": "non-overlapping-intervals"
+      }
     },
     {
       "id": "5-meeting-rooms-ii",
@@ -1738,7 +1882,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "url": "/docs/dsa/intervals/5-meeting-rooms-ii"
+      "url": "/docs/dsa/intervals/5-meeting-rooms-ii",
+      "leetcode": {
+        "number": 253,
+        "slug": "meeting-rooms-ii"
+      }
     },
     {
       "id": "6-interval-list-intersections",
@@ -1748,7 +1896,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "url": "/docs/dsa/intervals/6-interval-list-intersections"
+      "url": "/docs/dsa/intervals/6-interval-list-intersections",
+      "leetcode": {
+        "number": 986,
+        "slug": "interval-list-intersections"
+      }
     },
     {
       "id": "1-best-time-to-buy-and-sell-stock",
@@ -1758,7 +1910,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "url": "/docs/dsa/greedy/1-best-time-to-buy-and-sell-stock"
+      "url": "/docs/dsa/greedy/1-best-time-to-buy-and-sell-stock",
+      "leetcode": {
+        "number": 121,
+        "slug": "best-time-to-buy-and-sell-stock"
+      }
     },
     {
       "id": "2-best-time-to-buy-and-sell-stock-ii",
@@ -1768,7 +1924,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "url": "/docs/dsa/greedy/2-best-time-to-buy-and-sell-stock-ii"
+      "url": "/docs/dsa/greedy/2-best-time-to-buy-and-sell-stock-ii",
+      "leetcode": {
+        "number": 122,
+        "slug": "best-time-to-buy-and-sell-stock-ii"
+      }
     },
     {
       "id": "3-maximum-subarray",
@@ -1778,7 +1938,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "url": "/docs/dsa/greedy/3-maximum-subarray"
+      "url": "/docs/dsa/greedy/3-maximum-subarray",
+      "leetcode": {
+        "number": 53,
+        "slug": "maximum-subarray"
+      }
     },
     {
       "id": "4-jump-game",
@@ -1788,7 +1952,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "url": "/docs/dsa/greedy/4-jump-game"
+      "url": "/docs/dsa/greedy/4-jump-game",
+      "leetcode": {
+        "number": 55,
+        "slug": "jump-game"
+      }
     },
     {
       "id": "5-jump-game-ii",
@@ -1798,7 +1966,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "url": "/docs/dsa/greedy/5-jump-game-ii"
+      "url": "/docs/dsa/greedy/5-jump-game-ii",
+      "leetcode": {
+        "number": 45,
+        "slug": "jump-game-ii"
+      }
     },
     {
       "id": "6-gas-station",
@@ -1808,7 +1980,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "url": "/docs/dsa/greedy/6-gas-station"
+      "url": "/docs/dsa/greedy/6-gas-station",
+      "leetcode": {
+        "number": 134,
+        "slug": "gas-station"
+      }
     },
     {
       "id": "7-partition-labels",
@@ -1818,7 +1994,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "url": "/docs/dsa/greedy/7-partition-labels"
+      "url": "/docs/dsa/greedy/7-partition-labels",
+      "leetcode": {
+        "number": 763,
+        "slug": "partition-labels"
+      }
     },
     {
       "id": "8-candy",
@@ -1828,7 +2008,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 8,
-      "url": "/docs/dsa/greedy/8-candy"
+      "url": "/docs/dsa/greedy/8-candy",
+      "leetcode": {
+        "number": 135,
+        "slug": "candy"
+      }
     },
     {
       "id": "1-number-of-islands",
@@ -1838,7 +2022,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
-      "url": "/docs/dsa/graphs/1-number-of-islands"
+      "url": "/docs/dsa/graphs/1-number-of-islands",
+      "leetcode": {
+        "number": 200,
+        "slug": "number-of-islands"
+      }
     },
     {
       "id": "2-max-area-of-island",
@@ -1848,7 +2036,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "url": "/docs/dsa/graphs/2-max-area-of-island"
+      "url": "/docs/dsa/graphs/2-max-area-of-island",
+      "leetcode": {
+        "number": 695,
+        "slug": "max-area-of-island"
+      }
     },
     {
       "id": "3-clone-graph",
@@ -1858,7 +2050,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "url": "/docs/dsa/graphs/3-clone-graph"
+      "url": "/docs/dsa/graphs/3-clone-graph",
+      "leetcode": {
+        "number": 133,
+        "slug": "clone-graph"
+      }
     },
     {
       "id": "4-rotting-oranges",
@@ -1868,7 +2064,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "url": "/docs/dsa/graphs/4-rotting-oranges"
+      "url": "/docs/dsa/graphs/4-rotting-oranges",
+      "leetcode": {
+        "number": 994,
+        "slug": "rotting-oranges"
+      }
     },
     {
       "id": "5-number-of-provinces",
@@ -1878,7 +2078,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "url": "/docs/dsa/graphs/5-number-of-provinces"
+      "url": "/docs/dsa/graphs/5-number-of-provinces",
+      "leetcode": {
+        "number": 547,
+        "slug": "number-of-provinces"
+      }
     },
     {
       "id": "6-is-graph-bipartite",
@@ -1888,7 +2092,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "url": "/docs/dsa/graphs/6-is-graph-bipartite"
+      "url": "/docs/dsa/graphs/6-is-graph-bipartite",
+      "leetcode": {
+        "number": 785,
+        "slug": "is-graph-bipartite"
+      }
     },
     {
       "id": "7-course-schedule",
@@ -1898,7 +2106,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "url": "/docs/dsa/graphs/7-course-schedule"
+      "url": "/docs/dsa/graphs/7-course-schedule",
+      "leetcode": {
+        "number": 207,
+        "slug": "course-schedule"
+      }
     },
     {
       "id": "8-course-schedule-ii",
@@ -1908,7 +2120,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "url": "/docs/dsa/graphs/8-course-schedule-ii"
+      "url": "/docs/dsa/graphs/8-course-schedule-ii",
+      "leetcode": {
+        "number": 210,
+        "slug": "course-schedule-ii"
+      }
     },
     {
       "id": "9-number-of-connected-components-in-an-undirected-graph",
@@ -1918,7 +2134,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
-      "url": "/docs/dsa/graphs/9-number-of-connected-components-in-an-undirected-graph"
+      "url": "/docs/dsa/graphs/9-number-of-connected-components-in-an-undirected-graph",
+      "leetcode": {
+        "number": 323,
+        "slug": "number-of-connected-components-in-an-undirected-graph"
+      }
     },
     {
       "id": "10-redundant-connection",
@@ -1928,7 +2148,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
-      "url": "/docs/dsa/graphs/10-redundant-connection"
+      "url": "/docs/dsa/graphs/10-redundant-connection",
+      "leetcode": {
+        "number": 684,
+        "slug": "redundant-connection"
+      }
     },
     {
       "id": "11-accounts-merge",
@@ -1938,7 +2162,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
-      "url": "/docs/dsa/graphs/11-accounts-merge"
+      "url": "/docs/dsa/graphs/11-accounts-merge",
+      "leetcode": {
+        "number": 721,
+        "slug": "accounts-merge"
+      }
     },
     {
       "id": "12-network-delay-time",
@@ -1948,7 +2176,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 12,
-      "url": "/docs/dsa/graphs/12-network-delay-time"
+      "url": "/docs/dsa/graphs/12-network-delay-time",
+      "leetcode": {
+        "number": 743,
+        "slug": "network-delay-time"
+      }
     },
     {
       "id": "13-cheapest-flights-within-k-stops",
@@ -1958,7 +2190,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 13,
-      "url": "/docs/dsa/graphs/13-cheapest-flights-within-k-stops"
+      "url": "/docs/dsa/graphs/13-cheapest-flights-within-k-stops",
+      "leetcode": {
+        "number": 787,
+        "slug": "cheapest-flights-within-k-stops"
+      }
     },
     {
       "id": "14-min-cost-to-connect-all-points",
@@ -1968,7 +2204,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 14,
-      "url": "/docs/dsa/graphs/14-min-cost-to-connect-all-points"
+      "url": "/docs/dsa/graphs/14-min-cost-to-connect-all-points",
+      "leetcode": {
+        "number": 1584,
+        "slug": "min-cost-to-connect-all-points"
+      }
     },
     {
       "id": "15-word-ladder",
@@ -1978,7 +2218,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 15,
-      "url": "/docs/dsa/graphs/15-word-ladder"
+      "url": "/docs/dsa/graphs/15-word-ladder",
+      "leetcode": {
+        "number": 127,
+        "slug": "word-ladder"
+      }
     },
     {
       "id": "16-alien-dictionary",
@@ -1988,7 +2232,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 16,
-      "url": "/docs/dsa/graphs/16-alien-dictionary"
+      "url": "/docs/dsa/graphs/16-alien-dictionary",
+      "leetcode": {
+        "number": 269,
+        "slug": "alien-dictionary"
+      }
     },
     {
       "id": "1-climbing-stairs",
@@ -1998,7 +2246,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "url": "/docs/dsa/16-1d-dp/1-climbing-stairs"
+      "url": "/docs/dsa/16-1d-dp/1-climbing-stairs",
+      "leetcode": {
+        "number": 70,
+        "slug": "climbing-stairs"
+      }
     },
     {
       "id": "2-house-robber",
@@ -2008,7 +2260,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "url": "/docs/dsa/16-1d-dp/2-house-robber"
+      "url": "/docs/dsa/16-1d-dp/2-house-robber",
+      "leetcode": {
+        "number": 198,
+        "slug": "house-robber"
+      }
     },
     {
       "id": "3-house-robber-ii",
@@ -2018,7 +2274,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "url": "/docs/dsa/16-1d-dp/3-house-robber-ii"
+      "url": "/docs/dsa/16-1d-dp/3-house-robber-ii",
+      "leetcode": {
+        "number": 213,
+        "slug": "house-robber-ii"
+      }
     },
     {
       "id": "4-longest-palindromic-substring",
@@ -2028,7 +2288,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "url": "/docs/dsa/16-1d-dp/4-longest-palindromic-substring"
+      "url": "/docs/dsa/16-1d-dp/4-longest-palindromic-substring",
+      "leetcode": {
+        "number": 5,
+        "slug": "longest-palindromic-substring"
+      }
     },
     {
       "id": "5-decode-ways",
@@ -2038,7 +2302,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "url": "/docs/dsa/16-1d-dp/5-decode-ways"
+      "url": "/docs/dsa/16-1d-dp/5-decode-ways",
+      "leetcode": {
+        "number": 91,
+        "slug": "decode-ways"
+      }
     },
     {
       "id": "6-coin-change",
@@ -2048,7 +2316,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "url": "/docs/dsa/16-1d-dp/6-coin-change"
+      "url": "/docs/dsa/16-1d-dp/6-coin-change",
+      "leetcode": {
+        "number": 322,
+        "slug": "coin-change"
+      }
     },
     {
       "id": "7-maximum-product-subarray",
@@ -2058,7 +2330,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "url": "/docs/dsa/16-1d-dp/7-maximum-product-subarray"
+      "url": "/docs/dsa/16-1d-dp/7-maximum-product-subarray",
+      "leetcode": {
+        "number": 152,
+        "slug": "maximum-product-subarray"
+      }
     },
     {
       "id": "8-word-break",
@@ -2068,7 +2344,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "url": "/docs/dsa/16-1d-dp/8-word-break"
+      "url": "/docs/dsa/16-1d-dp/8-word-break",
+      "leetcode": {
+        "number": 139,
+        "slug": "word-break"
+      }
     },
     {
       "id": "9-longest-increasing-subsequence",
@@ -2078,7 +2358,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
-      "url": "/docs/dsa/16-1d-dp/9-longest-increasing-subsequence"
+      "url": "/docs/dsa/16-1d-dp/9-longest-increasing-subsequence",
+      "leetcode": {
+        "number": 300,
+        "slug": "longest-increasing-subsequence"
+      }
     },
     {
       "id": "10-partition-equal-subset-sum",
@@ -2088,7 +2372,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
-      "url": "/docs/dsa/16-1d-dp/10-partition-equal-subset-sum"
+      "url": "/docs/dsa/16-1d-dp/10-partition-equal-subset-sum",
+      "leetcode": {
+        "number": 416,
+        "slug": "partition-equal-subset-sum"
+      }
     },
     {
       "id": "11-perfect-squares",
@@ -2098,7 +2386,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
-      "url": "/docs/dsa/16-1d-dp/11-perfect-squares"
+      "url": "/docs/dsa/16-1d-dp/11-perfect-squares",
+      "leetcode": {
+        "number": 279,
+        "slug": "perfect-squares"
+      }
     },
     {
       "id": "12-best-time-to-buy-and-sell-stock-with-cooldown",
@@ -2108,7 +2400,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 12,
-      "url": "/docs/dsa/16-1d-dp/12-best-time-to-buy-and-sell-stock-with-cooldown"
+      "url": "/docs/dsa/16-1d-dp/12-best-time-to-buy-and-sell-stock-with-cooldown",
+      "leetcode": {
+        "number": 309,
+        "slug": "best-time-to-buy-and-sell-stock-with-cooldown"
+      }
     },
     {
       "id": "1-unique-paths",
@@ -2118,7 +2414,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
-      "url": "/docs/dsa/17-2d-dp/1-unique-paths"
+      "url": "/docs/dsa/17-2d-dp/1-unique-paths",
+      "leetcode": {
+        "number": 62,
+        "slug": "unique-paths"
+      }
     },
     {
       "id": "2-minimum-path-sum",
@@ -2128,7 +2428,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "url": "/docs/dsa/17-2d-dp/2-minimum-path-sum"
+      "url": "/docs/dsa/17-2d-dp/2-minimum-path-sum",
+      "leetcode": {
+        "number": 64,
+        "slug": "minimum-path-sum"
+      }
     },
     {
       "id": "3-maximal-square",
@@ -2138,7 +2442,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "url": "/docs/dsa/17-2d-dp/3-maximal-square"
+      "url": "/docs/dsa/17-2d-dp/3-maximal-square",
+      "leetcode": {
+        "number": 221,
+        "slug": "maximal-square"
+      }
     },
     {
       "id": "4-coin-change-ii",
@@ -2148,7 +2456,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "url": "/docs/dsa/17-2d-dp/4-coin-change-ii"
+      "url": "/docs/dsa/17-2d-dp/4-coin-change-ii",
+      "leetcode": {
+        "number": 518,
+        "slug": "coin-change-ii"
+      }
     },
     {
       "id": "5-longest-common-subsequence",
@@ -2158,7 +2470,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "url": "/docs/dsa/17-2d-dp/5-longest-common-subsequence"
+      "url": "/docs/dsa/17-2d-dp/5-longest-common-subsequence",
+      "leetcode": {
+        "number": 1143,
+        "slug": "longest-common-subsequence"
+      }
     },
     {
       "id": "6-edit-distance",
@@ -2168,7 +2484,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 6,
-      "url": "/docs/dsa/17-2d-dp/6-edit-distance"
+      "url": "/docs/dsa/17-2d-dp/6-edit-distance",
+      "leetcode": {
+        "number": 72,
+        "slug": "edit-distance"
+      }
     },
     {
       "id": "7-longest-palindromic-subsequence",
@@ -2178,7 +2498,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "url": "/docs/dsa/17-2d-dp/7-longest-palindromic-subsequence"
+      "url": "/docs/dsa/17-2d-dp/7-longest-palindromic-subsequence",
+      "leetcode": {
+        "number": 516,
+        "slug": "longest-palindromic-subsequence"
+      }
     },
     {
       "id": "8-longest-increasing-path-in-a-matrix",
@@ -2188,7 +2512,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 8,
-      "url": "/docs/dsa/17-2d-dp/8-longest-increasing-path-in-a-matrix"
+      "url": "/docs/dsa/17-2d-dp/8-longest-increasing-path-in-a-matrix",
+      "leetcode": {
+        "number": 329,
+        "slug": "longest-increasing-path-in-a-matrix"
+      }
     },
     {
       "id": "1-single-number",
@@ -2198,7 +2526,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "url": "/docs/dsa/bit-manipulation/1-single-number"
+      "url": "/docs/dsa/bit-manipulation/1-single-number",
+      "leetcode": {
+        "number": 136,
+        "slug": "single-number"
+      }
     },
     {
       "id": "2-missing-number",
@@ -2208,7 +2540,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "url": "/docs/dsa/bit-manipulation/2-missing-number"
+      "url": "/docs/dsa/bit-manipulation/2-missing-number",
+      "leetcode": {
+        "number": 268,
+        "slug": "missing-number"
+      }
     },
     {
       "id": "3-number-of-1-bits",
@@ -2218,7 +2554,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
-      "url": "/docs/dsa/bit-manipulation/3-number-of-1-bits"
+      "url": "/docs/dsa/bit-manipulation/3-number-of-1-bits",
+      "leetcode": {
+        "number": 191,
+        "slug": "number-of-1-bits"
+      }
     },
     {
       "id": "4-counting-bits",
@@ -2228,7 +2568,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
-      "url": "/docs/dsa/bit-manipulation/4-counting-bits"
+      "url": "/docs/dsa/bit-manipulation/4-counting-bits",
+      "leetcode": {
+        "number": 338,
+        "slug": "counting-bits"
+      }
     },
     {
       "id": "5-power-of-two",
@@ -2238,7 +2582,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 5,
-      "url": "/docs/dsa/bit-manipulation/5-power-of-two"
+      "url": "/docs/dsa/bit-manipulation/5-power-of-two",
+      "leetcode": {
+        "number": 231,
+        "slug": "power-of-two"
+      }
     },
     {
       "id": "6-sum-of-two-integers",
@@ -2248,7 +2596,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "url": "/docs/dsa/bit-manipulation/6-sum-of-two-integers"
+      "url": "/docs/dsa/bit-manipulation/6-sum-of-two-integers",
+      "leetcode": {
+        "number": 371,
+        "slug": "sum-of-two-integers"
+      }
     },
     {
       "id": "1-valid-anagram",
@@ -2258,7 +2610,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "url": "/docs/dsa/strings/1-valid-anagram"
+      "url": "/docs/dsa/strings/1-valid-anagram",
+      "leetcode": {
+        "number": 242,
+        "slug": "valid-anagram"
+      }
     },
     {
       "id": "2-longest-common-prefix",
@@ -2268,7 +2624,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "url": "/docs/dsa/strings/2-longest-common-prefix"
+      "url": "/docs/dsa/strings/2-longest-common-prefix",
+      "leetcode": {
+        "number": 14,
+        "slug": "longest-common-prefix"
+      }
     },
     {
       "id": "3-first-unique-character-in-a-string",
@@ -2278,7 +2638,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
-      "url": "/docs/dsa/strings/3-first-unique-character-in-a-string"
+      "url": "/docs/dsa/strings/3-first-unique-character-in-a-string",
+      "leetcode": {
+        "number": 387,
+        "slug": "first-unique-character-in-a-string"
+      }
     },
     {
       "id": "4-reverse-words-in-a-string",
@@ -2288,7 +2652,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "url": "/docs/dsa/strings/4-reverse-words-in-a-string"
+      "url": "/docs/dsa/strings/4-reverse-words-in-a-string",
+      "leetcode": {
+        "number": 151,
+        "slug": "reverse-words-in-a-string"
+      }
     },
     {
       "id": "5-string-to-integer-atoi",
@@ -2298,7 +2666,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "url": "/docs/dsa/strings/5-string-to-integer-atoi"
+      "url": "/docs/dsa/strings/5-string-to-integer-atoi",
+      "leetcode": {
+        "number": 8,
+        "slug": "string-to-integer-atoi"
+      }
     },
     {
       "id": "1-palindrome-number",
@@ -2308,7 +2680,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "url": "/docs/dsa/math-number-theory/1-palindrome-number"
+      "url": "/docs/dsa/math-number-theory/1-palindrome-number",
+      "leetcode": {
+        "number": 9,
+        "slug": "palindrome-number"
+      }
     },
     {
       "id": "2-plus-one",
@@ -2318,7 +2694,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "url": "/docs/dsa/math-number-theory/2-plus-one"
+      "url": "/docs/dsa/math-number-theory/2-plus-one",
+      "leetcode": {
+        "number": 66,
+        "slug": "plus-one"
+      }
     },
     {
       "id": "3-reverse-integer",
@@ -2328,7 +2708,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "url": "/docs/dsa/math-number-theory/3-reverse-integer"
+      "url": "/docs/dsa/math-number-theory/3-reverse-integer",
+      "leetcode": {
+        "number": 7,
+        "slug": "reverse-integer"
+      }
     },
     {
       "id": "4-count-primes",
@@ -2338,7 +2722,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "url": "/docs/dsa/math-number-theory/4-count-primes"
+      "url": "/docs/dsa/math-number-theory/4-count-primes",
+      "leetcode": {
+        "number": 204,
+        "slug": "count-primes"
+      }
     },
     {
       "id": "5-pow-x-n",
@@ -2348,7 +2736,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "url": "/docs/dsa/math-number-theory/5-pow-x-n"
+      "url": "/docs/dsa/math-number-theory/5-pow-x-n",
+      "leetcode": {
+        "number": 50,
+        "slug": "powx-n"
+      }
     },
     {
       "id": "1-valid-palindrome",
@@ -2358,7 +2750,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "url": "/docs/dsa/two-pointers/1-valid-palindrome"
+      "url": "/docs/dsa/two-pointers/1-valid-palindrome",
+      "leetcode": {
+        "number": 125,
+        "slug": "valid-palindrome"
+      }
     },
     {
       "id": "2-merge-sorted-array",
@@ -2368,7 +2764,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "url": "/docs/dsa/two-pointers/2-merge-sorted-array"
+      "url": "/docs/dsa/two-pointers/2-merge-sorted-array",
+      "leetcode": {
+        "number": 88,
+        "slug": "merge-sorted-array"
+      }
     },
     {
       "id": "3-remove-duplicates-from-sorted-array",
@@ -2378,7 +2778,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
-      "url": "/docs/dsa/two-pointers/3-remove-duplicates-from-sorted-array"
+      "url": "/docs/dsa/two-pointers/3-remove-duplicates-from-sorted-array",
+      "leetcode": {
+        "number": 26,
+        "slug": "remove-duplicates-from-sorted-array"
+      }
     },
     {
       "id": "4-move-zeroes",
@@ -2388,7 +2792,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
-      "url": "/docs/dsa/two-pointers/4-move-zeroes"
+      "url": "/docs/dsa/two-pointers/4-move-zeroes",
+      "leetcode": {
+        "number": 283,
+        "slug": "move-zeroes"
+      }
     },
     {
       "id": "5-sort-colors",
@@ -2398,7 +2806,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "url": "/docs/dsa/two-pointers/5-sort-colors"
+      "url": "/docs/dsa/two-pointers/5-sort-colors",
+      "leetcode": {
+        "number": 75,
+        "slug": "sort-colors"
+      }
     },
     {
       "id": "6-two-sum-ii",
@@ -2408,7 +2820,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "url": "/docs/dsa/two-pointers/6-two-sum-ii"
+      "url": "/docs/dsa/two-pointers/6-two-sum-ii",
+      "leetcode": {
+        "number": 167,
+        "slug": "two-sum-ii-input-array-is-sorted"
+      }
     },
     {
       "id": "7-3sum",
@@ -2418,7 +2834,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "url": "/docs/dsa/two-pointers/7-3sum"
+      "url": "/docs/dsa/two-pointers/7-3sum",
+      "leetcode": {
+        "number": 15,
+        "slug": "3sum"
+      }
     },
     {
       "id": "8-container-with-most-water",
@@ -2428,7 +2848,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "url": "/docs/dsa/two-pointers/8-container-with-most-water"
+      "url": "/docs/dsa/two-pointers/8-container-with-most-water",
+      "leetcode": {
+        "number": 11,
+        "slug": "container-with-most-water"
+      }
     },
     {
       "id": "9-trapping-rain-water",
@@ -2438,7 +2862,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 9,
-      "url": "/docs/dsa/two-pointers/9-trapping-rain-water"
+      "url": "/docs/dsa/two-pointers/9-trapping-rain-water",
+      "leetcode": {
+        "number": 42,
+        "slug": "trapping-rain-water"
+      }
     },
     {
       "id": "1-longest-substring-without-repeating-characters",
@@ -2448,7 +2876,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
-      "url": "/docs/dsa/sliding-window/1-longest-substring-without-repeating-characters"
+      "url": "/docs/dsa/sliding-window/1-longest-substring-without-repeating-characters",
+      "leetcode": {
+        "number": 3,
+        "slug": "longest-substring-without-repeating-characters"
+      }
     },
     {
       "id": "2-longest-repeating-character-replacement",
@@ -2458,7 +2890,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "url": "/docs/dsa/sliding-window/2-longest-repeating-character-replacement"
+      "url": "/docs/dsa/sliding-window/2-longest-repeating-character-replacement",
+      "leetcode": {
+        "number": 424,
+        "slug": "longest-repeating-character-replacement"
+      }
     },
     {
       "id": "3-max-consecutive-ones-iii",
@@ -2468,7 +2904,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "url": "/docs/dsa/sliding-window/3-max-consecutive-ones-iii"
+      "url": "/docs/dsa/sliding-window/3-max-consecutive-ones-iii",
+      "leetcode": {
+        "number": 1004,
+        "slug": "max-consecutive-ones-iii"
+      }
     },
     {
       "id": "4-find-all-anagrams-in-a-string",
@@ -2478,7 +2918,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "url": "/docs/dsa/sliding-window/4-find-all-anagrams-in-a-string"
+      "url": "/docs/dsa/sliding-window/4-find-all-anagrams-in-a-string",
+      "leetcode": {
+        "number": 438,
+        "slug": "find-all-anagrams-in-a-string"
+      }
     },
     {
       "id": "5-permutation-in-string",
@@ -2488,7 +2932,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "url": "/docs/dsa/sliding-window/5-permutation-in-string"
+      "url": "/docs/dsa/sliding-window/5-permutation-in-string",
+      "leetcode": {
+        "number": 567,
+        "slug": "permutation-in-string"
+      }
     },
     {
       "id": "6-minimum-size-subarray-sum",
@@ -2498,7 +2946,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "url": "/docs/dsa/sliding-window/6-minimum-size-subarray-sum"
+      "url": "/docs/dsa/sliding-window/6-minimum-size-subarray-sum",
+      "leetcode": {
+        "number": 209,
+        "slug": "minimum-size-subarray-sum"
+      }
     },
     {
       "id": "7-minimum-window-substring",
@@ -2508,7 +2960,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 7,
-      "url": "/docs/dsa/sliding-window/7-minimum-window-substring"
+      "url": "/docs/dsa/sliding-window/7-minimum-window-substring",
+      "leetcode": {
+        "number": 76,
+        "slug": "minimum-window-substring"
+      }
     },
     {
       "id": "8-sliding-window-maximum",
@@ -2518,7 +2974,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 8,
-      "url": "/docs/dsa/sliding-window/8-sliding-window-maximum"
+      "url": "/docs/dsa/sliding-window/8-sliding-window-maximum",
+      "leetcode": {
+        "number": 239,
+        "slug": "sliding-window-maximum"
+      }
     },
     {
       "id": "1-valid-parentheses",
@@ -2528,7 +2988,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "url": "/docs/dsa/stacks/1-valid-parentheses"
+      "url": "/docs/dsa/stacks/1-valid-parentheses",
+      "leetcode": {
+        "number": 20,
+        "slug": "valid-parentheses"
+      }
     },
     {
       "id": "2-min-stack",
@@ -2538,7 +3002,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "url": "/docs/dsa/stacks/2-min-stack"
+      "url": "/docs/dsa/stacks/2-min-stack",
+      "leetcode": {
+        "number": 155,
+        "slug": "min-stack"
+      }
     },
     {
       "id": "3-evaluate-reverse-polish-notation",
@@ -2548,7 +3016,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "url": "/docs/dsa/stacks/3-evaluate-reverse-polish-notation"
+      "url": "/docs/dsa/stacks/3-evaluate-reverse-polish-notation",
+      "leetcode": {
+        "number": 150,
+        "slug": "evaluate-reverse-polish-notation"
+      }
     },
     {
       "id": "4-daily-temperatures",
@@ -2558,7 +3030,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "url": "/docs/dsa/stacks/4-daily-temperatures"
+      "url": "/docs/dsa/stacks/4-daily-temperatures",
+      "leetcode": {
+        "number": 739,
+        "slug": "daily-temperatures"
+      }
     },
     {
       "id": "5-next-greater-element-ii",
@@ -2568,7 +3044,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "url": "/docs/dsa/stacks/5-next-greater-element-ii"
+      "url": "/docs/dsa/stacks/5-next-greater-element-ii",
+      "leetcode": {
+        "number": 503,
+        "slug": "next-greater-element-ii"
+      }
     },
     {
       "id": "6-decode-string",
@@ -2578,7 +3058,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "url": "/docs/dsa/stacks/6-decode-string"
+      "url": "/docs/dsa/stacks/6-decode-string",
+      "leetcode": {
+        "number": 394,
+        "slug": "decode-string"
+      }
     },
     {
       "id": "7-asteroid-collision",
@@ -2588,7 +3072,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "url": "/docs/dsa/stacks/7-asteroid-collision"
+      "url": "/docs/dsa/stacks/7-asteroid-collision",
+      "leetcode": {
+        "number": 735,
+        "slug": "asteroid-collision"
+      }
     },
     {
       "id": "8-basic-calculator-ii",
@@ -2598,7 +3086,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "url": "/docs/dsa/stacks/8-basic-calculator-ii"
+      "url": "/docs/dsa/stacks/8-basic-calculator-ii",
+      "leetcode": {
+        "number": 227,
+        "slug": "basic-calculator-ii"
+      }
     },
     {
       "id": "9-longest-valid-parentheses",
@@ -2608,7 +3100,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 9,
-      "url": "/docs/dsa/stacks/9-longest-valid-parentheses"
+      "url": "/docs/dsa/stacks/9-longest-valid-parentheses",
+      "leetcode": {
+        "number": 32,
+        "slug": "longest-valid-parentheses"
+      }
     },
     {
       "id": "10-largest-rectangle-in-histogram",
@@ -2618,7 +3114,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 10,
-      "url": "/docs/dsa/stacks/10-largest-rectangle-in-histogram"
+      "url": "/docs/dsa/stacks/10-largest-rectangle-in-histogram",
+      "leetcode": {
+        "number": 84,
+        "slug": "largest-rectangle-in-histogram"
+      }
     },
     {
       "id": "1-binary-search",
@@ -2628,7 +3128,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "url": "/docs/dsa/binary-search/1-binary-search"
+      "url": "/docs/dsa/binary-search/1-binary-search",
+      "leetcode": {
+        "number": 704,
+        "slug": "binary-search"
+      }
     },
     {
       "id": "2-search-insert-position",
@@ -2638,7 +3142,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "url": "/docs/dsa/binary-search/2-search-insert-position"
+      "url": "/docs/dsa/binary-search/2-search-insert-position",
+      "leetcode": {
+        "number": 35,
+        "slug": "search-insert-position"
+      }
     },
     {
       "id": "3-find-first-and-last-position-of-element-in-sorted-array",
@@ -2648,7 +3156,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "url": "/docs/dsa/binary-search/3-find-first-and-last-position-of-element-in-sorted-array"
+      "url": "/docs/dsa/binary-search/3-find-first-and-last-position-of-element-in-sorted-array",
+      "leetcode": {
+        "number": 34,
+        "slug": "find-first-and-last-position-of-element-in-sorted-array"
+      }
     },
     {
       "id": "4-find-peak-element",
@@ -2658,7 +3170,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "url": "/docs/dsa/binary-search/4-find-peak-element"
+      "url": "/docs/dsa/binary-search/4-find-peak-element",
+      "leetcode": {
+        "number": 162,
+        "slug": "find-peak-element"
+      }
     },
     {
       "id": "5-search-a-2d-matrix",
@@ -2668,7 +3184,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "url": "/docs/dsa/binary-search/5-search-a-2d-matrix"
+      "url": "/docs/dsa/binary-search/5-search-a-2d-matrix",
+      "leetcode": {
+        "number": 74,
+        "slug": "search-a-2d-matrix"
+      }
     },
     {
       "id": "6-find-minimum-in-rotated-sorted-array",
@@ -2678,7 +3198,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "url": "/docs/dsa/binary-search/6-find-minimum-in-rotated-sorted-array"
+      "url": "/docs/dsa/binary-search/6-find-minimum-in-rotated-sorted-array",
+      "leetcode": {
+        "number": 153,
+        "slug": "find-minimum-in-rotated-sorted-array"
+      }
     },
     {
       "id": "7-search-in-rotated-sorted-array",
@@ -2688,7 +3212,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "url": "/docs/dsa/binary-search/7-search-in-rotated-sorted-array"
+      "url": "/docs/dsa/binary-search/7-search-in-rotated-sorted-array",
+      "leetcode": {
+        "number": 33,
+        "slug": "search-in-rotated-sorted-array"
+      }
     },
     {
       "id": "8-koko-eating-bananas",
@@ -2698,7 +3226,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "url": "/docs/dsa/binary-search/8-koko-eating-bananas"
+      "url": "/docs/dsa/binary-search/8-koko-eating-bananas",
+      "leetcode": {
+        "number": 875,
+        "slug": "koko-eating-bananas"
+      }
     },
     {
       "id": "9-capacity-to-ship-packages-within-d-days",
@@ -2708,7 +3240,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
-      "url": "/docs/dsa/binary-search/9-capacity-to-ship-packages-within-d-days"
+      "url": "/docs/dsa/binary-search/9-capacity-to-ship-packages-within-d-days",
+      "leetcode": {
+        "number": 1011,
+        "slug": "capacity-to-ship-packages-within-d-days"
+      }
     },
     {
       "id": "10-split-array-largest-sum",
@@ -2718,7 +3254,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 10,
-      "url": "/docs/dsa/binary-search/10-split-array-largest-sum"
+      "url": "/docs/dsa/binary-search/10-split-array-largest-sum",
+      "leetcode": {
+        "number": 410,
+        "slug": "split-array-largest-sum"
+      }
     },
     {
       "id": "11-median-of-two-sorted-arrays",
@@ -2728,7 +3268,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 11,
-      "url": "/docs/dsa/binary-search/11-median-of-two-sorted-arrays"
+      "url": "/docs/dsa/binary-search/11-median-of-two-sorted-arrays",
+      "leetcode": {
+        "number": 4,
+        "slug": "median-of-two-sorted-arrays"
+      }
     },
     {
       "id": "1-reverse-linked-list",
@@ -2738,7 +3282,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "url": "/docs/dsa/linked-lists/1-reverse-linked-list"
+      "url": "/docs/dsa/linked-lists/1-reverse-linked-list",
+      "leetcode": {
+        "number": 206,
+        "slug": "reverse-linked-list"
+      }
     },
     {
       "id": "2-merge-two-sorted-lists",
@@ -2748,7 +3296,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "url": "/docs/dsa/linked-lists/2-merge-two-sorted-lists"
+      "url": "/docs/dsa/linked-lists/2-merge-two-sorted-lists",
+      "leetcode": {
+        "number": 21,
+        "slug": "merge-two-sorted-lists"
+      }
     },
     {
       "id": "3-linked-list-cycle",
@@ -2758,7 +3310,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
-      "url": "/docs/dsa/linked-lists/3-linked-list-cycle"
+      "url": "/docs/dsa/linked-lists/3-linked-list-cycle",
+      "leetcode": {
+        "number": 141,
+        "slug": "linked-list-cycle"
+      }
     },
     {
       "id": "4-middle-of-the-linked-list",
@@ -2768,7 +3324,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
-      "url": "/docs/dsa/linked-lists/4-middle-of-the-linked-list"
+      "url": "/docs/dsa/linked-lists/4-middle-of-the-linked-list",
+      "leetcode": {
+        "number": 876,
+        "slug": "middle-of-the-linked-list"
+      }
     },
     {
       "id": "5-intersection-of-two-linked-lists",
@@ -2778,7 +3338,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 5,
-      "url": "/docs/dsa/linked-lists/5-intersection-of-two-linked-lists"
+      "url": "/docs/dsa/linked-lists/5-intersection-of-two-linked-lists",
+      "leetcode": {
+        "number": 160,
+        "slug": "intersection-of-two-linked-lists"
+      }
     },
     {
       "id": "6-palindrome-linked-list",
@@ -2788,7 +3352,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 6,
-      "url": "/docs/dsa/linked-lists/6-palindrome-linked-list"
+      "url": "/docs/dsa/linked-lists/6-palindrome-linked-list",
+      "leetcode": {
+        "number": 234,
+        "slug": "palindrome-linked-list"
+      }
     },
     {
       "id": "7-linked-list-cycle-ii",
@@ -2798,7 +3366,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "url": "/docs/dsa/linked-lists/7-linked-list-cycle-ii"
+      "url": "/docs/dsa/linked-lists/7-linked-list-cycle-ii",
+      "leetcode": {
+        "number": 142,
+        "slug": "linked-list-cycle-ii"
+      }
     },
     {
       "id": "8-remove-nth-node-from-end-of-list",
@@ -2808,7 +3380,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "url": "/docs/dsa/linked-lists/8-remove-nth-node-from-end-of-list"
+      "url": "/docs/dsa/linked-lists/8-remove-nth-node-from-end-of-list",
+      "leetcode": {
+        "number": 19,
+        "slug": "remove-nth-node-from-end-of-list"
+      }
     },
     {
       "id": "9-add-two-numbers",
@@ -2818,7 +3394,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
-      "url": "/docs/dsa/linked-lists/9-add-two-numbers"
+      "url": "/docs/dsa/linked-lists/9-add-two-numbers",
+      "leetcode": {
+        "number": 2,
+        "slug": "add-two-numbers"
+      }
     },
     {
       "id": "10-sort-list",
@@ -2828,7 +3408,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
-      "url": "/docs/dsa/linked-lists/10-sort-list"
+      "url": "/docs/dsa/linked-lists/10-sort-list",
+      "leetcode": {
+        "number": 148,
+        "slug": "sort-list"
+      }
     },
     {
       "id": "11-lru-cache",
@@ -2838,7 +3422,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
-      "url": "/docs/dsa/linked-lists/11-lru-cache"
+      "url": "/docs/dsa/linked-lists/11-lru-cache",
+      "leetcode": {
+        "number": 146,
+        "slug": "lru-cache"
+      }
     },
     {
       "id": "12-merge-k-sorted-lists",
@@ -2848,7 +3436,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 12,
-      "url": "/docs/dsa/linked-lists/12-merge-k-sorted-lists"
+      "url": "/docs/dsa/linked-lists/12-merge-k-sorted-lists",
+      "leetcode": {
+        "number": 23,
+        "slug": "merge-k-sorted-lists"
+      }
     },
     {
       "id": "13-reverse-nodes-in-k-group",
@@ -2858,7 +3450,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 13,
-      "url": "/docs/dsa/linked-lists/13-reverse-nodes-in-k-group"
+      "url": "/docs/dsa/linked-lists/13-reverse-nodes-in-k-group",
+      "leetcode": {
+        "number": 25,
+        "slug": "reverse-nodes-in-k-group"
+      }
     },
     {
       "id": "1-tree-traversals-inorder-preorder-postorder",
@@ -2878,7 +3474,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "url": "/docs/dsa/trees/2-invert-binary-tree"
+      "url": "/docs/dsa/trees/2-invert-binary-tree",
+      "leetcode": {
+        "number": 226,
+        "slug": "invert-binary-tree"
+      }
     },
     {
       "id": "3-maximum-depth-of-binary-tree",
@@ -2888,7 +3488,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
-      "url": "/docs/dsa/trees/3-maximum-depth-of-binary-tree"
+      "url": "/docs/dsa/trees/3-maximum-depth-of-binary-tree",
+      "leetcode": {
+        "number": 104,
+        "slug": "maximum-depth-of-binary-tree"
+      }
     },
     {
       "id": "4-diameter-of-binary-tree",
@@ -2898,7 +3502,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
-      "url": "/docs/dsa/trees/4-diameter-of-binary-tree"
+      "url": "/docs/dsa/trees/4-diameter-of-binary-tree",
+      "leetcode": {
+        "number": 543,
+        "slug": "diameter-of-binary-tree"
+      }
     },
     {
       "id": "5-balanced-binary-tree",
@@ -2908,7 +3516,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 5,
-      "url": "/docs/dsa/trees/5-balanced-binary-tree"
+      "url": "/docs/dsa/trees/5-balanced-binary-tree",
+      "leetcode": {
+        "number": 110,
+        "slug": "balanced-binary-tree"
+      }
     },
     {
       "id": "6-same-tree",
@@ -2918,7 +3530,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 6,
-      "url": "/docs/dsa/trees/6-same-tree"
+      "url": "/docs/dsa/trees/6-same-tree",
+      "leetcode": {
+        "number": 100,
+        "slug": "same-tree"
+      }
     },
     {
       "id": "7-symmetric-tree",
@@ -2928,7 +3544,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 7,
-      "url": "/docs/dsa/trees/7-symmetric-tree"
+      "url": "/docs/dsa/trees/7-symmetric-tree",
+      "leetcode": {
+        "number": 101,
+        "slug": "symmetric-tree"
+      }
     },
     {
       "id": "8-path-sum",
@@ -2938,7 +3558,11 @@
       "difficulty": "easy",
       "points": 1,
       "position": 8,
-      "url": "/docs/dsa/trees/8-path-sum"
+      "url": "/docs/dsa/trees/8-path-sum",
+      "leetcode": {
+        "number": 112,
+        "slug": "path-sum"
+      }
     },
     {
       "id": "9-binary-tree-level-order-traversal",
@@ -2948,7 +3572,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
-      "url": "/docs/dsa/trees/9-binary-tree-level-order-traversal"
+      "url": "/docs/dsa/trees/9-binary-tree-level-order-traversal",
+      "leetcode": {
+        "number": 102,
+        "slug": "binary-tree-level-order-traversal"
+      }
     },
     {
       "id": "10-binary-tree-zigzag-level-order-traversal",
@@ -2958,7 +3586,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
-      "url": "/docs/dsa/trees/10-binary-tree-zigzag-level-order-traversal"
+      "url": "/docs/dsa/trees/10-binary-tree-zigzag-level-order-traversal",
+      "leetcode": {
+        "number": 103,
+        "slug": "binary-tree-zigzag-level-order-traversal"
+      }
     },
     {
       "id": "11-binary-tree-right-side-view",
@@ -2968,7 +3600,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
-      "url": "/docs/dsa/trees/11-binary-tree-right-side-view"
+      "url": "/docs/dsa/trees/11-binary-tree-right-side-view",
+      "leetcode": {
+        "number": 199,
+        "slug": "binary-tree-right-side-view"
+      }
     },
     {
       "id": "12-validate-binary-search-tree",
@@ -2978,7 +3614,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 12,
-      "url": "/docs/dsa/trees/12-validate-binary-search-tree"
+      "url": "/docs/dsa/trees/12-validate-binary-search-tree",
+      "leetcode": {
+        "number": 98,
+        "slug": "validate-binary-search-tree"
+      }
     },
     {
       "id": "13-kth-smallest-element-in-a-bst",
@@ -2988,7 +3628,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 13,
-      "url": "/docs/dsa/trees/13-kth-smallest-element-in-a-bst"
+      "url": "/docs/dsa/trees/13-kth-smallest-element-in-a-bst",
+      "leetcode": {
+        "number": 230,
+        "slug": "kth-smallest-element-in-a-bst"
+      }
     },
     {
       "id": "14-construct-binary-tree-from-preorder-and-inorder",
@@ -2998,7 +3642,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 14,
-      "url": "/docs/dsa/trees/14-construct-binary-tree-from-preorder-and-inorder"
+      "url": "/docs/dsa/trees/14-construct-binary-tree-from-preorder-and-inorder",
+      "leetcode": {
+        "number": 105,
+        "slug": "construct-binary-tree-from-preorder-and-inorder-traversal"
+      }
     },
     {
       "id": "15-lowest-common-ancestor-of-a-bst",
@@ -3008,7 +3656,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 15,
-      "url": "/docs/dsa/trees/15-lowest-common-ancestor-of-a-bst"
+      "url": "/docs/dsa/trees/15-lowest-common-ancestor-of-a-bst",
+      "leetcode": {
+        "number": 235,
+        "slug": "lowest-common-ancestor-of-a-bst"
+      }
     },
     {
       "id": "16-lowest-common-ancestor-of-a-binary-tree",
@@ -3018,7 +3670,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 16,
-      "url": "/docs/dsa/trees/16-lowest-common-ancestor-of-a-binary-tree"
+      "url": "/docs/dsa/trees/16-lowest-common-ancestor-of-a-binary-tree",
+      "leetcode": {
+        "number": 236,
+        "slug": "lowest-common-ancestor-of-a-binary-tree"
+      }
     },
     {
       "id": "17-flatten-binary-tree-to-linked-list",
@@ -3028,7 +3684,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 17,
-      "url": "/docs/dsa/trees/17-flatten-binary-tree-to-linked-list"
+      "url": "/docs/dsa/trees/17-flatten-binary-tree-to-linked-list",
+      "leetcode": {
+        "number": 114,
+        "slug": "flatten-binary-tree-to-linked-list"
+      }
     },
     {
       "id": "18-bst-iterator",
@@ -3038,7 +3698,11 @@
       "difficulty": "medium",
       "points": 2,
       "position": 18,
-      "url": "/docs/dsa/trees/18-bst-iterator"
+      "url": "/docs/dsa/trees/18-bst-iterator",
+      "leetcode": {
+        "number": 173,
+        "slug": "binary-search-tree-iterator"
+      }
     },
     {
       "id": "19-binary-tree-maximum-path-sum",
@@ -3048,7 +3712,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 19,
-      "url": "/docs/dsa/trees/19-binary-tree-maximum-path-sum"
+      "url": "/docs/dsa/trees/19-binary-tree-maximum-path-sum",
+      "leetcode": {
+        "number": 124,
+        "slug": "binary-tree-maximum-path-sum"
+      }
     },
     {
       "id": "20-serialize-and-deserialize-binary-tree",
@@ -3058,7 +3726,11 @@
       "difficulty": "hard",
       "points": 3,
       "position": 20,
-      "url": "/docs/dsa/trees/20-serialize-and-deserialize-binary-tree"
+      "url": "/docs/dsa/trees/20-serialize-and-deserialize-binary-tree",
+      "leetcode": {
+        "number": 297,
+        "slug": "serialize-and-deserialize-binary-tree"
+      }
     },
     {
       "id": "19-static-binding-vs-dynamic-binding",

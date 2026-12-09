@@ -129,6 +129,48 @@ function checkpointsIn(text, relPath, problems) {
   return out;
 }
 
+/**
+ * Which LeetCode problem a DSA page is, worked out from its own title.
+ *
+ * Every one of these pages is already titled with LeetCode's number and
+ * LeetCode's wording, "1. Two Sum", so the mapping is in the repository
+ * already and nothing has to be fetched from them to build it.
+ *
+ * Lowercase, runs of anything else become one hyphen. That is LeetCode's
+ * own rule and it holds for every title here, parentheses, question marks,
+ * roman numerals and all: "Implement Trie (Prefix Tree)" lands on
+ * implement-trie-prefix-tree and "Is Graph Bipartite?" on
+ * is-graph-bipartite.
+ *
+ * The exceptions are a table rather than a cleverer rule. A rule smart
+ * enough for `Pow(x, n)` is a rule that will be wrong in some new way on
+ * the next odd title, and this way the failure is one line to fix.
+ */
+const LEETCODE_SLUG_OVERRIDES = {
+  // "Pow(x, n)": no space before the x, so the bracket does not separate.
+  50: 'powx-n',
+};
+
+function leetcodeSlug(name) {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function leetcodeFor(group, title) {
+  if (group !== 'dsa') return null;
+  // A page with no number is not a LeetCode problem. Tree Traversals is the
+  // only one, and it is a concept page rather than a question.
+  const match = /^(\d+)\.\s*(.+)$/.exec(title);
+  if (!match) return null;
+  const number = Number(match[1]);
+  return {
+    number,
+    slug: LEETCODE_SLUG_OVERRIDES[number] || leetcodeSlug(match[2]),
+  };
+}
+
 /** `sidebar-medium` -> `medium`. */
 function difficultyOf(sidebarClassName) {
   if (!sidebarClassName) return null;
@@ -252,6 +294,10 @@ function generate() {
     // Omitted entirely on a page without them, rather than carried as an
     // empty array on all 332: this file is imported into every bundle.
     if (checkpoints.length) page.checkpoints = checkpoints;
+
+    // Same reasoning: only the pages that are LeetCode problems carry it.
+    const leetcode = leetcodeFor(group, page.title);
+    if (leetcode) page.leetcode = leetcode;
 
     pages.push(page);
   }
