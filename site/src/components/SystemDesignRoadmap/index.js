@@ -136,11 +136,26 @@ const NODES = [
       }
 );
 
-/** Every edge travels exactly one row, so no wire doubles back. */
+/**
+ * Every edge travels exactly one row, so no wire doubles back.
+ *
+ * Nothing shares a line. Estimation's three leave from three points
+ * fifty-five apart along its bottom edge rather than from one stem, and
+ * where two wires reach the same question they land forty-five or more
+ * apart along its top edge.
+ *
+ * The horizontal runs never overlap even where they share a lane:
+ * estimation's cover 230 to 510 and 620 to 900, and the two in the lower
+ * half cover 290 to 510 and 610 to 840.
+ */
 const EDGES = [
-  { from: '1-back-of-the-envelope', to: '2-caching-strategies' },
+  {
+    from: '1-back-of-the-envelope',
+    to: '2-caching-strategies',
+    fromOffset: -55,
+  },
   { from: '1-back-of-the-envelope', to: '3-rate-limiting' },
-  { from: '1-back-of-the-envelope', to: '4-queues-and-async' },
+  { from: '1-back-of-the-envelope', to: '4-queues-and-async', fromOffset: 55 },
 
   { from: '2-caching-strategies', to: 'cn-essential' },
   { from: '3-rate-limiting', to: 'cn-additional' },
@@ -150,15 +165,32 @@ const EDGES = [
   // shortener is a caching and CDN problem wearing a redirect, chat needs
   // the connection itself understood, and the feed is fan-out at a scale
   // that is a sharding question.
-  //
-  // Every one of these is a straight drop. They used to be drawn from
-  // whichever lane seemed related, which put three wires on one horizontal
-  // line, two of them travelling in opposite directions along it, and the
-  // picture was unreadable. A second parent is honest and it is not worth
-  // a wire across the whole graph to say so.
   { from: 'cn-essential', to: '1-url-shortener' },
   { from: 'cn-additional', to: '3-chat-system' },
   { from: 'dbms-additional', to: '2-news-feed' },
+
+  // Two more that the pages themselves claim.
+  //
+  // The shortener's central decision is which redirect status code to
+  // send, and the cost of answering 302 is paid in HTTP caching, which is
+  // the Web and APIs lane rather than the networking one.
+  //
+  // Chat's store is chosen by one access pattern, a range scan over a
+  // conversation, and sizing and partitioning that is the data at scale
+  // lane. It also leans on idempotency keys, which live in the same lane
+  // it already takes.
+  {
+    from: 'cn-additional',
+    to: '1-url-shortener',
+    fromOffset: -55,
+    toOffset: 60,
+  },
+  {
+    from: 'dbms-additional',
+    to: '3-chat-system',
+    fromOffset: -60,
+    toOffset: 45,
+  },
 ];
 
 export default function SystemDesignRoadmap() {
