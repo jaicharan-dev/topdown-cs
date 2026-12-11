@@ -105,6 +105,10 @@ const NODES = [
   // The questions themselves. The concepts above are the vocabulary; this
   // row is what an interview actually asks for, and it is the row the
   // section exists to fill.
+  // Each one sits directly under the lane it draws on, which is what makes
+  // every wire in the bottom half a straight drop. Left to right this is
+  // not their reading order, and it is not meant to be: the sidebar has
+  // that, and a map is a picture of what leads to what.
   {
     id: '1-url-shortener',
     label: 'URL Shortener',
@@ -112,16 +116,16 @@ const NODES = [
     accent: '#f472b6',
   },
   {
-    id: '2-news-feed',
-    label: 'News Feed',
-    x: 565, y: ROW.questions, w: 180, h: 46,
-    accent: '#c084fc',
-  },
-  {
     id: '3-chat-system',
     label: 'Chat',
-    x: 900, y: ROW.questions, w: 160, h: 46,
+    x: 565, y: ROW.questions, w: 160, h: 46,
     accent: '#38bdf8',
+  },
+  {
+    id: '2-news-feed',
+    label: 'News Feed',
+    x: 900, y: ROW.questions, w: 180, h: 46,
+    accent: '#c084fc',
   },
 ].map((node) =>
   node.href
@@ -142,20 +146,19 @@ const EDGES = [
   { from: '3-rate-limiting', to: 'cn-additional' },
   { from: '4-queues-and-async', to: 'dbms-additional' },
 
-  // A question draws on the lanes above it rather than following from one,
-  // so it hangs off the groundwork it actually uses. The shortener is a
-  // caching problem wearing a redirect, and its click counting is the
-  // queues page applied directly.
+  // One parent each, and the one that is actually load bearing. The
+  // shortener is a caching and CDN problem wearing a redirect, chat needs
+  // the connection itself understood, and the feed is fan-out at a scale
+  // that is a sharding question.
+  //
+  // Every one of these is a straight drop. They used to be drawn from
+  // whichever lane seemed related, which put three wires on one horizontal
+  // line, two of them travelling in opposite directions along it, and the
+  // picture was unreadable. A second parent is honest and it is not worth
+  // a wire across the whole graph to say so.
   { from: 'cn-essential', to: '1-url-shortener' },
-  { from: 'dbms-additional', to: '1-url-shortener' },
-
-  // The feed is a fan-out problem before it is anything else, so it hangs
-  // off the queues page rather than off the networking lane.
-  { from: 'dbms-additional', to: '2-news-feed' },
-
-  // Chat is the one that needs the connection itself understood, which is
-  // the HTTP and WebSockets lane.
   { from: 'cn-additional', to: '3-chat-system' },
+  { from: 'dbms-additional', to: '2-news-feed' },
 ];
 
 export default function SystemDesignRoadmap() {

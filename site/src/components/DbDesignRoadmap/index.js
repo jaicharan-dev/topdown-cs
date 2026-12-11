@@ -86,16 +86,52 @@ const NODES = [
   href: manifest.pages.find((page) => page.id === node.id)?.url || '/',
 }));
 
-/** Every edge travels exactly one row, so no wire doubles back. */
+/**
+ * Every edge travels exactly one row, so no wire doubles back.
+ *
+ * The offsets are not decoration. Without them the four wires in the bottom
+ * half all run along the same horizontal line at the midpoint between the
+ * rows, and because they meet end to end they draw as one continuous bar
+ * across the whole graph with no way to tell which wire is which. The two
+ * that arrive at Stock Trading also land on the same pixel, as do the two
+ * that arrive at E-Commerce.
+ *
+ * So each one gets its own lane, twelve pixels apart, and the pairs that
+ * share a destination arrive eighty pixels apart along its top edge.
+ *
+ * A fan-out from one node is left stacked on purpose: three wires leaving
+ * the wallet share a stem before they split, which reads as a trunk rather
+ * than as a collision, and is what the DSA map does at every hub.
+ */
 const EDGES = [
   { from: '1-wallet-payment-system', to: '4-expense-splitting-splitwise' },
   { from: '1-wallet-payment-system', to: '5-food-delivery-swiggy-zomato' },
   { from: '1-wallet-payment-system', to: '6-cab-booking-uber-ola' },
 
-  { from: '4-expense-splitting-splitwise', to: '7-stock-trading-zerodha-groww' },
-  { from: '5-food-delivery-swiggy-zomato', to: '7-stock-trading-zerodha-groww' },
-  { from: '5-food-delivery-swiggy-zomato', to: '8-ecommerce-amazon-flipkart' },
-  { from: '6-cab-booking-uber-ola', to: '8-ecommerce-amazon-flipkart' },
+  {
+    from: '4-expense-splitting-splitwise',
+    to: '7-stock-trading-zerodha-groww',
+    toOffset: -40,
+    laneOffset: -18,
+  },
+  {
+    from: '5-food-delivery-swiggy-zomato',
+    to: '7-stock-trading-zerodha-groww',
+    toOffset: 40,
+    laneOffset: -6,
+  },
+  {
+    from: '5-food-delivery-swiggy-zomato',
+    to: '8-ecommerce-amazon-flipkart',
+    toOffset: -40,
+    laneOffset: 6,
+  },
+  {
+    from: '6-cab-booking-uber-ola',
+    to: '8-ecommerce-amazon-flipkart',
+    toOffset: 40,
+    laneOffset: 18,
+  },
 ];
 
 /** How many checkpoints each question declares, read once at module load. */
