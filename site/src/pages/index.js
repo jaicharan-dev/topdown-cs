@@ -3,10 +3,10 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { useHistory, useLocation } from '@docusaurus/router';
 import React, { useCallback, useEffect, useState } from 'react';
 import CsRoadmap, { CS_GROUPS } from '../components/CsRoadmap';
-import DbDesignRoadmap, { DB_DESIGN_GROUPS } from '../components/DbDesignRoadmap';
-import SystemDesignRoadmap, {
+import DbDesignBoard, { DB_DESIGN_GROUPS } from '../components/DbDesignBoard';
+import SystemDesignBoard, {
   SYSTEM_DESIGN_GROUPS,
-} from '../components/SystemDesignRoadmap';
+} from '../components/SystemDesignBoard';
 import DsaRoadmap from '../components/DsaRoadmap';
 import HomeStats from '@site/src/components/HomeStats';
 import manifest from '@site/src/data/contentManifest.json';
@@ -223,7 +223,7 @@ export default function Home() {
             aria-labelledby="csf-tab-db-design"
             className="csf-tabpanel"
             hidden={activeTab !== 'db-design'}>
-            <DbDesignRoadmap />
+            <DbDesignBoard />
           </div>
 
           <div
@@ -232,7 +232,7 @@ export default function Home() {
             aria-labelledby="csf-tab-system-design"
             className="csf-tabpanel"
             hidden={activeTab !== 'system-design'}>
-            <SystemDesignRoadmap />
+            <SystemDesignBoard />
           </div>
         </div>
 

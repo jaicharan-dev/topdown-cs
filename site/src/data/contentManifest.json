@@ -449,6 +449,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
+      "words": 3190,
       "url": "/docs/cn-additional/1-sessions-vs-jwt"
     },
     {
@@ -459,6 +460,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 3158,
       "url": "/docs/cn-additional/2-polling-websockets"
     },
     {
@@ -469,6 +471,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 3080,
       "url": "/docs/cn-additional/3-cors-preflight"
     },
     {
@@ -479,6 +482,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 4,
+      "words": 4475,
       "url": "/docs/cn-additional/4-tls-handshake"
     },
     {
@@ -489,6 +493,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 3418,
       "url": "/docs/cn-additional/5-api-idempotency"
     },
     {
@@ -499,6 +504,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 6,
+      "words": 2929,
       "url": "/docs/cn-additional/6-http-caching-etag"
     },
     {
@@ -509,6 +515,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
+      "words": 1862,
       "url": "/docs/cn-essential/1-osi-model-tcp-ip"
     },
     {
@@ -519,6 +526,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
+      "words": 1886,
       "url": "/docs/cn-essential/2-tcp-vs-udp"
     },
     {
@@ -529,6 +537,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 2420,
       "url": "/docs/cn-essential/3-tcp-handshake-termination"
     },
     {
@@ -539,6 +548,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 2204,
       "url": "/docs/cn-essential/4-flow-control-congestion-control"
     },
     {
@@ -549,6 +559,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 5,
+      "words": 2289,
       "url": "/docs/cn-essential/5-public-private-ip-nat"
     },
     {
@@ -559,6 +570,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 2521,
       "url": "/docs/cn-essential/6-dns-resolution"
     },
     {
@@ -569,6 +581,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 7,
+      "words": 2761,
       "url": "/docs/cn-essential/7-http-request-https"
     },
     {
@@ -579,6 +592,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 8,
+      "words": 2594,
       "url": "/docs/cn-essential/8-http-versions"
     },
     {
@@ -589,6 +603,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
+      "words": 2685,
       "url": "/docs/cn-essential/9-proxy-load-balancer-cdn"
     },
     {
@@ -599,6 +614,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 10,
+      "words": 2924,
       "url": "/docs/cn-essential/10-url-to-page-render"
     },
     {
@@ -609,6 +625,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
+      "words": 4002,
       "url": "/docs/cn-problems/1-subnetting"
     },
     {
@@ -619,6 +636,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 5083,
       "url": "/docs/cn-problems/2-reverse-subnetting"
     },
     {
@@ -629,6 +647,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 5104,
       "url": "/docs/cn-problems/3-internet-checksum"
     },
     {
@@ -639,6 +658,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 4,
+      "words": 4871,
       "url": "/docs/cn-problems/4-crc-computation"
     },
     {
@@ -649,6 +669,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 5,
+      "words": 5259,
       "url": "/docs/cn-problems/5-hamming-code"
     },
     {
@@ -659,6 +680,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 6,
+      "words": 4429,
       "url": "/docs/cn-problems/6-parity-check"
     },
     {
@@ -669,6 +691,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
+      "words": 4871,
       "url": "/docs/cn-problems/7-delay-calculations"
     },
     {
@@ -679,6 +702,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
+      "words": 4706,
       "url": "/docs/cn-problems/8-bandwidth-delay-product"
     },
     {
@@ -689,6 +713,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 9,
+      "words": 5016,
       "url": "/docs/cn-problems/9-sliding-window"
     },
     {
@@ -699,6 +724,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
+      "words": 5272,
       "url": "/docs/cn-problems/10-framing-efficiency"
     },
     {
@@ -709,6 +735,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
+      "words": 3256,
       "url": "/docs/code-tracing/1-code-trace-static-instance-constructor"
     },
     {
@@ -719,6 +746,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 2899,
       "url": "/docs/code-tracing/2-code-trace-this-super-chaining"
     },
     {
@@ -729,6 +757,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 3,
+      "words": 3209,
       "url": "/docs/code-tracing/3-code-trace-overridden-method-parent-constructor"
     },
     {
@@ -739,6 +768,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 4,
+      "words": 3898,
       "url": "/docs/code-tracing/4-code-trace-diamond-shaped-multiple-inheritance"
     },
     {
@@ -749,6 +779,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 2936,
       "url": "/docs/code-tracing/5-code-trace-class-vs-instance-attribute-shadowing"
     },
     {
@@ -759,6 +790,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 3240,
       "url": "/docs/code-tracing/6-code-trace-unimplemented-abstract-method"
     },
     {
@@ -769,6 +801,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 7,
+      "words": 3334,
       "url": "/docs/code-tracing/7-code-trace-autoboxing-overload-resolution"
     },
     {
@@ -779,6 +812,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 8,
+      "words": 3723,
       "url": "/docs/code-tracing/8-code-trace-rectangle-square-lsp"
     },
     {
@@ -789,6 +823,7 @@
       "difficulty": "medium",
       "points": 5,
       "position": 1,
+      "words": 4334,
       "url": "/docs/database-design/1-wallet-payment-system",
       "checkpoints": [
         {
@@ -821,6 +856,7 @@
       "difficulty": "medium",
       "points": 6,
       "position": 4,
+      "words": 12610,
       "url": "/docs/database-design/4-expense-splitting-splitwise",
       "checkpoints": [
         {
@@ -857,6 +893,7 @@
       "difficulty": "medium",
       "points": 5,
       "position": 5,
+      "words": 8849,
       "url": "/docs/database-design/5-food-delivery-swiggy-zomato",
       "checkpoints": [
         {
@@ -889,6 +926,7 @@
       "difficulty": "medium",
       "points": 5,
       "position": 6,
+      "words": 8923,
       "url": "/docs/database-design/6-cab-booking-uber-ola",
       "checkpoints": [
         {
@@ -921,6 +959,7 @@
       "difficulty": "medium",
       "points": 5,
       "position": 7,
+      "words": 7932,
       "url": "/docs/database-design/7-stock-trading-zerodha-groww",
       "checkpoints": [
         {
@@ -953,6 +992,7 @@
       "difficulty": "hard",
       "points": 5,
       "position": 8,
+      "words": 7123,
       "url": "/docs/database-design/8-ecommerce-amazon-flipkart",
       "checkpoints": [
         {
@@ -985,6 +1025,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
+      "words": 3209,
       "url": "/docs/dbms-additional/9-bcnf-vs-3nf"
     },
     {
@@ -995,6 +1036,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
+      "words": 3504,
       "url": "/docs/dbms-additional/11-olap-vs-oltp"
     },
     {
@@ -1005,6 +1047,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 12,
+      "words": 3679,
       "url": "/docs/dbms-additional/12-er-diagrams-entities-attributes-relationships"
     },
     {
@@ -1015,6 +1058,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 16,
+      "words": 3754,
       "url": "/docs/dbms-additional/16-optimistic-vs-pessimistic-locking"
     },
     {
@@ -1025,6 +1069,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 18,
+      "words": 3344,
       "url": "/docs/dbms-additional/18-b-plus-trees-vs-b-trees"
     },
     {
@@ -1035,6 +1080,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 20,
+      "words": 3697,
       "url": "/docs/dbms-additional/20-when-not-to-index"
     },
     {
@@ -1045,6 +1091,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 21,
+      "words": 3298,
       "url": "/docs/dbms-additional/21-composite-index-column-order"
     },
     {
@@ -1055,6 +1102,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 22,
+      "words": 3570,
       "url": "/docs/dbms-additional/22-second-highest-salary-without-limit"
     },
     {
@@ -1065,6 +1113,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 23,
+      "words": 3215,
       "url": "/docs/dbms-additional/23-rank-vs-dense-rank-vs-row-number"
     },
     {
@@ -1075,6 +1124,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 24,
+      "words": 3584,
       "url": "/docs/dbms-additional/24-employees-earning-more-than-manager"
     },
     {
@@ -1085,6 +1135,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 25,
+      "words": 3407,
       "url": "/docs/dbms-additional/25-cte-vs-subquery"
     },
     {
@@ -1095,6 +1146,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 26,
+      "words": 3779,
       "url": "/docs/dbms-additional/26-recursive-cte-use-cases"
     },
     {
@@ -1105,6 +1157,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 27,
+      "words": 3706,
       "url": "/docs/dbms-additional/27-views-vs-materialized-views"
     },
     {
@@ -1115,6 +1168,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 28,
+      "words": 4117,
       "url": "/docs/dbms-additional/28-debugging-and-optimizing-slow-queries"
     },
     {
@@ -1125,6 +1179,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 30,
+      "words": 3339,
       "url": "/docs/dbms-additional/30-cap-theorem-sql-vs-nosql"
     },
     {
@@ -1135,6 +1190,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 31,
+      "words": 4167,
       "url": "/docs/dbms-additional/31-eventual-consistency"
     },
     {
@@ -1145,6 +1201,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 32,
+      "words": 3591,
       "url": "/docs/dbms-additional/32-database-replication-vs-sharding"
     },
     {
@@ -1155,6 +1212,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 33,
+      "words": 4536,
       "url": "/docs/dbms-additional/33-shard-keys-and-hotspot-pitfalls"
     },
     {
@@ -1165,6 +1223,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 34,
+      "words": 3876,
       "url": "/docs/dbms-additional/34-isolation-levels-read-committed-vs-serializable"
     },
     {
@@ -1175,6 +1234,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 35,
+      "words": 4548,
       "url": "/docs/dbms-additional/35-crash-recovery-and-idempotency"
     },
     {
@@ -1185,6 +1245,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
+      "words": 2306,
       "url": "/docs/dbms-essential/1-what-is-a-transaction"
     },
     {
@@ -1195,6 +1256,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
+      "words": 2792,
       "url": "/docs/dbms-essential/2-primary-unique-foreign-key"
     },
     {
@@ -1205,6 +1267,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
+      "words": 2653,
       "url": "/docs/dbms-essential/3-acid-properties"
     },
     {
@@ -1215,6 +1278,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
+      "words": 2311,
       "url": "/docs/dbms-essential/4-where-vs-having"
     },
     {
@@ -1225,6 +1289,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 5,
+      "words": 3094,
       "url": "/docs/dbms-essential/5-sql-join-types"
     },
     {
@@ -1235,6 +1300,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 2388,
       "url": "/docs/dbms-essential/6-sql-query-execution-order"
     },
     {
@@ -1245,6 +1311,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 7,
+      "words": 2537,
       "url": "/docs/dbms-essential/7-normalization-concept-and-purpose"
     },
     {
@@ -1255,6 +1322,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
+      "words": 2966,
       "url": "/docs/dbms-essential/8-normalization-3nf-example"
     },
     {
@@ -1265,6 +1333,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
+      "words": 2942,
       "url": "/docs/dbms-essential/10-denormalization-use-cases-risks"
     },
     {
@@ -1275,6 +1344,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 13,
+      "words": 2917,
       "url": "/docs/dbms-essential/13-isolation-levels-and-anomalies"
     },
     {
@@ -1285,6 +1355,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 14,
+      "words": 3422,
       "url": "/docs/dbms-essential/14-dirty-read-nonrepeatable-read-phantom-read"
     },
     {
@@ -1295,6 +1366,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 15,
+      "words": 3404,
       "url": "/docs/dbms-essential/15-deadlocks-detection-handling-prevention"
     },
     {
@@ -1305,6 +1377,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 17,
+      "words": 3325,
       "url": "/docs/dbms-essential/17-database-indexes-internal-data-structures"
     },
     {
@@ -1315,6 +1388,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 19,
+      "words": 3206,
       "url": "/docs/dbms-essential/19-clustered-vs-nonclustered-indexes"
     },
     {
@@ -1325,6 +1399,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 29,
+      "words": 3645,
       "url": "/docs/dbms-essential/29-sql-vs-nosql-decision-criteria"
     },
     {
@@ -1335,6 +1410,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
+      "words": 3939,
       "url": "/docs/design-patterns/1-singleton-pattern"
     },
     {
@@ -1345,6 +1421,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 4373,
       "url": "/docs/design-patterns/2-factory-pattern"
     },
     {
@@ -1355,6 +1432,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 4370,
       "url": "/docs/design-patterns/3-strategy-pattern"
     },
     {
@@ -1365,6 +1443,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 4377,
       "url": "/docs/design-patterns/4-builder-pattern-implementation"
     },
     {
@@ -1375,6 +1454,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 4422,
       "url": "/docs/design-patterns/5-decorator-pattern-ocp"
     },
     {
@@ -1385,6 +1465,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 6,
+      "words": 4719,
       "url": "/docs/design-patterns/6-observer-pattern"
     },
     {
@@ -1395,6 +1476,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
+      "words": 684,
       "url": "/docs/dsa/arrays-hashing/1-two-sum",
       "leetcode": {
         "number": 1,
@@ -1409,6 +1491,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
+      "words": 540,
       "url": "/docs/dsa/arrays-hashing/2-contains-duplicate",
       "leetcode": {
         "number": 217,
@@ -1423,6 +1506,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
+      "words": 673,
       "url": "/docs/dsa/arrays-hashing/3-majority-element",
       "leetcode": {
         "number": 169,
@@ -1437,6 +1521,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 704,
       "url": "/docs/dsa/arrays-hashing/4-group-anagrams",
       "leetcode": {
         "number": 49,
@@ -1451,6 +1536,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 778,
       "url": "/docs/dsa/arrays-hashing/5-product-of-array-except-self",
       "leetcode": {
         "number": 238,
@@ -1465,6 +1551,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 756,
       "url": "/docs/dsa/arrays-hashing/6-subarray-sum-equals-k",
       "leetcode": {
         "number": 560,
@@ -1479,6 +1566,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
+      "words": 781,
       "url": "/docs/dsa/arrays-hashing/7-next-permutation",
       "leetcode": {
         "number": 31,
@@ -1493,6 +1581,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
+      "words": 798,
       "url": "/docs/dsa/arrays-hashing/8-longest-consecutive-sequence",
       "leetcode": {
         "number": 128,
@@ -1507,6 +1596,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
+      "words": 654,
       "url": "/docs/dsa/arrays-hashing/9-rotate-image",
       "leetcode": {
         "number": 48,
@@ -1521,6 +1611,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
+      "words": 745,
       "url": "/docs/dsa/arrays-hashing/10-spiral-matrix",
       "leetcode": {
         "number": 54,
@@ -1535,6 +1626,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
+      "words": 901,
       "url": "/docs/dsa/arrays-hashing/11-set-matrix-zeroes",
       "leetcode": {
         "number": 73,
@@ -1549,6 +1641,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 12,
+      "words": 980,
       "url": "/docs/dsa/arrays-hashing/12-first-missing-positive",
       "leetcode": {
         "number": 41,
@@ -1563,6 +1656,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
+      "words": 714,
       "url": "/docs/dsa/tries/1-implement-trie-prefix-tree",
       "leetcode": {
         "number": 208,
@@ -1577,6 +1671,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 748,
       "url": "/docs/dsa/tries/2-design-add-and-search-words-data-structure",
       "leetcode": {
         "number": 211,
@@ -1591,6 +1686,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 3,
+      "words": 945,
       "url": "/docs/dsa/tries/3-word-search-ii",
       "leetcode": {
         "number": 212,
@@ -1605,6 +1701,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
+      "words": 682,
       "url": "/docs/dsa/heaps-priority-queues/1-top-k-frequent-elements",
       "leetcode": {
         "number": 347,
@@ -1619,6 +1716,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 714,
       "url": "/docs/dsa/heaps-priority-queues/2-k-closest-points-to-origin",
       "leetcode": {
         "number": 973,
@@ -1633,6 +1731,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 674,
       "url": "/docs/dsa/heaps-priority-queues/3-kth-largest-element-in-an-array",
       "leetcode": {
         "number": 215,
@@ -1647,6 +1746,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 811,
       "url": "/docs/dsa/heaps-priority-queues/4-kth-smallest-element-in-a-sorted-matrix",
       "leetcode": {
         "number": 378,
@@ -1661,6 +1761,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 869,
       "url": "/docs/dsa/heaps-priority-queues/5-task-scheduler",
       "leetcode": {
         "number": 621,
@@ -1675,6 +1776,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 767,
       "url": "/docs/dsa/heaps-priority-queues/6-reorganize-string",
       "leetcode": {
         "number": 767,
@@ -1689,6 +1791,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 7,
+      "words": 770,
       "url": "/docs/dsa/heaps-priority-queues/7-find-median-from-data-stream",
       "leetcode": {
         "number": 295,
@@ -1703,6 +1806,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
+      "words": 652,
       "url": "/docs/dsa/recursion-backtracking/1-subsets",
       "leetcode": {
         "number": 78,
@@ -1717,6 +1821,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 680,
       "url": "/docs/dsa/recursion-backtracking/2-subsets-ii",
       "leetcode": {
         "number": 90,
@@ -1731,6 +1836,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 745,
       "url": "/docs/dsa/recursion-backtracking/3-combination-sum",
       "leetcode": {
         "number": 39,
@@ -1745,6 +1851,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 786,
       "url": "/docs/dsa/recursion-backtracking/4-combination-sum-ii",
       "leetcode": {
         "number": 40,
@@ -1759,6 +1866,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 666,
       "url": "/docs/dsa/recursion-backtracking/5-permutations",
       "leetcode": {
         "number": 46,
@@ -1773,6 +1881,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 766,
       "url": "/docs/dsa/recursion-backtracking/6-word-search",
       "leetcode": {
         "number": 79,
@@ -1787,6 +1896,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
+      "words": 675,
       "url": "/docs/dsa/recursion-backtracking/7-palindrome-partitioning",
       "leetcode": {
         "number": 131,
@@ -1801,6 +1911,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
+      "words": 655,
       "url": "/docs/dsa/recursion-backtracking/8-letter-combinations-of-a-phone-number",
       "leetcode": {
         "number": 17,
@@ -1815,6 +1926,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
+      "words": 718,
       "url": "/docs/dsa/recursion-backtracking/9-generate-parentheses",
       "leetcode": {
         "number": 22,
@@ -1829,6 +1941,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 10,
+      "words": 848,
       "url": "/docs/dsa/recursion-backtracking/10-n-queens",
       "leetcode": {
         "number": 51,
@@ -1843,6 +1956,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
+      "words": 559,
       "url": "/docs/dsa/intervals/1-meeting-rooms",
       "leetcode": {
         "number": 252,
@@ -1857,6 +1971,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 645,
       "url": "/docs/dsa/intervals/2-merge-intervals",
       "leetcode": {
         "number": 56,
@@ -1871,6 +1986,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 673,
       "url": "/docs/dsa/intervals/3-insert-interval",
       "leetcode": {
         "number": 57,
@@ -1885,6 +2001,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 683,
       "url": "/docs/dsa/intervals/4-non-overlapping-intervals",
       "leetcode": {
         "number": 435,
@@ -1899,6 +2016,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 711,
       "url": "/docs/dsa/intervals/5-meeting-rooms-ii",
       "leetcode": {
         "number": 253,
@@ -1913,6 +2031,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 757,
       "url": "/docs/dsa/intervals/6-interval-list-intersections",
       "leetcode": {
         "number": 986,
@@ -1927,6 +2046,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
+      "words": 615,
       "url": "/docs/dsa/greedy/1-best-time-to-buy-and-sell-stock",
       "leetcode": {
         "number": 121,
@@ -1941,6 +2061,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 619,
       "url": "/docs/dsa/greedy/2-best-time-to-buy-and-sell-stock-ii",
       "leetcode": {
         "number": 122,
@@ -1955,6 +2076,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 663,
       "url": "/docs/dsa/greedy/3-maximum-subarray",
       "leetcode": {
         "number": 53,
@@ -1969,6 +2091,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 632,
       "url": "/docs/dsa/greedy/4-jump-game",
       "leetcode": {
         "number": 55,
@@ -1983,6 +2106,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 729,
       "url": "/docs/dsa/greedy/5-jump-game-ii",
       "leetcode": {
         "number": 45,
@@ -1997,6 +2121,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 754,
       "url": "/docs/dsa/greedy/6-gas-station",
       "leetcode": {
         "number": 134,
@@ -2011,6 +2136,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
+      "words": 733,
       "url": "/docs/dsa/greedy/7-partition-labels",
       "leetcode": {
         "number": 763,
@@ -2025,6 +2151,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 8,
+      "words": 783,
       "url": "/docs/dsa/greedy/8-candy",
       "leetcode": {
         "number": 135,
@@ -2039,6 +2166,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
+      "words": 734,
       "url": "/docs/dsa/graphs/1-number-of-islands",
       "leetcode": {
         "number": 200,
@@ -2053,6 +2181,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 644,
       "url": "/docs/dsa/graphs/2-max-area-of-island",
       "leetcode": {
         "number": 695,
@@ -2067,6 +2196,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 691,
       "url": "/docs/dsa/graphs/3-clone-graph",
       "leetcode": {
         "number": 133,
@@ -2081,6 +2211,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 751,
       "url": "/docs/dsa/graphs/4-rotting-oranges",
       "leetcode": {
         "number": 994,
@@ -2095,6 +2226,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 734,
       "url": "/docs/dsa/graphs/5-number-of-provinces",
       "leetcode": {
         "number": 547,
@@ -2109,6 +2241,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 674,
       "url": "/docs/dsa/graphs/6-is-graph-bipartite",
       "leetcode": {
         "number": 785,
@@ -2123,6 +2256,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
+      "words": 765,
       "url": "/docs/dsa/graphs/7-course-schedule",
       "leetcode": {
         "number": 207,
@@ -2137,6 +2271,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
+      "words": 715,
       "url": "/docs/dsa/graphs/8-course-schedule-ii",
       "leetcode": {
         "number": 210,
@@ -2151,6 +2286,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
+      "words": 695,
       "url": "/docs/dsa/graphs/9-number-of-connected-components-in-an-undirected-graph",
       "leetcode": {
         "number": 323,
@@ -2165,6 +2301,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
+      "words": 667,
       "url": "/docs/dsa/graphs/10-redundant-connection",
       "leetcode": {
         "number": 684,
@@ -2179,6 +2316,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
+      "words": 752,
       "url": "/docs/dsa/graphs/11-accounts-merge",
       "leetcode": {
         "number": 721,
@@ -2193,6 +2331,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 12,
+      "words": 724,
       "url": "/docs/dsa/graphs/12-network-delay-time",
       "leetcode": {
         "number": 743,
@@ -2207,6 +2346,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 13,
+      "words": 742,
       "url": "/docs/dsa/graphs/13-cheapest-flights-within-k-stops",
       "leetcode": {
         "number": 787,
@@ -2221,6 +2361,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 14,
+      "words": 746,
       "url": "/docs/dsa/graphs/14-min-cost-to-connect-all-points",
       "leetcode": {
         "number": 1584,
@@ -2235,6 +2376,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 15,
+      "words": 731,
       "url": "/docs/dsa/graphs/15-word-ladder",
       "leetcode": {
         "number": 127,
@@ -2249,6 +2391,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 16,
+      "words": 810,
       "url": "/docs/dsa/graphs/16-alien-dictionary",
       "leetcode": {
         "number": 269,
@@ -2263,6 +2406,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
+      "words": 592,
       "url": "/docs/dsa/16-1d-dp/1-climbing-stairs",
       "leetcode": {
         "number": 70,
@@ -2277,6 +2421,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 658,
       "url": "/docs/dsa/16-1d-dp/2-house-robber",
       "leetcode": {
         "number": 198,
@@ -2291,6 +2436,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 620,
       "url": "/docs/dsa/16-1d-dp/3-house-robber-ii",
       "leetcode": {
         "number": 213,
@@ -2305,6 +2451,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 757,
       "url": "/docs/dsa/16-1d-dp/4-longest-palindromic-substring",
       "leetcode": {
         "number": 5,
@@ -2319,6 +2466,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 700,
       "url": "/docs/dsa/16-1d-dp/5-decode-ways",
       "leetcode": {
         "number": 91,
@@ -2333,6 +2481,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 733,
       "url": "/docs/dsa/16-1d-dp/6-coin-change",
       "leetcode": {
         "number": 322,
@@ -2347,6 +2496,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
+      "words": 609,
       "url": "/docs/dsa/16-1d-dp/7-maximum-product-subarray",
       "leetcode": {
         "number": 152,
@@ -2361,6 +2511,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
+      "words": 703,
       "url": "/docs/dsa/16-1d-dp/8-word-break",
       "leetcode": {
         "number": 139,
@@ -2375,6 +2526,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
+      "words": 758,
       "url": "/docs/dsa/16-1d-dp/9-longest-increasing-subsequence",
       "leetcode": {
         "number": 300,
@@ -2389,6 +2541,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
+      "words": 689,
       "url": "/docs/dsa/16-1d-dp/10-partition-equal-subset-sum",
       "leetcode": {
         "number": 416,
@@ -2403,6 +2556,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
+      "words": 735,
       "url": "/docs/dsa/16-1d-dp/11-perfect-squares",
       "leetcode": {
         "number": 279,
@@ -2417,6 +2571,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 12,
+      "words": 761,
       "url": "/docs/dsa/16-1d-dp/12-best-time-to-buy-and-sell-stock-with-cooldown",
       "leetcode": {
         "number": 309,
@@ -2431,6 +2586,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
+      "words": 703,
       "url": "/docs/dsa/17-2d-dp/1-unique-paths",
       "leetcode": {
         "number": 62,
@@ -2445,6 +2601,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 749,
       "url": "/docs/dsa/17-2d-dp/2-minimum-path-sum",
       "leetcode": {
         "number": 64,
@@ -2459,6 +2616,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 733,
       "url": "/docs/dsa/17-2d-dp/3-maximal-square",
       "leetcode": {
         "number": 221,
@@ -2473,6 +2631,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 702,
       "url": "/docs/dsa/17-2d-dp/4-coin-change-ii",
       "leetcode": {
         "number": 518,
@@ -2487,6 +2646,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 746,
       "url": "/docs/dsa/17-2d-dp/5-longest-common-subsequence",
       "leetcode": {
         "number": 1143,
@@ -2501,6 +2661,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 6,
+      "words": 755,
       "url": "/docs/dsa/17-2d-dp/6-edit-distance",
       "leetcode": {
         "number": 72,
@@ -2515,6 +2676,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
+      "words": 767,
       "url": "/docs/dsa/17-2d-dp/7-longest-palindromic-subsequence",
       "leetcode": {
         "number": 516,
@@ -2529,6 +2691,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 8,
+      "words": 821,
       "url": "/docs/dsa/17-2d-dp/8-longest-increasing-path-in-a-matrix",
       "leetcode": {
         "number": 329,
@@ -2543,6 +2706,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
+      "words": 554,
       "url": "/docs/dsa/bit-manipulation/1-single-number",
       "leetcode": {
         "number": 136,
@@ -2557,6 +2721,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
+      "words": 585,
       "url": "/docs/dsa/bit-manipulation/2-missing-number",
       "leetcode": {
         "number": 268,
@@ -2571,6 +2736,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
+      "words": 567,
       "url": "/docs/dsa/bit-manipulation/3-number-of-1-bits",
       "leetcode": {
         "number": 191,
@@ -2585,6 +2751,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
+      "words": 654,
       "url": "/docs/dsa/bit-manipulation/4-counting-bits",
       "leetcode": {
         "number": 338,
@@ -2599,6 +2766,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 5,
+      "words": 607,
       "url": "/docs/dsa/bit-manipulation/5-power-of-two",
       "leetcode": {
         "number": 231,
@@ -2613,6 +2781,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 687,
       "url": "/docs/dsa/bit-manipulation/6-sum-of-two-integers",
       "leetcode": {
         "number": 371,
@@ -2627,6 +2796,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
+      "words": 645,
       "url": "/docs/dsa/strings/1-valid-anagram",
       "leetcode": {
         "number": 242,
@@ -2641,6 +2811,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
+      "words": 672,
       "url": "/docs/dsa/strings/2-longest-common-prefix",
       "leetcode": {
         "number": 14,
@@ -2655,6 +2826,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
+      "words": 614,
       "url": "/docs/dsa/strings/3-first-unique-character-in-a-string",
       "leetcode": {
         "number": 387,
@@ -2669,6 +2841,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 696,
       "url": "/docs/dsa/strings/4-reverse-words-in-a-string",
       "leetcode": {
         "number": 151,
@@ -2683,6 +2856,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 888,
       "url": "/docs/dsa/strings/5-string-to-integer-atoi",
       "leetcode": {
         "number": 8,
@@ -2697,6 +2871,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
+      "words": 777,
       "url": "/docs/dsa/math-number-theory/1-palindrome-number",
       "leetcode": {
         "number": 9,
@@ -2711,6 +2886,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
+      "words": 678,
       "url": "/docs/dsa/math-number-theory/2-plus-one",
       "leetcode": {
         "number": 66,
@@ -2725,6 +2901,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 805,
       "url": "/docs/dsa/math-number-theory/3-reverse-integer",
       "leetcode": {
         "number": 7,
@@ -2739,6 +2916,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 794,
       "url": "/docs/dsa/math-number-theory/4-count-primes",
       "leetcode": {
         "number": 204,
@@ -2753,6 +2931,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 748,
       "url": "/docs/dsa/math-number-theory/5-pow-x-n",
       "leetcode": {
         "number": 50,
@@ -2767,6 +2946,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
+      "words": 651,
       "url": "/docs/dsa/two-pointers/1-valid-palindrome",
       "leetcode": {
         "number": 125,
@@ -2781,6 +2961,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
+      "words": 778,
       "url": "/docs/dsa/two-pointers/2-merge-sorted-array",
       "leetcode": {
         "number": 88,
@@ -2795,6 +2976,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
+      "words": 675,
       "url": "/docs/dsa/two-pointers/3-remove-duplicates-from-sorted-array",
       "leetcode": {
         "number": 26,
@@ -2809,6 +2991,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
+      "words": 607,
       "url": "/docs/dsa/two-pointers/4-move-zeroes",
       "leetcode": {
         "number": 283,
@@ -2823,6 +3006,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 780,
       "url": "/docs/dsa/two-pointers/5-sort-colors",
       "leetcode": {
         "number": 75,
@@ -2837,6 +3021,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 683,
       "url": "/docs/dsa/two-pointers/6-two-sum-ii",
       "leetcode": {
         "number": 167,
@@ -2851,6 +3036,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
+      "words": 958,
       "url": "/docs/dsa/two-pointers/7-3sum",
       "leetcode": {
         "number": 15,
@@ -2865,6 +3051,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
+      "words": 923,
       "url": "/docs/dsa/two-pointers/8-container-with-most-water",
       "leetcode": {
         "number": 11,
@@ -2879,6 +3066,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 9,
+      "words": 868,
       "url": "/docs/dsa/two-pointers/9-trapping-rain-water",
       "leetcode": {
         "number": 42,
@@ -2893,6 +3081,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
+      "words": 703,
       "url": "/docs/dsa/sliding-window/1-longest-substring-without-repeating-characters",
       "leetcode": {
         "number": 3,
@@ -2907,6 +3096,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 740,
       "url": "/docs/dsa/sliding-window/2-longest-repeating-character-replacement",
       "leetcode": {
         "number": 424,
@@ -2921,6 +3111,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 660,
       "url": "/docs/dsa/sliding-window/3-max-consecutive-ones-iii",
       "leetcode": {
         "number": 1004,
@@ -2935,6 +3126,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 720,
       "url": "/docs/dsa/sliding-window/4-find-all-anagrams-in-a-string",
       "leetcode": {
         "number": 438,
@@ -2949,6 +3141,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 692,
       "url": "/docs/dsa/sliding-window/5-permutation-in-string",
       "leetcode": {
         "number": 567,
@@ -2963,6 +3156,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 720,
       "url": "/docs/dsa/sliding-window/6-minimum-size-subarray-sum",
       "leetcode": {
         "number": 209,
@@ -2977,6 +3171,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 7,
+      "words": 872,
       "url": "/docs/dsa/sliding-window/7-minimum-window-substring",
       "leetcode": {
         "number": 76,
@@ -2991,6 +3186,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 8,
+      "words": 804,
       "url": "/docs/dsa/sliding-window/8-sliding-window-maximum",
       "leetcode": {
         "number": 239,
@@ -3005,6 +3201,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
+      "words": 570,
       "url": "/docs/dsa/stacks/1-valid-parentheses",
       "leetcode": {
         "number": 20,
@@ -3019,6 +3216,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 660,
       "url": "/docs/dsa/stacks/2-min-stack",
       "leetcode": {
         "number": 155,
@@ -3033,6 +3231,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 656,
       "url": "/docs/dsa/stacks/3-evaluate-reverse-polish-notation",
       "leetcode": {
         "number": 150,
@@ -3047,6 +3246,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 749,
       "url": "/docs/dsa/stacks/4-daily-temperatures",
       "leetcode": {
         "number": 739,
@@ -3061,6 +3261,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 688,
       "url": "/docs/dsa/stacks/5-next-greater-element-ii",
       "leetcode": {
         "number": 503,
@@ -3075,6 +3276,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 693,
       "url": "/docs/dsa/stacks/6-decode-string",
       "leetcode": {
         "number": 394,
@@ -3089,6 +3291,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
+      "words": 731,
       "url": "/docs/dsa/stacks/7-asteroid-collision",
       "leetcode": {
         "number": 735,
@@ -3103,6 +3306,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
+      "words": 793,
       "url": "/docs/dsa/stacks/8-basic-calculator-ii",
       "leetcode": {
         "number": 227,
@@ -3117,6 +3321,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 9,
+      "words": 721,
       "url": "/docs/dsa/stacks/9-longest-valid-parentheses",
       "leetcode": {
         "number": 32,
@@ -3131,6 +3336,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 10,
+      "words": 868,
       "url": "/docs/dsa/stacks/10-largest-rectangle-in-histogram",
       "leetcode": {
         "number": 84,
@@ -3145,6 +3351,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
+      "words": 681,
       "url": "/docs/dsa/binary-search/1-binary-search",
       "leetcode": {
         "number": 704,
@@ -3159,6 +3366,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
+      "words": 648,
       "url": "/docs/dsa/binary-search/2-search-insert-position",
       "leetcode": {
         "number": 35,
@@ -3173,6 +3381,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 772,
       "url": "/docs/dsa/binary-search/3-find-first-and-last-position-of-element-in-sorted-array",
       "leetcode": {
         "number": 34,
@@ -3187,6 +3396,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 698,
       "url": "/docs/dsa/binary-search/4-find-peak-element",
       "leetcode": {
         "number": 162,
@@ -3201,6 +3411,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 731,
       "url": "/docs/dsa/binary-search/5-search-a-2d-matrix",
       "leetcode": {
         "number": 74,
@@ -3215,6 +3426,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 642,
       "url": "/docs/dsa/binary-search/6-find-minimum-in-rotated-sorted-array",
       "leetcode": {
         "number": 153,
@@ -3229,6 +3441,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
+      "words": 742,
       "url": "/docs/dsa/binary-search/7-search-in-rotated-sorted-array",
       "leetcode": {
         "number": 33,
@@ -3243,6 +3456,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
+      "words": 831,
       "url": "/docs/dsa/binary-search/8-koko-eating-bananas",
       "leetcode": {
         "number": 875,
@@ -3257,6 +3471,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
+      "words": 824,
       "url": "/docs/dsa/binary-search/9-capacity-to-ship-packages-within-d-days",
       "leetcode": {
         "number": 1011,
@@ -3271,6 +3486,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 10,
+      "words": 891,
       "url": "/docs/dsa/binary-search/10-split-array-largest-sum",
       "leetcode": {
         "number": 410,
@@ -3285,6 +3501,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 11,
+      "words": 1030,
       "url": "/docs/dsa/binary-search/11-median-of-two-sorted-arrays",
       "leetcode": {
         "number": 4,
@@ -3299,6 +3516,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
+      "words": 634,
       "url": "/docs/dsa/linked-lists/1-reverse-linked-list",
       "leetcode": {
         "number": 206,
@@ -3313,6 +3531,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
+      "words": 715,
       "url": "/docs/dsa/linked-lists/2-merge-two-sorted-lists",
       "leetcode": {
         "number": 21,
@@ -3327,6 +3546,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
+      "words": 647,
       "url": "/docs/dsa/linked-lists/3-linked-list-cycle",
       "leetcode": {
         "number": 141,
@@ -3341,6 +3561,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
+      "words": 600,
       "url": "/docs/dsa/linked-lists/4-middle-of-the-linked-list",
       "leetcode": {
         "number": 876,
@@ -3355,6 +3576,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 5,
+      "words": 699,
       "url": "/docs/dsa/linked-lists/5-intersection-of-two-linked-lists",
       "leetcode": {
         "number": 160,
@@ -3369,6 +3591,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 6,
+      "words": 693,
       "url": "/docs/dsa/linked-lists/6-palindrome-linked-list",
       "leetcode": {
         "number": 234,
@@ -3383,6 +3606,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
+      "words": 814,
       "url": "/docs/dsa/linked-lists/7-linked-list-cycle-ii",
       "leetcode": {
         "number": 142,
@@ -3397,6 +3621,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
+      "words": 712,
       "url": "/docs/dsa/linked-lists/8-remove-nth-node-from-end-of-list",
       "leetcode": {
         "number": 19,
@@ -3411,6 +3636,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
+      "words": 694,
       "url": "/docs/dsa/linked-lists/9-add-two-numbers",
       "leetcode": {
         "number": 2,
@@ -3425,6 +3651,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
+      "words": 737,
       "url": "/docs/dsa/linked-lists/10-sort-list",
       "leetcode": {
         "number": 148,
@@ -3439,6 +3666,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
+      "words": 873,
       "url": "/docs/dsa/linked-lists/11-lru-cache",
       "leetcode": {
         "number": 146,
@@ -3453,6 +3681,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 12,
+      "words": 786,
       "url": "/docs/dsa/linked-lists/12-merge-k-sorted-lists",
       "leetcode": {
         "number": 23,
@@ -3467,6 +3696,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 13,
+      "words": 808,
       "url": "/docs/dsa/linked-lists/13-reverse-nodes-in-k-group",
       "leetcode": {
         "number": 25,
@@ -3481,6 +3711,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
+      "words": 740,
       "url": "/docs/dsa/trees/1-tree-traversals-inorder-preorder-postorder"
     },
     {
@@ -3491,6 +3722,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
+      "words": 560,
       "url": "/docs/dsa/trees/2-invert-binary-tree",
       "leetcode": {
         "number": 226,
@@ -3505,6 +3737,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
+      "words": 616,
       "url": "/docs/dsa/trees/3-maximum-depth-of-binary-tree",
       "leetcode": {
         "number": 104,
@@ -3519,6 +3752,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
+      "words": 670,
       "url": "/docs/dsa/trees/4-diameter-of-binary-tree",
       "leetcode": {
         "number": 543,
@@ -3533,6 +3767,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 5,
+      "words": 687,
       "url": "/docs/dsa/trees/5-balanced-binary-tree",
       "leetcode": {
         "number": 110,
@@ -3547,6 +3782,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 6,
+      "words": 574,
       "url": "/docs/dsa/trees/6-same-tree",
       "leetcode": {
         "number": 100,
@@ -3561,6 +3797,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 7,
+      "words": 586,
       "url": "/docs/dsa/trees/7-symmetric-tree",
       "leetcode": {
         "number": 101,
@@ -3575,6 +3812,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 8,
+      "words": 653,
       "url": "/docs/dsa/trees/8-path-sum",
       "leetcode": {
         "number": 112,
@@ -3589,6 +3827,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
+      "words": 689,
       "url": "/docs/dsa/trees/9-binary-tree-level-order-traversal",
       "leetcode": {
         "number": 102,
@@ -3603,6 +3842,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
+      "words": 612,
       "url": "/docs/dsa/trees/10-binary-tree-zigzag-level-order-traversal",
       "leetcode": {
         "number": 103,
@@ -3617,6 +3857,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
+      "words": 637,
       "url": "/docs/dsa/trees/11-binary-tree-right-side-view",
       "leetcode": {
         "number": 199,
@@ -3631,6 +3872,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 12,
+      "words": 694,
       "url": "/docs/dsa/trees/12-validate-binary-search-tree",
       "leetcode": {
         "number": 98,
@@ -3645,6 +3887,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 13,
+      "words": 653,
       "url": "/docs/dsa/trees/13-kth-smallest-element-in-a-bst",
       "leetcode": {
         "number": 230,
@@ -3659,6 +3902,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 14,
+      "words": 739,
       "url": "/docs/dsa/trees/14-construct-binary-tree-from-preorder-and-inorder",
       "leetcode": {
         "number": 105,
@@ -3673,6 +3917,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 15,
+      "words": 721,
       "url": "/docs/dsa/trees/15-lowest-common-ancestor-of-a-bst",
       "leetcode": {
         "number": 235,
@@ -3687,6 +3932,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 16,
+      "words": 753,
       "url": "/docs/dsa/trees/16-lowest-common-ancestor-of-a-binary-tree",
       "leetcode": {
         "number": 236,
@@ -3701,6 +3947,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 17,
+      "words": 743,
       "url": "/docs/dsa/trees/17-flatten-binary-tree-to-linked-list",
       "leetcode": {
         "number": 114,
@@ -3715,6 +3962,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 18,
+      "words": 821,
       "url": "/docs/dsa/trees/18-bst-iterator",
       "leetcode": {
         "number": 173,
@@ -3729,6 +3977,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 19,
+      "words": 700,
       "url": "/docs/dsa/trees/19-binary-tree-maximum-path-sum",
       "leetcode": {
         "number": 124,
@@ -3743,6 +3992,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 20,
+      "words": 781,
       "url": "/docs/dsa/trees/20-serialize-and-deserialize-binary-tree",
       "leetcode": {
         "number": 297,
@@ -3757,6 +4007,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 19,
+      "words": 2681,
       "url": "/docs/oop-additional/19-static-binding-vs-dynamic-binding"
     },
     {
@@ -3767,6 +4018,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 20,
+      "words": 2716,
       "url": "/docs/oop-additional/20-method-hiding-vs-overriding"
     },
     {
@@ -3777,6 +4029,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 21,
+      "words": 2904,
       "url": "/docs/oop-additional/21-upcasting-downcasting-instanceof"
     },
     {
@@ -3787,6 +4040,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 22,
+      "words": 3096,
       "url": "/docs/oop-additional/22-covariant-return-type"
     },
     {
@@ -3797,6 +4051,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 23,
+      "words": 3211,
       "url": "/docs/oop-additional/23-abstract-class-constructors-private"
     },
     {
@@ -3807,6 +4062,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 25,
+      "words": 3439,
       "url": "/docs/oop-additional/25-object-class-methods"
     },
     {
@@ -3817,6 +4073,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 26,
+      "words": 2878,
       "url": "/docs/oop-additional/26-object-creation-ways"
     },
     {
@@ -3827,6 +4084,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 27,
+      "words": 2955,
       "url": "/docs/oop-additional/27-aggregation-vs-composition"
     },
     {
@@ -3837,6 +4095,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 28,
+      "words": 3254,
       "url": "/docs/oop-additional/28-comparable-vs-comparator"
     },
     {
@@ -3847,6 +4106,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 29,
+      "words": 3172,
       "url": "/docs/oop-additional/29-stringbuilder-vs-stringbuffer"
     },
     {
@@ -3857,6 +4117,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 30,
+      "words": 2972,
       "url": "/docs/oop-additional/30-packages-in-java"
     },
     {
@@ -3867,6 +4128,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 31,
+      "words": 3171,
       "url": "/docs/oop-additional/31-marker-interface"
     },
     {
@@ -3877,6 +4139,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 34,
+      "words": 2999,
       "url": "/docs/oop-additional/34-throw-vs-throws-finally-return"
     },
     {
@@ -3887,6 +4150,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 35,
+      "words": 3409,
       "url": "/docs/oop-additional/35-enums-as-classes-singleton"
     },
     {
@@ -3897,6 +4161,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 36,
+      "words": 3001,
       "url": "/docs/oop-additional/36-static-nested-class-vs-inner-class"
     },
     {
@@ -3907,6 +4172,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 37,
+      "words": 3194,
       "url": "/docs/oop-additional/37-generics-and-type-erasure"
     },
     {
@@ -3917,6 +4183,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 38,
+      "words": 3500,
       "url": "/docs/oop-additional/38-reflection-concept-use-case-risk"
     },
     {
@@ -3927,6 +4194,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
+      "words": 1320,
       "url": "/docs/oop-essential/1-four-pillars-of-oop"
     },
     {
@@ -3937,6 +4205,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 1185,
       "url": "/docs/oop-essential/2-method-overloading-vs-overriding"
     },
     {
@@ -3947,6 +4216,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 1158,
       "url": "/docs/oop-essential/3-interface-vs-abstract-class"
     },
     {
@@ -3957,6 +4227,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 1027,
       "url": "/docs/oop-essential/4-interface-vs-abstract-class-java8"
     },
     {
@@ -3967,6 +4238,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 5,
+      "words": 1242,
       "url": "/docs/oop-essential/5-constructors-overloading-chaining"
     },
     {
@@ -3977,6 +4249,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 6,
+      "words": 1059,
       "url": "/docs/oop-essential/6-access-modifiers"
     },
     {
@@ -3987,6 +4260,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 7,
+      "words": 1097,
       "url": "/docs/oop-essential/7-this-keyword"
     },
     {
@@ -3997,6 +4271,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
+      "words": 1179,
       "url": "/docs/oop-essential/8-final-keyword"
     },
     {
@@ -4007,6 +4282,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
+      "words": 1287,
       "url": "/docs/oop-essential/9-static-keyword"
     },
     {
@@ -4017,6 +4293,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
+      "words": 1178,
       "url": "/docs/oop-essential/10-composition-vs-inheritance"
     },
     {
@@ -4027,6 +4304,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
+      "words": 1324,
       "url": "/docs/oop-essential/11-solid-principles"
     },
     {
@@ -4037,6 +4315,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 12,
+      "words": 1229,
       "url": "/docs/oop-essential/12-coupling-and-cohesion"
     },
     {
@@ -4047,6 +4326,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 13,
+      "words": 1267,
       "url": "/docs/oop-essential/13-immutable-class-string"
     },
     {
@@ -4057,6 +4337,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 14,
+      "words": 1212,
       "url": "/docs/oop-essential/14-pass-by-value-vs-reference"
     },
     {
@@ -4067,6 +4348,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 15,
+      "words": 1303,
       "url": "/docs/oop-essential/15-equals-hashcode-contract"
     },
     {
@@ -4077,6 +4359,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 16,
+      "words": 1387,
       "url": "/docs/oop-essential/16-hashmap-internals"
     },
     {
@@ -4087,6 +4370,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 17,
+      "words": 1312,
       "url": "/docs/oop-essential/17-hash-collision"
     },
     {
@@ -4097,6 +4381,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 18,
+      "words": 1356,
       "url": "/docs/oop-essential/18-garbage-collection-stack-heap"
     },
     {
@@ -4107,6 +4392,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 19,
+      "words": 1223,
       "url": "/docs/oop-essential/24-shallow-vs-deep-copy"
     },
     {
@@ -4117,6 +4403,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 20,
+      "words": 1326,
       "url": "/docs/oop-essential/32-diamond-problem"
     },
     {
@@ -4127,6 +4414,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 21,
+      "words": 1226,
       "url": "/docs/oop-essential/33-exceptions-checked-unchecked"
     },
     {
@@ -4137,6 +4425,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 22,
+      "words": 1310,
       "url": "/docs/oop-essential/39-dependency-injection"
     },
     {
@@ -4147,6 +4436,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 1,
+      "words": 2992,
       "url": "/docs/os-additional/1-priority-inversion-mars-rover"
     },
     {
@@ -4157,6 +4447,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 2961,
       "url": "/docs/os-additional/2-producer-consumer-bounded-buffer"
     },
     {
@@ -4167,6 +4458,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 3,
+      "words": 3111,
       "url": "/docs/os-additional/3-bankers-algorithm-concept"
     },
     {
@@ -4177,6 +4469,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 3203,
       "url": "/docs/os-additional/4-context-switch-internals-overhead"
     },
     {
@@ -4187,6 +4480,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 3117,
       "url": "/docs/os-additional/5-hardware-timer-interrupts-preemption"
     },
     {
@@ -4197,6 +4491,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 6,
+      "words": 3523,
       "url": "/docs/os-additional/6-what-happens-when-read-is-called"
     },
     {
@@ -4207,6 +4502,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 7,
+      "words": 3176,
       "url": "/docs/os-additional/7-tlb-flush-and-context-switching"
     },
     {
@@ -4217,6 +4513,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
+      "words": 3092,
       "url": "/docs/os-additional/8-pipes-vs-shared-memory-tradeoff"
     },
     {
@@ -4227,6 +4524,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
+      "words": 3588,
       "url": "/docs/os-additional/9-signals-in-operating-systems"
     },
     {
@@ -4237,6 +4535,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 10,
+      "words": 3464,
       "url": "/docs/os-additional/10-readers-writers-problem"
     },
     {
@@ -4247,6 +4546,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
+      "words": 3249,
       "url": "/docs/os-additional/11-spinlock-vs-mutex"
     },
     {
@@ -4257,6 +4557,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 12,
+      "words": 3667,
       "url": "/docs/os-additional/12-threading-models-kernel-vs-user-threads"
     },
     {
@@ -4267,6 +4568,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 13,
+      "words": 3269,
       "url": "/docs/os-additional/13-starvation-deadlock-livelock"
     },
     {
@@ -4277,6 +4579,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 14,
+      "words": 3142,
       "url": "/docs/os-additional/14-interrupt-vs-trap-vs-exception"
     },
     {
@@ -4287,6 +4590,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 15,
+      "words": 3531,
       "url": "/docs/os-additional/15-multilevel-feedback-queue-mlfq"
     },
     {
@@ -4297,6 +4601,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
+      "words": 1210,
       "url": "/docs/os-essential/1-process-vs-thread"
     },
     {
@@ -4307,6 +4612,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
+      "words": 1170,
       "url": "/docs/os-essential/2-process-states-and-lifecycle"
     },
     {
@@ -4317,6 +4623,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
+      "words": 1210,
       "url": "/docs/os-essential/3-preemptive-vs-non-preemptive-scheduling"
     },
     {
@@ -4327,6 +4634,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 1410,
       "url": "/docs/os-essential/4-convoy-effect-fcfs-round-robin"
     },
     {
@@ -4337,6 +4645,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 1373,
       "url": "/docs/os-essential/5-race-condition-critical-section"
     },
     {
@@ -4347,6 +4656,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 1379,
       "url": "/docs/os-essential/6-mutex-vs-semaphore"
     },
     {
@@ -4357,6 +4667,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
+      "words": 1416,
       "url": "/docs/os-essential/7-binary-semaphore-vs-mutex"
     },
     {
@@ -4367,6 +4678,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 8,
+      "words": 1246,
       "url": "/docs/os-essential/8-deadlock-four-coffman-conditions"
     },
     {
@@ -4377,6 +4689,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
+      "words": 1709,
       "url": "/docs/os-essential/9-deadlock-prevention-avoidance-detection"
     },
     {
@@ -4387,6 +4700,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 10,
+      "words": 1481,
       "url": "/docs/os-essential/10-virtual-memory-and-page-faults"
     },
     {
@@ -4397,6 +4711,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
+      "words": 1533,
       "url": "/docs/os-essential/11-page-replacement-algorithms-belady-anomaly"
     },
     {
@@ -4407,6 +4722,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 12,
+      "words": 1556,
       "url": "/docs/os-essential/12-tlb-translation-lookaside-buffer"
     },
     {
@@ -4417,6 +4733,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 13,
+      "words": 1445,
       "url": "/docs/os-essential/13-thrashing-and-working-set"
     },
     {
@@ -4427,6 +4744,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 14,
+      "words": 1496,
       "url": "/docs/os-essential/14-inter-process-communication-ipc"
     },
     {
@@ -4437,6 +4755,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 15,
+      "words": 1406,
       "url": "/docs/os-essential/15-user-mode-vs-kernel-mode"
     },
     {
@@ -4447,6 +4766,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 16,
+      "words": 1551,
       "url": "/docs/os-essential/16-system-call-lifecycle"
     },
     {
@@ -4457,6 +4777,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 17,
+      "words": 1594,
       "url": "/docs/os-essential/17-zombie-vs-orphan-processes"
     },
     {
@@ -4467,6 +4788,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 18,
+      "words": 1600,
       "url": "/docs/os-essential/18-fork-exec-copy-on-write"
     },
     {
@@ -4477,6 +4799,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 19,
+      "words": 1557,
       "url": "/docs/os-essential/19-paging-vs-segmentation"
     },
     {
@@ -4487,6 +4810,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 20,
+      "words": 1555,
       "url": "/docs/os-essential/20-internal-vs-external-fragmentation"
     },
     {
@@ -4497,6 +4821,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
+      "words": 5355,
       "url": "/docs/os-problems/1-cpu-scheduling-fcfs-sjf-srtf-round-robin"
     },
     {
@@ -4507,6 +4832,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 5500,
       "url": "/docs/os-problems/2-priority-scheduling-starvation-aging"
     },
     {
@@ -4517,6 +4843,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 5919,
       "url": "/docs/os-problems/3-page-replacement-fifo-lru-optimal"
     },
     {
@@ -4527,6 +4854,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 5299,
       "url": "/docs/os-problems/4-beladys-anomaly-numerical-proof"
     },
     {
@@ -4537,6 +4865,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
+      "words": 5170,
       "url": "/docs/os-problems/5-effective-memory-access-time-emat-tlb"
     },
     {
@@ -4547,6 +4876,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
+      "words": 5178,
       "url": "/docs/os-problems/6-address-translation-paging-page-table-size"
     },
     {
@@ -4557,6 +4887,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 7,
+      "words": 5433,
       "url": "/docs/os-problems/7-bankers-algorithm-resource-allocation"
     },
     {
@@ -4567,6 +4898,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
+      "words": 5779,
       "url": "/docs/os-problems/8-disk-scheduling-fcfs-sstf-scan-cscan"
     },
     {
@@ -4577,6 +4909,7 @@
       "difficulty": "medium",
       "points": 5,
       "position": 1,
+      "words": 4724,
       "url": "/docs/sd-designs/1-url-shortener",
       "checkpoints": [
         {
@@ -4609,6 +4942,7 @@
       "difficulty": "hard",
       "points": 5,
       "position": 2,
+      "words": 3938,
       "url": "/docs/sd-designs/2-news-feed",
       "checkpoints": [
         {
@@ -4641,6 +4975,7 @@
       "difficulty": "hard",
       "points": 5,
       "position": 3,
+      "words": 3864,
       "url": "/docs/sd-designs/3-chat-system",
       "checkpoints": [
         {
@@ -4673,6 +5008,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
+      "words": 2254,
       "url": "/docs/sd-essential/1-back-of-the-envelope"
     },
     {
@@ -4683,6 +5019,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
+      "words": 2728,
       "url": "/docs/sd-essential/2-caching-strategies"
     },
     {
@@ -4693,6 +5030,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
+      "words": 2596,
       "url": "/docs/sd-essential/3-rate-limiting"
     },
     {
@@ -4703,6 +5041,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
+      "words": 2927,
       "url": "/docs/sd-essential/4-queues-and-async"
     }
   ]

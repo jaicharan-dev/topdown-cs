@@ -274,6 +274,16 @@ function generate() {
 
     const checkpoints = checkpointsIn(text, relPath, problems);
 
+    // Roughly how long the page is, so a card can say "about 20 minutes"
+    // rather than making somebody open a nine thousand word page to find
+    // out. Counted on the body with the frontmatter removed, and stored
+    // rather than derived at render time because the pages are not
+    // shipped to the browser, only this file is.
+    const words = text
+      .replace(/^---[\s\S]*?\n---/, '')
+      .split(/\s+/)
+      .filter(Boolean).length;
+
     // One point per checkpoint on a page that has them, the difficulty
     // weight on a page that does not.
     //
@@ -290,6 +300,7 @@ function generate() {
       difficulty,
       points: checkpoints.length || POINTS[difficulty],
       position: Number(fm.sidebar_position) || 0,
+      words,
       url: routeFor(relPath, id),
     };
     // Omitted entirely on a page without them, rather than carried as an
