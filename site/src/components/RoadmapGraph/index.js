@@ -86,7 +86,37 @@ import { useHistory } from '@docusaurus/router';
 
 const MIN_ZOOM = 0.55;
 const MAX_ZOOM = 2.6;
-const HOME_VIEW = { k: 1, x: 0, y: 0 };
+
+/**
+ * How far out the graph sits when you arrive.
+ *
+ * Not 1. Fitted exactly to the width, the blocks are as large as they can
+ * be and the whole thing reads as pressed up against the edges of the page
+ * with no air around it. A notch out and it sits on the canvas instead,
+ * which is what the dot grid is there for.
+ *
+ * 0.8 is one press of the minus button, which is 1 / 1.25, and that is the
+ * whole reasoning: it is the size people were already reaching for.
+ */
+const HOME_ZOOM = 1 / 1.25;
+
+/**
+ * Where that leaves the view.
+ *
+ * The same arithmetic the minus button does, so arriving and pressing
+ * minus once are the same view rather than two that happen to be close.
+ * The button anchors on the middle of the window's top edge, and holding
+ * the point `a` still while scaling by k means x becomes a - (a - x) * k;
+ * from x = 0 and a = width / 2 that is width * (1 - k) / 2.
+ *
+ * y stays at 0 because the anchor's own y is 0, so the graph keeps its top
+ * where it was and the space the zoom frees up falls below it.
+ */
+const homeView = (width) => ({
+  k: HOME_ZOOM,
+  x: (width * (1 - HOME_ZOOM)) / 2,
+  y: 0,
+});
 
 /** Past this many pixels a press is a drag, and must not open a node. */
 const DRAG_SLOP = 4;
@@ -119,8 +149,10 @@ function limitWith(frame, next, width, height) {
   };
 }
 
-const isHome = (view) =>
-  view.k === HOME_VIEW.k && view.x === HOME_VIEW.x && view.y === HOME_VIEW.y;
+const isHome = (view, width) => {
+  const home = homeView(width);
+  return view.k === home.k && view.x === home.x && view.y === home.y;
+};
 
 export default function RoadmapGraph({
   nodes,
@@ -134,7 +166,9 @@ export default function RoadmapGraph({
   meta,
 }) {
   const [hoveredNode, setHoveredNode] = useState(null);
-  const [view, setView] = useState(HOME_VIEW);
+  // A function, so the arithmetic runs once rather than on every render.
+  // Deterministic from a prop, so the server and the browser agree.
+  const [view, setView] = useState(() => homeView(width));
   // Measured, so null until the first layout. The server and the first client
   // render both see null and draw the plain fitted graph, which is why they
   // agree.
@@ -201,7 +235,7 @@ export default function RoadmapGraph({
       frameRef.current = next;
       setFrame(next);
       // A graph that has not been moved stays centred when the window changes.
-      if (isHome(viewRef.current)) return;
+      if (isHome(viewRef.current, width)) return;
       setView((current) => limitWith(next, current, width, height));
     };
     measure();
@@ -562,8 +596,8 @@ export default function RoadmapGraph({
           <button
             type="button"
             className="csf-graph-reset"
-            onClick={() => setView(HOME_VIEW)}
-            disabled={isHome(view)}
+            onClick={() => setView(homeView(width))}
+            disabled={isHome(view, width)}
             aria-label={`Reset the ${title}`}>
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M8 3.2A4.8 4.8 0 1 1 3.9 5.6" />
