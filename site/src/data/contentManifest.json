@@ -1,10 +1,10 @@
 {
-  "totalPages": 337,
-  "totalPoints": 673,
+  "totalPages": 338,
+  "totalPoints": 678,
   "difficulties": {
     "easy": 71,
     "medium": 217,
-    "hard": 49
+    "hard": 50
   },
   "weights": {
     "easy": 1,
@@ -125,11 +125,11 @@
       "label": "OS Problems"
     },
     "sd-designs": {
-      "pages": 1,
-      "points": 5,
+      "pages": 2,
+      "points": 10,
       "easy": 0,
       "medium": 1,
-      "hard": 0,
+      "hard": 1,
       "label": "System Design Questions"
     },
     "sd-essential": {
@@ -422,11 +422,11 @@
       "label": "OS Problems"
     },
     "sd-designs": {
-      "pages": 1,
-      "points": 5,
+      "pages": 2,
+      "points": 10,
       "easy": 0,
       "medium": 1,
-      "hard": 0,
+      "hard": 1,
       "group": "sd-designs",
       "label": "System Design Questions"
     },
@@ -4594,6 +4594,38 @@
         {
           "id": "features-and-analytics",
           "label": "Aliases, expiry, and keeping analytics off the redirect path"
+        },
+        {
+          "id": "mental-model",
+          "label": "The final design and the mental model"
+        }
+      ]
+    },
+    {
+      "id": "2-news-feed",
+      "group": "sd-designs",
+      "block": "sd-designs",
+      "title": "Design a News Feed",
+      "difficulty": "hard",
+      "points": 5,
+      "position": 2,
+      "url": "/docs/sd-designs/2-news-feed",
+      "checkpoints": [
+        {
+          "id": "scope-and-fanout",
+          "label": "What we are building, and why fan-out is the real number"
+        },
+        {
+          "id": "fanout-on-write",
+          "label": "Precomputing the feed, and the three decisions inside the inbox"
+        },
+        {
+          "id": "the-hybrid",
+          "label": "The celebrity, and doing each strategy where it is strong"
+        },
+        {
+          "id": "waste-and-rules",
+          "label": "The work that reaches nobody, new follows, and deletes"
         },
         {
           "id": "mental-model",

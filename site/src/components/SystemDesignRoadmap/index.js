@@ -108,8 +108,14 @@ const NODES = [
   {
     id: '1-url-shortener',
     label: 'URL Shortener',
-    x: 565, y: ROW.questions, w: 200, h: 46,
+    x: 390, y: ROW.questions, w: 200, h: 46,
     accent: '#f472b6',
+  },
+  {
+    id: '2-news-feed',
+    label: 'News Feed',
+    x: 740, y: ROW.questions, w: 190, h: 46,
+    accent: '#c084fc',
   },
 ].map((node) =>
   node.href
@@ -136,6 +142,10 @@ const EDGES = [
   // queues page applied directly.
   { from: 'cn-essential', to: '1-url-shortener' },
   { from: 'dbms-additional', to: '1-url-shortener' },
+
+  // The feed is a fan-out problem before it is anything else, so it hangs
+  // off the queues page rather than off the networking lane.
+  { from: 'dbms-additional', to: '2-news-feed' },
 ];
 
 export default function SystemDesignRoadmap() {
