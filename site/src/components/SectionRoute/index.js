@@ -1,5 +1,5 @@
 /**
- * A section as a route: stations along a track, rather than a list.
+ * A section as a route: stations down a track, rather than a list.
  *
  * ---- Why a route ----
  *
@@ -11,25 +11,27 @@
  *
  * So there is a suggested order and the page draws it, while the cards stay
  * ordinary links that can be taken in any sequence. The track says "this
- * way" without the arrows claiming a prerequisite, which is the honest
- * version of what a flowchart was pretending to say.
+ * way" without claiming a prerequisite, which is the honest version of what
+ * the flowchart was pretending to say.
+ *
+ * ---- One column, not a zigzag ----
+ *
+ * The first attempt alternated the cards either side of a central track,
+ * which is what a timeline does with dates. It does not work with cards:
+ * every row began its text at a different place, so there was no column to
+ * read down, and half the width sat empty beside each card.
+ *
+ * The track runs down the left of a centred column instead and every card
+ * hangs off it in the same place. Same layout on a phone, which is the
+ * version that looked right first.
  *
  * ---- Why the cards say almost nothing ----
  *
- * The previous version put a sentence of hook, a difficulty, a time, five
+ * An earlier version put a sentence of hook, a difficulty, a time, five
  * pips and a next-checkpoint line on every card. Six of those at once is a
- * wall, and the reader is choosing between six things rather than reading
- * about one. A station is a name and a line of small print; the detail is
- * one click away on the page itself.
- *
- * ---- How the track is drawn ----
- *
- * One SVG per leg, `viewBox="0 0 100 height"` with `preserveAspectRatio`
- * off, so x is a percentage of the width and y is pixels. That means the
- * curve bulges wider on a wide screen and narrower on a phone, with no
- * measuring, no ResizeObserver and nothing that has to wait for layout: it
- * is correct in the server-rendered HTML. `vector-effect` keeps the stroke
- * one width while the rest of it stretches.
+ * wall, and a reader is then choosing between six things rather than
+ * reading about one. A station is a name and a line of small print; the
+ * detail is one click away on the page itself.
  */
 
 import React from 'react';
@@ -43,63 +45,66 @@ import styles from './styles.module.css';
 /** Reading pace. Deliberately slow: these pages are worked, not skimmed. */
 const WORDS_PER_MINUTE = 200;
 
-/** One station's vertical slice, in pixels. The CSS agrees with this. */
+/* The geometry, in pixels, shared with the stylesheet. The track is its own
+   narrow strip down the left, so these are real pixels rather than
+   percentages and the svg needs no measuring: it is right in the
+   server-rendered HTML and never a frame late. */
+const LANE = 60;
+const TRACK_X = 29;
 const ROW = 104;
 
-/** How far the track leans off centre, as a percentage of the width. */
-const LEAN = 13;
-const MID = 50;
+/**
+ * How far the line bows out between two stations.
+ *
+ * 20, not 26: at 26 the leftward bow reaches x = 3, which on a phone is
+ * hard against the edge of the screen and reads as the trail falling off
+ * rather than bending.
+ */
+const BOW = 20;
 
 const minutes = (words) => Math.max(1, Math.round(words / WORDS_PER_MINUTE));
-
-/** Where station i sits across the track, as a percentage of the width. */
-const stationX = (i) => (i % 2 === 0 ? MID - LEAN : MID + LEAN);
 const stationY = (i) => ROW * i + ROW / 2;
 
 /**
- * The phone's track is a strip down the left edge rather than a line down
- * the middle, because alternating sides at 375px leaves about 140 pixels
- * either side, which is not a card.
+ * The line through the stations.
  *
- * It needs its own svg: the wide one measures x in percentages, and "22
- * pixels from the left" is not a percentage of anything. This one is 44
- * pixels wide with x in pixels, and keeps a small wiggle so it still reads
- * as a road rather than a rule.
- */
-const NARROW_W = 44;
-const narrowX = (i) => (i % 2 === 0 ? 18 : 26);
-
-/**
- * A smooth line through the stations.
+ * Every station sits on the same x, and the line leaves each one, bows to
+ * one side, and comes back for the next. Alternating the bow is what makes
+ * it read as a road rather than a ruler, and keeping the stations in one
+ * column is what keeps the numbers scannable.
  *
- * Control points are directly above and below each station, so every
- * station is met head on and the bends between them are even. `upto` draws
- * a shorter version of the same line for the part already travelled.
+ * `upto` draws a shorter version of the same line, for the part travelled.
  */
-function trackPath(count, upto = count, xOf = stationX) {
+function trackPath(count, upto = count) {
   const n = Math.min(count, Math.max(0, upto));
   if (n <= 0) return '';
 
-  const parts = [`M ${xOf(0)} 0`];
+  const parts = [`M ${TRACK_X} 0`];
   for (let i = 0; i < n; i += 1) {
     const y = stationY(i);
-    const x = xOf(i);
     const prevY = i === 0 ? 0 : stationY(i - 1);
-    const prevX = i === 0 ? x : xOf(i - 1);
-    const bend = (y - prevY) / 2;
-    parts.push(`C ${prevX} ${prevY + bend} ${x} ${y - bend} ${x} ${y}`);
+    const bow = TRACK_X + (i % 2 === 0 ? -BOW : BOW);
+    parts.push(
+      `C ${bow} ${prevY + (y - prevY) * 0.35}` +
+        ` ${bow} ${prevY + (y - prevY) * 0.65}` +
+        ` ${TRACK_X} ${y}`
+    );
   }
 
   // A short tail past the last station, so the line reads as a road that
-  // continues rather than one that stops dead at the final dot.
+  // carries on rather than one that stops dead at the final dot.
   if (n === count) {
     const lastY = stationY(count - 1);
-    parts.push(`L ${xOf(count - 1)} ${lastY + ROW / 2}`);
+    const bow = TRACK_X + (count % 2 === 0 ? -BOW : BOW);
+    parts.push(
+      `C ${bow} ${lastY + ROW * 0.2} ${bow} ${lastY + ROW * 0.35}` +
+        ` ${TRACK_X} ${lastY + ROW / 2}`
+    );
   }
   return parts.join(' ');
 }
 
-/** How far along the route somebody has got. */
+/** How far along somebody has got with one stop. */
 function progressOf(item, store) {
   if (item.group) {
     const group = manifest.groups[item.group];
@@ -119,29 +124,30 @@ function progressOf(item, store) {
   const finished = marks
     ? ticked >= marks
     : Boolean(store?.completed?.[page.id]);
-  return { done: ticked, total: marks, started: ticked > 0 || finished, finished, page };
+  return {
+    done: ticked,
+    total: marks,
+    started: ticked > 0 || finished,
+    finished,
+    page,
+  };
 }
 
 function Station({ item, index, store }) {
   const { done, total, started, finished, page } = progressOf(item, store);
   if (!page) return null;
 
-  const side = index % 2 === 0 ? 'right' : 'left';
   const state = finished ? 'done' : started ? 'started' : 'new';
 
   return (
-    <div
+    <li
       className={styles.station}
-      data-side={side}
       data-state={state}
-      style={{
-        '--station-accent': item.accent,
-        top: `${ROW * index}px`,
-        '--station-x': `${stationX(index)}%`,
-      }}>
+      style={{ '--accent': item.accent }}>
       <span className={styles.dot} aria-hidden="true">
         {finished ? '' : index + 1}
       </span>
+      <span className={styles.spur} aria-hidden="true" />
 
       <Link className={styles.card} to={page.url}>
         <span className={styles.label}>{item.label}</span>
@@ -165,12 +171,12 @@ function Station({ item, index, store }) {
           </span>
         )}
       </Link>
-    </div>
+    </li>
   );
 }
 
 /** A leg of the route: a heading, a track, and the stations on it. */
-function Leg({ group, store, offset }) {
+function Leg({ group, store }) {
   const items = group.items;
   const height = ROW * items.length;
 
@@ -189,56 +195,33 @@ function Leg({ group, store, offset }) {
         {group.note && <span className={styles.legNote}>{group.note}</span>}
       </h3>
 
-      <div className={styles.stations} style={{ height: `${height}px` }}>
-        {/* Both are rendered and the stylesheet picks one. The choice
-            depends on the width, which is not known until after the first
-            paint, and a track that appears a frame late on the page's
-            main element is worse than one unused svg. */}
+      <div className={styles.route}>
         <svg
           className={styles.track}
-          viewBox={`0 0 100 ${height}`}
-          preserveAspectRatio="none"
+          width={LANE}
+          height={height}
+          viewBox={`0 0 ${LANE} ${height}`}
           aria-hidden="true"
           focusable="false">
-          <path
-            className={styles.trackLine}
-            d={trackPath(items.length)}
-            vectorEffect="non-scaling-stroke"
-          />
+          <path className={styles.ahead} d={trackPath(items.length)} />
           {furthest > 0 && (
             <path
-              className={styles.trackDone}
+              className={styles.behind}
               d={trackPath(items.length, furthest)}
-              vectorEffect="non-scaling-stroke"
             />
           )}
         </svg>
 
-        <svg
-          className={styles.trackNarrow}
-          viewBox={`0 0 ${NARROW_W} ${height}`}
-          aria-hidden="true"
-          focusable="false">
-          <path
-            className={styles.trackLine}
-            d={trackPath(items.length, items.length, narrowX)}
-          />
-          {furthest > 0 && (
-            <path
-              className={styles.trackDone}
-              d={trackPath(items.length, furthest, narrowX)}
+        <ol className={styles.stations}>
+          {items.map((item, i) => (
+            <Station
+              key={item.id || item.group}
+              item={item}
+              index={i}
+              store={store}
             />
-          )}
-        </svg>
-
-        {items.map((item, i) => (
-          <Station
-            key={item.id || item.group}
-            item={item}
-            index={i}
-            store={store}
-          />
-        ))}
+          ))}
+        </ol>
       </div>
     </div>
   );
@@ -261,7 +244,7 @@ function Aside({ group, store }) {
               key={item.group}
               className={styles.asideCard}
               to={item.href}
-              style={{ '--station-accent': item.accent }}>
+              style={{ '--accent': item.accent }}>
               <span className={styles.label}>{item.label}</span>
               <span className={styles.meta}>
                 {done} of {total} read
@@ -283,11 +266,13 @@ export default function SectionRoute({ title, groups, timeGroups = [] }) {
   const readingTime = seconds ? formatDuration(seconds) : null;
 
   return (
-    <section className={styles.route}>
-      <p className={styles.routeTitle}>
+    <section className={styles.section}>
+      <p className={styles.sectionTitle}>
         <span className={styles.rule} aria-hidden="true" />
         {title}
-        {readingTime && <span className={styles.routeMeta}>{readingTime}</span>}
+        {readingTime && (
+          <span className={styles.sectionMeta}>{readingTime}</span>
+        )}
       </p>
 
       {groups.map((group) =>
