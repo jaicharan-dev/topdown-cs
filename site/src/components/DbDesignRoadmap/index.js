@@ -35,7 +35,7 @@ const VIEW_H = 420;
 
 export const DB_DESIGN_GROUPS = ['database-design'];
 
-const ROW = { foundation: 56, build: 186, hardest: 316 };
+const ROW = { foundation: 56, build: 186, deeper: 316 };
 
 /**
  * Node ids are page ids, which is what lets the checkpoint lookup work with
@@ -72,13 +72,13 @@ const NODES = [
   {
     id: '7-stock-trading-zerodha-groww',
     label: 'Stock Trading',
-    x: 390, y: ROW.hardest, w: 170, h: 44,
+    x: 230, y: ROW.deeper, w: 170, h: 44,
     accent: '#facc15',
   },
   {
     id: '8-ecommerce-amazon-flipkart',
     label: 'E-Commerce',
-    x: 740, y: ROW.hardest, w: 160, h: 44,
+    x: 900, y: ROW.deeper, w: 160, h: 44,
     accent: '#fb7185',
   },
 ].map((node) => ({
@@ -89,49 +89,32 @@ const NODES = [
 /**
  * Every edge travels exactly one row, so no wire doubles back.
  *
- * The offsets are not decoration. Without them the four wires in the bottom
- * half all run along the same horizontal line at the midpoint between the
- * rows, and because they meet end to end they draw as one continuous bar
- * across the whole graph with no way to tell which wire is which. The two
- * that arrive at Stock Trading also land on the same pixel, as do the two
- * that arrive at E-Commerce.
+ * The arrangement was a one-three-two pyramid whose bottom pair sat
+ * between the three above them, so all four lower wires ran diagonally
+ * and needed lanes and arrival offsets to stop them drawing as one bar.
+ * It worked and it still looked like a knot.
  *
- * So each one gets its own lane, twelve pixels apart, and the pairs that
- * share a destination arrive eighty pixels apart along its top edge.
+ * Each of the bottom two now sits directly under the one question it most
+ * obviously follows, which makes both of those wires a straight drop and
+ * leaves the whole map with three diagonals instead of seven.
  *
- * A fan-out from one node is left stacked on purpose: three wires leaving
- * the wallet share a stem before they split, which reads as a trunk rather
- * than as a collision, and is what the DSA map does at every hub.
+ * The pairings are the content's own, not a convenience. Stock trading's
+ * first break is that a balance column is not a ledger, which is the
+ * thing Splitwise spends its length on. E-commerce's is one order across
+ * many sellers with many outcomes, which is ride hailing's one ride, many
+ * drivers, one winner, generalised.
+ *
+ * The three wires leaving the wallet share a stem before they split. That
+ * reads as a trunk rather than a collision, and it is what the DSA map
+ * does at every hub.
  */
 const EDGES = [
   { from: '1-wallet-payment-system', to: '4-expense-splitting-splitwise' },
   { from: '1-wallet-payment-system', to: '5-food-delivery-swiggy-zomato' },
   { from: '1-wallet-payment-system', to: '6-cab-booking-uber-ola' },
 
-  {
-    from: '4-expense-splitting-splitwise',
-    to: '7-stock-trading-zerodha-groww',
-    toOffset: -40,
-    laneOffset: -18,
-  },
-  {
-    from: '5-food-delivery-swiggy-zomato',
-    to: '7-stock-trading-zerodha-groww',
-    toOffset: 40,
-    laneOffset: -6,
-  },
-  {
-    from: '5-food-delivery-swiggy-zomato',
-    to: '8-ecommerce-amazon-flipkart',
-    toOffset: -40,
-    laneOffset: 6,
-  },
-  {
-    from: '6-cab-booking-uber-ola',
-    to: '8-ecommerce-amazon-flipkart',
-    toOffset: 40,
-    laneOffset: 18,
-  },
+  { from: '4-expense-splitting-splitwise', to: '7-stock-trading-zerodha-groww' },
+  { from: '6-cab-booking-uber-ola', to: '8-ecommerce-amazon-flipkart' },
 ];
 
 /** How many checkpoints each question declares, read once at module load. */
