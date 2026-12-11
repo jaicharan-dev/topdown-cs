@@ -124,37 +124,58 @@ const NODES = [
 /**
  * Every edge travels exactly one row, so no wire doubles back.
  *
- * The arrangement was a one-three-two pyramid whose bottom pair sat
- * between the three above them, so all four lower wires ran diagonally
- * and needed lanes and arrival offsets to stop them drawing as one bar.
- * It worked and it still looked like a knot.
+ * Nothing here shares a line with anything else. The three wires out of
+ * the wallet leave from three points sixty apart along its bottom edge
+ * rather than from one, and the two out of food delivery leave fifty
+ * apart, so each connection is its own line from end to end instead of a
+ * stem that splits. The DSA map lets a hub's wires share a stem; this one
+ * is small enough that separate reads better than a trunk.
  *
- * Each of the bottom two now sits directly under the one question it most
- * obviously follows, which makes both of those wires a straight drop and
- * leaves the whole map with three diagonals instead of seven.
+ * Arrivals are spread the same way. Two wires reach Stock Trading and two
+ * reach E-Commerce, so each pair lands forty-five apart along the top
+ * edge rather than on the same pixel.
  *
- * The pairings are the content's own, not a convenience. Stock trading's
- * first break is that a balance column is not a ledger, which is the
- * thing Splitwise spends its length on. E-commerce's is one order across
- * many sellers with many outcomes, which is ride hailing's one ride, many
- * drivers, one winner, generalised.
- *
- * The three wires leaving the wallet share a stem before they split. That
- * reads as a trunk rather than a collision, and it is what the DSA map
- * does at every hub.
+ * The horizontal runs never overlap even where they share a lane: the
+ * wallet's two diagonals cover 230 to 505 and 625 to 900, and food
+ * delivery's cover 275 to 515 and 615 to 855, so there is clear air
+ * between each pair.
  */
 const EDGES = [
-  // Both lanes land on the wallet, forty pixels apart along its top edge
-  // so the two wires do not arrive on the same pixel.
+  // Both lanes land on the wallet, ninety apart along its top edge.
   { from: 'dbms-essential', to: '1-wallet-payment-system', toOffset: -45 },
   { from: 'dbms-additional', to: '1-wallet-payment-system', toOffset: 45 },
 
-  { from: '1-wallet-payment-system', to: '4-expense-splitting-splitwise' },
+  {
+    from: '1-wallet-payment-system',
+    to: '4-expense-splitting-splitwise',
+    fromOffset: -60,
+  },
   { from: '1-wallet-payment-system', to: '5-food-delivery-swiggy-zomato' },
-  { from: '1-wallet-payment-system', to: '6-cab-booking-uber-ola' },
+  {
+    from: '1-wallet-payment-system',
+    to: '6-cab-booking-uber-ola',
+    fromOffset: 60,
+  },
 
+  // Straight drops: each of these sits directly under its parent.
   { from: '4-expense-splitting-splitwise', to: '7-stock-trading-zerodha-groww' },
   { from: '6-cab-booking-uber-ola', to: '8-ecommerce-amazon-flipkart' },
+
+  // Food delivery feeds both of the hardest two. Its receipt that outlives
+  // the menu is e-commerce's order that outlives the listing, and its
+  // state machine as data is what both of them are built on.
+  {
+    from: '5-food-delivery-swiggy-zomato',
+    to: '7-stock-trading-zerodha-groww',
+    fromOffset: -50,
+    toOffset: 45,
+  },
+  {
+    from: '5-food-delivery-swiggy-zomato',
+    to: '8-ecommerce-amazon-flipkart',
+    fromOffset: 50,
+    toOffset: -45,
+  },
 ];
 
 /** How many checkpoints each question declares, read once at module load. */
