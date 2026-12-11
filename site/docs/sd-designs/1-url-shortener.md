@@ -32,6 +32,54 @@ Three things it leans on rather than repeating:
 
 ---
 
+### Picture it
+
+A cloakroom at a theatre.
+
+You hand over a coat, which is bulky and yours and hard to carry around. You get back a
+numbered ticket, which is small and means nothing on its own. Later you present the ticket
+and the coat comes back. The ticket is not a compressed coat; it is a **label that someone
+is keeping a note against**, and the whole arrangement only works because the cloakroom
+remembers the pairing.
+
+A URL shortener is that, and the entire design follows from two facts about the cloakroom.
+
+**Coats go in slowly and tickets are presented constantly.** One person hands over a coat.
+That same person, and anyone they pass the ticket to, presents it over and over. Taking
+coats is a quiet job; handing them back is the busy one, and you would not staff the two
+desks the same way.
+
+**The ticket numbers must not be 1, 2, 3.** If they are, anyone can guess a ticket they
+were never given, and anyone standing outside counting can tell you exactly how many coats
+you took today.
+
+Everything below is those two sentences, worked out properly.
+
+Here is the whole product, once, with real values, so the rest of the page has something
+concrete to refer back to:
+
+```text
+Creating a link
+
+  POST /shorten
+    { "url": "example.com/long/x" }
+
+  201 Created
+    { "short": "sho.rt/aB3xK9p" }
+
+Using it
+
+  GET /aB3xK9p
+
+  302 Found
+    Location: example.com/long/x
+```
+
+That is it. Two endpoints. Everything difficult is in how often the second one is called
+and what the key is allowed to be.
+
+---
+
 ### Step 1: Pin down what we are building
 
 Two operations, and it is worth saying them out loud before drawing anything.
@@ -63,13 +111,39 @@ scope because it touches the redirect path; the charts are not.
 Take **100 million new links a day**, which is the number these questions usually carry,
 and a **100:1 read to write ratio**.
 
-Writes: 100 million over 100,000 seconds is **1,000 a second**, call it **3,000 at peak**.
+Each line below is one division you can do out loud. A day is rounded to 100,000 seconds
+rather than 86,400, which is a 14% overestimate and makes every step a decimal shift.
 
-Reads: **100,000 a second**, **300,000 at peak**.
+**Writes.**
 
-Storage: a row is a short key, a long URL, an owner, two timestamps. The URL dominates and
-500 bytes is generous, so call it **600 bytes**. 100 million a day is **60 GB a day**,
-which is **24 TB a year**, and with replication and indexes nearer **100 TB**.
+```text
+100,000,000 links a day
+  / 100,000 seconds
+  = 1,000 writes a second
+  x 3 at peak
+  = 3,000 writes a second
+```
+
+**Reads.** At 100 reads per write:
+
+```text
+1,000 writes a second x 100
+  = 100,000 reads a second
+  x 3 at peak
+  = 300,000 reads a second
+```
+
+**Storage.** A row is a short key, a long URL, an owner and two timestamps. The URL
+dominates, 500 bytes is generous for one, so call the row 600 bytes.
+
+```text
+100M rows x 600 bytes
+  = 60 GB a day
+  x 400 days (a year)
+  = 24 TB a year
+  x 3 replicas, +50% indexes
+  = about 100 TB on disk
+```
 
 Those three numbers have already decided most of the design, which is the whole reason for
 doing them first.
@@ -107,9 +181,26 @@ create table links (
 );
 ```
 
-Base62 is the digits, the lowercase letters and the uppercase letters, which is every
-character that survives a URL without escaping. Encoding the id in base62 turns 1 into
-`1`, 125 into `21`, and 100 billion into something seven characters long.
+**Base62**, if you have not met it, is counting in an alphabet of 62 symbols instead of
+10. The symbols are `0-9`, then `a-z`, then `A-Z`, which is 10 + 26 + 26, and they are
+chosen because every one of them survives in a URL without being escaped.
+
+It is the same operation as writing a number in decimal, with 62 where 10 would be:
+divide, keep the remainder, repeat.
+
+```text
+125 in base62
+
+  125 / 62 = 2 remainder 1
+    2 / 62 = 0 remainder 2
+
+  digits upwards: 2, 1 -> "21"
+```
+
+So id 1 becomes `1`, id 125 becomes `21`, and the useful part is how fast it grows: seven
+base62 characters hold any id up to about 3.5 trillion, where seven decimal digits would
+only reach ten million. **Short keys are the entire point of the product**, and this is
+the cheapest way to get them.
 
 It is genuinely appealing. The key is unique because the primary key is unique, so there is
 no collision logic to write at all. It is the shortest possible key for a given number of
@@ -164,16 +255,46 @@ enumerable and the volume still leaks through timing.
 
 Two questions, and the second one is where people lose marks.
 
-**Length.** Base62 at 7 characters is $62^7$, about **3.5 trillion**. At 100 million links
-a day that is 95 years of room. Six characters is 56 billion, which is 560 days, so seven
-is the answer and the working is one line.
+**Length.** Pick the shortest length that does not run out, and show the division:
 
-**Collisions.** With random keys, two links can draw the same string. The chance is small
-and it is not zero, and the birthday bound says it starts to matter around the square root
-of the space: $\sqrt{62^7}$ is about 1.9 million. So at a few million links you should
-expect your first collision, and at a few billion you should expect them constantly.
+```text
+6 chars: 62^6 = 56.8 billion
+  / 100M a day = 568 days
 
-So collisions are ordinary and the design has to absorb them rather than hope.
+7 chars: 62^7 = 3.52 trillion
+  / 100M a day = 35,200 days
+```
+
+Thirty-five thousand days is ninety-six years. Six characters is eighteen months, which
+is not a product, it is a deadline. Seven is the answer, and one extra character bought
+sixty-two times the room.
+
+**Collisions.** Random keys are drawn independently, so two links can draw the same
+string. The question is when that starts happening often enough to matter, and the answer
+is much earlier than people expect.
+
+The reason is the **birthday problem**, which is worth a paragraph because the intuition
+is genuinely wrong. In a room of 23 people there is a 50% chance two share a birthday,
+even though there are 365 days. It feels wrong because you imagine *yourself* matching
+someone, which is rare. But the question is whether *any pair* matches, and the number of
+pairs grows far faster than the number of people: 23 people make 253 pairs.
+
+The same thing happens with keys, and the rule of thumb is that collisions start around
+the **square root** of the space:
+
+```text
+space       = 62^7
+            = 3.52 trillion
+sqrt(space) = 1.9 million keys
+```
+
+So at roughly **1.9 million links** you should expect your first collision. You will have
+that many in the first few hours. By the time you hold a few billion keys, a meaningful
+share of draws hit something already taken.
+
+That is the important conclusion: **collisions are ordinary, not exceptional.** A design
+that treats them as a rare error to be logged is a design that will be wrong on its first
+day, so the write path has to absorb them as routine.
 
 ```python
 def shorten(long_url, attempts=5):
@@ -222,7 +343,7 @@ before it feels slow.
 ```text
 GET /aB3xK9p
   -> look up aB3xK9p
-  -> 30x, Location: https://the-long-url
+  -> 30x, Location: the-long-url
 ```
 
 Which leaves one question that looks like trivia and is not.
@@ -244,6 +365,22 @@ link**, because the browsers that cached it will keep redirecting after you have
 the row. And **you can never correct a mistake**, for exactly the same reason.
 
 :::
+
+The two side by side, since this is the whole decision:
+
+| | **301 Moved Permanently** | **302 Found** |
+| --- | --- | --- |
+| Browser caches the redirect | Yes, indefinitely | No, it asks every time |
+| Requests that reach us | First visit only | Every click |
+| Click counts | First visits only, silently wrong | Correct |
+| Can we expire a link? | No, cached browsers ignore it | Yes |
+| Can we fix a wrong destination? | No | Yes |
+| Load on our servers | Low | Everything |
+| Latency for the visitor | Faster on repeat visits | One round trip, every time |
+
+Read that table once and the choice is no longer about HTTP trivia. The left column is
+cheaper and gives up three of the things in Step 1's requirements; the right column keeps
+all three and hands you the traffic bill.
 
 :::decision
 
@@ -274,6 +411,19 @@ system whether or not it is drawn on the board.
 
 300,000 reads a second does not come from a relational database, so the lookup is
 cache-aside against Redis with the store behind it.
+
+**Cache-aside**, in one sentence, is that the application looks in the cache first and, on
+a miss, reads the database, puts the value in the cache and returns it. Nothing else
+writes to the cache, which is why a cache outage here is a slow site rather than a wrong
+one: every miss simply falls through.
+
+```text
+GET /aB3xK9p
+
+  in-process  hit -> microseconds
+  Redis       hit -> about 1 ms
+  database    -> fill Redis, 302
+```
 
 The working set helps enormously. Link popularity is heavily skewed: a tiny fraction of
 links take almost all of the traffic, and most links are clicked a handful of times in
@@ -398,9 +548,17 @@ idempotent or the counts drift upwards forever.
 
 For counts specifically there is a cheaper option worth naming. A click is a single
 increment, nobody needs it to be exact, and losing a few seconds of them on a crash is
-survivable. That is precisely the case where **write-behind** is appropriate: increment in
-Redis, flush aggregates to the store periodically. Keep the queue for anything you want
-per-event, such as referrer and country, and keep the counter in memory.
+survivable.
+
+That is precisely the case where **write-behind** is appropriate: instead of writing each
+click to the database, you increment a counter in Redis and flush the total to the
+database every few seconds. A thousand clicks become one row update rather than a
+thousand. The catch, and the reason it is wrong for money, is that an acknowledged
+increment living only in memory is gone if that node dies. For a click count that is an
+acceptable loss; for a balance it never is.
+
+Keep the queue for anything you want per-event, such as referrer and country, and keep
+the counter in memory.
 
 :::decision
 
