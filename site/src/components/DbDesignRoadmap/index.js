@@ -31,17 +31,45 @@ import { formatDuration } from '@site/src/lib/timeTracker';
 import RoadmapGraph from '@site/src/components/RoadmapGraph';
 
 const VIEW_W = 1130;
-const VIEW_H = 420;
+const VIEW_H = 550;
 
 export const DB_DESIGN_GROUPS = ['database-design'];
 
-const ROW = { foundation: 56, build: 186, deeper: 316 };
+const ROW = { groundwork: 56, foundation: 186, build: 316, deeper: 446 };
 
 /**
  * Node ids are page ids, which is what lets the checkpoint lookup work with
  * no translation table. The hrefs are derived from the same ids below.
  */
 const NODES = [
+  // The groundwork, in the CS tab, drawn dashed because it belongs to
+  // another section. Both are load bearing rather than nice to have: every
+  // page here writes create table with primary keys, unique constraints
+  // and indexes and reasons about transactions, which is DBMS Essential,
+  // and the wallet page alone links out to crash recovery and isolation
+  // levels six times between them.
+  //
+  // Deliberately NOT counted in this tab's total, for the same reason as
+  // the system design map: one page has one id, so reading a DBMS page
+  // anywhere ticks it everywhere, and counting them here would open DB
+  // Design at a third complete for somebody who has not read a word of it.
+  {
+    id: 'dbms-essential',
+    label: 'DBMS Essential',
+    kind: 'prerequisite',
+    x: 390, y: ROW.groundwork, w: 175, h: 44,
+    accent: '#4ade80',
+    href: '/docs/dbms-essential/1-what-is-a-transaction',
+  },
+  {
+    id: 'dbms-additional',
+    label: 'DBMS Additional',
+    kind: 'prerequisite',
+    x: 740, y: ROW.groundwork, w: 185, h: 44,
+    accent: '#fb7185',
+    href: '/docs/dbms-additional/35-crash-recovery-and-idempotency',
+  },
+
   {
     id: '1-wallet-payment-system',
     label: 'Digital Wallet',
@@ -81,10 +109,17 @@ const NODES = [
     x: 900, y: ROW.deeper, w: 160, h: 44,
     accent: '#fb7185',
   },
-].map((node) => ({
-  ...node,
-  href: manifest.pages.find((page) => page.id === node.id)?.url || '/',
-}));
+].map((node) =>
+  // A lane carries its own href, because there is no page whose id is
+  // "dbms-essential" and deriving one would quietly send it to the
+  // homepage.
+  node.href
+    ? node
+    : {
+        ...node,
+        href: manifest.pages.find((page) => page.id === node.id)?.url || '/',
+      }
+);
 
 /**
  * Every edge travels exactly one row, so no wire doubles back.
@@ -109,6 +144,11 @@ const NODES = [
  * does at every hub.
  */
 const EDGES = [
+  // Both lanes land on the wallet, forty pixels apart along its top edge
+  // so the two wires do not arrive on the same pixel.
+  { from: 'dbms-essential', to: '1-wallet-payment-system', toOffset: -45 },
+  { from: 'dbms-additional', to: '1-wallet-payment-system', toOffset: 45 },
+
   { from: '1-wallet-payment-system', to: '4-expense-splitting-splitwise' },
   { from: '1-wallet-payment-system', to: '5-food-delivery-swiggy-zomato' },
   { from: '1-wallet-payment-system', to: '6-cab-booking-uber-ola' },
@@ -129,6 +169,16 @@ export default function DbDesignRoadmap() {
   const { store } = useProgress();
 
   const progressFor = (nodeId) => {
+    // A borrowed lane reports its whole group, which is the honest number
+    // for it: the node stands for the lane, not for one page.
+    const group = manifest.groups[nodeId];
+    if (group) {
+      const done = manifest.pages.filter(
+        (page) => page.group === nodeId && store?.completed?.[page.id]
+      ).length;
+      return { done: Math.min(done, group.pages), total: group.pages };
+    }
+
     const total = TOTALS[nodeId] || 0;
     if (!total) return { done: 0, total: 0 };
     const ticked = Object.keys(checkpointsFor(store, nodeId)).length;
@@ -148,6 +198,7 @@ export default function DbDesignRoadmap() {
       height={VIEW_H}
       progressFor={progressFor}
       meta={readingTime}
+      segmented
       idPrefix="csf-dbd"
       title="Schema design"
       label="Database design questions, and the order they build on each other"

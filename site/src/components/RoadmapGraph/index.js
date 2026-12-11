@@ -164,6 +164,7 @@ export default function RoadmapGraph({
   label,
   title,
   meta,
+  segmented = false,
 }) {
   const [hoveredNode, setHoveredNode] = useState(null);
   // A function, so the arithmetic runs once rather than on every render.
@@ -769,41 +770,83 @@ export default function RoadmapGraph({
                     />
 
                     {/* The accent rail along the top edge doubles as the
-                        progress bar: this rect is the track and the next is the
-                        filled part. Every incoming wire lands on it. */}
-                    <rect
-                      x={-node.w / 2 + 18}
-                      y={-node.h / 2 - 2}
-                      width={railWidth}
-                      height={4}
-                      rx="2"
-                      pointerEvents="none"
-                      className="csf-graph-node-tab"
-                      fill={node.accent}
-                      {...(hasProgress
-                        ? {
-                            // Inline, because an inline style beats both the
-                            // base rule and the theme scoped ones. Alpha rather
-                            // than opacity so it reads correctly on a dark card
-                            // and on a white one.
-                            style: {
-                              fill: `color-mix(in srgb, ${node.accent} 30%, transparent)`,
-                            },
-                          }
-                        : {})}
-                    />
+                        progress bar. Every incoming wire lands on it.
 
-                    {hasProgress && (
-                      <rect
-                        x={-node.w / 2 + 18}
-                        y={-node.h / 2 - 2}
-                        width={Math.max(4, (railWidth * done) / total)}
-                        height={4}
-                        rx="2"
-                        pointerEvents="none"
-                        className="csf-graph-node-tab-fill"
-                        fill={node.accent}
-                      />
+                        A `segmented` map draws one piece per unit instead
+                        of a continuous bar, which only makes sense where
+                        the total is a small fixed number the reader can
+                        count: five checkpoints is five pieces, and a
+                        reader can see at a glance which one they are on.
+                        A lane of twenty pages would be twenty slivers,
+                        which is why this is per map rather than
+                        everywhere. */}
+                    {segmented && total > 1 && total <= 12 ? (
+                      Array.from({ length: total }, (_, piece) => {
+                        const gap = 3;
+                        const seg = (railWidth - gap * (total - 1)) / total;
+                        const lit = piece < done;
+                        return (
+                          <rect
+                            key={piece}
+                            x={-node.w / 2 + 18 + piece * (seg + gap)}
+                            y={-node.h / 2 - 2}
+                            width={seg}
+                            height={4}
+                            rx="2"
+                            pointerEvents="none"
+                            className={
+                              lit
+                                ? 'csf-graph-node-tab-fill'
+                                : 'csf-graph-node-tab'
+                            }
+                            fill={node.accent}
+                            {...(lit
+                              ? {}
+                              : {
+                                  style: {
+                                    fill: `color-mix(in srgb, ${node.accent} 30%, transparent)`,
+                                  },
+                                })}
+                          />
+                        );
+                      })
+                    ) : (
+                      <>
+                        <rect
+                          x={-node.w / 2 + 18}
+                          y={-node.h / 2 - 2}
+                          width={railWidth}
+                          height={4}
+                          rx="2"
+                          pointerEvents="none"
+                          className="csf-graph-node-tab"
+                          fill={node.accent}
+                          {...(hasProgress
+                            ? {
+                                // Inline, because an inline style beats both
+                                // the base rule and the theme scoped ones.
+                                // Alpha rather than opacity so it reads
+                                // correctly on a dark card and on a white one.
+                                style: {
+                                  fill: `color-mix(in srgb, ${node.accent} 30%, transparent)`,
+                                },
+                              }
+                            : {})}
+                        />
+
+                        {hasProgress && (
+                          <rect
+                            x={-node.w / 2 + 18}
+                            y={-node.h / 2 - 2}
+                            width={Math.max(4, (railWidth * done) / total)}
+                            height={4}
+                            rx="2"
+                            pointerEvents="none"
+                            className="csf-graph-node-tab-fill"
+                            fill={node.accent}
+                          />
+                        )}
+                      </>
                     )}
 
                     <text
