@@ -108,14 +108,20 @@ const NODES = [
   {
     id: '1-url-shortener',
     label: 'URL Shortener',
-    x: 390, y: ROW.questions, w: 200, h: 46,
+    x: 230, y: ROW.questions, w: 200, h: 46,
     accent: '#f472b6',
   },
   {
     id: '2-news-feed',
     label: 'News Feed',
-    x: 740, y: ROW.questions, w: 190, h: 46,
+    x: 565, y: ROW.questions, w: 180, h: 46,
     accent: '#c084fc',
+  },
+  {
+    id: '3-chat-system',
+    label: 'Chat',
+    x: 900, y: ROW.questions, w: 160, h: 46,
+    accent: '#38bdf8',
   },
 ].map((node) =>
   node.href
@@ -146,6 +152,10 @@ const EDGES = [
   // The feed is a fan-out problem before it is anything else, so it hangs
   // off the queues page rather than off the networking lane.
   { from: 'dbms-additional', to: '2-news-feed' },
+
+  // Chat is the one that needs the connection itself understood, which is
+  // the HTTP and WebSockets lane.
+  { from: 'cn-additional', to: '3-chat-system' },
 ];
 
 export default function SystemDesignRoadmap() {

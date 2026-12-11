@@ -1,10 +1,10 @@
 {
-  "totalPages": 338,
-  "totalPoints": 678,
+  "totalPages": 339,
+  "totalPoints": 683,
   "difficulties": {
     "easy": 71,
     "medium": 217,
-    "hard": 50
+    "hard": 51
   },
   "weights": {
     "easy": 1,
@@ -125,11 +125,11 @@
       "label": "OS Problems"
     },
     "sd-designs": {
-      "pages": 2,
-      "points": 10,
+      "pages": 3,
+      "points": 15,
       "easy": 0,
       "medium": 1,
-      "hard": 1,
+      "hard": 2,
       "label": "System Design Questions"
     },
     "sd-essential": {
@@ -422,11 +422,11 @@
       "label": "OS Problems"
     },
     "sd-designs": {
-      "pages": 2,
-      "points": 10,
+      "pages": 3,
+      "points": 15,
       "easy": 0,
       "medium": 1,
-      "hard": 1,
+      "hard": 2,
       "group": "sd-designs",
       "label": "System Design Questions"
     },
@@ -4626,6 +4626,38 @@
         {
           "id": "waste-and-rules",
           "label": "The work that reaches nobody, new follows, and deletes"
+        },
+        {
+          "id": "mental-model",
+          "label": "The final design and the mental model"
+        }
+      ]
+    },
+    {
+      "id": "3-chat-system",
+      "group": "sd-designs",
+      "block": "sd-designs",
+      "title": "Design a Chat System",
+      "difficulty": "hard",
+      "points": 5,
+      "position": 3,
+      "url": "/docs/sd-designs/3-chat-system",
+      "checkpoints": [
+        {
+          "id": "scope-and-connections",
+          "label": "What we are building, and why connections are the unit"
+        },
+        {
+          "id": "connections-and-routing",
+          "label": "Persistent connections, and finding the person you are sending to"
+        },
+        {
+          "id": "store-then-deliver",
+          "label": "Storing before delivering, and why the offline path is the real one"
+        },
+        {
+          "id": "ordering-and-groups",
+          "label": "Why timestamps cannot order a chat, and what sequences buy"
         },
         {
           "id": "mental-model",
