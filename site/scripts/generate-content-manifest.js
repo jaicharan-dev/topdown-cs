@@ -48,6 +48,7 @@ const BLOCK_LABELS = {
   'code-tracing': 'Code Tracing',
   'database-design': 'DB Design',
   'sd-essential': 'System Design Essential',
+  'sd-designs': 'System Design Questions',
   dsa: 'DSA',
 };
 

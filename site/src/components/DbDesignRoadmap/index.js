@@ -113,7 +113,7 @@ export default function DbDesignRoadmap() {
     const total = TOTALS[nodeId] || 0;
     if (!total) return { done: 0, total: 0 };
     const ticked = Object.keys(checkpointsFor(store, nodeId)).length;
-    return { done: Math.min(ticked, total), total };
+    return { done: Math.min(ticked, total), total, unit: 'checkpoint' };
   };
 
   // Only shown once there is some: "0m" beside a heading is a reproach,

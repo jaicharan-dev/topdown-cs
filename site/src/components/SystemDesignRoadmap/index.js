@@ -28,20 +28,20 @@
 import React from 'react';
 import manifest from '@site/src/data/contentManifest.json';
 import useProgress from '@site/src/hooks/useProgress';
-import { sectionSeconds } from '@site/src/lib/progressStore';
+import { checkpointsFor, sectionSeconds } from '@site/src/lib/progressStore';
 import { formatDuration } from '@site/src/lib/timeTracker';
 import RoadmapGraph from '@site/src/components/RoadmapGraph';
 
 const VIEW_W = 1130;
-const VIEW_H = 420;
+const VIEW_H = 550;
 
 /** Only this section's own groups. See the note above on the borrowed ones. */
-export const SYSTEM_DESIGN_GROUPS = ['sd-essential'];
+export const SYSTEM_DESIGN_GROUPS = ['sd-essential', 'sd-designs'];
 
 /** The lanes this map sends people into, which live in the CS tab. */
 const PREREQUISITES = ['cn-essential', 'cn-additional', 'dbms-additional'];
 
-const ROW = { start: 56, build: 186, deeper: 316 };
+const ROW = { start: 56, build: 186, deeper: 316, questions: 446 };
 
 const NODES = [
   // Estimation leads because it is where a system design answer actually
@@ -102,6 +102,15 @@ const NODES = [
     accent: '#4ade80',
     href: '/docs/dbms-additional/30-cap-theorem-sql-vs-nosql',
   },
+  // The questions themselves. The concepts above are the vocabulary; this
+  // row is what an interview actually asks for, and it is the row the
+  // section exists to fill.
+  {
+    id: '1-url-shortener',
+    label: 'URL Shortener',
+    x: 565, y: ROW.questions, w: 200, h: 46,
+    accent: '#f472b6',
+  },
 ].map((node) =>
   node.href
     ? node
@@ -120,6 +129,13 @@ const EDGES = [
   { from: '2-caching-strategies', to: 'cn-essential' },
   { from: '3-rate-limiting', to: 'cn-additional' },
   { from: '4-queues-and-async', to: 'dbms-additional' },
+
+  // A question draws on the lanes above it rather than following from one,
+  // so it hangs off the groundwork it actually uses. The shortener is a
+  // caching problem wearing a redirect, and its click counting is the
+  // queues page applied directly.
+  { from: 'cn-essential', to: '1-url-shortener' },
+  { from: 'dbms-additional', to: '1-url-shortener' },
 ];
 
 export default function SystemDesignRoadmap() {
@@ -145,9 +161,17 @@ export default function SystemDesignRoadmap() {
       };
     }
 
-    // This section's own nodes are single pages, so they are done or not.
     const page = manifest.pages.find((entry) => entry.id === nodeId);
     if (!page) return { done: 0, total: 0 };
+
+    // A question is long enough to carry checkpoints, so its bar shows
+    // where you are inside it rather than only whether you finished it.
+    // The concept pages have none and are simply done or not.
+    const marks = page.checkpoints ? page.checkpoints.length : 0;
+    if (marks) {
+      const ticked = Object.keys(checkpointsFor(store, nodeId)).length;
+      return { done: Math.min(ticked, marks), total: marks, unit: 'checkpoint' };
+    }
     return { done: store?.completed?.[nodeId] ? 1 : 0, total: 1 };
   };
 

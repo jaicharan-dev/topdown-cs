@@ -1,9 +1,9 @@
 {
-  "totalPages": 336,
-  "totalPoints": 668,
+  "totalPages": 337,
+  "totalPoints": 673,
   "difficulties": {
     "easy": 71,
-    "medium": 216,
+    "medium": 217,
     "hard": 49
   },
   "weights": {
@@ -123,6 +123,14 @@
       "medium": 7,
       "hard": 1,
       "label": "OS Problems"
+    },
+    "sd-designs": {
+      "pages": 1,
+      "points": 5,
+      "easy": 0,
+      "medium": 1,
+      "hard": 0,
+      "label": "System Design Questions"
     },
     "sd-essential": {
       "pages": 4,
@@ -412,6 +420,15 @@
       "hard": 1,
       "group": "os-problems",
       "label": "OS Problems"
+    },
+    "sd-designs": {
+      "pages": 1,
+      "points": 5,
+      "easy": 0,
+      "medium": 1,
+      "hard": 0,
+      "group": "sd-designs",
+      "label": "System Design Questions"
     },
     "sd-essential": {
       "pages": 4,
@@ -4551,6 +4568,38 @@
       "points": 2,
       "position": 8,
       "url": "/docs/os-problems/8-disk-scheduling-fcfs-sstf-scan-cscan"
+    },
+    {
+      "id": "1-url-shortener",
+      "group": "sd-designs",
+      "block": "sd-designs",
+      "title": "Design a URL Shortener",
+      "difficulty": "medium",
+      "points": 5,
+      "position": 1,
+      "url": "/docs/sd-designs/1-url-shortener",
+      "checkpoints": [
+        {
+          "id": "scope-and-numbers",
+          "label": "What we are building, and the two numbers that decide it"
+        },
+        {
+          "id": "the-key",
+          "label": "Why the key is random, how long it is, and how to insert it"
+        },
+        {
+          "id": "redirect-and-reads",
+          "label": "The status code that decides the load, and the cache that absorbs it"
+        },
+        {
+          "id": "features-and-analytics",
+          "label": "Aliases, expiry, and keeping analytics off the redirect path"
+        },
+        {
+          "id": "mental-model",
+          "label": "The final design and the mental model"
+        }
+      ]
     },
     {
       "id": "1-back-of-the-envelope",

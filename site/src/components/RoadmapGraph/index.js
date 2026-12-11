@@ -678,7 +678,11 @@ export default function RoadmapGraph({
 
             <g className="csf-graph-nodes">
               {nodes.map((node) => {
-                const { done, total } = progressFor(node.id);
+                // `unit` lets a map say what its bars count. Most count
+                // pages; the ones whose nodes are a single long question
+                // count that question's checkpoints, and calling those
+                // "5 pages" to a screen reader is simply false.
+                const { done, total, unit = 'page' } = progressFor(node.id);
                 const hasProgress = done > 0 && total > 0;
                 const railWidth = node.w - 36;
                 const doneState =
@@ -738,7 +742,7 @@ export default function RoadmapGraph({
                       hasProgress
                         ? `${node.label}, ${done} of ${total} done`
                         : total > 0
-                          ? `${node.label}, ${total} page${
+                          ? `${node.label}, ${total} ${unit}${
                               total === 1 ? '' : 's'
                             }`
                           : node.label
