@@ -7,9 +7,6 @@
  * reason: hanging it off a page component would restart the timer, and drop
  * whatever it had not yet flushed, every time somebody clicked a link.
  *
- * The visit log lives here for the same reason, and because it has to see
- * every navigation rather than only the ones that happen to remount a doc.
- *
  * So does the account session. The navbar, the tick at the foot of every doc
  * page and the progress page all want it at the same time, and before it was
  * a provider each of them opened its own auth listener and its own debounce
@@ -20,13 +17,12 @@
  * tick at the foot, which with the navbar came to nine copies of one store.
  */
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import { CloudSyncProvider } from '@site/src/hooks/useCloudSync';
 import { ProgressProvider } from '@site/src/hooks/useProgress';
 import useCurrentPage from '@site/src/hooks/useCurrentPage';
 import useSession from '@site/src/hooks/useSession';
 import useTimeOnSite from '@site/src/hooks/useTimeOnSite';
-import { readStore, recordVisit, writeStore } from '@site/src/lib/progressStore';
 
 export default function Root({ children }) {
   return (
@@ -53,20 +49,10 @@ function Recorder({ children }) {
   // Nothing is counted at all without an account to count it against.
   useTimeOnSite(page ? page.group : '', canSave);
 
-  // Read, modify, write against localStorage rather than through React state:
-  // a page could be marked complete between renders, and writing back a stale
-  // React copy of the store would undo it.
-  useEffect(() => {
-    if (!page || !canSave) return;
-    writeStore(
-      recordVisit(readStore(), {
-        id: page.id,
-        url: page.url,
-        title: page.title,
-        group: page.group,
-      })
-    );
-  }, [page, canSave]);
-
+  // Opening a page used to be written to the history from here. It is not
+  // any more: the history records what was finished, and finishing is a
+  // button the reader presses, so the only thing that writes a row is the
+  // press. Forty glanced-at pages burying the four that were read was the
+  // whole complaint.
   return <>{children}</>;
 }

@@ -6,6 +6,7 @@ import Heading from '@theme/Heading';
 import MDXContent from '@theme/MDXContent';
 import ShareButton from '@site/src/components/ShareButton';
 import CheckpointResume from '@site/src/components/Checkpoint/Resume';
+import CompletionBadge from '@site/src/components/CompletionBadge';
 import LeetCodeLink from '@site/src/components/LeetCodeLink';
 import MarkComplete from '@site/src/components/MarkComplete';
 
@@ -42,6 +43,9 @@ export default function DocItemContent({children}) {
               means to try it first should meet the way out before they have
               read any of the solution. */}
           <div className="csf-question-header__actions">
+            {/* First in the row, so the answer to "have I done this?" is
+                found before the two links that take you elsewhere. */}
+            <CompletionBadge contentId={contentId} />
             <LeetCodeLink />
             <ShareButton
               title={syntheticTitle}

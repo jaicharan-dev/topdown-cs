@@ -58,25 +58,41 @@ function dayHeading(day, now) {
   });
 }
 
-function History({ visits, groups }) {
+/** Every page the manifest knows, by id, for resolving a history row. */
+const PAGES_BY_ID = new Map(manifest.pages.map((page) => [page.id, page]));
+
+/**
+ * What you have finished, newest first.
+ *
+ * A row is stored as nothing but a page id and a moment. Its title, link
+ * and subject are read from the manifest here rather than copied into the
+ * store when it was written, because a row written last March would still
+ * be carrying March's title and March's url today. A row whose page no
+ * longer exists is skipped: there is nowhere for it to lead.
+ */
+function History({ visits, groups, counts }) {
   const now = new Date();
 
-  // Grouped by day, in the order the store already keeps them, which is
-  // newest first. No sorting here: the store is the one place that decides.
   const days = useMemo(() => {
     const out = [];
     for (const visit of visits) {
+      const page = PAGES_BY_ID.get(visit.id);
+      if (!page) continue;
       const day = today(new Date(visit.at));
+      const row = { ...visit, page };
       const last = out[out.length - 1];
-      if (last && last.day === day) last.visits.push(visit);
-      else out.push({ day, visits: [visit] });
+      if (last && last.day === day) last.visits.push(row);
+      else out.push({ day, visits: [row] });
     }
     return out;
   }, [visits]);
 
-  if (!visits.length) {
+  if (!days.length) {
     return (
-      <p className={styles.empty}>Nothing read yet.</p>
+      <p className={styles.empty}>
+        Nothing completed yet. Pages appear here when you mark them complete,
+        not when you open them.
+      </p>
     );
   }
 
@@ -87,13 +103,13 @@ function History({ visits, groups }) {
           <h3 className={styles.historyHeading}>
             {dayHeading(day, now)}
             <span className={styles.historyCount}>
-              {entries.length} page{entries.length === 1 ? '' : 's'}
+              {entries.length} completed
             </span>
           </h3>
           <ul className={styles.historyList}>
             {entries.map((visit) => (
               <li key={`${visit.id}-${visit.at}`}>
-                <Link className={styles.historyRow} to={visit.url}>
+                <Link className={styles.historyRow} to={visit.page.url}>
                   <span className={styles.historyTime}>
                     {new Date(visit.at).toLocaleTimeString(undefined, {
                       hour: 'numeric',
@@ -105,9 +121,20 @@ function History({ visits, groups }) {
                       hour12: true,
                     })}
                   </span>
-                  <span className={styles.historyTitle}>{visit.title}</span>
-                  <span className={styles.historyGroup}>
-                    {groups[visit.group]?.label || ''}
+                  <span className={styles.historyTitle}>
+                    {visit.page.title}
+                  </span>
+                  <span className={styles.historyMeta}>
+                    {counts(visit.id) > 1 ? (
+                      <span
+                        className={styles.historyTimes}
+                        title={`Completed ${counts(visit.id)} times`}>
+                        {counts(visit.id)}&times;
+                      </span>
+                    ) : null}
+                    <span className={styles.historyGroup}>
+                      {groups[visit.page.group]?.label || ''}
+                    </span>
                   </span>
                 </Link>
               </li>
@@ -414,7 +441,7 @@ function ProfileForm({ profile, onSave, user, cloud }) {
 }
 
 export default function Progress() {
-  const { ready, store, updateProfile } = useProgress();
+  const { ready, store, updateProfile, completionCount } = useProgress();
   const cloud = useCloudSync();
   const { canSave, resolving } = useSession();
   const { user } = cloud;
@@ -544,11 +571,15 @@ export default function Progress() {
           <div className={styles.sectionHead}>
             <h2 className={styles.cardTitle}>History</h2>
             <span className={styles.sectionMeta}>
-              {(store?.history || []).length} recent page
+              {(store?.history || []).length} recent completion
               {(store?.history || []).length === 1 ? '' : 's'}
             </span>
           </div>
-          <History visits={store?.history || []} groups={manifest.groups} />
+          <History
+            visits={store?.history || []}
+            groups={manifest.groups}
+            counts={completionCount}
+          />
         </section>
       </main>
     </Layout>

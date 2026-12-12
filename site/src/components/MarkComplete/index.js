@@ -72,7 +72,14 @@ function CheckpointTally({ ready, ticked, total }) {
 }
 
 export default function MarkComplete({ contentId }) {
-  const { ready, isComplete, isCheckpointDone, toggle } = useProgress();
+  const {
+    ready,
+    isComplete,
+    isCheckpointDone,
+    toggle,
+    markAgain,
+    completionCount,
+  } = useProgress();
   const { canSave, resolving, guest } = useSession();
   const { signIn } = useCloudSync();
   const { list } = usePageCheckpoints();
@@ -93,26 +100,50 @@ export default function MarkComplete({ contentId }) {
     );
   }
 
+  const times = completionCount(contentId);
+
   const onToggle = () => {
     // toggle refuses without an account and says so by returning false,
     // which is the cue to offer one rather than to do nothing.
     if (!toggle(contentId)) setAsking(true);
   };
 
+  const onAgain = () => {
+    if (!markAgain(contentId)) setAsking(true);
+  };
+
   return (
     <div className={styles.wrapper}>
-      <button
-        type="button"
-        className={styles.button}
-        data-complete={done ? 'true' : 'false'}
-        disabled={!ready || resolving}
-        aria-pressed={done}
-        onClick={onToggle}>
-        <span className={styles.box} aria-hidden="true">
-          {done && <CheckIcon />}
-        </span>
-        <span>{done ? 'Completed' : 'Mark as complete'}</span>
-      </button>
+      <div className={styles.row}>
+        <button
+          type="button"
+          className={styles.button}
+          data-complete={done ? 'true' : 'false'}
+          disabled={!ready || resolving}
+          aria-pressed={done}
+          title={done ? 'Click to undo this' : undefined}
+          onClick={onToggle}>
+          <span className={styles.box} aria-hidden="true">
+            {done && <CheckIcon />}
+          </span>
+          <span>{done ? 'Completed' : 'Mark as complete'}</span>
+        </button>
+
+        {/* Only once there is something to repeat. The button above is a
+            toggle, so on its own it can say "done" and "not done" but never
+            "done again", and without this a second pass months later could
+            only be recorded by unticking and reticking, which nets to
+            nothing and loses the fact that it happened. */}
+        {done ? (
+          <button
+            type="button"
+            className={styles.again}
+            disabled={!ready || resolving}
+            onClick={onAgain}>
+            Mark again
+          </button>
+        ) : null}
+      </div>
 
       {asking ? (
         <div className={styles.prompt} role="status">
@@ -145,7 +176,9 @@ export default function MarkComplete({ contentId }) {
         <p className={styles.note}>
           {done ? (
             <>
-              Saved to your account.{' '}
+              {times > 1
+                ? `Completed ${times} times, and saved to your account. `
+                : 'Saved to your account. '}
               <Link to="/progress">See your progress</Link>.
             </>
           ) : canSave ? null : guest ? (

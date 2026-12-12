@@ -13,15 +13,25 @@
  * safe. Anything resembling "last write wins" on the whole blob would let a
  * phone that has been in a drawer for a month wipe a month of work.
  *
- * A completion is never removed by a merge. If it exists on either side it
- * exists in the result, which means un-completing a page on one device does
- * not propagate. That is the deliberate trade: silently resurrecting a tick
- * is a shrug, and silently destroying a hundred is not.
+ * A completion used to be impossible to remove by a merge: present on either
+ * side meant present in the result. That was chosen to protect a hundred
+ * ticks from a stale device, and the cost turned out to be worse than the
+ * thing it bought. It did not only stop an unmark travelling between
+ * devices, it stopped one working at all, on one device, on its own: the
+ * tick went, the next sync merged the server's untouched copy back in, and
+ * it returned. The feature was unreachable.
+ *
+ * Removals are now facts in their own right. Each side carries, beside the
+ * completions, the moment each page was last unmarked, and the later of the
+ * two wins. A stale device can no longer resurrect anything, because the
+ * tombstone it has never seen is newer than the completion it is holding.
+ * Both halves merge by taking the later timestamp, which is commutative and
+ * idempotent exactly as the union was.
  */
 
-import { HISTORY_LIMIT, migrate, today } from './progressStore';
+import { byNewest, HISTORY_LIMIT, migrate, today } from './progressStore';
 
-const CURRENT_VERSION = 3;
+const CURRENT_VERSION = 4;
 
 /**
  * Rebuilds an object with its keys in sorted order.
@@ -43,33 +53,86 @@ function timeOf(value) {
   return Number.isFinite(ms) ? ms : null;
 }
 
-/** The earlier of two timestamps: when the page was FIRST finished. */
-function earliest(a, b) {
+/**
+ * The later of two timestamps: the most recent time this was done.
+ *
+ * Completions take this rather than `earliest`, which is a change of
+ * meaning and a necessary one. Mark a page, unmark it, mark it again, and
+ * the one timestamp that must survive is the third: keeping the first would
+ * leave it sitting behind a tombstone written between the two, and the page
+ * would resolve as not complete however many times it had been finished.
+ */
+function latest(a, b) {
   if (!a) return b;
   if (!b) return a;
   const ta = timeOf(a);
   const tb = timeOf(b);
   if (ta === null) return b;
   if (tb === null) return a;
-  return ta <= tb ? a : b;
+  return ta >= tb ? a : b;
 }
 
 export function mergeStores(a, b) {
   const left = migrate(a);
   const right = migrate(b);
 
-  // Completions: union, keeping the earliest timestamp for anything on both
-  // sides. Earliest rather than latest because the timestamp means "when you
-  // finished this", and that does not change by syncing.
+  // Completions and their tombstones, each the later of the two sides. Then
+  // the pair is resolved, so nothing downstream sees a completion that a
+  // newer unmark has already cancelled.
+  //
+  // migrate() has pruned each side already, so a timestamp arriving here has
+  // survived its own side's tombstones. It still has to face the other
+  // side's, which is what this second pass is for: the device that unmarked
+  // the page and the device that did not are exactly the case.
   const completed = { ...left.completed };
   for (const [id, at] of Object.entries(right.completed)) {
-    completed[id] = earliest(completed[id], at);
+    completed[id] = latest(completed[id], at);
   }
 
-  // Checkpoints: the same union, one level deeper, and for the same reason.
+  const cleared = { ...left.cleared };
+  for (const [id, at] of Object.entries(right.cleared)) {
+    cleared[id] = latest(cleared[id], at);
+  }
+
+  for (const [id, at] of Object.entries(cleared)) {
+    const doneAt = completed[id];
+    if (doneAt && timeOf(at) >= timeOf(doneAt)) delete completed[id];
+  }
+
+  // Times completed: whichever side edited the number later, never the sum
+  // and never the larger. The sum is not idempotent. The larger cannot go
+  // down, which would leave an undone page still claiming to be done twice.
+  // Ties go to the larger count, so that two devices holding the same
+  // timestamp still agree on an answer.
+  const counts = {};
+  for (const id of new Set([
+    ...Object.keys(left.counts),
+    ...Object.keys(right.counts),
+  ])) {
+    const l = left.counts[id];
+    const r = right.counts[id];
+    if (!l) counts[id] = r;
+    else if (!r) counts[id] = l;
+    else {
+      const tl = timeOf(l.at) ?? -1;
+      const tr = timeOf(r.at) ?? -1;
+      if (tl !== tr) counts[id] = tl > tr ? l : r;
+      else counts[id] = l.n >= r.n ? l : r;
+    }
+  }
+
+  // Checkpoints: the same merge, one level deeper, and for the same reason.
   // Each page's ticks are merged key by key rather than one side's object
   // replacing the other's, because two devices holding different halves of
   // a nine thousand word page is exactly the case this has to survive.
+  //
+  // `latest` and not `earliest`, which is the same correction the
+  // completions needed and for the same reason. Keeping the earlier of two
+  // tick timestamps can put a tick behind a tombstone that a later tick had
+  // already beaten, and the tick then vanishes. Worse, it vanishes only on
+  // the first merge: the next one sees the surviving later timestamp again,
+  // brings it back, and the two devices trade the same checkpoint back and
+  // forth forever. A randomised idempotency check caught it.
   //
   // Canonical ordering goes on the inner objects too. Without it the result
   // holds the same ticks in a different insertion order depending on which
@@ -80,9 +143,30 @@ export function mergeStores(a, b) {
     for (const [page, marks] of Object.entries(side)) {
       const into = checkpoints[page] || (checkpoints[page] = {});
       for (const [id, at] of Object.entries(marks)) {
-        into[id] = earliest(into[id], at);
+        into[id] = latest(into[id], at);
       }
     }
+  }
+  // Checkpoint tombstones, merged and resolved the same way as the pages'.
+  const checkpointsCleared = {};
+  for (const side of [left.checkpointsCleared, right.checkpointsCleared]) {
+    for (const [page, marks] of Object.entries(side)) {
+      const into =
+        checkpointsCleared[page] || (checkpointsCleared[page] = {});
+      for (const [id, at] of Object.entries(marks)) {
+        into[id] = latest(into[id], at);
+      }
+    }
+  }
+  for (const [page, marks] of Object.entries(checkpointsCleared)) {
+    const live = checkpoints[page];
+    if (live) {
+      for (const [id, at] of Object.entries(marks)) {
+        if (live[id] && timeOf(at) >= timeOf(live[id])) delete live[id];
+      }
+      if (!Object.keys(live).length) delete checkpoints[page];
+    }
+    checkpointsCleared[page] = canonical(marks);
   }
   for (const [page, marks] of Object.entries(checkpoints)) {
     checkpoints[page] = canonical(marks);
@@ -133,17 +217,20 @@ export function mergeStores(a, b) {
     sections[group] = Math.max(sections[group] || 0, seconds);
   }
 
-  // History: the union, keyed on the page and the moment it was opened, so
-  // the same visit arriving from both sides stays one row. Newest first and
-  // cut to the limit, which is deterministic and therefore still commutative:
-  // both devices cut the same union at the same place.
+  // History: the union, keyed on the page and the moment it was completed,
+  // so the same completion arriving from both sides stays one row. Newest
+  // first and cut to the limit, which is deterministic and therefore still
+  // commutative: both devices cut the same union at the same place.
+  //
+  // Rows a tombstone has overtaken are dropped, so unmarking a page takes
+  // its row off every device rather than only the one that did it.
   const visits = new Map();
   for (const visit of [...left.history, ...right.history]) {
+    const clearedAt = cleared[visit.id];
+    if (clearedAt && timeOf(clearedAt) >= timeOf(visit.at)) continue;
     visits.set(`${visit.id}|${visit.at}`, visit);
   }
-  const history = [...visits.values()]
-    .sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0))
-    .slice(0, HISTORY_LIMIT);
+  const history = [...visits.values()].sort(byNewest).slice(0, HISTORY_LIMIT);
 
   // Profile: whichever was edited later. Ties go to the larger serialisation
   // rather than to a side, because "whichever I was handed first" would not
@@ -153,9 +240,12 @@ export function mergeStores(a, b) {
   return {
     version: CURRENT_VERSION,
     completed: canonical(completed),
+    cleared: canonical(cleared),
+    counts: canonical(counts),
     activity: canonical(activity),
     sections: canonical(sections),
     checkpoints: canonical(checkpoints),
+    checkpointsCleared: canonical(checkpointsCleared),
     history,
     profile,
   };

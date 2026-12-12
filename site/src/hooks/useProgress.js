@@ -38,8 +38,10 @@ import useIsBrowser from '@docusaurus/useIsBrowser';
 import useSession from '@site/src/hooks/useSession';
 import {
   activityStats,
+  completionCount as storeCompletionCount,
   emptyStore,
   ensureReaderNumber,
+  markAgain as storeMarkAgain,
   isCheckpointDone as storeIsCheckpointDone,
   isComplete as storeIsComplete,
   readStore,
@@ -111,6 +113,29 @@ function useProgressState() {
       return true;
     },
     [canSave]
+  );
+
+  /**
+   * Records finishing a page that is already finished.
+   *
+   * Separate from toggle because the button cannot be both. Clicking a
+   * ticked box means "I did not mean that"; saying you have solved
+   * something for the third time is a different statement and deserves its
+   * own control.
+   */
+  const markAgain = useCallback(
+    (contentId) => {
+      if (!canSave) return false;
+      setStore((current) => writeStore(storeMarkAgain(current, contentId)));
+      return true;
+    },
+    [canSave]
+  );
+
+  /** How many times this page has been finished. Zero without an account. */
+  const completionCount = useCallback(
+    (contentId) => (canSave ? storeCompletionCount(store, contentId) : 0),
+    [store, canSave]
   );
 
   /**
@@ -192,6 +217,8 @@ function useProgressState() {
       store: canSave ? store : EMPTY,
       canSave,
       toggle,
+      markAgain,
+      completionCount,
       isComplete,
       toggleCheckpoint,
       isCheckpointDone,
@@ -205,6 +232,8 @@ function useProgressState() {
       store,
       canSave,
       toggle,
+      markAgain,
+      completionCount,
       isComplete,
       toggleCheckpoint,
       isCheckpointDone,
@@ -240,6 +269,8 @@ const NO_PROVIDER = Object.freeze({
   store: EMPTY,
   canSave: false,
   toggle: () => false,
+  markAgain: () => false,
+  completionCount: () => 0,
   isComplete: () => false,
   toggleCheckpoint: () => false,
   isCheckpointDone: () => false,

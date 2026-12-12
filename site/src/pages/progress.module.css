@@ -512,7 +512,7 @@
      last column soaks up the slack, so the chip has nothing pushing it
      away. minmax(0, ...) on both keeps a long title able to ellipsis
      instead of forcing the row wider. */
-  grid-template-columns: 70px minmax(0, max-content) minmax(0, 1fr);
+  grid-template-columns: 72px minmax(0, max-content) minmax(0, 1fr);
   align-items: baseline;
   gap: 0.7rem;
   padding: 0.5rem 0.6rem;
@@ -532,7 +532,31 @@
   /* en-US renders AM and PM in capitals, which is louder than a timestamp
      at 45% opacity should be. */
   text-transform: lowercase;
+  /* Widening the column was not enough on its own: "12:05 pm" has a space
+     in it, so at any width short of the whole string the pm simply went to
+     the next line and pushed the row taller than its neighbours. */
+  white-space: nowrap;
   opacity: 0.45;
+}
+
+/* Count and subject travel together in the flexible column, so the pair
+   sits against the title instead of each needing a column of its own. */
+.historyMeta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+/* Only drawn above one. A row that says 1x on every line is a column of
+   ones, which is noise wearing the shape of information. */
+.historyTimes {
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ifm-color-success);
+  opacity: 0.85;
 }
 
 .historyTitle {
@@ -599,7 +623,7 @@
   }
 
   .historyRow {
-    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-columns: 66px minmax(0, 1fr) auto;
   }
 
   .figures {

@@ -1,0 +1,46 @@
+/* Quiet on purpose. It is a note to one reader about their own past, not a
+   status the page is announcing, so it reads at the weight of a caption and
+   leaves the title to be the loud thing. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.5rem 0.16rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: var(--ifm-color-success);
+  background-color: color-mix(
+    in srgb,
+    var(--ifm-color-success) 14%,
+    transparent
+  );
+}
+
+.tick {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+/* The words go at the width where the actions row starts competing with the
+   title for the line. The tick alone still says completed, and the title
+   attribute still says how many times. */
+@media screen and (max-width: 560px) {
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .badge {
+    padding: 0.2rem;
+  }
+}

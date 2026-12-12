@@ -15,19 +15,59 @@
 import { MAX_SECONDS_PER_DAY } from './timeTracker';
 
 const STORAGE_KEY = 'topdowncs:progress';
-const CURRENT_VERSION = 3;
+const CURRENT_VERSION = 4;
 
 /**
- * How many visits the history keeps.
+ * How many completions the history keeps.
  *
  * It has to be capped: this blob is written to localStorage on every flush
- * and uploaded on every sync, and an uncapped visit log grows without end.
- * Two hundred is a few weeks of ordinary use and costs about 25KB.
+ * and uploaded on every sync, and an uncapped log grows without end. A row
+ * is now two short fields rather than five, so two hundred of them cost
+ * about 9KB where the old visit log cost 25KB for the same count.
  */
 export const HISTORY_LIMIT = 200;
 
-/** A fresh visit to the page already at the top is a reread, not a new row. */
-const REVISIT_WINDOW_MS = 30 * 60 * 1000;
+/**
+ * The smallest gap that makes one action provably later than another.
+ *
+ * A completion and the tombstone that cancels it are compared by timestamp,
+ * so the two must never carry the same one. Clicking twice inside a single
+ * millisecond is rare and entirely possible, and the loser of that tie would
+ * be whichever way the comparison happened to be written.
+ */
+const TICK_MS = 1;
+
+/**
+ * Newest first, and never a tie.
+ *
+ * Sorting on the timestamp alone leaves rows that share one in whatever
+ * order they arrived, which for a merge means the order depends on which
+ * store was handed over first. Two devices then disagree about a list
+ * holding identical rows, `differs` fires, and they upload to each other
+ * forever. Completions cluster in the same second more often than visits
+ * did, so this went from unlikely to routine.
+ */
+export function byNewest(a, b) {
+  if (a.at !== b.at) return a.at < b.at ? 1 : -1;
+  return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+}
+
+/** The later of two instants, as an ISO string, treating junk as absent. */
+function after(a, b) {
+  const ta = Date.parse(a);
+  const tb = Date.parse(b);
+  if (!Number.isFinite(ta)) return Number.isFinite(tb) ? b : '';
+  if (!Number.isFinite(tb)) return a;
+  return ta >= tb ? a : b;
+}
+
+/** `now`, pushed past `floor` if it would not otherwise be strictly later. */
+function strictlyAfter(now, floor) {
+  const tNow = now.getTime();
+  const tFloor = Date.parse(floor);
+  if (!Number.isFinite(tFloor) || tNow > tFloor) return now.toISOString();
+  return new Date(tFloor + TICK_MS).toISOString();
+}
 
 /** Local calendar day, not UTC: a heatmap should match the user's own date. */
 export function today(date = new Date()) {
@@ -40,8 +80,42 @@ export function today(date = new Date()) {
 export function emptyStore() {
   return {
     version: CURRENT_VERSION,
-    /** contentId -> ISO timestamp it was marked complete */
+    /** contentId -> ISO timestamp it was LAST marked complete */
     completed: {},
+    /**
+     * contentId -> ISO timestamp it was last UNMARKED.
+     *
+     * The tombstone half of the pair. Without it a merge could only ever
+     * add completions, because a page missing from one side is
+     * indistinguishable from a page that side has never seen. That made
+     * unticking useless: the tick went, the next sync merged the server's
+     * copy back in, and it returned. A removal has to be a recorded fact of
+     * its own before it can travel.
+     *
+     * A page is complete when `completed` is later than `cleared`. Nothing
+     * outside this file performs that comparison, because migrate() prunes
+     * the loser out of `completed` on the way in, so every reader of
+     * `store.completed` is answering the resolved question without knowing
+     * the field exists.
+     */
+    cleared: {},
+    /**
+     * contentId -> how many times it has been marked complete.
+     *
+     * People resolve the same problem months later, and a boolean cannot
+     * say so.
+     *
+     * Stored as { n, at } rather than a bare number, because a bare number
+     * can only be merged by taking the larger, and taking the larger means
+     * a count can go up but never down. Undoing a completion would then
+     * leave the page unmarked and still claiming it had been finished. The
+     * timestamp makes the later edit win instead, in either direction.
+     *
+     * Completing the same page on two devices between syncs still records
+     * one rather than two: the later write replaces, it does not add.
+     * Undercounting is the right direction for a number nobody can audit.
+     */
+    counts: {},
     /** 'YYYY-MM-DD' -> { completed: n, seconds: n } */
     activity: {},
     /** manifest group key -> seconds read in that section */
@@ -59,7 +133,26 @@ export function emptyStore() {
      * on reading one field and needed no changes.
      */
     checkpoints: {},
-    /** visits, newest first: { id, url, title, group, at } */
+    /**
+     * pageId -> { checkpointId: ISO timestamp it was unticked }
+     *
+     * The same tombstone as `cleared`, for the same reason. A checkpoint is
+     * the only control on a long design page, so without this an untick
+     * there had exactly the bug an untick on a question page had.
+     */
+    checkpointsCleared: {},
+    /**
+     * completions, newest first: { id, at }
+     *
+     * Completions, not visits. A log of everything opened buried the four
+     * pages somebody finished under the forty they glanced at, and the
+     * question a history answers is "what have I done", not "where has my
+     * cursor been".
+     *
+     * Two fields, because the rest is the manifest's to say. A row used to
+     * carry its own url, title and group, which went stale the moment a
+     * page moved and cost three strings per row to store.
+     */
     history: [],
     /** what the reader calls themselves, and their picture */
     profile: emptyProfile(),
@@ -195,27 +288,98 @@ export function migrate(raw) {
     }
   }
 
-  if (Array.isArray(raw.history)) {
-    const seen = new Set();
-    for (const visit of raw.history) {
-      if (!visit || typeof visit !== 'object') continue;
-      const id = typeof visit.id === 'string' ? visit.id : '';
-      const at = typeof visit.at === 'string' ? visit.at : '';
-      if (!id || !at || Number.isNaN(Date.parse(at))) continue;
-      const key = `${id}|${at}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      store.history.push({
-        id,
-        at,
-        url: typeof visit.url === 'string' ? visit.url : '',
-        title: typeof visit.title === 'string' ? visit.title : id,
-        group: typeof visit.group === 'string' ? visit.group : '',
-      });
+  if (raw.checkpointsCleared && typeof raw.checkpointsCleared === 'object') {
+    for (const [pageId, marks] of Object.entries(raw.checkpointsCleared)) {
+      if (typeof pageId !== 'string' || !pageId) continue;
+      if (!marks || typeof marks !== 'object') continue;
+      const kept = {};
+      for (const [ckId, at] of Object.entries(marks)) {
+        if (typeof ckId !== 'string' || !ckId) continue;
+        if (typeof at === 'string' && Number.isFinite(Date.parse(at))) {
+          kept[ckId] = at;
+        }
+      }
+      if (Object.keys(kept).length) store.checkpointsCleared[pageId] = kept;
     }
-    store.history.sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
-    store.history = store.history.slice(0, HISTORY_LIMIT);
   }
+
+  // Same resolution as pages, one level deeper, and in the same place and
+  // for the same reason: nothing outside this file should have to know.
+  for (const [pageId, marks] of Object.entries(store.checkpointsCleared)) {
+    const live = store.checkpoints[pageId];
+    if (!live) continue;
+    for (const [ckId, clearedAt] of Object.entries(marks)) {
+      const at = live[ckId];
+      if (at && Date.parse(clearedAt) >= Date.parse(at)) delete live[ckId];
+    }
+    if (!Object.keys(live).length) delete store.checkpoints[pageId];
+  }
+
+  // Version 4. Tombstones and the completion counter.
+  if (raw.cleared && typeof raw.cleared === 'object') {
+    for (const [id, at] of Object.entries(raw.cleared)) {
+      if (typeof id === 'string' && id && typeof at === 'string') {
+        if (Number.isFinite(Date.parse(at))) store.cleared[id] = at;
+      }
+    }
+  }
+
+  if (raw.counts && typeof raw.counts === 'object') {
+    for (const [id, entry] of Object.entries(raw.counts)) {
+      if (typeof id !== 'string' || !id) continue;
+      // A version 4 store written before counts carried a timestamp holds a
+      // bare number here. Keep the number and stamp it at the epoch, so any
+      // later edit on any device beats it.
+      const n = Math.floor(Number(entry && typeof entry === 'object' ? entry.n : entry));
+      // Zero is kept, not dropped. A count that has been taken back down to
+      // nothing still has to say WHEN, or the other device's old count of
+      // one is the only dated opinion in the merge and it wins.
+      if (!Number.isFinite(n) || n < 0) continue;
+      const at =
+        entry && typeof entry === 'object' && typeof entry.at === 'string'
+          ? entry.at
+          : '';
+      store.counts[id] = {
+        n,
+        at: Number.isFinite(Date.parse(at)) ? at : new Date(0).toISOString(),
+      };
+    }
+  }
+
+  // Resolve the pair HERE, once, rather than at each of the places that ask
+  // whether a page is done. Four roadmaps, the homepage and the summary all
+  // read store.completed straight, and a tombstone they each had to
+  // remember to consult is a tombstone five of them would forget.
+  for (const [id, clearedAt] of Object.entries(store.cleared)) {
+    const doneAt = store.completed[id];
+    if (doneAt && Date.parse(clearedAt) >= Date.parse(doneAt)) {
+      delete store.completed[id];
+    }
+  }
+
+  // History. A store written before version 4 holds a visit log, and those
+  // rows cannot be told apart from completions, so they are not carried
+  // over. What replaces them is better than what is lost: one row per page
+  // actually completed, stamped with the moment it was completed, which the
+  // old log never recorded at all.
+  const rows =
+    Number(raw.version) >= 4 && Array.isArray(raw.history)
+      ? raw.history
+      : Object.entries(store.completed).map(([id, at]) => ({ id, at }));
+
+  const seen = new Set();
+  for (const row of rows) {
+    if (!row || typeof row !== 'object') continue;
+    const id = typeof row.id === 'string' ? row.id : '';
+    const at = typeof row.at === 'string' ? row.at : '';
+    if (!id || !at || Number.isNaN(Date.parse(at))) continue;
+    const key = `${id}|${at}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    store.history.push({ id, at });
+  }
+  store.history.sort(byNewest);
+  store.history = store.history.slice(0, HISTORY_LIMIT);
 
   // Version 3. Same shape of guard as the rest: a store written before
   // checkpoints existed simply has none, and a malformed one contributes
@@ -264,10 +428,18 @@ function carry(store) {
   return {
     version: CURRENT_VERSION,
     completed: { ...base.completed },
+    cleared: { ...base.cleared },
+    counts: { ...base.counts },
     activity: { ...base.activity },
     sections: { ...base.sections },
     checkpoints: Object.fromEntries(
       Object.entries(base.checkpoints).map(([page, marks]) => [
+        page,
+        { ...marks },
+      ])
+    ),
+    checkpointsCleared: Object.fromEntries(
+      Object.entries(base.checkpointsCleared).map(([page, marks]) => [
         page,
         { ...marks },
       ])
@@ -338,24 +510,104 @@ export function isComplete(store, contentId) {
   return Boolean(store?.completed?.[contentId]);
 }
 
-/** Returns a NEW store; never mutates the one passed in. */
+/**
+ * Mark a page done, or undo it. Returns a NEW store; never mutates.
+ *
+ * Marking it done writes the timestamp, counts the completion, and puts a
+ * row at the top of the history. Undoing it writes a tombstone instead of
+ * simply deleting the timestamp, because a deletion is invisible to a merge
+ * and a tombstone is not, and takes back the row and the count so that an
+ * undo is a real undo rather than a half of one.
+ *
+ * Each write is forced strictly past the other side's timestamp, so the
+ * newer action wins even when both land in the same millisecond.
+ */
 export function setComplete(store, contentId, complete, now = new Date()) {
+  if (!contentId) return store;
+
   const next = carry(store);
   const day = today(now);
   const wasComplete = Boolean(next.completed[contentId]);
 
   if (complete && !wasComplete) {
-    next.completed[contentId] = now.toISOString();
+    const at = strictlyAfter(now, next.cleared[contentId]);
+    next.completed[contentId] = at;
+    // The tombstone is kept rather than deleted. It is older than the
+    // completion that just beat it, so it changes nothing here, and a device
+    // that has not synced since the unmark needs to see that the unmark
+    // happened at all for its own copy to resolve the same way.
+    next.counts[contentId] = { n: completionCount(next, contentId) + 1, at };
+    next.history = [
+      { id: contentId, at },
+      ...next.history.filter((row) => !(row.id === contentId && row.at === at)),
+    ].slice(0, HISTORY_LIMIT);
+
     const entry = next.activity[day] || { completed: 0, seconds: 0 };
     next.activity[day] = { ...entry, completed: entry.completed + 1 };
   } else if (!complete && wasComplete) {
+    const doneAt = next.completed[contentId];
+    next.cleared[contentId] = strictlyAfter(now, doneAt);
     delete next.completed[contentId];
+
+    next.counts[contentId] = {
+      n: Math.max(0, completionCount(next, contentId) - 1),
+      at: next.cleared[contentId],
+    };
+
+    // Take back the row this completion put there, and only that one. An
+    // earlier completion of the same page is a thing that genuinely
+    // happened and is not this click's to erase.
+    let dropped = false;
+    next.history = next.history.filter((row) => {
+      if (dropped || row.id !== contentId) return true;
+      dropped = true;
+      return false;
+    });
+
     const entry = next.activity[day];
     if (entry && entry.completed > 0) {
       // only undo today's own tally; yesterday's history is not rewritten
       next.activity[day] = { ...entry, completed: entry.completed - 1 };
     }
   }
+
+  return next;
+}
+
+/** How many times this page has been marked complete. */
+export function completionCount(store, contentId) {
+  const entry = store?.counts?.[contentId];
+  const n = Math.floor(Number(entry && typeof entry === 'object' ? entry.n : entry));
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
+/**
+ * Record finishing a page that is already marked finished.
+ *
+ * Without this there is no way to say you have done something twice. The
+ * button toggles, so a second completion would have to be an unmark
+ * followed by a mark, which nets to one and tells the reader a revision
+ * never happened.
+ *
+ * setComplete deliberately stays idempotent, since several callers reach it
+ * from checkpoint ticks and a setter that counted every call would inflate
+ * on contact.
+ */
+export function markAgain(store, contentId, now = new Date()) {
+  if (!contentId || !isComplete(store, contentId)) {
+    return setComplete(store, contentId, true, now);
+  }
+
+  const next = carry(store);
+  const at = strictlyAfter(now, next.completed[contentId]);
+
+  next.completed[contentId] = at;
+  next.counts[contentId] = { n: completionCount(next, contentId) + 1, at };
+  next.history = [{ id: contentId, at }, ...next.history].slice(0, HISTORY_LIMIT);
+
+  const day = today(now);
+  const entry = next.activity[day] || { completed: 0, seconds: 0 };
+  next.activity[day] = { ...entry, completed: entry.completed + 1 };
 
   return next;
 }
@@ -387,39 +639,6 @@ export function addSeconds(store, seconds, now = new Date(), group = '') {
     next.sections[group] = (next.sections[group] || 0) + added;
   }
 
-  return next;
-}
-
-/**
- * Records that a page was opened.
- *
- * Opening the same page again within half an hour moves the existing row
- * rather than adding another: flicking back and forth between two pages
- * should not bury the rest of the afternoon.
- */
-export function recordVisit(store, visit, now = new Date()) {
-  if (!visit || !visit.id) return store;
-
-  const next = carry(store);
-  const at = now.toISOString();
-  const head = next.history[0];
-
-  if (head && head.id === visit.id) {
-    const since = now.getTime() - Date.parse(head.at);
-    if (Number.isFinite(since) && since < REVISIT_WINDOW_MS) {
-      next.history[0] = { ...head, ...visit, at };
-      return next;
-    }
-  }
-
-  next.history.unshift({
-    id: visit.id,
-    url: visit.url || '',
-    title: visit.title || visit.id,
-    group: visit.group || '',
-    at,
-  });
-  next.history = next.history.slice(0, HISTORY_LIMIT);
   return next;
 }
 
@@ -528,12 +747,20 @@ export function setCheckpoint(
 
   const next = carry(store);
   const marks = { ...checkpointsFor(next, contentId) };
+  const tombs = { ...(next.checkpointsCleared[contentId] || {}) };
 
-  if (done) marks[checkpointId] = now.toISOString();
-  else delete marks[checkpointId];
+  if (done) {
+    marks[checkpointId] = strictlyAfter(now, tombs[checkpointId]);
+  } else {
+    tombs[checkpointId] = strictlyAfter(now, marks[checkpointId]);
+    delete marks[checkpointId];
+  }
 
   if (Object.keys(marks).length) next.checkpoints[contentId] = marks;
   else delete next.checkpoints[contentId];
+
+  if (Object.keys(tombs).length) next.checkpointsCleared[contentId] = tombs;
+  else delete next.checkpointsCleared[contentId];
 
   if (!total) return next;
 
