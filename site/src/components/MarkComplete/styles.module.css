@@ -22,16 +22,21 @@
   gap: 0.6rem;
 }
 
+/* Both buttons are built to the same height so they sit as a pair rather
+   than as a button and an afterthought. The old repeat was bare text with
+   no border, which beside a filled green pill did not look like something
+   you could press. */
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.6rem 1.25rem 0.6rem 0.9rem;
+  gap: 0.55rem;
+  height: 38px;
+  padding: 0 1.1rem 0 0.75rem;
   border-radius: 999px;
   border: 1.5px solid var(--csf-complete-accent, #16a34a);
   background: transparent;
   color: var(--csf-complete-accent, #16a34a);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 650;
   font-family: inherit;
   letter-spacing: -0.01em;
@@ -65,8 +70,8 @@
 /* The ring. Hollow while there is something to do, and the tick's backing
    once there is not. */
 .box {
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
   flex: none;
   border-radius: 999px;
   border: 1.5px solid currentColor;
@@ -204,25 +209,62 @@
   flex-wrap: wrap;
 }
 
+/* The count sits a little away from the two controls: it reports, they
+   act, and running them together made the chip look pressable. */
+.row > span:last-child {
+  margin-left: 0.25rem;
+}
+
 .again {
-  border: 0;
-  background: none;
-  padding: 0.3rem 0.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 1rem 0 0.8rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--csf-border);
+  background: var(--csf-surface);
+  color: var(--ifm-font-color-base);
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  color: var(--ifm-color-primary);
   cursor: pointer;
-  border-radius: 6px;
-  opacity: 0.85;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .again:hover:not(:disabled) {
-  opacity: 1;
-  text-decoration: underline;
+  color: var(--ifm-color-primary);
+  border-color: color-mix(in srgb, var(--ifm-color-primary) 50%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--ifm-color-primary) 10%,
+    transparent
+  );
 }
 
+.again:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Spent for this visit. Still shown, because hiding it would read as the
+   button having never been there, and the reader needs to know the press
+   landed. */
 .again:disabled {
   cursor: default;
-  opacity: 0.4;
+  opacity: 0.5;
+}
+
+.againIcon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  opacity: 0.7;
+}
+
+.again:hover:not(:disabled) .againIcon {
+  opacity: 1;
 }

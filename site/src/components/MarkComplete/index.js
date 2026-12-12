@@ -14,13 +14,13 @@
  */
 
 import Link from '@docusaurus/Link';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import CompletionBadge from '@site/src/components/CompletionBadge';
 import { usePageCheckpoints } from '@site/src/components/Checkpoint';
 import useProgress from '@site/src/hooks/useProgress';
 import useSession from '@site/src/hooks/useSession';
 import useCloudSync from '@site/src/hooks/useCloudSync';
 import { setGuest } from '@site/src/lib/guest';
-import { timesLabel } from '@site/src/lib/progressStore';
 import styles from './styles.module.css';
 
 function CheckIcon() {
@@ -48,6 +48,32 @@ function CheckIcon() {
  * It says where you are rather than asking anything, because the asking
  * already happened five times on the way down.
  */
+function RepeatIcon() {
+  return (
+    <svg
+      className={styles.againIcon}
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      focusable="false">
+      <path
+        d="M16.5 8a6.5 6.5 0 1 0-.6 4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M16.8 3.4V8h-4.6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function CheckpointTally({ ready, ticked, total }) {
   const finished = ready && ticked >= total;
 
@@ -79,12 +105,21 @@ export default function MarkComplete({ contentId }) {
     isCheckpointDone,
     toggle,
     markAgain,
-    completionCount,
   } = useProgress();
   const { canSave, resolving, guest } = useSession();
   const { signIn } = useCloudSync();
   const { list } = usePageCheckpoints();
   const [asking, setAsking] = useState(false);
+
+  // One repeat per visit. The button called markAgain on every press, so
+  // holding it down was a way to claim a page had been read ninety times
+  // in ten seconds, which makes the count worth nothing. Reading a page
+  // again means opening it again, so the allowance resets on mount and
+  // when the page changes under a client-side navigation.
+  const [againUsed, setAgainUsed] = useState(false);
+  useEffect(() => {
+    setAgainUsed(false);
+  }, [contentId]);
 
   if (!contentId) return null;
 
@@ -101,8 +136,6 @@ export default function MarkComplete({ contentId }) {
     );
   }
 
-  const times = completionCount(contentId);
-
   const onToggle = () => {
     // toggle refuses without an account and says so by returning false,
     // which is the cue to offer one rather than to do nothing.
@@ -110,7 +143,14 @@ export default function MarkComplete({ contentId }) {
   };
 
   const onAgain = () => {
-    if (!markAgain(contentId)) setAsking(true);
+    if (againUsed) return;
+    // A refusal is the signed-out case, not a used-up allowance, so the
+    // visit is only spent once something was actually recorded.
+    if (!markAgain(contentId)) {
+      setAsking(true);
+      return;
+    }
+    setAgainUsed(true);
   };
 
   return (
@@ -139,11 +179,21 @@ export default function MarkComplete({ contentId }) {
           <button
             type="button"
             className={styles.again}
-            disabled={!ready || resolving}
+            disabled={!ready || resolving || againUsed}
+            title={
+              againUsed
+                ? 'Already counted on this visit. Open the page again to record another pass.'
+                : 'Record another pass through this page'
+            }
             onClick={onAgain}>
-            Mark again
+            <RepeatIcon />
+            <span>{againUsed ? 'Counted' : 'Mark again'}</span>
           </button>
         ) : null}
+
+        {/* The same chip that sits beside the title, so the figure reads
+            the same in both places. */}
+        <CompletionBadge contentId={contentId} compact />
       </div>
 
       {asking ? (
@@ -177,7 +227,9 @@ export default function MarkComplete({ contentId }) {
         <p className={styles.note}>
           {done ? (
             <>
-              {`Completed ${timesLabel(Math.max(1, times))}, and saved to your account. `}
+              {againUsed
+                ? 'Counted for this visit. Open the page again to record another pass. '
+                : 'Saved to your account. '}
               <Link to="/progress">See your progress</Link>.
             </>
           ) : canSave ? null : guest ? (

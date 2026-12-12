@@ -1,53 +1,19 @@
+/**
+ * The share popover. The button itself is the shared action pill now, so
+ * what is left here is the card that drops out of it.
+ *
+ * Everything below used to be hardcoded dark: a #18181b card, #fafafa
+ * text, #71717a labels. On the cream theme that put a black panel on a
+ * light page. It takes the site's surface tokens now, so it belongs to
+ * whichever theme is on.
+ */
+
 .shareWrapper {
   position: relative;
   display: inline-flex;
   align-items: center;
-  margin-top: 4px;
 }
 
-.shareBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  font-size: 0.78rem;
-  font-weight: 500;
-  font-family: inherit;
-  border-radius: 9999px;
-  cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
-  color: #a1a1aa;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  line-height: 1.4;
-  outline: none;
-  user-select: none;
-}
-
-.shareBtn:hover {
-  background: rgba(96, 165, 250, 0.1);
-  border-color: rgba(96, 165, 250, 0.4);
-  color: #60a5fa;
-  box-shadow: 0 0 12px rgba(96, 165, 250, 0.2);
-  transform: translateY(-1px);
-}
-
-.shareBtn:active {
-  transform: translateY(0);
-}
-
-.shareIcon {
-  width: 13px;
-  height: 13px;
-  flex-shrink: 0;
-  opacity: 0.85;
-}
-
-.shareText {
-  letter-spacing: 0.01em;
-}
-
-/* Popover card */
 .popover {
   position: absolute;
   top: calc(100% + 8px);
@@ -56,11 +22,9 @@
   width: 280px;
   padding: 12px;
   border-radius: 12px;
-  background: rgba(24, 24, 27, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  background: var(--csf-surface);
+  border: 1px solid var(--csf-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
   animation: popoverFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -83,46 +47,47 @@
 }
 
 .popoverTitle {
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #71717a;
+  opacity: 0.55;
 }
 
 .popoverClose {
   background: none;
   border: none;
-  color: #71717a;
+  color: inherit;
   cursor: pointer;
-  padding: 2px 4px;
+  padding: 2px 5px;
   font-size: 0.75rem;
   line-height: 1;
-  border-radius: 4px;
-  transition: color 0.15s ease;
+  border-radius: 5px;
+  opacity: 0.5;
+  transition: opacity 0.15s ease;
 }
 
 .popoverClose:hover {
-  color: #fafafa;
+  opacity: 1;
 }
 
 .popoverUrlBox {
-  padding: 6px 9px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: var(--csf-surface-raised);
+  border: 1px solid var(--csf-border-subtle);
   margin-bottom: 10px;
   overflow: hidden;
 }
 
 .popoverUrlText {
-  font-size: 0.72rem;
-  color: #a1a1aa;
-  font-family: monospace;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   display: block;
+  overflow: hidden;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0.68;
 }
 
 .copyBtn {
@@ -132,26 +97,41 @@
   justify-content: center;
   gap: 7px;
   padding: 8px 12px;
+  font: inherit;
   font-size: 0.8rem;
   font-weight: 600;
   border-radius: 8px;
   cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.08);
-  color: #fafafa;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  outline: none;
+  border: 1px solid transparent;
+  background: var(--ifm-color-primary);
+  color: #ffffff;
+  transition:
+    filter 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .copyBtn:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.25);
-  transform: translateY(-1px);
+  filter: brightness(1.08);
 }
 
-.copyBtnSuccess {
-  background: rgba(16, 185, 129, 0.15) !important;
-  border-color: rgba(16, 185, 129, 0.4) !important;
-  color: #34d399 !important;
-  transform: none !important;
+.copyBtn:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.copyBtnSuccess,
+.copyBtnSuccess:hover {
+  background: color-mix(in srgb, var(--ifm-color-success) 18%, transparent);
+  border-color: color-mix(in srgb, var(--ifm-color-success) 45%, transparent);
+  color: var(--ifm-color-success);
+  filter: none;
+}
+
+[data-theme='dark'] .copyBtn {
+  color: #0b1b2e;
+}
+
+[data-theme='dark'] .copyBtnSuccess,
+[data-theme='dark'] .copyBtnSuccess:hover {
+  color: var(--ifm-color-success);
 }

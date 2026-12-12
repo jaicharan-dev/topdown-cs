@@ -1,0 +1,100 @@
+/**
+ * One pill for the small actions beside a question title.
+ *
+ * Solve on LeetCode and Share were built separately and agreed on nothing:
+ * 30px tall against padding-derived, weight 600 against 500, colour
+ * `inherit` against a hardcoded #a1a1aa, and one of them grew a blue glow
+ * and lifted a pixel on hover while the other changed shade. Sitting side
+ * by side, two buttons that do the same kind of job looked like two
+ * buttons from two different sites.
+ *
+ * Both also drew their border and background from rgba(255,255,255,...),
+ * which is nothing on the cream theme, so the pair had no visible edges in
+ * daylight.
+ *
+ * A shared module rather than a global class: the names stay scoped, and
+ * neither component can drift from the other without editing this file.
+ */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  flex: none;
+  height: 30px;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--csf-border);
+  background-color: var(--csf-surface);
+  color: var(--ifm-font-color-base);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.pill:hover,
+.pill[aria-expanded='true'] {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+  border-color: color-mix(in srgb, var(--ifm-color-primary) 45%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--ifm-color-primary) 10%,
+    transparent
+  );
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.pill:active {
+  transform: translateY(0.5px);
+}
+
+.icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  opacity: 0.65;
+}
+
+.pill:hover .icon {
+  opacity: 1;
+}
+
+/* On a phone the title has the row to itself, and words beside it push the
+   heading onto a second line for a label the icon already carries. Both
+   pills become the same square, so the pair still reads as a pair. */
+@media screen and (max-width: 640px) {
+  .pill {
+    width: 30px;
+    padding: 0;
+  }
+
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .icon {
+    opacity: 0.8;
+  }
+}

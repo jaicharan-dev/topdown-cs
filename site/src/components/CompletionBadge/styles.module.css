@@ -1,22 +1,24 @@
-/* Quiet on purpose. It is a note to one reader about their own past, not a
-   status the page is announcing, so it reads at the weight of a caption and
-   leaves the title to be the loud thing. */
+/* Loud enough to be read, quiet enough not to fight the title. The old
+   one sat at 14% tint with the count folded into the label text; the
+   number now has its own chip inside the pill so it reads as a figure
+   rather than as the tail of a word. */
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.16rem 0.5rem 0.16rem 0.4rem;
+  gap: 0.34rem;
+  padding: 0.18rem 0.3rem 0.18rem 0.45rem;
   border-radius: 999px;
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 650;
   letter-spacing: 0.01em;
   white-space: nowrap;
   color: var(--ifm-color-success);
   background-color: color-mix(
     in srgb,
-    var(--ifm-color-success) 14%,
+    var(--ifm-color-success) 15%,
     transparent
   );
+  border: 1px solid color-mix(in srgb, var(--ifm-color-success) 32%, transparent);
 }
 
 .tick {
@@ -25,9 +27,35 @@
   flex: none;
 }
 
-/* The words go at the width where the actions row starts competing with the
-   title for the line. The tick alone still says completed, and the title
-   attribute still says how many times. */
+.count {
+  padding: 0.05rem 0.34rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--csf-count-ink, #ffffff);
+  background-color: var(--ifm-color-success);
+}
+
+[data-theme='dark'] .count {
+  --csf-count-ink: #08240f;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The word goes where the actions row starts competing with the title for
+   the line. The number never goes: it is the part that cannot be guessed
+   from the tick. */
 @media screen and (max-width: 560px) {
   .label {
     position: absolute;
@@ -41,6 +69,6 @@
   }
 
   .badge {
-    padding: 0.2rem;
+    padding: 0.18rem 0.26rem 0.18rem 0.36rem;
   }
 }

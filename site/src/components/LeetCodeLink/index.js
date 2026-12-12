@@ -32,13 +32,13 @@
 import React from 'react';
 import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import manifest from '@site/src/data/contentManifest.json';
-import styles from './styles.module.css';
+import pill from '@site/src/css/actionPill.module.css';
 
 const LEETCODE_BASE = 'https://leetcode.com/problems/';
 
 function ExternalMark() {
   return (
-    <svg className={styles.mark} viewBox="0 0 16 16" aria-hidden="true">
+    <svg className={pill.icon} viewBox="0 0 16 16" aria-hidden="true">
       <path
         d="M6.5 3.5H3.5v9h9v-3"
         fill="none"
@@ -72,12 +72,12 @@ export default function LeetCodeLink() {
 
   return (
     <a
-      className={styles.link}
+      className={pill.pill}
       href={`${LEETCODE_BASE}${page.leetcode.slug}/`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Solve problem ${page.leetcode.number} on LeetCode, opens in a new tab`}>
-      <span className={styles.label}>Solve on LeetCode</span>
+      <span className={pill.label}>Solve on LeetCode</span>
       <ExternalMark />
     </a>
   );

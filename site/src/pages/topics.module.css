@@ -234,11 +234,22 @@
   white-space: nowrap;
 }
 
+/* The same figure the question page shows, drawn the same way: a solid
+   numeral rather than faint green text, so a page done three times is
+   obvious while scanning the list. */
 .times {
+  padding: 0.07rem 0.34rem;
+  border-radius: 999px;
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  color: var(--ifm-color-success);
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  background-color: var(--ifm-color-success);
+}
+
+[data-theme='dark'] .times {
+  color: #08240f;
 }
 
 .minutes {

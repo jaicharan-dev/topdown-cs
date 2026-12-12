@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import styles from './styles.module.css';
+import pill from '@site/src/css/actionPill.module.css';
 
 export default function ShareButton({ title, permalink }) {
   const { siteConfig } = useDocusaurusContext();
@@ -101,13 +102,13 @@ export default function ShareButton({ title, permalink }) {
     <div className={styles.shareWrapper} ref={containerRef}>
       <button
         type="button"
-        className={styles.shareBtn}
+        className={pill.pill}
         onClick={handleShareClick}
         aria-label={`Share ${title || 'question'}`}
         aria-expanded={isOpen}
       >
         <svg
-          className={styles.shareIcon}
+          className={pill.icon}
           width="13"
           height="13"
           viewBox="0 0 24 24"
@@ -124,7 +125,7 @@ export default function ShareButton({ title, permalink }) {
           <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
           <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
         </svg>
-        <span className={styles.shareText}>Share</span>
+        <span className={pill.label}>Share</span>
       </button>
 
       {isOpen && (
