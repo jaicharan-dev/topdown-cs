@@ -59,7 +59,7 @@ const NODES = [
     label: 'DBMS Essential',
     kind: 'prerequisite',
     x: 390, y: ROW.groundwork, w: 175, h: 44,
-    accent: '#5bb98a',
+    accent: '#4ade80',
     href: '/docs/dbms-essential/1-what-is-a-transaction',
   },
   {
@@ -67,7 +67,7 @@ const NODES = [
     label: 'DBMS Additional',
     kind: 'prerequisite',
     x: 740, y: ROW.groundwork, w: 185, h: 44,
-    accent: '#dd8192',
+    accent: '#fb7185',
     href: '/docs/dbms-additional/35-crash-recovery-and-idempotency',
   },
 
@@ -76,39 +76,39 @@ const NODES = [
     label: 'Digital Wallet',
     hub: true,
     x: 565, y: ROW.foundation, w: 185, h: 48,
-    accent: '#5aa9d6',
+    accent: '#38bdf8',
   },
 
   {
     id: '4-expense-splitting-splitwise',
     label: 'Splitwise',
     x: 230, y: ROW.build, w: 150, h: 44,
-    accent: '#9b8ad6',
+    accent: '#a78bfa',
   },
   {
     id: '5-food-delivery-swiggy-zomato',
     label: 'Food Delivery',
     x: 565, y: ROW.build, w: 170, h: 44,
-    accent: '#d99461',
+    accent: '#fb923c',
   },
   {
     id: '6-cab-booking-uber-ola',
     label: 'Ride Hailing',
     x: 900, y: ROW.build, w: 165, h: 44,
-    accent: '#5bb98a',
+    accent: '#4ade80',
   },
 
   {
     id: '7-stock-trading-zerodha-groww',
     label: 'Stock Trading',
     x: 230, y: ROW.deeper, w: 170, h: 44,
-    accent: '#cbb14e',
+    accent: '#facc15',
   },
   {
     id: '8-ecommerce-amazon-flipkart',
     label: 'E-Commerce',
     x: 900, y: ROW.deeper, w: 160, h: 44,
-    accent: '#dd8192',
+    accent: '#fb7185',
   },
 ].map((node) =>
   // Only a lane opens a list. The six questions are one page each, so a

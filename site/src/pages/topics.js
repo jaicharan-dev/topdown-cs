@@ -349,18 +349,30 @@ function Block({ blockKey }) {
 
       {(prev || nextBlock) && (
         <nav className={styles.siblings} aria-label="Nearby blocks">
+          {/* Two lines of text, not two panels. The arrow says which way
+              each one goes, so the words "previous" and "next" were only
+              ever there to fill the box they sat in; they live on in the
+              label a screen reader hears. */}
           {prev ? (
-            <Link className={styles.sibling} to={prev.url} data-side="prev">
-              <span className={styles.siblingKicker}>Previous</span>
+            <Link
+              className={styles.sibling}
+              to={prev.url}
+              data-side="prev"
+              aria-label={`Previous block: ${prev.label}`}>
+              <span aria-hidden="true">&larr;</span>
               <span className={styles.siblingLabel}>{prev.label}</span>
             </Link>
           ) : (
             <span />
           )}
           {nextBlock ? (
-            <Link className={styles.sibling} to={nextBlock.url} data-side="next">
-              <span className={styles.siblingKicker}>Next</span>
+            <Link
+              className={styles.sibling}
+              to={nextBlock.url}
+              data-side="next"
+              aria-label={`Next block: ${nextBlock.label}`}>
               <span className={styles.siblingLabel}>{nextBlock.label}</span>
+              <span aria-hidden="true">&rarr;</span>
             </Link>
           ) : (
             <span />

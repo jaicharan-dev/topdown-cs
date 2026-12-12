@@ -53,26 +53,26 @@ const NODES = [
     label: 'Estimation',
     hub: true,
     x: 565, y: ROW.start, w: 165, h: 48,
-    accent: '#8a90dd',
+    accent: '#818cf8',
   },
 
   {
     id: '2-caching-strategies',
     label: 'Caching',
     x: 230, y: ROW.build, w: 140, h: 44,
-    accent: '#49b8a4',
+    accent: '#2dd4bf',
   },
   {
     id: '3-rate-limiting',
     label: 'Rate Limiting',
     x: 565, y: ROW.build, w: 170, h: 44,
-    accent: '#d9a441',
+    accent: '#fbbf24',
   },
   {
     id: '4-queues-and-async',
     label: 'Queues & Async',
     x: 900, y: ROW.build, w: 180, h: 44,
-    accent: '#dd8192',
+    accent: '#fb7185',
   },
 
   // The groundwork, in the CS tab. Each one sits under the topic it
@@ -84,7 +84,7 @@ const NODES = [
     label: 'Networking',
     kind: 'prerequisite',
     x: 230, y: ROW.deeper, w: 160, h: 44,
-    accent: '#5aa9d6',
+    accent: '#38bdf8',
     href: '/docs/cn-essential/9-proxy-load-balancer-cdn',
   },
   {
@@ -92,7 +92,7 @@ const NODES = [
     label: 'Web & APIs',
     kind: 'prerequisite',
     x: 565, y: ROW.deeper, w: 160, h: 44,
-    accent: '#9b8ad6',
+    accent: '#a78bfa',
     href: '/docs/cn-additional/5-api-idempotency',
   },
   {
@@ -100,7 +100,7 @@ const NODES = [
     label: 'Data at Scale',
     kind: 'prerequisite',
     x: 900, y: ROW.deeper, w: 170, h: 44,
-    accent: '#5bb98a',
+    accent: '#4ade80',
     href: '/docs/dbms-additional/30-cap-theorem-sql-vs-nosql',
   },
   // The questions themselves. The concepts above are the vocabulary; this
@@ -114,19 +114,19 @@ const NODES = [
     id: '1-url-shortener',
     label: 'URL Shortener',
     x: 230, y: ROW.questions, w: 175, h: 44,
-    accent: '#d183a8',
+    accent: '#f472b6',
   },
   {
     id: '3-chat-system',
     label: 'Chat',
     x: 565, y: ROW.questions, w: 125, h: 44,
-    accent: '#5aa9d6',
+    accent: '#38bdf8',
   },
   {
     id: '2-news-feed',
     label: 'News Feed',
     x: 900, y: ROW.questions, w: 155, h: 44,
-    accent: '#ad87d9',
+    accent: '#c084fc',
   },
 ].map((node) =>
   // Only a lane opens a list. Every other node here IS one page, a single

@@ -1,5 +1,11 @@
 /**
- * Completion as one ring, split by difficulty.
+ * Completion as one gauge, split by difficulty.
+ *
+ * Not a closed circle: it is cut open at the foot and sweeps a little more
+ * than half the way round, so it reads as a dial with a start and an end
+ * rather than as a loop. The line is thin and the caps are square, which
+ * is what lets three bands of colour sit next to each other and still look
+ * like three bands.
  *
  * Three arcs round a single circle rather than three separate bars, because
  * the thing worth seeing at a glance is how much of the whole is done; the
@@ -16,18 +22,23 @@ import React from 'react';
 import styles from './styles.module.css';
 
 const SIZE = 132;
-const STROKE = 9;
+const STROKE = 5;
 const RADIUS = (SIZE - STROKE) / 2;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+
+/**
+ * How much of the circle the gauge uses, in degrees. More than half, so it
+ * still reads as mostly-a-circle, with the remaining 120 left open at the
+ * bottom where the figure in the middle wants the room anyway.
+ */
+const SWEEP = 240;
+const ARC = CIRCUMFERENCE * (SWEEP / 360);
 
 /** A gap between arcs, so two full neighbours do not read as one. */
 const GAP = 5;
 
-/**
- * The tokens, not literals. One hex cannot serve both themes: the shade
- * that reads on near-black is far too light on cream, which is how the
- * legend here ended up at 2.2:1 in daylight.
- */
+/* One token per difficulty rather than a hex here, so the gauge, the
+   history rows and the block list's filters cannot drift apart. */
 const BANDS = [
   { key: 'easy', label: 'Easy', color: 'var(--csf-easy)' },
   { key: 'medium', label: 'Med.', color: 'var(--csf-medium)' },
@@ -45,10 +56,10 @@ export default function DifficultyRing({ breakdown, done, total }) {
   const arcs = BANDS.map((band) => {
     const entry = breakdown[band.key] || { done: 0, total: 0 };
     const share = grandTotal ? entry.total / grandTotal : 0;
-    const span = Math.max(0, CIRCUMFERENCE * share - GAP);
+    const span = Math.max(0, ARC * share - GAP);
     const filled = entry.total ? (entry.done / entry.total) * span : 0;
     const arc = { ...band, ...entry, start: offset, span, filled };
-    offset += CIRCUMFERENCE * share;
+    offset += ARC * share;
     return arc;
   });
 
@@ -60,9 +71,11 @@ export default function DifficultyRing({ breakdown, done, total }) {
           viewBox={`0 0 ${SIZE} ${SIZE}`}
           role="img"
           aria-label={`${done} of ${total} pages complete`}>
-          {/* Rotated so the circle starts at the top rather than at three
-              o'clock, which is where an eye expects a dial to begin. */}
-          <g transform={`rotate(-90 ${SIZE / 2} ${SIZE / 2})`}>
+          {/* A bare circle starts at three o'clock. -90 moves that to the
+              top, and the half-sweep further back swings the whole run so
+              the opening lands squarely at the bottom instead of off to
+              one side. */}
+          <g transform={`rotate(${-90 - SWEEP / 2} ${SIZE / 2} ${SIZE / 2})`}>
             {arcs.map((arc) => (
               <React.Fragment key={arc.key}>
                 <circle
@@ -101,17 +114,12 @@ export default function DifficultyRing({ breakdown, done, total }) {
         </div>
       </div>
 
-      {/* A card per difficulty rather than three bare columns: the band's
-          own colour names it, and the figure under the name is the thing
-          being read. Stacked, not side by side, because this column is
-          170px wide and the ring alone is 132 of them. */}
       <ul className={styles.legend}>
         {arcs.map((arc) => (
-          <li
-            key={arc.key}
-            className={styles.legendRow}
-            style={{ '--band': arc.color }}>
-            <span className={styles.legendLabel}>{arc.label}</span>
+          <li key={arc.key} className={styles.legendRow}>
+            <span className={styles.legendLabel} style={{ color: arc.color }}>
+              {arc.label}
+            </span>
             <span className={styles.legendCount}>
               {arc.done}
               <span className={styles.legendOf}>/{arc.total}</span>

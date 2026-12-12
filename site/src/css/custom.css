@@ -209,9 +209,12 @@
   --csf-checkpoint-accent: #4cb782;
   --csf-on-accent: #0d2b1f;
 
-  --csf-easy: #49b8a4;
-  --csf-medium: #d9a441;
-  --csf-hard: #dd8192;
+  /* The bright trio the gauge was drawn in before the palette pass muted
+     it. On a thin 5px arc the calmer versions had nothing left to read,
+     and these are the colours the difficulty labels have always been. */
+  --csf-easy: #2dd4bf;
+  --csf-medium: #fbbf24;
+  --csf-hard: #fb7185;
 
   --csf-rank-beginner: #8c8a85;
   --csf-rank-novice: #6a9ee0;
@@ -1648,7 +1651,7 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 }
 
 [data-theme='dark'] .csf-graph-edge {
-  stroke-opacity: 0.62;
+  stroke-opacity: 0.3;
 }
 
 .csf-graph-edge--highlighted {

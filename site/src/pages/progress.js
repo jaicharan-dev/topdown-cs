@@ -84,18 +84,39 @@ const PAGES_BY_ID = new Map(manifest.pages.map((page) => [page.id, page]));
 function History({ visits, groups, counts }) {
   const now = new Date();
 
+  /*
+   * One row per problem per day, holding the last time it was finished
+   * that day.
+   *
+   * Solving the same question four times in an afternoon is four rows of
+   * the same title, which is a log rather than a history: it says nothing
+   * the count chip does not already say, and it buries whatever else was
+   * done that day under one repeated line. Across days the repeat is the
+   * interesting part, so that is left alone.
+   *
+   * The later time wins rather than the first seen, so this does not
+   * depend on the store handing its rows over newest-first.
+   */
   const days = useMemo(() => {
     const out = [];
+    const byDay = new Map();
     for (const visit of visits) {
       const page = PAGES_BY_ID.get(visit.id);
       if (!page) continue;
       const day = today(new Date(visit.at));
-      const row = { ...visit, page };
-      const last = out[out.length - 1];
-      if (last && last.day === day) last.visits.push(row);
-      else out.push({ day, visits: [row] });
+      let rows = byDay.get(day);
+      if (!rows) {
+        rows = new Map();
+        byDay.set(day, rows);
+        out.push({ day, rows });
+      }
+      const kept = rows.get(visit.id);
+      if (!kept || visit.at > kept.at) rows.set(visit.id, { ...visit, page });
     }
-    return out;
+    return out.map(({ day, rows }) => ({
+      day,
+      visits: [...rows.values()].sort((a, b) => b.at.localeCompare(a.at)),
+    }));
   }, [visits]);
 
   if (!days.length) {
@@ -114,7 +135,7 @@ function History({ visits, groups, counts }) {
           <h3 className={styles.historyHeading}>
             {dayHeading(day, now)}
             <span className={styles.historyCount}>
-              {entries.length} completed
+              {entries.length} problem{entries.length === 1 ? '' : 's'}
             </span>
           </h3>
           <ul className={styles.historyList}>
