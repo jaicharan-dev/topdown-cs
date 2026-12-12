@@ -6,9 +6,14 @@
      the page sideways on a phone. With an explicit width it fills, max-width
      caps it, and the auto margins go back to merely centring it. */
   width: 100%;
-  max-width: 1100px;
+  /* 880 to match the block list, which is the other full-width page on the
+     site. At 1100 the cards ran a hundred-odd pixels wider than anything
+     else and read as a dashboard stretched to fill the monitor rather than
+     as a column of reading. The year strip no longer fits inside this and
+     scrolls, which is what its scroller was built for. */
+  max-width: 880px;
   margin: 0 auto;
-  padding: 2.5rem 1rem 4rem;
+  padding: 2.5rem 1.75rem 4rem;
   min-width: 0;
   display: grid;
   /* minmax(0, 1fr), not the implicit auto: a grid track takes its minimum

@@ -1,17 +1,22 @@
 /* Twelve months as one strip: each month a block of week columns, with a gap
    between months so the boundaries are visible without counting squares. */
 
+/* Sized so a whole year fits the column it sits in without scrolling.
+   The page narrowed and 11px squares no longer cleared it, which put a
+   fifth of the year behind a scrollbar; for a graphic whose one job is
+   showing a year at a glance, smaller squares cost less than a hidden
+   December. */
 .wrapper {
-  --cell: 11px;
-  --gap: 3px;
-  --month-gap: 10px;
+  --cell: 9px;
+  --gap: 2px;
+  --month-gap: 7px;
   width: 100%;
 }
 
 .wrapper[data-compact='true'] {
-  --cell: 9px;
+  --cell: 8px;
   --gap: 2px;
-  --month-gap: 8px;
+  --month-gap: 6px;
 }
 
 /* Twelve months do not fit a phone at a legible square size, and shrinking

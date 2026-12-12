@@ -65,7 +65,9 @@ export default function DifficultyRing({ breakdown, done, total }) {
 
   return (
     <div className={styles.wrapper}>
-      <div className={styles.ringBox}>
+      {/* --circ is the full circumference, which the hover sweep needs as
+          its starting dash and cannot work out for itself. */}
+      <div className={styles.ringBox} style={{ '--circ': CIRCUMFERENCE }}>
         <svg
           className={styles.ring}
           viewBox={`0 0 ${SIZE} ${SIZE}`}
@@ -76,7 +78,7 @@ export default function DifficultyRing({ breakdown, done, total }) {
               the opening lands squarely at the bottom instead of off to
               one side. */}
           <g transform={`rotate(${-90 - SWEEP / 2} ${SIZE / 2} ${SIZE / 2})`}>
-            {arcs.map((arc) => (
+            {arcs.map((arc, i) => (
               <React.Fragment key={arc.key}>
                 <circle
                   className={styles.track}
@@ -86,7 +88,7 @@ export default function DifficultyRing({ breakdown, done, total }) {
                   strokeWidth={STROKE}
                   strokeDasharray={`${arc.span} ${CIRCUMFERENCE - arc.span}`}
                   strokeDashoffset={-arc.start}
-                  style={{ stroke: arc.color }}
+                  style={{ stroke: arc.color, '--i': i }}
                 />
                 {arc.filled > 0 && (
                   <circle
@@ -99,7 +101,9 @@ export default function DifficultyRing({ breakdown, done, total }) {
                       CIRCUMFERENCE - arc.filled
                     }`}
                     strokeDashoffset={-arc.start}
-                    style={{ stroke: arc.color }}
+                    /* --i staggers the sweep, so the three bands draw in
+                       the order they are read rather than all at once. */
+                    style={{ stroke: arc.color, '--i': i }}
                   />
                 )}
               </React.Fragment>

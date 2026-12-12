@@ -29,6 +29,53 @@
   transition: stroke-dasharray 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Hovering redraws the gauge.
+ *
+ * The keyframe names only a start, so the end is whatever the arc is
+ * already set to and no rule here has to know how much is done. `backwards`
+ * holds that start through the stagger delay; without it each band would
+ * sit at full length until its turn came and then jump back to nothing. */
+@keyframes sweep {
+  from {
+    stroke-dasharray: 0 var(--circ);
+  }
+}
+
+/* Both layers draw, the band first and then the part of it that is done.
+   Sweeping only the finished arc would have been a nicer idea than it is
+   in practice: nine pages into three hundred is two pixels of stroke, and
+   two pixels appearing is not an animation anybody sees. Drawing the whole
+   dial gives the hover something to say on day one as well as on day two
+   hundred. */
+.ringBox:hover .track,
+.ringBox:focus-within .track {
+  animation: sweep 0.65s ease-out backwards;
+  animation-delay: calc(var(--i, 0) * 0.09s);
+}
+
+.ringBox:hover .fill,
+.ringBox:focus-within .fill {
+  animation: sweep 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(0.22s + var(--i, 0) * 0.09s);
+}
+
+.ringBox:hover .done {
+  transform: scale(1.07);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ringBox:hover .track,
+  .ringBox:focus-within .track,
+  .ringBox:hover .fill,
+  .ringBox:focus-within .fill {
+    animation: none;
+  }
+
+  .ringBox:hover .done {
+    transform: none;
+  }
+}
+
 .centre {
   position: absolute;
   inset: 0;
@@ -39,6 +86,7 @@
 }
 
 .done {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   font-size: 1.5rem;
   font-weight: 750;
   line-height: 1;
