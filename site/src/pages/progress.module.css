@@ -507,7 +507,12 @@
    of title, and it lights up as one thing. */
 .historyRow {
   display: grid;
-  grid-template-columns: 54px minmax(0, 1fr) auto;
+  /* The subject sits straight after the title rather than out at the right
+     edge. The title column takes the width it needs and no more, and the
+     last column soaks up the slack, so the chip has nothing pushing it
+     away. minmax(0, ...) on both keeps a long title able to ellipsis
+     instead of forcing the row wider. */
+  grid-template-columns: 70px minmax(0, max-content) minmax(0, 1fr);
   align-items: baseline;
   gap: 0.7rem;
   padding: 0.5rem 0.6rem;
@@ -524,6 +529,9 @@
 .historyTime {
   font-size: 0.74rem;
   font-variant-numeric: tabular-nums;
+  /* en-US renders AM and PM in capitals, which is louder than a timestamp
+     at 45% opacity should be. */
+  text-transform: lowercase;
   opacity: 0.45;
 }
 
@@ -591,7 +599,7 @@
   }
 
   .historyRow {
-    grid-template-columns: 50px minmax(0, 1fr);
+    grid-template-columns: 64px minmax(0, 1fr);
   }
 
   .figures {

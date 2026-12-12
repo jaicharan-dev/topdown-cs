@@ -96,8 +96,13 @@ function History({ visits, groups }) {
                 <Link className={styles.historyRow} to={visit.url}>
                   <span className={styles.historyTime}>
                     {new Date(visit.at).toLocaleTimeString(undefined, {
-                      hour: '2-digit',
+                      hour: 'numeric',
                       minute: '2-digit',
+                      // 12 hour everywhere, rather than whatever the
+                      // browser's locale happens to prefer. The am and pm
+                      // are lowercased in CSS, since the locale decides
+                      // their case and en-US shouts them.
+                      hour12: true,
                     })}
                   </span>
                   <span className={styles.historyTitle}>{visit.title}</span>
