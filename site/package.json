@@ -16,7 +16,8 @@
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
     "manifest:verify": "node scripts/verify-manifest-urls.js",
-    "leetcode:verify": "node scripts/verify-leetcode-links.js"
+    "leetcode:verify": "node scripts/verify-leetcode-links.js",
+    "style:check": "node scripts/verify-style.js"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
