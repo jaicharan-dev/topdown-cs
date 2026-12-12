@@ -19,14 +19,14 @@
  */
 
 export const RANKS = [
-  { name: 'Beginner', at: 0, color: '#8b8b8b' },
-  { name: 'Novice', at: 10, color: '#60a5fa' },
-  { name: 'Apprentice', at: 40, color: '#34d399' },
-  { name: 'Practitioner', at: 90, color: '#a78bfa' },
-  { name: 'Proficient', at: 160, color: '#f59e0b' },
-  { name: 'Advanced', at: 250, color: '#fb7185' },
-  { name: 'Expert', at: 380, color: '#38bdf8' },
-  { name: 'Master', at: 520, color: '#c084fc' },
+  { name: 'Beginner', at: 0, color: 'var(--csf-rank-beginner)' },
+  { name: 'Novice', at: 10, color: 'var(--csf-rank-novice)' },
+  { name: 'Apprentice', at: 40, color: 'var(--csf-rank-apprentice)' },
+  { name: 'Practitioner', at: 90, color: 'var(--csf-rank-practitioner)' },
+  { name: 'Proficient', at: 160, color: 'var(--csf-rank-proficient)' },
+  { name: 'Advanced', at: 250, color: 'var(--csf-rank-advanced)' },
+  { name: 'Expert', at: 380, color: 'var(--csf-rank-expert)' },
+  { name: 'Master', at: 520, color: 'var(--csf-rank-master)' },
 ];
 
 /** The highest rank whose threshold the points have reached. */

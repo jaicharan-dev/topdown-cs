@@ -33,9 +33,9 @@
   height: 38px;
   padding: 0 1.1rem 0 0.75rem;
   border-radius: 999px;
-  border: 1.5px solid var(--csf-complete-accent, #16a34a);
+  border: 1.5px solid var(--csf-complete-accent, #126b50);
   background: transparent;
-  color: var(--csf-complete-accent, #16a34a);
+  color: var(--csf-complete-accent, #126b50);
   font-size: 0.88rem;
   font-weight: 650;
   font-family: inherit;
@@ -48,7 +48,7 @@
 .button:hover:not(:disabled) {
   background-color: color-mix(
     in srgb,
-    var(--csf-complete-accent, #16a34a) 12%,
+    var(--csf-complete-accent, #126b50) 12%,
     transparent
   );
 }
@@ -58,7 +58,7 @@
 }
 
 .button:focus-visible {
-  outline: 2px solid var(--csf-complete-accent, #16a34a);
+  outline: 2px solid var(--csf-complete-accent, #126b50);
   outline-offset: 3px;
 }
 
@@ -89,9 +89,9 @@
 
 /* Done: filled, so it reads as finished rather than as selected. */
 .button[data-complete='true'] {
-  background: var(--csf-complete-accent, #16a34a);
-  border-color: var(--csf-complete-accent, #16a34a);
-  color: #ffffff;
+  background: var(--csf-complete-accent, #126b50);
+  border-color: var(--csf-complete-accent, #126b50);
+  color: var(--csf-on-accent);
 }
 
 .button[data-complete='true'] .box {
@@ -100,7 +100,7 @@
 }
 
 .button[data-complete='true']:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--csf-complete-accent, #16a34a) 88%, #000);
+  background: color-mix(in srgb, var(--csf-complete-accent, #126b50) 88%, #000);
 }
 
 .note {
@@ -154,8 +154,8 @@
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  background: var(--csf-complete-accent, #16a34a);
-  color: #ffffff;
+  background: var(--csf-complete-accent, #126b50);
+  color: var(--csf-on-accent);
 }
 
 .signIn:hover {
@@ -178,25 +178,13 @@
   opacity: 1;
 }
 
-[data-theme='dark'] {
-  --csf-complete-accent: #4ade80;
-}
-
 [data-theme='dark'] .prompt {
   background-color: rgba(255, 255, 255, 0.04);
   border-color: rgba(255, 255, 255, 0.09);
 }
 
-[data-theme='dark'] .button[data-complete='true'] {
-  color: #0b1f12;
-}
-
 [data-theme='dark'] .button[data-complete='true'] .box {
   background: rgba(0, 0, 0, 0.18);
-}
-
-[data-theme='dark'] .signIn {
-  color: #0b1f12;
 }
 
 /* The toggle and the repeat sit on one line. They are not peers: one is the

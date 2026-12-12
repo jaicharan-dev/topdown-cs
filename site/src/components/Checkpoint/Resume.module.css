@@ -22,12 +22,12 @@
 .link {
   font-size: 0.86rem;
   font-weight: 600;
-  color: var(--csf-checkpoint-accent, #4ade80);
+  color: var(--csf-checkpoint-accent, #4cb782);
   text-decoration: none;
 }
 
 .link:hover {
-  color: var(--csf-checkpoint-accent, #4ade80);
+  color: var(--csf-checkpoint-accent, #4cb782);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

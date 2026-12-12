@@ -121,10 +121,6 @@
   opacity: 0.75;
 }
 
-:root {
-  --csf-checkpoint-accent: #4ade80;
-}
-
 @media screen and (max-width: 996px) {
   /* The label wraps under the count rather than squeezing it: on a phone
      the two side by side left about nine characters for the label. */

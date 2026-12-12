@@ -23,10 +23,15 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 /** A gap between arcs, so two full neighbours do not read as one. */
 const GAP = 5;
 
+/**
+ * The tokens, not literals. One hex cannot serve both themes: the shade
+ * that reads on near-black is far too light on cream, which is how the
+ * legend here ended up at 2.2:1 in daylight.
+ */
 const BANDS = [
-  { key: 'easy', label: 'Easy', color: '#2dd4bf' },
-  { key: 'medium', label: 'Med.', color: '#fbbf24' },
-  { key: 'hard', label: 'Hard', color: '#fb7185' },
+  { key: 'easy', label: 'Easy', color: 'var(--csf-easy)' },
+  { key: 'medium', label: 'Med.', color: 'var(--csf-medium)' },
+  { key: 'hard', label: 'Hard', color: 'var(--csf-hard)' },
 ];
 
 export default function DifficultyRing({ breakdown, done, total }) {

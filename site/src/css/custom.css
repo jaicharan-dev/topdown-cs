@@ -96,6 +96,64 @@
   --csf-surface-raised: #eae4d6;
   --csf-border: #d5cdbc;
   --csf-border-subtle: #e3dcce;
+
+  /* ---- Semantic colour -------------------------------------------
+     Success, warning and danger were never defined, so every tick,
+     meter and count chip on the site was drawing Infima's default
+     #00a400: a pure, fully saturated green that belongs on a traffic
+     light. Everything below is a real choice rather than a fallback.
+
+     The greens had also multiplied. There were five, #00a400, #16a34a,
+     #4ade80, #34d399 and #58d98a, depending on which component you
+     were looking at. There is one now, per theme, and everything that
+     means "done" uses it.
+
+     The light theme takes deep, low-chroma tones because they sit on
+     cream; the dark theme takes muted mid tones because a saturated
+     colour on near-black glows. Same hues either way, so a tick is
+     recognisably the same tick in both. */
+  --ifm-color-success: #126b50;
+  --ifm-color-success-dark: #0f5c45;
+  --ifm-color-success-darker: #0d5140;
+  --ifm-color-success-light: #1a7f60;
+  --ifm-color-success-lighter: #22916e;
+  --ifm-color-warning: #8f6111;
+  --ifm-color-warning-dark: #7a520e;
+  --ifm-color-warning-darker: #6b480c;
+  --ifm-color-warning-light: #a87518;
+  --ifm-color-warning-lighter: #bc8520;
+  --ifm-color-danger: #a8324a;
+  --ifm-color-danger-dark: #8f2a3e;
+  --ifm-color-danger-darker: #7d2436;
+  --ifm-color-danger-light: #c03d58;
+  --ifm-color-danger-lighter: #d04d68;
+
+  /* Everything that means "finished". One value, three names, because
+     three components grew their own and then disagreed. */
+  --csf-complete-accent: #126b50;
+  --csf-progress-accent: #126b50;
+  --csf-checkpoint-accent: #126b50;
+  /* What goes on top of a filled accent. The deep light-theme green
+     carries white at 6.5:1; the muted dark-theme one carries it at 2.5,
+     so there it takes dark ink instead. */
+  --csf-on-accent: #ffffff;
+
+  /* Difficulty, in the house hues: teal, amber, rose. */
+  --csf-easy: #0f6b63;
+  --csf-medium: #8f6111;
+  --csf-hard: #a8324a;
+
+  /* The eight ranks. Tokens rather than literals for the same reason the
+     difficulty bands are: these are drawn as text, and one hex that reads
+     on near-black is washed out on cream. */
+  --csf-rank-beginner: #6e6a62;
+  --csf-rank-novice: #2f6fb5;
+  --csf-rank-apprentice: #126b50;
+  --csf-rank-practitioner: #6a55ab;
+  --csf-rank-proficient: #8f6111;
+  --csf-rank-advanced: #a8324a;
+  --csf-rank-expert: #2a6f93;
+  --csf-rank-master: #7a4f9e;
   --ifm-code-font-size: 95%;
 }
 
@@ -129,6 +187,40 @@
   --csf-surface-raised: #27272a;
   --csf-border: #3f3f46;
   --csf-border-subtle: #27272a;
+
+  --ifm-color-success: #4cb782;
+  --ifm-color-success-dark: #3da271;
+  --ifm-color-success-darker: #359167;
+  --ifm-color-success-light: #63c796;
+  --ifm-color-success-lighter: #7ad3a8;
+  --ifm-color-warning: #d9a441;
+  --ifm-color-warning-dark: #c28f33;
+  --ifm-color-warning-darker: #ad7f2c;
+  --ifm-color-warning-light: #e3b45f;
+  --ifm-color-warning-lighter: #ecc47e;
+  --ifm-color-danger: #dd8192;
+  --ifm-color-danger-dark: #cc6b7d;
+  --ifm-color-danger-darker: #bd5c6e;
+  --ifm-color-danger-light: #e899a7;
+  --ifm-color-danger-lighter: #f0b0bb;
+
+  --csf-complete-accent: #4cb782;
+  --csf-progress-accent: #4cb782;
+  --csf-checkpoint-accent: #4cb782;
+  --csf-on-accent: #0d2b1f;
+
+  --csf-easy: #49b8a4;
+  --csf-medium: #d9a441;
+  --csf-hard: #dd8192;
+
+  --csf-rank-beginner: #8c8a85;
+  --csf-rank-novice: #6a9ee0;
+  --csf-rank-apprentice: #4cb782;
+  --csf-rank-practitioner: #9b8ad6;
+  --csf-rank-proficient: #cf9a45;
+  --csf-rank-advanced: #dd8192;
+  --csf-rank-expert: #5aa9d6;
+  --csf-rank-master: #ad87d9;
 }
 
 /* ===================================================================
@@ -262,9 +354,9 @@
 
 /* Easy - rich subdued dark green */
 [data-theme='dark'] .sidebar-easy > .menu__link::before {
-  background: #14532d;
-  color: #86efac;
-  border-color: #166534;
+  background: #14453a;
+  color: #8ed6b4;
+  border-color: #1d5a48;
 }
 
 /* Medium - rich subdued dark amber */
@@ -321,9 +413,9 @@
 }
 
 [data-theme='dark'] .badge--success {
-  background: #14532d !important;
-  color: #86efac !important;
-  border-color: #166534 !important;
+  background: #14453a !important;
+  color: #8ed6b4 !important;
+  border-color: #1d5a48 !important;
 }
 
 [data-theme='dark'] .badge--warning {
@@ -376,6 +468,17 @@
 [data-theme='dark'] .footer .footer__title {
   color: #fafafa;
   font-weight: 700;
+}
+
+/* The light theme's footer links were left to Infima, which puts them at
+   2.2:1 on the cream footer. Only the dark theme had ever been given a
+   value here. */
+.footer .footer__link-item {
+  color: #5a5348;
+}
+
+.footer .footer__link-item:hover {
+  color: var(--ifm-color-primary);
 }
 
 [data-theme='dark'] .footer .footer__link-item {
@@ -514,9 +617,9 @@ html body .theme-doc-sidebar-container {
 
 /* Collapsed Badges - Dark Mode */
 [data-theme='dark'] .my-custom-mini-sidebar .sidebar-easy > .menu__link::before {
-  background: #14532d !important;
-  color: #86efac !important;
-  border: 1px solid #166534 !important;
+  background: #14453a !important;
+  color: #8ed6b4 !important;
+  border: 1px solid #1d5a48 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
@@ -715,7 +818,7 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 }
 
 .csf-nav-item:focus-visible {
-  outline: 2px solid var(--csf-progress-accent, #16a34a);
+  outline: 2px solid var(--csf-progress-accent, #126b50);
   outline-offset: 2px;
 }
 
@@ -1134,7 +1237,7 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 }
 
 .csf-tab:focus-visible {
-  outline: 2px solid var(--csf-progress-accent, #16a34a);
+  outline: 2px solid var(--csf-progress-accent, #126b50);
   outline-offset: -2px;
 }
 
@@ -1171,7 +1274,7 @@ html[data-theme='dark'] .prism-code .token.punctuation {
   bottom: 0;
   left: 0;
   border-radius: 2px;
-  background: var(--csf-progress-accent, #16a34a);
+  background: var(--csf-progress-accent, #126b50);
   transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1435,7 +1538,7 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 }
 
 .csf-graph-reset:focus-visible {
-  outline: 2px solid var(--csf-progress-accent, #16a34a);
+  outline: 2px solid var(--csf-progress-accent, #126b50);
   outline-offset: -2px;
 }
 
@@ -1464,7 +1567,7 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 }
 
 .csf-graph-zoom button:focus-visible {
-  outline: 2px solid var(--csf-progress-accent, #16a34a);
+  outline: 2px solid var(--csf-progress-accent, #126b50);
   outline-offset: -2px;
 }
 
@@ -2368,7 +2471,7 @@ li.tabs__item--active {
 [data-theme='dark'] .csf-turn--interviewer { --turn-accent: #8691a8; }
 
 /* The candidate carries what you are here to learn: warmer, fully saturated. */
-[data-theme='dark'] .csf-turn--candidate { --turn-accent: #34d399; }
+[data-theme='dark'] .csf-turn--candidate { --turn-accent: #4cb782; }
 
 /* Inside a turn, paragraphs sit closer together than turns do. */
 .csf-turn > * {

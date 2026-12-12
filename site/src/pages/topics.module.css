@@ -230,23 +230,13 @@
 }
 
 .filter[data-level='easy'] {
-  --csf-band: #2dd4bf;
+  --csf-band: var(--csf-easy);
 }
 .filter[data-level='medium'] {
-  --csf-band: #fbbf24;
+  --csf-band: var(--csf-medium);
 }
 .filter[data-level='hard'] {
-  --csf-band: #fb7185;
-}
-
-[data-theme='light'] .filter[data-level='easy'] {
-  --csf-band: #0f766e;
-}
-[data-theme='light'] .filter[data-level='medium'] {
-  --csf-band: #a16207;
-}
-[data-theme='light'] .filter[data-level='hard'] {
-  --csf-band: #be123c;
+  --csf-band: var(--csf-hard);
 }
 
 /* ---- The list ------------------------------------------------------
@@ -433,12 +423,8 @@
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
-  color: #ffffff;
+  color: var(--csf-on-accent);
   background-color: var(--ifm-color-success);
-}
-
-[data-theme='dark'] .times {
-  color: #08240f;
 }
 
 .minutes {
@@ -447,10 +433,9 @@
   opacity: 0.38;
 }
 
-/* The house hues, teal, amber and rose, in both themes. The light theme
-   takes the darker shade of the same hue: the cream background makes the
-   bright ones unreadable, and changing the hue would make this the one
-   place on the site where Easy is not teal. */
+/* The house hues, from the central palette. Each theme's shade is
+   chosen in custom.css, so this file no longer carries two copies of
+   the same three colours. */
 .difficulty {
   min-width: 3.2rem;
   padding: 0.16rem 0.4rem;
@@ -468,23 +453,13 @@
 }
 
 .difficulty[data-level='easy'] {
-  --csf-difficulty: #2dd4bf;
+  --csf-difficulty: var(--csf-easy);
 }
 .difficulty[data-level='medium'] {
-  --csf-difficulty: #fbbf24;
+  --csf-difficulty: var(--csf-medium);
 }
 .difficulty[data-level='hard'] {
-  --csf-difficulty: #fb7185;
-}
-
-[data-theme='light'] .difficulty[data-level='easy'] {
-  --csf-difficulty: #0f766e;
-}
-[data-theme='light'] .difficulty[data-level='medium'] {
-  --csf-difficulty: #a16207;
-}
-[data-theme='light'] .difficulty[data-level='hard'] {
-  --csf-difficulty: #be123c;
+  --csf-difficulty: var(--csf-hard);
 }
 
 /* Says the row goes somewhere. It only appears under the pointer, so the

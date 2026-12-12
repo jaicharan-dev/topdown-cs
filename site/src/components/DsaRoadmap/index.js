@@ -18,36 +18,36 @@ const ROW = { t1: 62, t2: 196, t3: 330, t4: 464, t5: 598, t6: 732, t7: 856 };
 
 const DAG_NODES = [
   // Tier 1 — the one true entry point
-  { id: 'arrays-hashing', label: 'Arrays & Hashing', x: 565, y: ROW.t1, w: 240, h: 48, accent: '#60a5fa', href: '/docs/dsa/arrays-hashing/1-two-sum' },
+  { id: 'arrays-hashing', label: 'Arrays & Hashing', x: 565, y: ROW.t1, w: 240, h: 48, accent: '#6a9ee0', href: '/docs/dsa/arrays-hashing/1-two-sum' },
 
   // Tier 2 — the four directions out of arrays, plus the two numeric tracks
-  { id: 'math-basics', label: 'Math Basics', x: 120, y: ROW.t2, w: 160, h: 44, accent: '#fbbf24', href: '/docs/dsa/math-number-theory/1-palindrome-number' },
-  { id: 'strings', label: 'Strings', x: 300, y: ROW.t2, w: 140, h: 44, accent: '#38bdf8', href: '/docs/dsa/strings/1-valid-anagram' },
-  { id: 'two-pointers', label: 'Two Pointers', x: 540, y: ROW.t2, w: 175, h: 44, accent: '#34d399', href: '/docs/dsa/two-pointers/1-valid-palindrome' },
-  { id: 'stacks-queues', label: 'Stacks & Queues', x: 770, y: ROW.t2, w: 190, h: 44, accent: '#818cf8', href: '/docs/dsa/stacks/1-valid-parentheses' },
-  { id: 'bit-manipulation', label: 'Bit Manipulation', x: 990, y: ROW.t2, w: 200, h: 44, accent: '#c084fc', href: '/docs/dsa/bit-manipulation/1-single-number' },
+  { id: 'math-basics', label: 'Math Basics', x: 120, y: ROW.t2, w: 160, h: 44, accent: '#d9a441', href: '/docs/dsa/math-number-theory/1-palindrome-number' },
+  { id: 'strings', label: 'Strings', x: 300, y: ROW.t2, w: 140, h: 44, accent: '#5aa9d6', href: '/docs/dsa/strings/1-valid-anagram' },
+  { id: 'two-pointers', label: 'Two Pointers', x: 540, y: ROW.t2, w: 175, h: 44, accent: '#4cb782', href: '/docs/dsa/two-pointers/1-valid-palindrome' },
+  { id: 'stacks-queues', label: 'Stacks & Queues', x: 770, y: ROW.t2, w: 190, h: 44, accent: '#8a90dd', href: '/docs/dsa/stacks/1-valid-parentheses' },
+  { id: 'bit-manipulation', label: 'Bit Manipulation', x: 990, y: ROW.t2, w: 200, h: 44, accent: '#ad87d9', href: '/docs/dsa/bit-manipulation/1-single-number' },
 
   // Tier 3 — windowed scans, search space, pointer chasing
-  { id: 'sliding-window', label: 'Sliding Window', x: 300, y: ROW.t3, w: 185, h: 44, accent: '#2dd4bf', href: '/docs/dsa/sliding-window/1-longest-substring-without-repeating-characters' },
-  { id: 'binary-search', label: 'Binary Search', x: 540, y: ROW.t3, w: 175, h: 44, accent: '#34d399', href: '/docs/dsa/binary-search/1-binary-search' },
-  { id: 'linked-lists', label: 'Linked Lists', x: 770, y: ROW.t3, w: 170, h: 44, accent: '#a78bfa', href: '/docs/dsa/linked-lists/1-reverse-linked-list' },
+  { id: 'sliding-window', label: 'Sliding Window', x: 300, y: ROW.t3, w: 185, h: 44, accent: '#49b8a4', href: '/docs/dsa/sliding-window/1-longest-substring-without-repeating-characters' },
+  { id: 'binary-search', label: 'Binary Search', x: 540, y: ROW.t3, w: 175, h: 44, accent: '#4cb782', href: '/docs/dsa/binary-search/1-binary-search' },
+  { id: 'linked-lists', label: 'Linked Lists', x: 770, y: ROW.t3, w: 170, h: 44, accent: '#9b8ad6', href: '/docs/dsa/linked-lists/1-reverse-linked-list' },
 
   // Tier 4 — local-optimum reasoning, and the hierarchical hub
-  { id: 'greedy', label: 'Greedy', x: 300, y: ROW.t4, w: 150, h: 44, accent: '#4ade80', href: '/docs/dsa/greedy/1-best-time-to-buy-and-sell-stock' },
-  { id: 'trees-bst', label: 'Trees & BST', x: 655, y: ROW.t4, w: 210, h: 48, accent: '#f59e0b', href: '/docs/dsa/trees/1-tree-traversals-inorder-preorder-postorder' },
+  { id: 'greedy', label: 'Greedy', x: 300, y: ROW.t4, w: 150, h: 44, accent: '#5bb98a', href: '/docs/dsa/greedy/1-best-time-to-buy-and-sell-stock' },
+  { id: 'trees-bst', label: 'Trees & BST', x: 655, y: ROW.t4, w: 210, h: 48, accent: '#cf9a45', href: '/docs/dsa/trees/1-tree-traversals-inorder-preorder-postorder' },
 
   // Tier 5 — everything that grows out of ordering and recursion
-  { id: 'intervals', label: 'Intervals', x: 300, y: ROW.t5, w: 160, h: 44, accent: '#facc15', href: '/docs/dsa/intervals/1-meeting-rooms' },
-  { id: 'tries', label: 'Tries', x: 480, y: ROW.t5, w: 130, h: 44, accent: '#38bdf8', href: '/docs/dsa/tries/1-implement-trie-prefix-tree' },
-  { id: 'heaps-priority-queues', label: 'Heaps & Priority Queues', x: 690, y: ROW.t5, w: 225, h: 44, accent: '#fb923c', href: '/docs/dsa/heaps-priority-queues/1-top-k-frequent-elements' },
-  { id: 'backtracking', label: 'Backtracking', x: 930, y: ROW.t5, w: 170, h: 44, accent: '#ec4899', href: '/docs/dsa/recursion-backtracking/1-subsets' },
+  { id: 'intervals', label: 'Intervals', x: 300, y: ROW.t5, w: 160, h: 44, accent: '#cbb14e', href: '/docs/dsa/intervals/1-meeting-rooms' },
+  { id: 'tries', label: 'Tries', x: 480, y: ROW.t5, w: 130, h: 44, accent: '#5aa9d6', href: '/docs/dsa/tries/1-implement-trie-prefix-tree' },
+  { id: 'heaps-priority-queues', label: 'Heaps & Priority Queues', x: 690, y: ROW.t5, w: 225, h: 44, accent: '#d99461', href: '/docs/dsa/heaps-priority-queues/1-top-k-frequent-elements' },
+  { id: 'backtracking', label: 'Backtracking', x: 930, y: ROW.t5, w: 170, h: 44, accent: '#cf6f96', href: '/docs/dsa/recursion-backtracking/1-subsets' },
 
   // Tier 6 — traversal at scale, and memoised state
-  { id: 'graphs', label: 'Graphs', x: 690, y: ROW.t6, w: 165, h: 44, accent: '#a855f7', href: '/docs/dsa/graphs/1-number-of-islands' },
-  { id: '1d-dp', label: '1D Dynamic Programming', x: 930, y: ROW.t6, w: 225, h: 44, accent: '#fb7185', href: '/docs/dsa/16-1d-dp/1-climbing-stairs' },
+  { id: 'graphs', label: 'Graphs', x: 690, y: ROW.t6, w: 165, h: 44, accent: '#9b6fd0', href: '/docs/dsa/graphs/1-number-of-islands' },
+  { id: '1d-dp', label: '1D Dynamic Programming', x: 930, y: ROW.t6, w: 225, h: 44, accent: '#dd8192', href: '/docs/dsa/16-1d-dp/1-climbing-stairs' },
 
   // Tier 7 — multi-dimensional state
-  { id: '2d-dp', label: '2D Dynamic Programming', x: 930, y: ROW.t7, w: 225, h: 44, accent: '#f43f5e', href: '/docs/dsa/17-2d-dp/1-unique-paths' },
+  { id: '2d-dp', label: '2D Dynamic Programming', x: 930, y: ROW.t7, w: 225, h: 44, accent: '#cf6a7c', href: '/docs/dsa/17-2d-dp/1-unique-paths' },
 ];
 
 /**
