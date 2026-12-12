@@ -33,10 +33,29 @@ import {
 import styles from './topics.module.css';
 
 const DIFFICULTY = {
-  easy: { label: 'Easy', color: '#2dd4bf' },
-  medium: { label: 'Med.', color: '#fbbf24' },
-  hard: { label: 'Hard', color: '#fb7185' },
+  easy: { label: 'Easy', level: 'easy' },
+  medium: { label: 'Med.', level: 'medium' },
+  hard: { label: 'Hard', level: 'hard' },
 };
+
+function Chevron() {
+  return (
+    <svg
+      className={styles.chevron}
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      focusable="false">
+      <path
+        d="M7.5 4l6 6-6 6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 function Tick() {
   return (
@@ -62,14 +81,19 @@ function Tick() {
  */
 function Row({ page, index, state, times, next }) {
   const difficulty = DIFFICULTY[page.difficulty] || DIFFICULTY.medium;
-  const partial = state.total > 0 && !state.done;
+
+  // Ticked has to be above zero, not merely possible. Counting checkpoints
+  // alone drew "0/6" in amber on every page that has any, so six untouched
+  // pages read as six part-finished ones.
+  const partial = state.ticked > 0 && state.total > 0 && !state.done;
 
   return (
     <li>
       <Link
         className={styles.row}
         to={page.url}
-        data-done={state.done ? 'true' : 'false'}>
+        data-done={state.done ? 'true' : 'false'}
+        data-next={next ? 'true' : 'false'}>
         <span className={styles.index}>{index}</span>
 
         <span
@@ -80,8 +104,8 @@ function Row({ page, index, state, times, next }) {
         </span>
 
         <span className={styles.title}>
-          {page.title}
-          {next ? <span className={styles.next}>Pick up here</span> : null}
+          <span className={styles.titleText}>{page.title}</span>
+          {next ? <span className={styles.next}>Next</span> : null}
         </span>
 
         <span className={styles.meta}>
@@ -93,10 +117,12 @@ function Row({ page, index, state, times, next }) {
             </span>
           ) : null}
           <span className={styles.minutes}>{minutesFor(page.words)} min</span>
-          <span className={styles.difficulty} style={{ color: difficulty.color }}>
+          <span className={styles.difficulty} data-level={difficulty.level}>
             {difficulty.label}
           </span>
         </span>
+
+        <Chevron />
 
         <span className={styles.srOnly}>
           {state.done
@@ -126,6 +152,7 @@ function AllBlocks() {
               <span className={styles.blockCount}>
                 {block.pages} page{block.pages === 1 ? '' : 's'}
               </span>
+              <Chevron />
             </Link>
           </li>
         ))}
@@ -158,6 +185,12 @@ function Block({ blockKey }) {
 
   const done = rows.filter((row) => row.state.done).length;
   const minutes = pages.reduce((sum, page) => sum + minutesFor(page.words), 0);
+
+  // Once some of it is behind you, what is left is the useful number. The
+  // total stops being a plan and becomes a reminder of how long it was.
+  const left = rows
+    .filter((row) => !row.state.done)
+    .reduce((sum, row) => sum + minutesFor(row.page.words), 0);
   const back = mapForGroup(block.group);
 
   // Only once something has been finished. "Pick up here" on the first row
@@ -172,15 +205,30 @@ function Block({ blockKey }) {
 
       <h1 className={styles.heading}>{block.label}</h1>
 
+      <div
+        className={styles.meter}
+        role="progressbar"
+        aria-valuenow={done}
+        aria-valuemin={0}
+        aria-valuemax={block.pages}
+        aria-label={`${done} of ${block.pages} pages finished`}>
+        <div
+          className={styles.meterFill}
+          style={{ width: `${block.pages ? (done / block.pages) * 100 : 0}%` }}
+        />
+      </div>
+
       <p className={styles.lede}>
-        <strong>
+        <span className={styles.ledeStrong}>
           {done} of {block.pages}
-        </strong>{' '}
-        done
+        </span>
+        &nbsp;done
         <span className={styles.dot}>&middot;</span>
         {block.points} point{block.points === 1 ? '' : 's'}
         <span className={styles.dot}>&middot;</span>
-        about {minutes} min of reading
+        {done > 0
+          ? `about ${left} min left`
+          : `about ${minutes} min of reading`}
       </p>
 
       <ul className={styles.list}>

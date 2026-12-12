@@ -1,15 +1,18 @@
 .page {
-  max-width: 860px;
+  max-width: 880px;
   margin: 0 auto;
   padding: 2.4rem 1rem 4rem;
 }
 
 .back {
-  display: inline-block;
-  margin-bottom: 1.1rem;
-  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  opacity: 0.6;
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
 }
 
 .back:hover {
@@ -18,15 +21,40 @@
 }
 
 .heading {
-  margin: 0 0 0.45rem;
-  font-size: 1.9rem;
-  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+  letter-spacing: -0.025em;
+}
+
+/* How far through the block, before any of the numbers. The bar answers
+   it in one glance; the line underneath is for the people who want the
+   actual figures. */
+.meter {
+  height: 5px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--csf-border-subtle);
+}
+
+.meterFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ifm-color-success);
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .lede {
-  margin: 0 0 1.8rem;
-  font-size: 0.88rem;
-  opacity: 0.7;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 0.7rem 0 1.6rem;
+  font-size: 0.85rem;
+  opacity: 0.68;
+}
+
+.ledeStrong {
+  font-weight: 700;
+  opacity: 1;
 }
 
 .dot {
@@ -34,45 +62,87 @@
   opacity: 0.4;
 }
 
+/* One card with hairlines inside it, rather than rows floating on the
+   page. The block is a single thing and should look like one. */
 .list,
 .blockList {
   margin: 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  gap: 2px;
+  border: 1px solid var(--csf-border-subtle);
+  border-radius: 14px;
+  background: var(--csf-surface);
+  overflow: hidden;
 }
 
-/* The state marker and the number are fixed columns so they line up down
-   the page. Scanning for what is left is the reason anybody opened this,
-   and a ragged left edge is the one thing that would stop it working. */
+.list > li + li,
+.blockList > li + li {
+  border-top: 1px solid var(--csf-border-subtle);
+}
+
+/* Fixed columns for the number and the state, so they line up down the
+   page. Scanning for what is left is the reason anybody opened this, and
+   a ragged left edge is the one thing that would stop it working. */
 .row {
+  position: relative;
   display: grid;
-  grid-template-columns: 26px 34px minmax(0, 1fr) auto;
+  grid-template-columns: 22px 24px minmax(0, 1fr) auto 14px;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.62rem 0.7rem;
-  border-radius: 10px;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
   color: inherit;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.14s ease;
 }
 
-.row:hover {
+.row:hover,
+.row:focus-visible {
   text-decoration: none;
   color: inherit;
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--csf-surface-raised);
+}
+
+/* Keyboard users get the same answer as mouse users, which the old rows
+   did not give at all. */
+.row:focus-visible,
+.blockRow:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+/* The one to read next, marked on the row itself. A badge alone is easy
+   to miss in a column of nine. */
+.row[data-next='true'] {
+  background-color: color-mix(
+    in srgb,
+    var(--ifm-color-primary) 7%,
+    transparent
+  );
+}
+
+.row[data-next='true']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--ifm-color-primary);
 }
 
 .index {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
   text-align: right;
-  opacity: 0.35;
+  opacity: 0.3;
 }
 
 /* An empty ring for a page not started, a tick for one finished, and the
    count for one part way through. Three states in one column, so the
-   answer is always in the same place. */
+   answer is always in the same place.
+
+   currentColor off a theme variable, not a hardcoded white: the ring used
+   to be rgba(255,255,255,.22), which is nothing at all on the cream
+   theme, so the whole point of the page was invisible in daylight. */
 .mark {
   display: inline-flex;
   align-items: center;
@@ -81,10 +151,18 @@
   height: 22px;
   border-radius: 999px;
   border: 1.5px solid currentColor;
-  font-size: 0.6rem;
-  font-weight: 700;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
-  color: rgba(255, 255, 255, 0.22);
+  color: color-mix(in srgb, var(--ifm-font-color-base) 26%, transparent);
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.row:hover .mark {
+  color: color-mix(in srgb, var(--ifm-font-color-base) 42%, transparent);
 }
 
 .mark svg {
@@ -92,29 +170,35 @@
   height: 13px;
 }
 
-.mark[data-done='true'] {
+.mark[data-done='true'],
+.row:hover .mark[data-done='true'] {
   color: var(--ifm-color-success);
+  border-color: transparent;
   background-color: color-mix(
     in srgb,
-    var(--ifm-color-success) 16%,
+    var(--ifm-color-success) 18%,
     transparent
   );
 }
 
 /* A number in the ring means some checkpoints are ticked, which is not
    nothing and should not be drawn as nothing. */
-.mark:not([data-done='true']):not(:empty) {
+.mark:not([data-done='true']):not(:empty),
+.row:hover .mark:not([data-done='true']):not(:empty) {
   color: var(--ifm-color-warning);
-  border-color: color-mix(
-    in srgb,
-    var(--ifm-color-warning) 55%,
-    transparent
-  );
+  border-color: color-mix(in srgb, var(--ifm-color-warning) 55%, transparent);
 }
 
 .title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
   font-size: 0.92rem;
   font-weight: 500;
+}
+
+.titleText {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -123,80 +207,138 @@
 /* A finished page steps back rather than being struck through. It is still
    worth rereading, and a line through it says otherwise. */
 .row[data-done='true'] .title {
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
 .next {
-  margin-left: 0.55rem;
+  flex: none;
   padding: 0.1rem 0.4rem;
-  border-radius: 999px;
-  font-size: 0.64rem;
+  border-radius: 5px;
+  font-size: 0.6rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--ifm-color-primary);
   background-color: color-mix(
     in srgb,
-    var(--ifm-color-primary) 15%,
+    var(--ifm-color-primary) 14%,
     transparent
   );
 }
 
 .meta {
   display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
+  align-items: center;
+  gap: 0.6rem;
   white-space: nowrap;
 }
 
 .times {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--ifm-color-success);
-  opacity: 0.85;
 }
 
 .minutes {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
-  opacity: 0.4;
+  opacity: 0.38;
 }
 
+/* The house hues, teal, amber and rose, in both themes. The light theme
+   takes the darker shade of the same hue: the cream background makes the
+   bright ones unreadable, and changing the hue would make this the one
+   place on the site where Easy is not teal. */
 .difficulty {
-  font-size: 0.7rem;
+  min-width: 3.2rem;
+  padding: 0.16rem 0.4rem;
+  border-radius: 6px;
+  font-size: 0.64rem;
   font-weight: 700;
-  width: 2.6rem;
-  text-align: right;
+  letter-spacing: 0.03em;
+  text-align: center;
+  color: var(--csf-difficulty);
+  background-color: color-mix(
+    in srgb,
+    var(--csf-difficulty) 14%,
+    transparent
+  );
+}
+
+.difficulty[data-level='easy'] {
+  --csf-difficulty: #2dd4bf;
+}
+.difficulty[data-level='medium'] {
+  --csf-difficulty: #fbbf24;
+}
+.difficulty[data-level='hard'] {
+  --csf-difficulty: #fb7185;
+}
+
+[data-theme='light'] .difficulty[data-level='easy'] {
+  --csf-difficulty: #0f766e;
+}
+[data-theme='light'] .difficulty[data-level='medium'] {
+  --csf-difficulty: #a16207;
+}
+[data-theme='light'] .difficulty[data-level='hard'] {
+  --csf-difficulty: #be123c;
+}
+
+/* Says the row goes somewhere. It only appears under the pointer, so the
+   resting list stays quiet. */
+.chevron {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: translateX(-3px);
+  transition:
+    opacity 0.14s ease,
+    transform 0.14s ease;
+}
+
+.row:hover .chevron,
+.row:focus-visible .chevron {
+  opacity: 0.45;
+  transform: translateX(0);
 }
 
 /* The fallback list of every block. */
 .blockRow {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.7rem;
-  border-radius: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 14px;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
   color: inherit;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.14s ease;
 }
 
 .blockRow:hover {
   text-decoration: none;
   color: inherit;
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--csf-surface-raised);
 }
 
 .blockLabel {
-  font-size: 0.95rem;
+  overflow: hidden;
+  font-size: 0.92rem;
   font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .blockCount {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.42;
+}
+
+.blockRow:hover .chevron {
   opacity: 0.45;
+  transform: translateX(0);
 }
 
 .srOnly {
@@ -212,28 +354,38 @@
 
 @media screen and (max-width: 600px) {
   .page {
-    padding: 1.6rem 0.9rem 3rem;
+    padding: 1.6rem 0.85rem 3rem;
   }
 
   .heading {
-    font-size: 1.5rem;
+    font-size: 1.55rem;
   }
 
+  /* Two lines rather than one squeezed one. The title gets the full width
+     and everything else sits under it, so nothing has to be dropped: the
+     reading estimate used to be hidden on phones, which is where people
+     are most likely to be deciding whether they have time for one. */
   .row {
-    grid-template-columns: 20px 24px minmax(0, 1fr) auto;
+    grid-template-columns: 20px 22px minmax(0, 1fr);
+    gap: 0.6rem;
+    padding: 0.65rem 0.7rem;
+  }
+
+  .title {
+    grid-column: 3;
+  }
+
+  .meta {
+    grid-column: 3;
     gap: 0.5rem;
-    padding: 0.6rem 0.45rem;
+    margin-top: 0.2rem;
   }
 
-  .mark {
-    width: 20px;
-    height: 20px;
-  }
-
-  /* The estimate is the first thing to go: the difficulty and the state
-     are what the row is being scanned for. */
-  .minutes,
-  .next {
+  .chevron {
     display: none;
+  }
+
+  .next {
+    font-size: 0.56rem;
   }
 }
