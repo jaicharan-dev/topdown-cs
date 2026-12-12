@@ -20,35 +20,42 @@ sidebar_class_name: sidebar-easy
 Input:  s = "A man, a plan, a canal: Panama"
 Output: true
 
-Explanation: Keep only the letters and digits, and make them lowercase.
-             That gives "amanaplanacanalpanama". Read it backwards and
-             you get exactly the same string.
+Explanation:
+  Keep only the letters and digits, and make them
+  lowercase. That gives "amanaplanacanalpanama",
+  which reads exactly the same backwards.
 ```
 
 ```text
 Input:  s = "race a car"
 Output: false
 
-Explanation: Cleaning this one gives "raceacar". Backwards it reads
-             "racaecar", which is different, so it is not a palindrome.
+Explanation:
+  Cleaning this one gives "raceacar". Backwards that
+  reads "racaecar", which is different, so it is
+  not a palindrome.
 ```
 
 ```text
 Input:  s = " "
 Output: true
 
-Explanation: There are no letters or digits here, so cleaning it leaves
-             an empty string. An empty string reads the same in both
-             directions. This case is easy to forget, and it is the one
-             that crashes a careless solution.
+Explanation:
+  There are no letters or digits here, so cleaning
+  it leaves an empty string. An empty string reads
+  the same in both directions. This case is easy to
+  forget, and it is the one that crashes a careless
+  solution.
 ```
 
 ```text
 Input:  s = "0P"
 Output: false
 
-Explanation: Digits have to be compared too, not skipped. "0" and "P"
-             are not the same character, so the answer is false.
+Explanation:
+  Digits have to be compared too, not skipped. "0"
+  and "P" are not the same character, so the answer
+  is false.
 ```
 
 Watch that last one. It is the test case that catches the most common mistake on this problem, and we come back to it below.

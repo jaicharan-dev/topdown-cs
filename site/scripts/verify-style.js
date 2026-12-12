@@ -36,6 +36,9 @@ const CORE_SECTIONS = [
 /** Added by the 125 rewrite. All three, or none. */
 const CONVERTED_SECTIONS = ['Examples', 'Constraints', 'Common mistakes'];
 
+/** What fits in the content column before a code fence starts scrolling. */
+const EXAMPLE_WIDTH = 56;
+
 /**
  * Counted across the corpus before being written down, so this is what we
  * actually overuse rather than a guess at what bad writing looks like.
@@ -151,6 +154,14 @@ function checkFile(file) {
         }
       }
 
+      // Example blocks do not scroll sideways.
+      //
+      // A code fence does not wrap, so a line past the content column just
+      // disappears behind a scrollbar. 58 characters is what fits at the
+      // desktop width; 56 leaves a little room. Found by measuring the
+      // rendered page rather than by guessing, after a hanging indent put
+      // every example on 72 characters and pushed them all off the edge.
+      //
       // Every example block carries its own explanation.
       const examples = heads.find((h) => h.text === 'Examples');
       if (examples) {
@@ -167,6 +178,16 @@ function checkFile(file) {
               'example block has no Explanation: inside it'
             );
           }
+          slice.slice(a + 1, b).forEach((line, j) => {
+            if (line.length > EXAMPLE_WIDTH) {
+              add(
+                examples.line + a + j + 2,
+                'example',
+                `example line is ${line.length} characters; over ` +
+                  `${EXAMPLE_WIDTH} scrolls sideways on the page`
+              );
+            }
+          });
         }
       }
     }

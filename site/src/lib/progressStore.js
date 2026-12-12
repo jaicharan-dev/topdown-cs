@@ -582,6 +582,21 @@ export function completionCount(store, contentId) {
 }
 
 /**
+ * How many times, in words. Empty for a page never finished.
+ *
+ * Lives beside the count rather than in each component, because four
+ * places say this and four copies of "once, twice, N times" is four
+ * chances for them to word it differently.
+ */
+export function timesLabel(n) {
+  const count = Math.max(0, Math.floor(Number(n) || 0));
+  if (!count) return '';
+  if (count === 1) return 'once';
+  if (count === 2) return 'twice';
+  return `${count} times`;
+}
+
+/**
  * Record finishing a page that is already marked finished.
  *
  * Without this there is no way to say you have done something twice. The

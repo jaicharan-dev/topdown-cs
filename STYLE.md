@@ -89,12 +89,20 @@ the reference.
 Input, output and explanation go in **one** block. Split across a block and
 a paragraph they read as two separate things.
 
+**Keep every line under 56 characters.** A code fence does not wrap, so a
+longer line disappears behind a horizontal scrollbar. This is why the
+explanation starts on its own line with a two space indent instead of
+hanging off `Explanation:`, which cost thirteen columns and pushed every
+example off the edge of the page. The checker enforces the width.
+
 ```text
 Input:  s = "race a car"
 Output: false
 
-Explanation: Cleaning this one gives "raceacar". Backwards it reads
-             "racaecar", which is different, so it is not a palindrome.
+Explanation:
+  Cleaning this one gives "raceacar". Backwards that
+  reads "racaecar", which is different, so it is
+  not a palindrome.
 ```
 
 Include the case that catches the common mistake, even when the official

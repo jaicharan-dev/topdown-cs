@@ -13,6 +13,7 @@
 
 import React from 'react';
 import useProgress from '@site/src/hooks/useProgress';
+import { timesLabel } from '@site/src/lib/progressStore';
 import styles from './styles.module.css';
 
 function Tick() {
@@ -39,19 +40,19 @@ export default function CompletionBadge({ contentId }) {
 
   if (!contentId || !ready || !isComplete(contentId)) return null;
 
-  const times = completionCount(contentId);
+  // Always the number, including the first one. "Completed" on its own
+  // left the reader counting nothing, and the whole point of the badge is
+  // that a second pass should look different from a first.
+  const times = Math.max(1, completionCount(contentId));
+  const label = timesLabel(times);
 
   return (
     <span
       className={styles.badge}
-      title={
-        times > 1
-          ? `You have completed this ${times} times`
-          : 'You have completed this'
-      }>
+      title={`You have completed this ${label}`}>
       <Tick />
       <span className={styles.label}>
-        Completed{times > 1 ? ` ${times}\u00a0times` : ''}
+        Completed&nbsp;{label}
       </span>
     </span>
   );

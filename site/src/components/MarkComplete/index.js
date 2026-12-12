@@ -20,6 +20,7 @@ import useProgress from '@site/src/hooks/useProgress';
 import useSession from '@site/src/hooks/useSession';
 import useCloudSync from '@site/src/hooks/useCloudSync';
 import { setGuest } from '@site/src/lib/guest';
+import { timesLabel } from '@site/src/lib/progressStore';
 import styles from './styles.module.css';
 
 function CheckIcon() {
@@ -176,9 +177,7 @@ export default function MarkComplete({ contentId }) {
         <p className={styles.note}>
           {done ? (
             <>
-              {times > 1
-                ? `Completed ${times} times, and saved to your account. `
-                : 'Saved to your account. '}
+              {`Completed ${timesLabel(Math.max(1, times))}, and saved to your account. `}
               <Link to="/progress">See your progress</Link>.
             </>
           ) : canSave ? null : guest ? (

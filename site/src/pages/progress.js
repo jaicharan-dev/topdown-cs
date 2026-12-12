@@ -37,6 +37,7 @@ import {
   displayNameFor,
   PROFILE_LINKS,
   summarise,
+  timesLabel,
   today,
 } from '@site/src/lib/progressStore';
 import { formatDuration } from '@site/src/lib/timeTracker';
@@ -125,13 +126,16 @@ function History({ visits, groups, counts }) {
                     {visit.page.title}
                   </span>
                   <span className={styles.historyMeta}>
-                    {counts(visit.id) > 1 ? (
-                      <span
-                        className={styles.historyTimes}
-                        title={`Completed ${counts(visit.id)} times`}>
-                        {counts(visit.id)}&times;
-                      </span>
-                    ) : null}
+                    {/* Always, not only above one. A row with no number
+                        made the reader work out whether that meant once
+                        or meant the site was not counting. */}
+                    <span
+                      className={styles.historyTimes}
+                      title={`Completed ${timesLabel(
+                        Math.max(1, counts(visit.id))
+                      )} in total`}>
+                      {Math.max(1, counts(visit.id))}&times;
+                    </span>
                     <span className={styles.historyGroup}>
                       {groups[visit.page.group]?.label || ''}
                     </span>

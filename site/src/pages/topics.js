@@ -22,6 +22,7 @@ import { useLocation } from '@docusaurus/router';
 import React, { useMemo } from 'react';
 import manifest from '@site/src/data/contentManifest.json';
 import useProgress from '@site/src/hooks/useProgress';
+import { timesLabel } from '@site/src/lib/progressStore';
 import {
   BLOCK_FOR_SLUG,
   mapForGroup,
@@ -84,9 +85,11 @@ function Row({ page, index, state, times, next }) {
         </span>
 
         <span className={styles.meta}>
-          {times > 1 ? (
-            <span className={styles.times} title={`Completed ${times} times`}>
-              {times}&times;
+          {state.done ? (
+            <span
+              className={styles.times}
+              title={`Completed ${timesLabel(Math.max(1, times))}`}>
+              {Math.max(1, times)}&times;
             </span>
           ) : null}
           <span className={styles.minutes}>{minutesFor(page.words)} min</span>
