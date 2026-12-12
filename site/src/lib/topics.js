@@ -82,3 +82,40 @@ export function mapForGroup(group) {
   }
   return { url: '/?tab=cs', label: 'CS Fundamentals' };
 }
+
+/**
+ * The blocks either side of this one, so the end of a list is a step in a
+ * path rather than a dead end.
+ *
+ * Only DSA has more than one block in its group, so everywhere else this
+ * returns nothing and the page falls back to the link up to the map. That
+ * is the honest answer rather than inventing an order across unrelated
+ * subjects.
+ *
+ * DSA block keys carry their own order in the directory name,
+ * `dsa/4-two-pointers`, which is the same order the sidebar uses. Reading
+ * the number off the key beats keeping a second list in step with it.
+ */
+function blockOrder(key) {
+  const tail = key.split('/').pop();
+  const match = /^(\d+)-/.exec(tail);
+  return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
+}
+
+export function siblingBlocks(block) {
+  const group = manifest.blocks[block]?.group;
+  if (!group) return { prev: null, next: null };
+
+  const keys = Object.keys(manifest.blocks)
+    .filter((key) => manifest.blocks[key].group === group)
+    .sort((a, b) => blockOrder(a) - blockOrder(b) || a.localeCompare(b));
+
+  const at = keys.indexOf(block);
+  const describe = (key) =>
+    key ? { key, label: manifest.blocks[key].label, url: topicUrl(key) } : null;
+
+  return {
+    prev: at > 0 ? describe(keys[at - 1]) : null,
+    next: at >= 0 && at < keys.length - 1 ? describe(keys[at + 1]) : null,
+  };
+}

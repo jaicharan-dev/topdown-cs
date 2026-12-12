@@ -14,12 +14,21 @@
  * With no block named, or one the manifest does not know, this lists every
  * block instead of showing an error. A wrong link should land somewhere
  * useful.
+ *
+ * ---- What the page is for ----
+ *
+ * Two questions, in this order. "Where do I go next", which the button at
+ * the top answers by name so it takes one press rather than a scan. Then
+ * "what is left", which the list answers. Everything here serves one of
+ * those two; the breakdown doubles as a filter because on a twenty page
+ * block the useful question is usually "what easy ones are left", and that
+ * was previously answered by reading every row.
  */
 
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import { useLocation } from '@docusaurus/router';
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import manifest from '@site/src/data/contentManifest.json';
 import useProgress from '@site/src/hooks/useProgress';
 import { timesLabel } from '@site/src/lib/progressStore';
@@ -28,6 +37,7 @@ import {
   mapForGroup,
   minutesFor,
   pagesInBlock,
+  siblingBlocks,
   topicUrl,
 } from '@site/src/lib/topics';
 import styles from './topics.module.css';
@@ -38,10 +48,36 @@ const DIFFICULTY = {
   hard: { label: 'Hard', level: 'hard' },
 };
 
-function Chevron() {
+/** The filter row, in the order a block is usually worked through. */
+const BANDS = [
+  { key: 'easy', label: 'Easy' },
+  { key: 'medium', label: 'Medium' },
+  { key: 'hard', label: 'Hard' },
+];
+
+function Tick({ className }) {
   return (
     <svg
-      className={styles.chevron}
+      className={className}
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      focusable="false">
+      <path
+        d="M4 10.5l4 4 8-9"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function Chevron({ className }) {
+  return (
+    <svg
+      className={className}
       viewBox="0 0 20 20"
       aria-hidden="true"
       focusable="false">
@@ -50,21 +86,6 @@ function Chevron() {
         fill="none"
         stroke="currentColor"
         strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function Tick() {
-  return (
-    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-      <path
-        d="M4 10.5l4 4 8-9"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -100,7 +121,11 @@ function Row({ page, index, state, times, next }) {
           className={styles.mark}
           data-done={state.done ? 'true' : 'false'}
           aria-hidden="true">
-          {state.done ? <Tick /> : partial ? `${state.ticked}/${state.total}` : null}
+          {state.done ? (
+            <Tick className={styles.markTick} />
+          ) : partial ? (
+            `${state.ticked}/${state.total}`
+          ) : null}
         </span>
 
         <span className={styles.title}>
@@ -122,7 +147,7 @@ function Row({ page, index, state, times, next }) {
           </span>
         </span>
 
-        <Chevron />
+        <Chevron className={styles.chevron} />
 
         <span className={styles.srOnly}>
           {state.done
@@ -141,9 +166,7 @@ function AllBlocks() {
   return (
     <>
       <h1 className={styles.heading}>Every block</h1>
-      <p className={styles.lede}>
-        Pick a block to see what is in it.
-      </p>
+      <p className={styles.lede}>Pick a block to see what is in it.</p>
       <ul className={styles.blockList}>
         {Object.entries(manifest.blocks).map(([key, block]) => (
           <li key={key}>
@@ -152,7 +175,7 @@ function AllBlocks() {
               <span className={styles.blockCount}>
                 {block.pages} page{block.pages === 1 ? '' : 's'}
               </span>
-              <Chevron />
+              <Chevron className={styles.chevron} />
             </Link>
           </li>
         ))}
@@ -165,37 +188,51 @@ function Block({ blockKey }) {
   const block = manifest.blocks[blockKey];
   const { store, isComplete, completionCount } = useProgress();
   const pages = useMemo(() => pagesInBlock(blockKey), [blockKey]);
+  const [band, setBand] = useState('all');
 
   // Checkpoint ticks come straight off the store rather than through the
   // hook, which answers one page at a time and would mean a hook call per
   // checkpoint per row.
   const marks = store?.checkpoints || {};
 
-  const rows = pages.map((page) => {
+  const rows = pages.map((page, i) => {
     const total = page.checkpoints ? page.checkpoints.length : 0;
     const ticked = total
       ? Math.min(total, Object.keys(marks[page.id] || {}).length)
       : 0;
     return {
       page,
+      // Fixed at the page's place in the block, so filtering the list does
+      // not renumber it. A question is the fifth one whether or not the
+      // four before it are on screen.
+      index: i + 1,
       state: { done: isComplete(page.id), ticked, total },
       times: completionCount(page.id),
     };
   });
 
   const done = rows.filter((row) => row.state.done).length;
-  const minutes = pages.reduce((sum, page) => sum + minutesFor(page.words), 0);
+  const left = rows.filter((row) => !row.state.done);
+  const minutesLeft = left.reduce(
+    (sum, row) => sum + minutesFor(row.page.words),
+    0
+  );
+  const minutesAll = pages.reduce((sum, page) => sum + minutesFor(page.words), 0);
 
-  // Once some of it is behind you, what is left is the useful number. The
-  // total stops being a plan and becomes a reminder of how long it was.
-  const left = rows
-    .filter((row) => !row.state.done)
-    .reduce((sum, row) => sum + minutesFor(row.page.words), 0);
   const back = mapForGroup(block.group);
+  const { prev, next: nextBlock } = siblingBlocks(blockKey);
 
-  // Only once something has been finished. "Pick up here" on the first row
-  // of an untouched block is just an arrow pointing at the obvious.
-  const nextIndex = done > 0 ? rows.findIndex((row) => !row.state.done) : -1;
+  // The one to open. First unfinished in block order, which is the order
+  // the questions were written to be met in.
+  const resume = left.length ? left[0].page : null;
+  const finished = done === block.pages && block.pages > 0;
+
+  const shown = band === 'all'
+    ? rows
+    : rows.filter((row) => row.page.difficulty === band);
+
+  const doneIn = (key) =>
+    rows.filter((row) => row.page.difficulty === key && row.state.done).length;
 
   return (
     <>
@@ -203,46 +240,133 @@ function Block({ blockKey }) {
         &larr; {back.label}
       </Link>
 
-      <h1 className={styles.heading}>{block.label}</h1>
+      <header className={styles.hero}>
+        <div className={styles.heroTop}>
+          <div className={styles.heroText}>
+            <h1 className={styles.heading}>{block.label}</h1>
+            <p className={styles.lede}>
+              {block.pages} question{block.pages === 1 ? '' : 's'}
+              <span className={styles.dot}>&middot;</span>
+              {block.points} point{block.points === 1 ? '' : 's'}
+              <span className={styles.dot}>&middot;</span>
+              about {minutesAll} min
+            </p>
+          </div>
 
-      <div
-        className={styles.meter}
-        role="progressbar"
-        aria-valuenow={done}
-        aria-valuemin={0}
-        aria-valuemax={block.pages}
-        aria-label={`${done} of ${block.pages} pages finished`}>
+          {/* Named, not just "continue". Knowing which question it is
+              before pressing is the difference between a shortcut and a
+              gamble. */}
+          {resume ? (
+            <Link className={styles.cta} to={resume.url}>
+              <span className={styles.ctaKicker}>
+                {done > 0 ? 'Continue' : 'Start here'}
+              </span>
+              <span className={styles.ctaTitle}>{resume.title}</span>
+            </Link>
+          ) : nextBlock ? (
+            <Link className={styles.cta} to={nextBlock.url}>
+              <span className={styles.ctaKicker}>Block finished, next up</span>
+              <span className={styles.ctaTitle}>{nextBlock.label}</span>
+            </Link>
+          ) : null}
+        </div>
+
         <div
-          className={styles.meterFill}
-          style={{ width: `${block.pages ? (done / block.pages) * 100 : 0}%` }}
-        />
+          className={styles.meter}
+          role="progressbar"
+          aria-valuenow={done}
+          aria-valuemin={0}
+          aria-valuemax={block.pages}
+          aria-label={`${done} of ${block.pages} pages finished`}>
+          <div
+            className={styles.meterFill}
+            style={{ width: `${block.pages ? (done / block.pages) * 100 : 0}%` }}
+          />
+        </div>
+
+        <p className={styles.progressLine} data-done={finished ? 'true' : 'false'}>
+          {finished ? (
+            <>
+              <Tick className={styles.progressTick} />
+              All {block.pages} done
+            </>
+          ) : (
+            <>
+              <span className={styles.progressStrong}>
+                {done} of {block.pages}
+              </span>
+              &nbsp;done
+              <span className={styles.dot}>&middot;</span>
+              about {minutesLeft} min left
+            </>
+          )}
+        </p>
+      </header>
+
+      {/* The breakdown and the filter are the same control. Both answers
+          are wanted at the same moment, and two rows of chips saying the
+          same numbers would be one row too many. */}
+      <div className={styles.filters} role="group" aria-label="Filter by difficulty">
+        <button
+          type="button"
+          className={styles.filter}
+          data-active={band === 'all' ? 'true' : 'false'}
+          onClick={() => setBand('all')}>
+          All
+          <span className={styles.filterCount}>
+            {done}/{block.pages}
+          </span>
+        </button>
+
+        {BANDS.filter((entry) => block[entry.key] > 0).map((entry) => (
+          <button
+            key={entry.key}
+            type="button"
+            className={styles.filter}
+            data-level={entry.key}
+            data-active={band === entry.key ? 'true' : 'false'}
+            onClick={() => setBand(band === entry.key ? 'all' : entry.key)}>
+            {entry.label}
+            <span className={styles.filterCount}>
+              {doneIn(entry.key)}/{block[entry.key]}
+            </span>
+          </button>
+        ))}
       </div>
 
-      <p className={styles.lede}>
-        <span className={styles.ledeStrong}>
-          {done} of {block.pages}
-        </span>
-        &nbsp;done
-        <span className={styles.dot}>&middot;</span>
-        {block.points} point{block.points === 1 ? '' : 's'}
-        <span className={styles.dot}>&middot;</span>
-        {done > 0
-          ? `about ${left} min left`
-          : `about ${minutes} min of reading`}
-      </p>
-
       <ul className={styles.list}>
-        {rows.map((row, i) => (
+        {shown.map((row) => (
           <Row
             key={row.page.id}
             page={row.page}
-            index={i + 1}
+            index={row.index}
             state={row.state}
             times={row.times}
-            next={i === nextIndex}
+            next={Boolean(resume) && done > 0 && row.page.id === resume.id}
           />
         ))}
       </ul>
+
+      {(prev || nextBlock) && (
+        <nav className={styles.siblings} aria-label="Nearby blocks">
+          {prev ? (
+            <Link className={styles.sibling} to={prev.url} data-side="prev">
+              <span className={styles.siblingKicker}>Previous</span>
+              <span className={styles.siblingLabel}>{prev.label}</span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {nextBlock ? (
+            <Link className={styles.sibling} to={nextBlock.url} data-side="next">
+              <span className={styles.siblingKicker}>Next</span>
+              <span className={styles.siblingLabel}>{nextBlock.label}</span>
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+      )}
     </>
   );
 }
