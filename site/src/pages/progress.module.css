@@ -202,18 +202,22 @@
 
 .authPrimary {
   padding: 0.38rem 1.1rem;
-  border: none;
+  border: 1px solid color-mix(in srgb, var(--csf-progress-accent) 42%, transparent);
   border-radius: 999px;
-  background: var(--csf-progress-accent);
-  color: var(--csf-on-accent);
+  background: color-mix(in srgb, var(--csf-progress-accent) 10%, transparent);
+  color: var(--csf-progress-accent);
   font: inherit;
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 650;
   cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .authPrimary:hover {
-  filter: brightness(1.08);
+  border-color: color-mix(in srgb, var(--csf-progress-accent) 70%, transparent);
+  background-color: color-mix(in srgb, var(--csf-progress-accent) 18%, transparent);
 }
 
 /* What guest mode actually is, in the one place somebody goes to find out. */
@@ -329,18 +333,22 @@
 
 .save {
   padding: 0.44rem 1.1rem;
-  border: none;
+  border: 1px solid color-mix(in srgb, var(--csf-progress-accent) 42%, transparent);
   border-radius: 999px;
-  background: var(--csf-progress-accent);
-  color: var(--csf-on-accent);
+  background: color-mix(in srgb, var(--csf-progress-accent) 10%, transparent);
+  color: var(--csf-progress-accent);
   font: inherit;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 650;
   cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .save:hover {
-  filter: brightness(1.08);
+  border-color: color-mix(in srgb, var(--csf-progress-accent) 70%, transparent);
+  background-color: color-mix(in srgb, var(--csf-progress-accent) 18%, transparent);
 }
 
 .savedNote {
@@ -483,15 +491,20 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.5;
+  opacity: 0.72;
 }
 
 .historyCount {
-  font-weight: 500;
-  letter-spacing: 0;
+  padding: 0.1rem 0.46rem;
+  border-radius: 999px;
+  border: 1px solid
+    color-mix(in srgb, var(--csf-complete-accent) 30%, transparent);
+  background: color-mix(in srgb, var(--csf-complete-accent) 11%, transparent);
+  color: var(--csf-complete-accent);
+  font-weight: 650;
+  letter-spacing: 0.02em;
   text-transform: none;
-  font-size: 0.72rem;
-  opacity: 0.7;
+  font-size: 0.68rem;
 }
 
 .historyList {
@@ -516,6 +529,10 @@
   gap: 0.7rem;
   padding: 0.5rem 0.6rem;
   border-radius: 9px;
+  /* The spine is the colour. It costs 3px and no words, and it is what
+     makes the list scannable down its left edge. Rows with no difficulty
+     on record keep the gutter so nothing shifts. */
+  border-left: 3px solid var(--band, transparent);
   color: inherit;
   transition: background-color 0.15s ease;
 }
@@ -554,8 +571,26 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  color: var(--ifm-color-success);
-  opacity: 0.85;
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+  border: 1px solid
+    color-mix(in srgb, var(--csf-complete-accent) 32%, transparent);
+  background: color-mix(in srgb, var(--csf-complete-accent) 13%, transparent);
+  color: var(--csf-complete-accent);
+}
+
+/* Named as well as striped: the spine is quick to scan but needs reading
+   once to learn, and the word is what teaches it. */
+.historyDiff {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--band) 34%, transparent);
+  background: color-mix(in srgb, var(--band) 12%, transparent);
+  color: var(--band);
 }
 
 .historyTitle {

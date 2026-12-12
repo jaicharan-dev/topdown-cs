@@ -1648,7 +1648,7 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 }
 
 [data-theme='dark'] .csf-graph-edge {
-  stroke-opacity: 0.3;
+  stroke-opacity: 0.62;
 }
 
 .csf-graph-edge--highlighted {

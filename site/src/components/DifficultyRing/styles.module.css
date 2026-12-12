@@ -2,6 +2,7 @@
   display: grid;
   gap: 0.6rem;
   justify-items: center;
+  container-type: inline-size;
 }
 
 .ringBox {
@@ -64,34 +65,52 @@
 
 .legend {
   display: grid;
-  grid-template-columns: repeat(3, auto);
-  gap: 0.15rem 0.7rem;
-  margin: 0;
+  gap: 0.3rem;
+  margin: 0.1rem 0 0;
   padding: 0;
   list-style: none;
   width: 100%;
-  justify-content: center;
 }
 
+/* Each band gets a card tinted with its own colour. `--band` comes in from
+   the markup, so the border, the tint and the name all derive from the one
+   value and cannot drift apart. */
 .legendRow {
   display: grid;
-  justify-items: center;
   gap: 1px;
+  padding: 0.3rem 0.55rem 0.34rem;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--band) 26%, transparent);
+  background: color-mix(in srgb, var(--band) 9%, transparent);
 }
 
 .legendLabel {
-  font-size: 0.64rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--band);
 }
 
 .legendCount {
-  font-size: 0.72rem;
-  font-weight: 650;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 
 .legendOf {
+  font-size: 0.76rem;
   font-weight: 500;
-  opacity: 0.4;
+  opacity: 0.45;
+}
+
+/* With room to spare the cards sit in a row, which is the shape the design
+   this follows actually uses. The homepage column never gets there; the
+   progress page does. */
+@container (min-width: 300px) {
+  .legend {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

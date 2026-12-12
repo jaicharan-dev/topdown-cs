@@ -23,9 +23,14 @@
 }
 
 /* Both buttons are built to the same height so they sit as a pair rather
-   than as a button and an afterthought. The old repeat was bare text with
-   no border, which beside a filled green pill did not look like something
-   you could press. */
+   than as a button and an afterthought.
+
+   Neither state is a block of solid colour any more. That means the two
+   have to be told apart some other way, so unfinished is a neutral
+   outline with a hollow ring, which reads as a thing to press, and
+   finished is the accent's outline, tint and ink with the ring filled
+   in. Weight and colour still carry it; only the slab of green has
+   gone. */
 .button {
   display: inline-flex;
   align-items: center;
@@ -33,9 +38,9 @@
   height: 38px;
   padding: 0 1.1rem 0 0.75rem;
   border-radius: 999px;
-  border: 1.5px solid var(--csf-complete-accent, #126b50);
-  background: transparent;
-  color: var(--csf-complete-accent, #126b50);
+  border: 1.5px solid var(--csf-border);
+  background: var(--csf-surface);
+  color: var(--ifm-font-color-base);
   font-size: 0.88rem;
   font-weight: 650;
   font-family: inherit;
@@ -46,9 +51,15 @@
 }
 
 .button:hover:not(:disabled) {
+  color: var(--csf-complete-accent, #126b50);
+  border-color: color-mix(
+    in srgb,
+    var(--csf-complete-accent, #126b50) 55%,
+    transparent
+  );
   background-color: color-mix(
     in srgb,
-    var(--csf-complete-accent, #126b50) 12%,
+    var(--csf-complete-accent, #126b50) 10%,
     transparent
   );
 }
@@ -87,20 +98,40 @@
   color: inherit;
 }
 
-/* Done: filled, so it reads as finished rather than as selected. */
+/* Done: the accent's outline and ink, with the ring filled in. */
 .button[data-complete='true'] {
+  border-color: color-mix(
+    in srgb,
+    var(--csf-complete-accent, #126b50) 45%,
+    transparent
+  );
+  background: color-mix(
+    in srgb,
+    var(--csf-complete-accent, #126b50) 10%,
+    transparent
+  );
+  color: var(--csf-complete-accent, #126b50);
+}
+
+/* The one piece of solid accent left on the control, and the piece that
+   earns it: a filled tick is what "done" looks like. */
+.button[data-complete='true'] .box {
   background: var(--csf-complete-accent, #126b50);
-  border-color: var(--csf-complete-accent, #126b50);
+  border-color: transparent;
   color: var(--csf-on-accent);
 }
 
-.button[data-complete='true'] .box {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: transparent;
-}
-
 .button[data-complete='true']:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--csf-complete-accent, #126b50) 88%, #000);
+  border-color: color-mix(
+    in srgb,
+    var(--csf-complete-accent, #126b50) 70%,
+    transparent
+  );
+  background: color-mix(
+    in srgb,
+    var(--csf-complete-accent, #126b50) 17%,
+    transparent
+  );
 }
 
 .note {
@@ -148,18 +179,32 @@
 
 .signIn {
   padding: 0.34rem 0.85rem;
-  border: none;
   border-radius: 999px;
   font: inherit;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  background: var(--csf-complete-accent, #126b50);
-  color: var(--csf-on-accent);
+  border: 1px solid
+    color-mix(in srgb, var(--csf-complete-accent, #126b50) 42%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--csf-complete-accent, #126b50) 10%,
+    transparent
+  );
+  color: var(--csf-complete-accent, #126b50);
 }
 
 .signIn:hover {
-  filter: brightness(1.08);
+  border-color: color-mix(
+    in srgb,
+    var(--csf-complete-accent, #126b50) 70%,
+    transparent
+  );
+  background: color-mix(
+    in srgb,
+    var(--csf-complete-accent, #126b50) 18%,
+    transparent
+  );
 }
 
 .later {
@@ -181,10 +226,6 @@
 [data-theme='dark'] .prompt {
   background-color: rgba(255, 255, 255, 0.04);
   border-color: rgba(255, 255, 255, 0.09);
-}
-
-[data-theme='dark'] .button[data-complete='true'] .box {
-  background: rgba(0, 0, 0, 0.18);
 }
 
 /* The toggle and the repeat sit on one line. They are not peers: one is the

@@ -101,12 +101,17 @@ export default function DifficultyRing({ breakdown, done, total }) {
         </div>
       </div>
 
+      {/* A card per difficulty rather than three bare columns: the band's
+          own colour names it, and the figure under the name is the thing
+          being read. Stacked, not side by side, because this column is
+          170px wide and the ring alone is 132 of them. */}
       <ul className={styles.legend}>
         {arcs.map((arc) => (
-          <li key={arc.key} className={styles.legendRow}>
-            <span className={styles.legendLabel} style={{ color: arc.color }}>
-              {arc.label}
-            </span>
+          <li
+            key={arc.key}
+            className={styles.legendRow}
+            style={{ '--band': arc.color }}>
+            <span className={styles.legendLabel}>{arc.label}</span>
             <span className={styles.legendCount}>
               {arc.done}
               <span className={styles.legendOf}>/{arc.total}</span>

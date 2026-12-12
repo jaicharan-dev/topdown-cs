@@ -76,15 +76,19 @@
   max-width: 290px;
   padding: 0.55rem 2.1rem 0.6rem 0.95rem;
   border-radius: 12px;
-  background: var(--ifm-color-primary);
-  color: #ffffff;
-  transition: filter 0.15s ease;
+  border: 1px solid color-mix(in srgb, var(--ifm-color-primary) 36%, transparent);
+  background: color-mix(in srgb, var(--ifm-color-primary) 8%, transparent);
+  color: var(--ifm-font-color-base);
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .cta:hover {
-  color: #ffffff;
+  color: var(--ifm-font-color-base);
   text-decoration: none;
-  filter: brightness(1.1);
+  border-color: color-mix(in srgb, var(--ifm-color-primary) 62%, transparent);
+  background-color: color-mix(in srgb, var(--ifm-color-primary) 14%, transparent);
 }
 
 .cta:focus-visible {
@@ -100,10 +104,10 @@
   width: 7px;
   height: 7px;
   margin-top: -4px;
-  border-right: 2px solid currentColor;
-  border-top: 2px solid currentColor;
+  border-right: 2px solid var(--ifm-color-primary);
+  border-top: 2px solid var(--ifm-color-primary);
   transform: rotate(45deg);
-  opacity: 0.75;
+  opacity: 0.6;
 }
 
 .ctaKicker {
@@ -111,7 +115,7 @@
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  opacity: 0.78;
+  color: var(--ifm-color-primary);
 }
 
 .ctaTitle {
@@ -121,13 +125,6 @@
   letter-spacing: -0.01em;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-/* The light theme's primary is a deep navy and the dark theme's is a pale
-   blue, so the ink on the button has to flip with it. */
-[data-theme='dark'] .cta,
-[data-theme='dark'] .cta:hover {
-  color: #0b1b2e;
 }
 
 .meter {
@@ -526,9 +523,13 @@
   overflow: hidden;
   font-size: 0.88rem;
   font-weight: 650;
-  color: var(--ifm-color-primary);
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition: color 0.14s ease;
+}
+
+.sibling:hover .siblingLabel {
+  color: var(--ifm-color-primary);
 }
 
 /* The fallback list of every block. */

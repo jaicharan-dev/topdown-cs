@@ -59,6 +59,16 @@ function dayHeading(day, now) {
   });
 }
 
+/* What a history row is coloured by. Difficulty, because that is the one
+   fact about a finished page worth seeing at a glance down a column: a day
+   of three hard pages and a day of three easy ones are not the same day,
+   and nothing in the list said so. */
+const BAND = {
+  easy: { tint: 'var(--csf-easy)', word: 'Easy' },
+  medium: { tint: 'var(--csf-medium)', word: 'Med.' },
+  hard: { tint: 'var(--csf-hard)', word: 'Hard' },
+};
+
 /** Every page the manifest knows, by id, for resolving a history row. */
 const PAGES_BY_ID = new Map(manifest.pages.map((page) => [page.id, page]));
 
@@ -108,9 +118,14 @@ function History({ visits, groups, counts }) {
             </span>
           </h3>
           <ul className={styles.historyList}>
-            {entries.map((visit) => (
+            {entries.map((visit) => {
+              const band = BAND[visit.page.difficulty];
+              return (
               <li key={`${visit.id}-${visit.at}`}>
-                <Link className={styles.historyRow} to={visit.page.url}>
+                <Link
+                  className={styles.historyRow}
+                  to={visit.page.url}
+                  style={band ? { '--band': band.tint } : undefined}>
                   <span className={styles.historyTime}>
                     {new Date(visit.at).toLocaleTimeString(undefined, {
                       hour: 'numeric',
@@ -136,13 +151,17 @@ function History({ visits, groups, counts }) {
                       )} in total`}>
                       {Math.max(1, counts(visit.id))}&times;
                     </span>
+                    {band && (
+                      <span className={styles.historyDiff}>{band.word}</span>
+                    )}
                     <span className={styles.historyGroup}>
                       {groups[visit.page.group]?.label || ''}
                     </span>
                   </span>
                 </Link>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </section>
       ))}
