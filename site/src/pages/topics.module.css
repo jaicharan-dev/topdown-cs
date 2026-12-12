@@ -1,0 +1,239 @@
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2.4rem 1rem 4rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 1.1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.back:hover {
+  opacity: 1;
+  text-decoration: none;
+}
+
+.heading {
+  margin: 0 0 0.45rem;
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  margin: 0 0 1.8rem;
+  font-size: 0.88rem;
+  opacity: 0.7;
+}
+
+.dot {
+  margin: 0 0.5rem;
+  opacity: 0.4;
+}
+
+.list,
+.blockList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+/* The state marker and the number are fixed columns so they line up down
+   the page. Scanning for what is left is the reason anybody opened this,
+   and a ragged left edge is the one thing that would stop it working. */
+.row {
+  display: grid;
+  grid-template-columns: 26px 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.62rem 0.7rem;
+  border-radius: 10px;
+  color: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.row:hover {
+  text-decoration: none;
+  color: inherit;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.index {
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  opacity: 0.35;
+}
+
+/* An empty ring for a page not started, a tick for one finished, and the
+   count for one part way through. Three states in one column, so the
+   answer is always in the same place. */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  font-size: 0.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.22);
+}
+
+.mark svg {
+  width: 13px;
+  height: 13px;
+}
+
+.mark[data-done='true'] {
+  color: var(--ifm-color-success);
+  background-color: color-mix(
+    in srgb,
+    var(--ifm-color-success) 16%,
+    transparent
+  );
+}
+
+/* A number in the ring means some checkpoints are ticked, which is not
+   nothing and should not be drawn as nothing. */
+.mark:not([data-done='true']):not(:empty) {
+  color: var(--ifm-color-warning);
+  border-color: color-mix(
+    in srgb,
+    var(--ifm-color-warning) 55%,
+    transparent
+  );
+}
+
+.title {
+  font-size: 0.92rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A finished page steps back rather than being struck through. It is still
+   worth rereading, and a line through it says otherwise. */
+.row[data-done='true'] .title {
+  opacity: 0.55;
+}
+
+.next {
+  margin-left: 0.55rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ifm-color-primary);
+  background-color: color-mix(
+    in srgb,
+    var(--ifm-color-primary) 15%,
+    transparent
+  );
+}
+
+.meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  white-space: nowrap;
+}
+
+.times {
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ifm-color-success);
+  opacity: 0.85;
+}
+
+.minutes {
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.4;
+}
+
+.difficulty {
+  font-size: 0.7rem;
+  font-weight: 700;
+  width: 2.6rem;
+  text-align: right;
+}
+
+/* The fallback list of every block. */
+.blockRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem;
+  border-radius: 10px;
+  color: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.blockRow:hover {
+  text-decoration: none;
+  color: inherit;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.blockLabel {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.blockCount {
+  font-size: 0.76rem;
+  opacity: 0.45;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media screen and (max-width: 600px) {
+  .page {
+    padding: 1.6rem 0.9rem 3rem;
+  }
+
+  .heading {
+    font-size: 1.5rem;
+  }
+
+  .row {
+    grid-template-columns: 20px 24px minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    padding: 0.6rem 0.45rem;
+  }
+
+  .mark {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* The estimate is the first thing to go: the difficulty and the state
+     are what the row is being scanned for. */
+  .minutes,
+  .next {
+    display: none;
+  }
+}

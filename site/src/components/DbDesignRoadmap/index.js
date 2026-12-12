@@ -29,6 +29,7 @@ import useProgress from '@site/src/hooks/useProgress';
 import { checkpointsFor, sectionSeconds } from '@site/src/lib/progressStore';
 import { formatDuration } from '@site/src/lib/timeTracker';
 import RoadmapGraph from '@site/src/components/RoadmapGraph';
+import { topicUrlForPage } from '@site/src/lib/topics';
 
 const VIEW_W = 1130;
 const VIEW_H = 550;
@@ -110,6 +111,11 @@ const NODES = [
     accent: '#fb7185',
   },
 ].map((node) =>
+  // Only a lane opens a list. The six questions are one page each, so a
+  // list of one would be a click that said nothing.
+  node.kind === 'prerequisite' && node.href
+    ? { ...node, href: topicUrlForPage(node.href) }
+    :
   // A lane carries its own href, because there is no page whose id is
   // "dbms-essential" and deriving one would quietly send it to the
   // homepage.

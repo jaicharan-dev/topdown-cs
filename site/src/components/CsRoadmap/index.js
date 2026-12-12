@@ -28,6 +28,14 @@ import useProgress from '@site/src/hooks/useProgress';
 import { sectionSeconds } from '@site/src/lib/progressStore';
 import { formatDuration } from '@site/src/lib/timeTracker';
 import RoadmapGraph from '@site/src/components/RoadmapGraph';
+import { topicUrlForPage } from '@site/src/lib/topics';
+
+/** Swap each node's page link for its block's list. */
+function withTopicLinks(nodes) {
+  return nodes.map((node) =>
+    node.href ? { ...node, href: topicUrlForPage(node.href) } : node
+  );
+}
 
 const VIEW_W = 1130;
 const VIEW_H = 466;
@@ -38,7 +46,13 @@ const VIEW_H = 466;
  */
 const ROW = { hub: 56, essentials: 176, additional: 296, practice: 416 };
 
-const NODES = [
+/**
+ * Each node stands for a whole subject, so each opens that subject's list
+ * rather than its first page. The hrefs below still name the first page,
+ * which is what identifies the block; topicUrlForPage turns one into the
+ * other and hands back the page itself if the url ever stops resolving.
+ */
+const NODES = withTopicLinks([
   // The entry point, and now a door as well. It sat there looking exactly
   // like every other block and doing nothing when pressed, which is the one
   // thing a block in a flowchart must not do. There is no page that means
@@ -143,7 +157,7 @@ const NODES = [
     accent: '#22d3ee',
     href: '/docs/cn-problems/1-subnetting',
   },
-];
+]);
 
 /**
  * Connections.

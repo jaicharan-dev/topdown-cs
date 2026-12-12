@@ -4,6 +4,7 @@ import useProgress from '@site/src/hooks/useProgress';
 import { sectionSeconds } from '@site/src/lib/progressStore';
 import { formatDuration } from '@site/src/lib/timeTracker';
 import RoadmapGraph from '@site/src/components/RoadmapGraph';
+import { topicUrl } from '@site/src/lib/topics';
 
 // Question counts come from the generated stats, keyed by the same ids used
 // for the nodes below, so adding a question updates the roadmap on its own.
@@ -66,6 +67,22 @@ const BLOCK_FOR_NODE = DAG_NODES.reduce((out, node) => {
   if (page) out[node.id] = page.block;
   return out;
 }, {});
+
+/**
+ * The nodes as drawn, each pointing at its block's list rather than at the
+ * first page in it.
+ *
+ * The href above still names that first page, and deliberately: it is what
+ * BLOCK_FOR_NODE reads to work out which block a node stands for, which is
+ * better than a hand written table of eighteen ids that do not match their
+ * directory names. So the page url is the input and the list url is the
+ * output, and a node whose href stops resolving keeps the page rather than
+ * losing its link.
+ */
+const NODES = DAG_NODES.map((node) => {
+  const block = BLOCK_FOR_NODE[node.id];
+  return block ? { ...node, href: topicUrl(block) || node.href } : node;
+});
 
 /**
  * Connections. `toOffset` nudges the arrival port along the target's top edge so
@@ -134,7 +151,7 @@ export default function DsaRoadmap() {
 
   return (
     <RoadmapGraph
-      nodes={DAG_NODES}
+      nodes={NODES}
       edges={EDGES}
       width={VIEW_W}
       height={VIEW_H}

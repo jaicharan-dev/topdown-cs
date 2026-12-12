@@ -31,6 +31,7 @@ import useProgress from '@site/src/hooks/useProgress';
 import { checkpointsFor, sectionSeconds } from '@site/src/lib/progressStore';
 import { formatDuration } from '@site/src/lib/timeTracker';
 import RoadmapGraph from '@site/src/components/RoadmapGraph';
+import { topicUrlForPage } from '@site/src/lib/topics';
 
 const VIEW_W = 1130;
 const VIEW_H = 550;
@@ -128,6 +129,12 @@ const NODES = [
     accent: '#c084fc',
   },
 ].map((node) =>
+  // Only a lane opens a list. Every other node here IS one page, a single
+  // concept or a single question, so sending it to a list of one would add
+  // a click and tell the reader nothing.
+  node.kind === 'prerequisite' && node.href
+    ? { ...node, href: topicUrlForPage(node.href) }
+    :
   node.href
     ? node
     : {
