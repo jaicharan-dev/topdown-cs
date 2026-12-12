@@ -46,7 +46,27 @@ const config = {
   tagline: 'Only what you need for the interview. Nothing else.',
   favicon: 'favicon.ico',
 
+  // ONE headTags, not two. There used to be a second further down, and in a
+  // JavaScript object literal the later key wins, so every icon declared here
+  // was being thrown away before it reached a page. The theme script that used
+  // to live in that second key is at the end of this array instead.
   headTags: [
+    // The browser opens a connection to each of these before it has even
+    // parsed the stylesheet that needs it. Without the hint it finds the
+    // link, then does a DNS lookup, then a TLS handshake, then fetches,
+    // and first paint waits for all four in sequence.
+    {
+      tagName: 'link',
+      attributes: { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'preconnect',
+        href: 'https://fonts.gstatic.com',
+        crossorigin: 'anonymous',
+      },
+    },
     // Explicit ICO for Google favicon crawler
     {
       tagName: 'link',
@@ -98,6 +118,20 @@ const config = {
         href: '/img/apple-touch-icon.png',
       },
     },
+    // Anybody who chose the light theme while there was one to choose still
+    // has that choice in their browser, and the script the theme puts at the
+    // top of the body would read it and set the page to a theme that no
+    // longer has any styles behind it. This runs first, in the head, and
+    // clears it, so that script finds nothing and falls back to the only
+    // theme there is.
+    //
+    // Docusaurus stores the choice under "theme" plus a namespace of its own,
+    // so the prefix is what has to go rather than one exact key.
+    {
+      tagName: 'script',
+      attributes: {},
+      innerHTML: `(function(){try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&k.indexOf('theme')===0)localStorage.removeItem(k);}}catch(e){}})();`,
+    },
   ],
 
   // Supabase progress sync. Both values are read at BUILD time and baked into
@@ -130,14 +164,18 @@ const config = {
   },
 
   markdown: {
-    mermaid: true,
+    // Mermaid was switched on and never used: not one page on the site has
+    // a mermaid block in it, and the roadmaps are hand drawn SVG rather
+    // than generated diagrams. Leaving it on built mermaid, dagre,
+    // cytoscape and a second copy of KaTeX into the output, about two
+    // megabytes of JavaScript nobody could ever reach. Turn it back on
+    // here and in `themes` below if a page ever wants one.
     hooks: {
       onBrokenMarkdownLinks: 'warn',
     }
   },
 
   themes: [
-    '@docusaurus/theme-mermaid',
     [
       require.resolve('@easyops-cn/docusaurus-search-local'),
       /** @type {import('@easyops-cn/docusaurus-search-local').PluginOptions} */
@@ -204,12 +242,16 @@ const config = {
   ],
 
   stylesheets: [
+    // KaTeX, served from this site rather than from jsdelivr. It used to be
+    // fetched from a CDN here AND imported into custom.css, so every page
+    // opened a connection to a third origin to download a stylesheet it
+    // already had bundled. Vendored into static/katex with its own fonts,
+    // which are plain files: webpack never sees them, so none of them can
+    // end up base64'd into the main stylesheet. Pinned by copy rather than
+    // by version range, so an npm update cannot change what ships.
     {
-      href: 'https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css',
+      href: '/katex/katex.min.css',
       type: 'text/css',
-      integrity:
-        'sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM',
-      crossorigin: 'anonymous',
     },
     {
       href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
@@ -218,28 +260,15 @@ const config = {
   ],
 
   scripts: [
-    '/js/toc-tooltip.js',
     {
-      src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4876306470624465',
-      async: true,
-      crossorigin: 'anonymous',
-    }
-  ],
-
-  // Anybody who chose the light theme while there was one to choose still
-  // has that choice in their browser, and the script the theme puts at the
-  // top of the body would read it and set the page to a theme that no
-  // longer has any styles behind it. This runs first, in the head, and
-  // clears it, so that script finds nothing and falls back to the only
-  // theme there is.
-  //
-  // Docusaurus stores the choice under "theme" plus a namespace of its own,
-  // so the prefix is what has to go rather than one exact key.
-  headTags: [
-    {
-      tagName: 'script',
-      attributes: {},
-      innerHTML: `(function(){try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&k.indexOf('theme')===0)localStorage.removeItem(k);}}catch(e){}})();`,
+      // Deferred, not blocking. As a bare string Docusaurus writes a plain
+      // <script src> into the head, which stops the parser dead until the
+      // file has been fetched and run, before a single pixel is painted.
+      // The script already waits for DOMContentLoaded when it finds the
+      // document still loading, so deferring it changes nothing except
+      // when the page appears.
+      src: '/js/toc-tooltip.js',
+      defer: true,
     },
   ],
 

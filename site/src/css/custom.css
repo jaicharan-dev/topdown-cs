@@ -3,7 +3,13 @@
  * Built on top of Docusaurus Infima defaults.
  */
 
-@import 'katex/dist/katex.min.css';
+/* KaTeX is NOT imported here any more. Bundled, webpack inlined its
+   smaller font faces into this stylesheet as base64: 118KB of them, in
+   the one file that blocks first paint, on every page of the site
+   including the ones with no mathematics on them at all. It is served
+   from static/katex instead, as its own file beside its own fonts, so a
+   page fetches a font only when it renders a formula that needs one.
+   See `stylesheets` in docusaurus.config.js. */
 
 /* KaTeX fix: Hide MathML representation so browsers do not render both MathML and HTML text */
 .katex .katex-mathml {

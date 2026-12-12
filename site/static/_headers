@@ -1,0 +1,31 @@
+# Cache rules for Cloudflare Pages.
+#
+# Everything under /assets carries a content hash in its filename, so a
+# change to a file is a change to its name and a stale copy is impossible.
+# Those can be cached for a year and never revalidated. Without this header
+# Cloudflare still caches them, but the browser asks whether its copy is
+# current on every navigation, which is a round trip before anything paints.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fonts and images are hashed by webpack too.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The HTML is not hashed and must never be held: it is what points at the
+# hashed files, so a stale page means stale everything.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# The search index is rebuilt on every deploy and its name is hashed when
+# `hashed: true` is set on the plugin, which it is.
+/search-index*.json
+  Cache-Control: public, max-age=31536000, immutable
+
+# KaTeX is vendored at a pinned copy and changes only when it is replaced
+# by hand, so it can be held as long as the hashed assets.
+/katex/*
+  Cache-Control: public, max-age=31536000, immutable
