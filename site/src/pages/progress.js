@@ -69,6 +69,89 @@ const BAND = {
   hard: { tint: 'var(--csf-hard)', word: 'Hard' },
 };
 
+/**
+ * A question that has to be answered before anything happens.
+ *
+ * Not window.confirm, which cannot say more than a line and cannot say it in
+ * the site's own voice, and which a reader has learned to dismiss without
+ * reading. Escape and the backdrop both cancel and the cancel button takes
+ * focus on open, so the safe answer is the easiest one to give and the
+ * destructive one is never a stray keypress away.
+ */
+function Confirm({
+  title,
+  confirmLabel,
+  danger,
+  onConfirm,
+  onCancel,
+  children,
+}) {
+  const cancelRef = useRef(null);
+  const boxRef = useRef(null);
+
+  useEffect(() => {
+    cancelRef.current?.focus();
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        onCancel();
+        return;
+      }
+      // Tab stays inside. Two buttons is a small trap to build and a real
+      // one to need: a reader on the keyboard who tabs out of this lands on
+      // the delete buttons underneath it, which is the one place they
+      // should not be while a question about deleting is still open.
+      if (event.key !== 'Tab' || !boxRef.current) return;
+      const stops = boxRef.current.querySelectorAll('button');
+      if (!stops.length) return;
+      const first = stops[0];
+      const last = stops[stops.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onCancel]);
+
+  return (
+    <div className={styles.scrim} onClick={onCancel}>
+      <div
+        ref={boxRef}
+        className={styles.dialog}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        onClick={(event) => event.stopPropagation()}>
+        <h3 className={styles.dialogTitle}>{title}</h3>
+        <div className={styles.dialogBody}>{children}</div>
+        <div className={styles.dialogActions}>
+          <button
+            type="button"
+            ref={cancelRef}
+            className={styles.dialogCancel}
+            onClick={onCancel}>
+            Cancel
+          </button>
+          {/* Red is reserved for the click that actually destroys
+              something. A warning that only turns a mode on is not that
+              click, and dressing it in the same colour would teach the
+              reader to read past the colour. */}
+          <button
+            type="button"
+            className={danger ? styles.dialogDanger : styles.dialogConfirm}
+            onClick={onConfirm}>
+            {confirmLabel}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** Every page the manifest knows, by id, for resolving a history row. */
 const PAGES_BY_ID = new Map(manifest.pages.map((page) => [page.id, page]));
 
@@ -81,7 +164,7 @@ const PAGES_BY_ID = new Map(manifest.pages.map((page) => [page.id, page]));
  * be carrying March's title and March's url today. A row whose page no
  * longer exists is skipped: there is nowhere for it to lead.
  */
-function History({ visits, groups, counts }) {
+function History({ visits, groups, counts, editing, onDelete }) {
   const now = new Date();
 
   /*
@@ -110,8 +193,18 @@ function History({ visits, groups, counts }) {
         byDay.set(day, rows);
         out.push({ day, rows });
       }
+      // `n` is how many store rows this one line stands for, which the
+      // delete confirmation needs: a reader is entitled to know that the
+      // row they are erasing is three completions and not one.
       const kept = rows.get(visit.id);
-      if (!kept || visit.at > kept.at) rows.set(visit.id, { ...visit, page });
+      if (!kept) rows.set(visit.id, { ...visit, page, n: 1 });
+      else {
+        rows.set(visit.id, {
+          ...kept,
+          at: visit.at > kept.at ? visit.at : kept.at,
+          n: kept.n + 1,
+        });
+      }
     }
     return out.map(({ day, rows }) => ({
       day,
@@ -138,49 +231,89 @@ function History({ visits, groups, counts }) {
               {entries.length} problem{entries.length === 1 ? '' : 's'}
             </span>
           </h3>
-          <ul className={styles.historyList}>
+          <ul className={styles.historyList} data-editing={editing}>
             {entries.map((visit) => {
               const band = BAND[visit.page.difficulty];
               return (
-              <li key={`${visit.id}-${visit.at}`}>
-                <Link
-                  className={styles.historyRow}
-                  to={visit.page.url}
-                  style={band ? { '--band': band.tint } : undefined}>
-                  <span className={styles.historyTime}>
-                    {new Date(visit.at).toLocaleTimeString(undefined, {
-                      hour: 'numeric',
-                      minute: '2-digit',
-                      // 12 hour everywhere, rather than whatever the
-                      // browser's locale happens to prefer. The am and pm
-                      // are lowercased in CSS, since the locale decides
-                      // their case and en-US shouts them.
-                      hour12: true,
-                    })}
-                  </span>
-                  <span className={styles.historyTitle}>
-                    {visit.page.title}
-                  </span>
-                  <span className={styles.historyMeta}>
-                    {/* Always, not only above one. A row with no number
+                <li
+                  key={`${visit.id}-${visit.at}`}
+                  className={styles.historyItem}>
+                  <Link
+                    className={styles.historyRow}
+                    to={visit.page.url}
+                    style={band ? { '--band': band.tint } : undefined}>
+                    <span className={styles.historyTime}>
+                      {new Date(visit.at).toLocaleTimeString(undefined, {
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        // 12 hour everywhere, rather than whatever the
+                        // browser's locale happens to prefer. The am and pm
+                        // are lowercased in CSS, since the locale decides
+                        // their case and en-US shouts them.
+                        hour12: true,
+                      })}
+                    </span>
+                    <span className={styles.historyTitle}>
+                      {visit.page.title}
+                    </span>
+                    <span className={styles.historyMeta}>
+                      {/* Always, not only above one. A row with no number
                         made the reader work out whether that meant once
                         or meant the site was not counting. */}
-                    <span
-                      className={styles.historyTimes}
-                      title={`Completed ${timesLabel(
-                        Math.max(1, counts(visit.id))
-                      )} in total`}>
-                      {Math.max(1, counts(visit.id))}&times;
+                      <span
+                        className={styles.historyTimes}
+                        title={`Completed ${timesLabel(
+                          Math.max(1, counts(visit.id))
+                        )} in total`}>
+                        {Math.max(1, counts(visit.id))}&times;
+                      </span>
+                      {band && (
+                        <span className={styles.historyDiff}>{band.word}</span>
+                      )}
+                      <span className={styles.historyGroup}>
+                        {groups[visit.page.group]?.label || ''}
+                      </span>
                     </span>
-                    {band && (
-                      <span className={styles.historyDiff}>{band.word}</span>
-                    )}
-                    <span className={styles.historyGroup}>
-                      {groups[visit.page.group]?.label || ''}
-                    </span>
-                  </span>
-                </Link>
-              </li>
+                  </Link>
+                  {/* A sibling of the link, never a child of it: a button
+                    inside an anchor is invalid markup and, worse, a click
+                    that navigates and asks at the same time. */}
+                  {editing && (
+                    <button
+                      type="button"
+                      className={styles.historyDelete}
+                      onClick={() =>
+                        onDelete({
+                          id: visit.id,
+                          day,
+                          n: visit.n,
+                          title: visit.page.title,
+                          heading: dayHeading(day, now),
+                          last: counts(visit.id) <= visit.n,
+                        })
+                      }
+                      aria-label={`Delete ${visit.page.title}, ${dayHeading(
+                        day,
+                        now
+                      )}`}>
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true">
+                        <path d="M3 6h18" />
+                        <path d="M8 6V4h8v2" />
+                        <path d="M6 6l1 14h10l1-14" />
+                        <path d="M10 11v5M14 11v5" />
+                      </svg>
+                    </button>
+                  )}
+                </li>
               );
             })}
           </ul>
@@ -485,11 +618,32 @@ function ProfileForm({ profile, onSave, user, cloud }) {
 }
 
 export default function Progress() {
-  const { ready, store, updateProfile, completionCount } = useProgress();
+  const { ready, store, updateProfile, completionCount, deleteCompletions } =
+    useProgress();
   const cloud = useCloudSync();
   const { canSave, resolving } = useSession();
   const { user } = cloud;
   const location = useLocation();
+
+  /*
+   * Deleting history is two deliberate acts, not one.
+   *
+   * `editing` is off until the reader has read what deleting costs, so the
+   * delete buttons are not sitting under the cursor of somebody who came to
+   * look at their week. `prompt` is whichever question is open: the one that
+   * turns editing on, or the one that names a single entry.
+   */
+  const [editing, setEditing] = useState(false);
+  const [prompt, setPrompt] = useState(null);
+
+  // Deleting the last entry takes the Done button away with the list, so
+  // editing would be left switched on with no way to switch it off, and the
+  // next page finished would arrive with a delete button beside it and no
+  // warning read.
+  const anyHistory = (store?.history || []).length > 0;
+  useEffect(() => {
+    if (!anyHistory) setEditing(false);
+  }, [anyHistory]);
 
   // The heatmap needs today's date, which must not be read during render on a
   // prerendered page: the server would stamp it with the build date.
@@ -614,17 +768,84 @@ export default function Progress() {
         <section id="csf-history" className={styles.card}>
           <div className={styles.sectionHead}>
             <h2 className={styles.cardTitle}>History</h2>
-            <span className={styles.sectionMeta}>
-              {(store?.history || []).length} recent completion
-              {(store?.history || []).length === 1 ? '' : 's'}
-            </span>
+            <div className={styles.sectionTools}>
+              <span className={styles.sectionMeta}>
+                {(store?.history || []).length} recent completion
+                {(store?.history || []).length === 1 ? '' : 's'}
+              </span>
+              {canSave && anyHistory && (
+                <button
+                  type="button"
+                  className={styles.editToggle}
+                  data-on={editing || undefined}
+                  onClick={() =>
+                    editing ? setEditing(false) : setPrompt({ kind: 'edit' })
+                  }>
+                  {editing ? 'Done' : 'Edit'}
+                </button>
+              )}
+            </div>
           </div>
           <History
             visits={store?.history || []}
             groups={manifest.groups}
             counts={completionCount}
+            editing={editing || undefined}
+            onDelete={(entry) => setPrompt({ kind: 'row', ...entry })}
           />
         </section>
+
+        {prompt?.kind === 'edit' && (
+          <Confirm
+            title="Before you edit your history"
+            confirmLabel="I understand"
+            onCancel={() => setPrompt(null)}
+            onConfirm={() => {
+              setPrompt(null);
+              setEditing(true);
+            }}>
+            <p>
+              A delete button appears beside every entry. Deleting one is
+              permanent. There is no undo, and this history is not kept anywhere
+              else.
+            </p>
+            <p>
+              It takes the progress with it. The completions come off your total
+              and off that day in your activity, and a problem left with none
+              goes back to unsolved.
+            </p>
+          </Confirm>
+        )}
+
+        {prompt?.kind === 'row' && (
+          <Confirm
+            title="Delete this entry?"
+            confirmLabel="Delete permanently"
+            danger
+            onCancel={() => setPrompt(null)}
+            onConfirm={() => {
+              deleteCompletions(prompt.id, prompt.day);
+              setPrompt(null);
+            }}>
+            <p className={styles.dialogLead}>
+              <strong>{prompt.title}</strong>
+              <span className={styles.dialogWhen}>{prompt.heading}</span>
+            </p>
+            <p>
+              {prompt.n === 1
+                ? 'This erases the completion recorded that day'
+                : `This erases all ${prompt.n} completions recorded that day`}
+              , for good. Your count for this problem drops by {prompt.n} and
+              that day loses {prompt.n} in your activity.
+            </p>
+            {prompt.last && (
+              <p className={styles.dialogWarn}>
+                It is the only completion on record, so this problem goes back
+                to unsolved and its tick comes off.
+              </p>
+            )}
+          </Confirm>
+        )}
       </main>
     </Layout>
   );

@@ -39,6 +39,7 @@ import useSession from '@site/src/hooks/useSession';
 import {
   activityStats,
   completionCount as storeCompletionCount,
+  deleteCompletions as storeDeleteCompletions,
   emptyStore,
   ensureReaderNumber,
   markAgain as storeMarkAgain,
@@ -132,6 +133,33 @@ function useProgressState() {
     [canSave]
   );
 
+  /**
+   * Erases a page's completions on one day, for good.
+   *
+   * Read, modify, write against storage rather than the React copy, for the
+   * reason updateProfile does it: the time tracker may have flushed since
+   * this component last rendered, and a delete computed from a stale store
+   * would take that flush down with it.
+   *
+   * The caller confirms first, twice. This is the one call in here that
+   * destroys something the reader cannot get back.
+   */
+  const deleteCompletions = useCallback(
+    (contentId, day) => {
+      if (!canSave) return false;
+      setStore((current) => {
+        // Compared against the store it was computed from, not against the
+        // React copy: readStore parses afresh every call, so the two are
+        // never the same object and the guard would never hold.
+        const live = readStore();
+        const next = storeDeleteCompletions(live, contentId, day);
+        return next === live ? current : writeStore(next);
+      });
+      return true;
+    },
+    [canSave]
+  );
+
   /** How many times this page has been finished. Zero without an account. */
   const completionCount = useCallback(
     (contentId) => (canSave ? storeCompletionCount(store, contentId) : 0),
@@ -219,6 +247,7 @@ function useProgressState() {
       toggle,
       markAgain,
       completionCount,
+      deleteCompletions,
       isComplete,
       toggleCheckpoint,
       isCheckpointDone,
@@ -234,6 +263,7 @@ function useProgressState() {
       toggle,
       markAgain,
       completionCount,
+      deleteCompletions,
       isComplete,
       toggleCheckpoint,
       isCheckpointDone,
@@ -271,6 +301,7 @@ const NO_PROVIDER = Object.freeze({
   toggle: () => false,
   markAgain: () => false,
   completionCount: () => 0,
+  deleteCompletions: () => false,
   isComplete: () => false,
   toggleCheckpoint: () => false,
   isCheckpointDone: () => false,

@@ -28,6 +28,55 @@ const CURRENT_VERSION = 4;
 export const HISTORY_LIMIT = 200;
 
 /**
+ * How many deleted history rows the store remembers.
+ *
+ * Capped for the same reason the history itself is, and at the same number:
+ * a reader working through the site deletes far fewer rows than they write,
+ * so this is the generous half of the pair.
+ */
+export const HISTORY_TOMBSTONE_LIMIT = HISTORY_LIMIT;
+
+/** A history row's identity: the page, and the exact instant it was done. */
+function rowKey(id, at) {
+  return `${id}|${at}`;
+}
+
+/** The instant back out of a row key. An ISO stamp holds no pipe. */
+function stampOf(key) {
+  return key.slice(key.lastIndexOf('|') + 1);
+}
+
+/**
+ * The newest deletions, and no more than that.
+ *
+ * Pruned by the moment of the completion rather than the moment of the
+ * deletion, so what falls off the end is the tombstones for rows old enough
+ * to have been cut from the history on every device anyway. Deterministic to
+ * the last tie, because the merge runs this too and has to reach the same
+ * answer whichever store it was handed first.
+ *
+ * The honest cost: delete more than two hundred rows and then sign in on a
+ * device that has not synced since, and the oldest of those deletions can
+ * come back. The alternative is a list that grows without end.
+ */
+function capTombstones(marks) {
+  const keys = Object.keys(marks);
+  if (keys.length <= HISTORY_TOMBSTONE_LIMIT) return marks;
+  keys.sort((a, b) => {
+    const ta = stampOf(a);
+    const tb = stampOf(b);
+    if (ta !== tb) return ta < tb ? 1 : -1;
+    return a < b ? -1 : 1;
+  });
+  const out = {};
+  for (const key of keys.slice(0, HISTORY_TOMBSTONE_LIMIT))
+    out[key] = marks[key];
+  return out;
+}
+
+export const __history = { rowKey, stampOf, capTombstones };
+
+/**
  * The smallest gap that makes one action provably later than another.
  *
  * A completion and the tombstone that cancels it are compared by timestamp,
@@ -154,6 +203,20 @@ export function emptyStore() {
      * page moved and cost three strings per row to store.
      */
     history: [],
+    /**
+     * 'contentId|ISO' -> the ISO timestamp that row was deleted.
+     *
+     * The tombstone half of the history, and needed for exactly the reason
+     * `cleared` is needed for completions: the history merges as a union of
+     * both sides, so a row merely taken out of this copy is handed straight
+     * back by the next sync. A deletion has to be a recorded fact before it
+     * can travel.
+     *
+     * Keyed on the page AND the instant, which together are immutable, so a
+     * tombstone can never catch a later completion of the same page. There
+     * is no undo: this is the one thing in the store a reader asks to lose.
+     */
+    historyCleared: {},
     /** what the reader calls themselves, and their picture */
     profile: emptyProfile(),
   };
@@ -362,6 +425,19 @@ export function migrate(raw) {
   // over. What replaces them is better than what is lost: one row per page
   // actually completed, stamped with the moment it was completed, which the
   // old log never recorded at all.
+  // Deletions are read BEFORE the rows, because they decide which rows
+  // there are. Resolved here, once, rather than at each reader, which is
+  // the same arrangement `cleared` has and for the same reason.
+  if (raw.historyCleared && typeof raw.historyCleared === 'object') {
+    for (const [key, at] of Object.entries(raw.historyCleared)) {
+      if (typeof key !== 'string' || !key.includes('|')) continue;
+      if (typeof at !== 'string' || !Number.isFinite(Date.parse(at))) continue;
+      if (!Number.isFinite(Date.parse(stampOf(key)))) continue;
+      store.historyCleared[key] = at;
+    }
+    store.historyCleared = capTombstones(store.historyCleared);
+  }
+
   const rows =
     Number(raw.version) >= 4 && Array.isArray(raw.history)
       ? raw.history
@@ -373,8 +449,9 @@ export function migrate(raw) {
     const id = typeof row.id === 'string' ? row.id : '';
     const at = typeof row.at === 'string' ? row.at : '';
     if (!id || !at || Number.isNaN(Date.parse(at))) continue;
-    const key = `${id}|${at}`;
+    const key = rowKey(id, at);
     if (seen.has(key)) continue;
+    if (store.historyCleared[key]) continue;
     seen.add(key);
     store.history.push({ id, at });
   }
@@ -445,6 +522,7 @@ function carry(store) {
       ])
     ),
     history: base.history.slice(),
+    historyCleared: { ...base.historyCleared },
     profile: { ...base.profile },
   };
 }
@@ -623,6 +701,86 @@ export function markAgain(store, contentId, now = new Date()) {
   const day = today(now);
   const entry = next.activity[day] || { completed: 0, seconds: 0 };
   next.activity[day] = { ...entry, completed: entry.completed + 1 };
+
+  return next;
+}
+
+/**
+ * Erase one page's completions on one calendar day. There is no undo.
+ *
+ * It takes a day rather than a single instant because that is the unit the
+ * reader is looking at: the history collapses a page solved three times in
+ * an afternoon into one row, and a delete button that removed the row they
+ * can see while leaving two they cannot would not be the button it appears
+ * to be.
+ *
+ * The removal is recorded, not merely performed. Without the tombstone the
+ * next sync hands every row straight back, which is the exact bug unticking
+ * a page had before `cleared` existed.
+ *
+ * It costs progress, deliberately and visibly: the count comes down by
+ * however many rows went, the day's tally with it, and a page with nothing
+ * left on record is unticked, because in this store the tick and the log are
+ * one fact seen twice. Returns the SAME store when there is nothing to
+ * delete, so a stray call does not re-render every subscriber.
+ */
+export function deleteCompletions(store, contentId, day, now = new Date()) {
+  if (!contentId || !day) return store;
+
+  const base = migrate(store);
+  const doomed = base.history.filter(
+    (row) => row.id === contentId && today(new Date(row.at)) === day
+  );
+  if (!doomed.length) return store;
+
+  const next = carry(base);
+  const gone = new Set(doomed.map((row) => rowKey(row.id, row.at)));
+
+  // Strictly later than every timestamp this edit touches, so it wins the
+  // merge against a device still holding the rows it is removing.
+  let floor = after(next.counts[contentId]?.at, next.cleared[contentId]);
+  floor = after(floor, next.completed[contentId]);
+  for (const row of doomed) floor = after(floor, row.at);
+  const at = strictlyAfter(now, floor);
+
+  next.history = next.history.filter(
+    (row) => !gone.has(rowKey(row.id, row.at))
+  );
+  for (const key of gone) next.historyCleared[key] = at;
+  next.historyCleared = capTombstones(next.historyCleared);
+
+  const left = Math.max(0, completionCount(next, contentId) - doomed.length);
+  next.counts[contentId] = { n: left, at };
+
+  const liveRow = gone.has(rowKey(contentId, next.completed[contentId]));
+  if (liveRow || left === 0) {
+    // The tick was standing on one of the rows that just went. It falls back
+    // to the newest completion still on record, which keeps a page finished
+    // in March and deleted in June finished, and is unticked only when there
+    // is genuinely nothing left to stand on.
+    const fallback =
+      left > 0 && liveRow
+        ? next.history.find((row) => row.id === contentId)
+        : null;
+    if (
+      fallback &&
+      after(fallback.at, next.cleared[contentId]) === fallback.at
+    ) {
+      next.completed[contentId] = fallback.at;
+    } else {
+      next.cleared[contentId] = at;
+      delete next.completed[contentId];
+    }
+  }
+
+  // That day's tally, which is what the heatmap and the active-day count
+  // read. Only that day: nothing else the reader did has moved.
+  const entry = next.activity[day];
+  if (entry) {
+    const remaining = Math.max(0, entry.completed - doomed.length);
+    if (!remaining && !entry.seconds) delete next.activity[day];
+    else next.activity[day] = { ...entry, completed: remaining };
+  }
 
   return next;
 }

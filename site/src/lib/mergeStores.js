@@ -29,7 +29,15 @@
  * idempotent exactly as the union was.
  */
 
-import { byNewest, HISTORY_LIMIT, migrate, today } from './progressStore';
+import {
+  byNewest,
+  HISTORY_LIMIT,
+  migrate,
+  today,
+  __history,
+} from './progressStore';
+
+const { capTombstones, rowKey } = __history;
 
 const CURRENT_VERSION = 4;
 
@@ -224,11 +232,28 @@ export function mergeStores(a, b) {
   //
   // Rows a tombstone has overtaken are dropped, so unmarking a page takes
   // its row off every device rather than only the one that did it.
+  //
+  // Rows a reader has deleted are dropped the same way, and that pass is
+  // what makes the deletion travel. A union cannot subtract, so without the
+  // tombstones the device that still has the row would hand it back on the
+  // next sync and the delete button would be decoration.
+  // `latest` per key rather than one side's object over the other's. Only
+  // the presence of a key changes what the history holds, but a value that
+  // depended on which store was handed over first would make `differs` fire
+  // on every sync and upload an identical blob forever.
+  const deletions = { ...left.historyCleared };
+  for (const [key, at] of Object.entries(right.historyCleared)) {
+    deletions[key] = latest(deletions[key], at);
+  }
+  const historyCleared = capTombstones(deletions);
+
   const visits = new Map();
   for (const visit of [...left.history, ...right.history]) {
     const clearedAt = cleared[visit.id];
     if (clearedAt && timeOf(clearedAt) >= timeOf(visit.at)) continue;
-    visits.set(`${visit.id}|${visit.at}`, visit);
+    const key = rowKey(visit.id, visit.at);
+    if (historyCleared[key]) continue;
+    visits.set(key, visit);
   }
   const history = [...visits.values()].sort(byNewest).slice(0, HISTORY_LIMIT);
 
@@ -247,6 +272,7 @@ export function mergeStores(a, b) {
     checkpoints: canonical(checkpoints),
     checkpointsCleared: canonical(checkpointsCleared),
     history,
+    historyCleared: canonical(historyCleared),
     profile,
   };
 }
