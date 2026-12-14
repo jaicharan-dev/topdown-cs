@@ -1,10 +1,10 @@
 {
-  "totalPages": 339,
-  "totalPoints": 683,
+  "totalPages": 347,
+  "totalPoints": 700,
   "difficulties": {
     "easy": 71,
-    "medium": 217,
-    "hard": 51
+    "medium": 224,
+    "hard": 52
   },
   "weights": {
     "easy": 1,
@@ -133,11 +133,11 @@
       "label": "System Design Questions"
     },
     "sd-essential": {
-      "pages": 4,
-      "points": 8,
+      "pages": 12,
+      "points": 25,
       "easy": 0,
-      "medium": 4,
-      "hard": 0,
+      "medium": 11,
+      "hard": 1,
       "label": "System Design Essential"
     }
   },
@@ -431,11 +431,11 @@
       "label": "System Design Questions"
     },
     "sd-essential": {
-      "pages": 4,
-      "points": 8,
+      "pages": 12,
+      "points": 25,
       "easy": 0,
-      "medium": 4,
-      "hard": 0,
+      "medium": 11,
+      "hard": 1,
       "group": "sd-essential",
       "label": "System Design Essential"
     }
@@ -5043,6 +5043,94 @@
       "position": 4,
       "words": 2927,
       "url": "/docs/sd-essential/4-queues-and-async"
+    },
+    {
+      "id": "5-consistent-hashing",
+      "group": "sd-essential",
+      "block": "sd-essential",
+      "title": "Consistent Hashing",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 5,
+      "words": 2292,
+      "url": "/docs/sd-essential/5-consistent-hashing"
+    },
+    {
+      "id": "6-timeouts-retries-backoff",
+      "group": "sd-essential",
+      "block": "sd-essential",
+      "title": "Timeouts, Retries and Backoff",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 6,
+      "words": 2186,
+      "url": "/docs/sd-essential/6-timeouts-retries-backoff"
+    },
+    {
+      "id": "7-circuit-breakers-load-shedding",
+      "group": "sd-essential",
+      "block": "sd-essential",
+      "title": "Circuit Breakers and Load Shedding",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 7,
+      "words": 2303,
+      "url": "/docs/sd-essential/7-circuit-breakers-load-shedding"
+    },
+    {
+      "id": "8-availability-and-redundancy",
+      "group": "sd-essential",
+      "block": "sd-essential",
+      "title": "Availability, Redundancy and the Single Point of Failure",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 8,
+      "words": 2140,
+      "url": "/docs/sd-essential/8-availability-and-redundancy"
+    },
+    {
+      "id": "9-object-storage-and-media",
+      "group": "sd-essential",
+      "block": "sd-essential",
+      "title": "Object Storage and Media Pipelines",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 9,
+      "words": 2432,
+      "url": "/docs/sd-essential/9-object-storage-and-media"
+    },
+    {
+      "id": "10-inverted-indexes-and-search",
+      "group": "sd-essential",
+      "block": "sd-essential",
+      "title": "Inverted Indexes and Search",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 10,
+      "words": 2360,
+      "url": "/docs/sd-essential/10-inverted-indexes-and-search"
+    },
+    {
+      "id": "11-leader-election-and-locks",
+      "group": "sd-essential",
+      "block": "sd-essential",
+      "title": "Leader Election and Distributed Locks",
+      "difficulty": "hard",
+      "points": 3,
+      "position": 11,
+      "words": 2407,
+      "url": "/docs/sd-essential/11-leader-election-and-locks"
+    },
+    {
+      "id": "12-observability-and-slos",
+      "group": "sd-essential",
+      "block": "sd-essential",
+      "title": "Observability and SLOs",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 12,
+      "words": 2342,
+      "url": "/docs/sd-essential/12-observability-and-slos"
     }
   ]
 }
