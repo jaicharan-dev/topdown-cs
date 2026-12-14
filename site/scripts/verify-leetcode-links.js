@@ -63,6 +63,14 @@ const VERIFIED = new Set([
   'powx-n', //                      50. Pow(x, n)           the override
   'two-sum-ii-input-array-is-sorted', // 167. Two Sum II - Input Array Is Sorted
   'reverse-nodes-in-k-group', //    25. Reverse Nodes in k-Group
+  // SQL 50's two awkward titles. These are not browser checked, because
+  // LeetCode answers a script with 403 whatever it sends, which is the
+  // reason this whole file is offline. They are vouched for differently:
+  // both appear with these exact slugs in two independent copies of the
+  // study plan, one of which kept the ?envType=study-plan-v2 query on its
+  // links, so the URLs were taken from the plan rather than retyped.
+  'friend-requests-ii-who-has-the-most-friends', // 602, the colon
+  'find-users-with-valid-e-mails', //               1517, the hyphen in E-Mails
   // a sample of ordinary ones
   'two-sum',
   '3sum',

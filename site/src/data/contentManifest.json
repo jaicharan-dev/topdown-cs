@@ -1,9 +1,9 @@
 {
-  "totalPages": 354,
-  "totalPoints": 735,
+  "totalPages": 368,
+  "totalPoints": 751,
   "difficulties": {
-    "easy": 71,
-    "medium": 227,
+    "easy": 83,
+    "medium": 229,
     "hard": 56
   },
   "weights": {
@@ -139,6 +139,14 @@
       "medium": 11,
       "hard": 1,
       "label": "System Design Essential"
+    },
+    "sql": {
+      "pages": 14,
+      "points": 16,
+      "easy": 12,
+      "medium": 2,
+      "hard": 0,
+      "label": "SQL 50"
     }
   },
   "blocks": {
@@ -438,6 +446,24 @@
       "hard": 1,
       "group": "sd-essential",
       "label": "System Design Essential"
+    },
+    "sql/1-select": {
+      "pages": 5,
+      "points": 5,
+      "easy": 5,
+      "medium": 0,
+      "hard": 0,
+      "group": "sql",
+      "label": "Select"
+    },
+    "sql/2-basic-joins": {
+      "pages": 9,
+      "points": 11,
+      "easy": 7,
+      "medium": 2,
+      "hard": 0,
+      "group": "sql",
+      "label": "Basic Joins"
     }
   },
   "pages": [
@@ -5362,6 +5388,216 @@
       "position": 12,
       "words": 2342,
       "url": "/docs/sd-essential/12-observability-and-slos"
+    },
+    {
+      "id": "1-recyclable-and-low-fat-products",
+      "group": "sql",
+      "block": "sql/1-select",
+      "title": "1757. Recyclable and Low Fat Products",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 1,
+      "words": 693,
+      "url": "/docs/sql/select/1-recyclable-and-low-fat-products",
+      "leetcode": {
+        "number": 1757,
+        "slug": "recyclable-and-low-fat-products"
+      }
+    },
+    {
+      "id": "2-find-customer-referee",
+      "group": "sql",
+      "block": "sql/1-select",
+      "title": "584. Find Customer Referee",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 2,
+      "words": 836,
+      "url": "/docs/sql/select/2-find-customer-referee",
+      "leetcode": {
+        "number": 584,
+        "slug": "find-customer-referee"
+      }
+    },
+    {
+      "id": "3-big-countries",
+      "group": "sql",
+      "block": "sql/1-select",
+      "title": "595. Big Countries",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 3,
+      "words": 789,
+      "url": "/docs/sql/select/3-big-countries",
+      "leetcode": {
+        "number": 595,
+        "slug": "big-countries"
+      }
+    },
+    {
+      "id": "4-article-views-i",
+      "group": "sql",
+      "block": "sql/1-select",
+      "title": "1148. Article Views I",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 4,
+      "words": 811,
+      "url": "/docs/sql/select/4-article-views-i",
+      "leetcode": {
+        "number": 1148,
+        "slug": "article-views-i"
+      }
+    },
+    {
+      "id": "5-invalid-tweets",
+      "group": "sql",
+      "block": "sql/1-select",
+      "title": "1683. Invalid Tweets",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 5,
+      "words": 733,
+      "url": "/docs/sql/select/5-invalid-tweets",
+      "leetcode": {
+        "number": 1683,
+        "slug": "invalid-tweets"
+      }
+    },
+    {
+      "id": "1-replace-employee-id-with-the-unique-identifier",
+      "group": "sql",
+      "block": "sql/2-basic-joins",
+      "title": "1378. Replace Employee ID With The Unique Identifier",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 1,
+      "words": 1004,
+      "url": "/docs/sql/basic-joins/1-replace-employee-id-with-the-unique-identifier",
+      "leetcode": {
+        "number": 1378,
+        "slug": "replace-employee-id-with-the-unique-identifier"
+      }
+    },
+    {
+      "id": "2-product-sales-analysis-i",
+      "group": "sql",
+      "block": "sql/2-basic-joins",
+      "title": "1068. Product Sales Analysis I",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 2,
+      "words": 917,
+      "url": "/docs/sql/basic-joins/2-product-sales-analysis-i",
+      "leetcode": {
+        "number": 1068,
+        "slug": "product-sales-analysis-i"
+      }
+    },
+    {
+      "id": "3-customer-who-visited-but-did-not-make-any-transactions",
+      "group": "sql",
+      "block": "sql/2-basic-joins",
+      "title": "1581. Customer Who Visited but Did Not Make Any Transactions",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 3,
+      "words": 1069,
+      "url": "/docs/sql/basic-joins/3-customer-who-visited-but-did-not-make-any-transactions",
+      "leetcode": {
+        "number": 1581,
+        "slug": "customer-who-visited-but-did-not-make-any-transactions"
+      }
+    },
+    {
+      "id": "4-rising-temperature",
+      "group": "sql",
+      "block": "sql/2-basic-joins",
+      "title": "197. Rising Temperature",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 4,
+      "words": 964,
+      "url": "/docs/sql/basic-joins/4-rising-temperature",
+      "leetcode": {
+        "number": 197,
+        "slug": "rising-temperature"
+      }
+    },
+    {
+      "id": "5-average-time-of-process-per-machine",
+      "group": "sql",
+      "block": "sql/2-basic-joins",
+      "title": "1661. Average Time of Process per Machine",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 5,
+      "words": 1088,
+      "url": "/docs/sql/basic-joins/5-average-time-of-process-per-machine",
+      "leetcode": {
+        "number": 1661,
+        "slug": "average-time-of-process-per-machine"
+      }
+    },
+    {
+      "id": "6-employee-bonus",
+      "group": "sql",
+      "block": "sql/2-basic-joins",
+      "title": "577. Employee Bonus",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 6,
+      "words": 903,
+      "url": "/docs/sql/basic-joins/6-employee-bonus",
+      "leetcode": {
+        "number": 577,
+        "slug": "employee-bonus"
+      }
+    },
+    {
+      "id": "7-students-and-examinations",
+      "group": "sql",
+      "block": "sql/2-basic-joins",
+      "title": "1280. Students and Examinations",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 7,
+      "words": 1107,
+      "url": "/docs/sql/basic-joins/7-students-and-examinations",
+      "leetcode": {
+        "number": 1280,
+        "slug": "students-and-examinations"
+      }
+    },
+    {
+      "id": "8-managers-with-at-least-5-direct-reports",
+      "group": "sql",
+      "block": "sql/2-basic-joins",
+      "title": "570. Managers with at Least 5 Direct Reports",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 8,
+      "words": 1007,
+      "url": "/docs/sql/basic-joins/8-managers-with-at-least-5-direct-reports",
+      "leetcode": {
+        "number": 570,
+        "slug": "managers-with-at-least-5-direct-reports"
+      }
+    },
+    {
+      "id": "9-confirmation-rate",
+      "group": "sql",
+      "block": "sql/2-basic-joins",
+      "title": "1934. Confirmation Rate",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 9,
+      "words": 1197,
+      "url": "/docs/sql/basic-joins/9-confirmation-rate",
+      "leetcode": {
+        "number": 1934,
+        "slug": "confirmation-rate"
+      }
     }
   ]
 }

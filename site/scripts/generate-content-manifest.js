@@ -50,6 +50,7 @@ const BLOCK_LABELS = {
   'sd-essential': 'System Design Essential',
   'sd-designs': 'System Design Questions',
   dsa: 'DSA',
+  sql: 'SQL 50',
 };
 
 function titleCase(dirName) {
@@ -160,7 +161,7 @@ function leetcodeSlug(name) {
 }
 
 function leetcodeFor(group, title) {
-  if (group !== 'dsa') return null;
+  if (group !== 'dsa' && group !== 'sql') return null;
   // A page with no number is not a LeetCode problem. Tree Traversals is the
   // only one, and it is a concept page rather than a question.
   const match = /^(\d+)\.\s*(.+)$/.exec(title);
@@ -212,12 +213,17 @@ function routeFor(relPath, id) {
   return [ROUTE_BASE, ...segments.map(stripNumberPrefix), id].join('/');
 }
 
-/** DSA pages live one level deeper, so they get a group of their own. */
+/**
+ * DSA and SQL pages live one level deeper, under a category directory, so
+ * each category is its own block while the whole thing is one group.
+ */
+const NESTED_GROUPS = ['dsa', 'sql'];
+
 function locate(relPath) {
   const parts = relPath.split('/');
   if (parts.length < 2) return { group: '(root)', block: '(root)' };
-  if (parts[0] === 'dsa' && parts.length > 2) {
-    return { group: 'dsa', block: `dsa/${parts[1]}` };
+  if (NESTED_GROUPS.includes(parts[0]) && parts.length > 2) {
+    return { group: parts[0], block: `${parts[0]}/${parts[1]}` };
   }
   return { group: parts[0], block: parts[0] };
 }
