@@ -374,19 +374,11 @@ const config = {
             // tab is a query, and the strip on the page says which one.
             activeBasePath: '/__no_match',
           },
-          {
-            to: '/progress',
-            label: 'Progress',
-            position: 'right',
-            // Gives it the same pill the custom controls draw for
-            // themselves, instead of bare text between two boxes, and the
-            // same hover note as the controls beside it. Unknown props on a
-            // navbar item are spread onto the link, which is what carries
-            // the data attribute through.
-            className: 'csf-nav-item csf-tip',
-            'data-csf-tip':
-              'Everything you have read, your rank, and your reading history',
-          },
+          // A component rather than a link, because the button now carries
+          // a panel: where you left off, and the one page to open next. The
+          // link it draws is the same destination with the same pill and the
+          // same hover note it had as a plain item here.
+          { type: 'custom-progress', position: 'right' },
           // History has a button of its own on the homepage, which a phone
           // does not show, so in the drawer it is a row like the rest.
           {

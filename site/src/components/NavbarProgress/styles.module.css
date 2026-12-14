@@ -1,0 +1,256 @@
+/* A local copy. CSS Modules scopes keyframe names, so a module cannot reach
+   a keyframe declared in the global stylesheet: see the MOTION section of
+   custom.css. */
+@keyframes csf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--csf-rise, 8px));
+  }
+}
+
+.wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* The box is .csf-nav-item in custom.css, shared with the rest of the row. */
+.trigger {
+  color: inherit;
+}
+
+/* Centred under its own button rather than on the window, which is what the
+   activity strip beside it has to do. That strip is nearly a thousand pixels
+   wide and has nowhere else to go; this one is 320, so it can sit under the
+   thing that opened it and point at it.
+
+   Not right-aligned either, which was the first attempt: the button sits at
+   the left end of the control cluster, so hanging the panel off its right
+   edge threw it leftward under the site name, pointing at nothing. */
+.panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  z-index: 400;
+  width: 320px;
+  padding: 0.85rem 0.9rem 0.7rem;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  text-align: left;
+
+  /* Hidden by opacity rather than display, so the two rows inside keep a
+     real width and the first open does not reflow. */
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -4px);
+  transition: opacity var(--csf-dur, 240ms) ease,
+    transform var(--csf-dur, 240ms) ease, visibility var(--csf-dur, 240ms);
+}
+
+/* Focus within as well as hover: hover alone puts it out of reach of a
+   keyboard, and the button itself is the first thing focus lands on. */
+.wrapper:hover .panel,
+.wrapper:focus-within .panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.section + .section,
+.section + .foot {
+  margin-top: 0.7rem;
+}
+
+.kicker {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.45;
+}
+
+/* The page just finished. Quieter than the next one on purpose: it is there
+   to say "yes, this is your place", not to be clicked again. */
+.lastRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.3rem 0.4rem;
+  margin: 0 -0.4rem;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--csf-dur-fast, 140ms) ease;
+}
+
+.lastRow:hover {
+  text-decoration: none;
+  color: inherit;
+}
+
+.lastTitle {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lastWhen {
+  flex: none;
+  font-size: 0.68rem;
+  opacity: 0.45;
+}
+
+/* The one thing in the panel meant to be clicked, so it is the only thing
+   in it with a border and a fill. */
+.nextRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.5rem 0.55rem;
+  margin: 0 -0.1rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--csf-dur-fast, 140ms) ease,
+    background-color var(--csf-dur-fast, 140ms) ease;
+}
+
+.nextRow:hover,
+.nextRow:focus-visible {
+  text-decoration: none;
+  color: inherit;
+}
+
+.arrow {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 0.12rem;
+  color: var(--csf-progress-accent, #4cb782);
+  transition: transform var(--csf-dur-fast, 140ms) var(--csf-ease, ease);
+}
+
+/* Three pixels, on hover only. Enough to say the row is a door. */
+.nextRow:hover .arrow {
+  transform: translateX(3px);
+}
+
+.nextBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.nextTitle {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.nextMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.34rem;
+  font-size: 0.68rem;
+  opacity: 0.6;
+}
+
+/* A dot between the three facts rather than a slash or a pipe: it reads as
+   a separator at this size and a slash reads as a fraction.
+
+   It holds a comma, zeroed out. The glyph is for a screen reader, which
+   reads the element's text and never sees the painted circle; font-size: 0
+   keeps the comma in the accessibility tree while leaving a 2px box with
+   nothing drawn in it but the background. */
+.dot {
+  flex: none;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+  font-size: 0;
+}
+
+.nextMeta [data-band='easy'] {
+  color: var(--csf-easy);
+}
+
+.nextMeta [data-band='medium'] {
+  color: var(--csf-medium);
+}
+
+.nextMeta [data-band='hard'] {
+  color: var(--csf-hard);
+}
+
+/* Every page finished. Worth a sentence rather than an empty panel. */
+.done {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  opacity: 0.7;
+}
+
+.foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid transparent;
+}
+
+.tally {
+  font-size: 0.68rem;
+  opacity: 0.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.footLink {
+  font-size: 0.68rem;
+  color: var(--csf-progress-accent, #4cb782);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-theme='dark'] .panel {
+  background-color: #1e1e22;
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-theme='dark'] .lastRow:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme='dark'] .nextRow {
+  background-color: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+[data-theme='dark'] .nextRow:hover,
+[data-theme='dark'] .nextRow:focus-visible {
+  background-color: rgba(76, 183, 130, 0.09);
+  border-color: rgba(76, 183, 130, 0.32);
+}
+
+[data-theme='dark'] .foot {
+  border-top-color: rgba(255, 255, 255, 0.07);
+}
+
+/* The panel goes before the button does. Below this width the navbar has
+   collapsed into the drawer, where this renders as a plain row instead. */
+@media screen and (max-width: 996px) {
+  .panel {
+    display: none;
+  }
+}
