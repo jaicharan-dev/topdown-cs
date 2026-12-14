@@ -47,7 +47,7 @@ import RoadmapGraph from '@site/src/components/RoadmapGraph';
 import { topicUrlForPage } from '@site/src/lib/topics';
 
 const VIEW_W = 1130;
-const VIEW_H = 800;
+const VIEW_H = 934;
 
 /** Only this section's own groups. See the note above on the borrowed ones. */
 export const SYSTEM_DESIGN_GROUPS = ['sd-essential', 'sd-designs'];
@@ -56,7 +56,7 @@ export const SYSTEM_DESIGN_GROUPS = ['sd-essential', 'sd-designs'];
 const PREREQUISITES = ['cn-essential', 'cn-additional', 'dbms-additional'];
 
 /**
- * Six rows, 134 apart, which is the spacing the DSA map uses. `x` and `y`
+ * Seven rows, 134 apart, which is the spacing the DSA map uses. `x` and `y`
  * are the centre of a node, not its corner.
  *
  *   start      estimation, which every other number comes from
@@ -65,6 +65,12 @@ const PREREQUISITES = ['cn-essential', 'cn-additional', 'dbms-additional'];
  *   keep       what keeps it up when a piece fails
  *   lanes      the groundwork, over in the CS tab
  *   questions  what an interview actually asks for
+ *   questions2 the other half of them, because ten will not fit in a row
+ *
+ * Ten questions cannot share one row at this width: ten labels plus their
+ * gaps come to about 1,500, and the viewBox is 1,130 because all four maps
+ * use the same one so a label is the same size whichever tab you are on.
+ * Widening this map alone would make its text smaller than the others'.
  */
 const ROW = {
   start: 62,
@@ -73,6 +79,7 @@ const ROW = {
   keep: 464,
   lanes: 598,
   questions: 732,
+  questions2: 866,
 };
 
 const NODES = [
@@ -216,7 +223,7 @@ const NODES = [
   {
     id: '3-chat-system',
     label: 'Chat',
-    x: 572, y: ROW.questions, w: 125, h: 44,
+    x: 565, y: ROW.questions, w: 125, h: 44,
     accent: '#38bdf8',
   },
   {
@@ -230,6 +237,40 @@ const NODES = [
     label: 'News Feed',
     x: 1028, y: ROW.questions, w: 155, h: 44,
     accent: '#c084fc',
+  },
+
+  // The second half of the questions. Nothing distinguishes this row from
+  // the one above it except that ten boxes do not fit in one, so read the
+  // two together.
+  {
+    id: '9-video-streaming',
+    label: 'Video Streaming',
+    x: 118, y: ROW.questions2, w: 180, h: 44,
+    accent: '#fb7185',
+  },
+  {
+    id: '6-notification-system',
+    label: 'Notifications',
+    x: 350, y: ROW.questions2, w: 165, h: 44,
+    accent: '#fbbf24',
+  },
+  {
+    id: '8-distributed-job-scheduler',
+    label: 'Job Scheduler',
+    x: 580, y: ROW.questions2, w: 175, h: 44,
+    accent: '#818cf8',
+  },
+  {
+    id: '10-file-sync',
+    label: 'File Sync',
+    x: 803, y: ROW.questions2, w: 150, h: 44,
+    accent: '#60a5fa',
+  },
+  {
+    id: '7-leaderboard',
+    label: 'Leaderboard',
+    x: 1020, y: ROW.questions2, w: 165, h: 44,
+    accent: '#34d399',
   },
 ].map((node) =>
   // Only a lane opens a list. Every other node here IS one page, a single
@@ -247,7 +288,22 @@ const NODES = [
 );
 
 /**
- * Every edge travels exactly one row, so no wire doubles back.
+ * Every edge travels exactly one row, so no wire doubles back, with one
+ * stated exception: the five wires into the lower questions row travel
+ * two, because that row exists only to hold questions that would not fit
+ * beside the others and has no meaning of its own to descend from.
+ *
+ * Those five are routed rather than left to find their own way. Each drops
+ * through a GAP between the upper row's nodes, never through a node, and
+ * `laneOffset` puts their horizontal run at y=798, below the upper row's
+ * boxes and above the lower row's.
+ *
+ * The gaps are measured from what the browser DRAWS, not from `w`. A node
+ * renders about 12 wider on each side than its `w` and about 13 taller,
+ * because of its stroke and shadow, so the gaps are narrower than the
+ * numbers in this file suggest. Measured: 212..258, 452..490, 640..692 and
+ * 892..938, and the drops at 230, 485, 645, 900 and 925 sit inside them.
+ * Two of them did not, before that padding was accounted for.
  *
  * Nothing shares a line. Where one node sends several wires they leave
  * from points 55 apart along its bottom edge rather than from one stem,
@@ -262,8 +318,10 @@ const NODES = [
  *   load  -> build  135..175, 285..382, 482..565, 722..845, 955..1002
  *   build -> keep   135..145, 190..375, 432..495, 712..722, 988..1002
  *   keep  -> lanes  145..230, 435..565, 712..860, 940..988
- *   lanes -> quest. 112..175, 285..355, 415..510, 565..572,
- *                   620..792, 840..852, 900..1028
+ *   lanes -> quest. 112..175, 285..355, 415..510, 565 (vertical),
+ *                   620..792, 840..852, 975..1028
+ *   lanes -> quest2 118..230, 350..485, 580..645, 803..900, 925..1020
+ *                   (all at y=798, via the gaps listed above)
  */
 const EDGES = [
   { from: '1-back-of-the-envelope', to: '2-caching-strategies', fromOffset: -55 },
@@ -345,7 +403,7 @@ const EDGES = [
   { from: 'cn-essential', to: '4-web-crawler', fromOffset: 55 },
   { from: 'cn-additional', to: '3-chat-system' },
   { from: 'cn-additional', to: '5-search-autocomplete', fromOffset: 55 },
-  { from: 'dbms-additional', to: '2-news-feed' },
+  { from: 'dbms-additional', to: '2-news-feed', fromOffset: 75 },
 
   // Two more that the pages themselves claim.
   //
@@ -366,6 +424,43 @@ const EDGES = [
     to: '5-search-autocomplete',
     fromOffset: -60,
     toOffset: 60,
+  },
+
+  // The five that travel two rows. Each drops through a gap in the row
+  // above and runs horizontally at y=798, between the two question rows.
+  //
+  // Video is a CDN question before it is anything else. Notifications and
+  // the scheduler both live or die on idempotency keys, which is the web
+  // and APIs lane. File sync is a conflict resolution question, which is
+  // why its page opens by sending the reader to CAP, and a leaderboard is
+  // a sharding and hotspot question.
+  {
+    from: 'cn-essential',
+    to: '9-video-streaming',
+    laneOffset: 66,
+  },
+  {
+    from: 'cn-additional',
+    to: '6-notification-system',
+    fromOffset: -80,
+    laneOffset: 66,
+  },
+  {
+    from: 'cn-additional',
+    to: '8-distributed-job-scheduler',
+    fromOffset: 80,
+    laneOffset: 66,
+  },
+  {
+    from: 'dbms-additional',
+    to: '10-file-sync',
+    laneOffset: 66,
+  },
+  {
+    from: 'dbms-additional',
+    to: '7-leaderboard',
+    fromOffset: 25,
+    laneOffset: 66,
   },
 ];
 
