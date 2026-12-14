@@ -147,10 +147,16 @@ const NODES = [
 
   // Keeping it up. Everything in this row is about a piece above it
   // having failed, which is why it sits underneath rather than beside.
+  //
+  // Three of these are aligned to the exact x of the node above them, so
+  // their wires draw as one straight line. They were 10, 10 and 14 off,
+  // which is worse than being properly apart: the component rounds a
+  // corner at any gap over 1, so a near miss renders as a visible kink
+  // rather than as a connection.
   {
     id: '7-circuit-breakers-load-shedding',
     label: 'Circuit Breakers',
-    x: 145, y: ROW.keep, w: 180, h: 44,
+    x: 135, y: ROW.keep, w: 180, h: 44,
     accent: '#fb7185',
   },
   {
@@ -162,13 +168,13 @@ const NODES = [
   {
     id: '8-availability-and-redundancy',
     label: 'Availability',
-    x: 712, y: ROW.keep, w: 155, h: 44,
+    x: 722, y: ROW.keep, w: 155, h: 44,
     accent: '#4ade80',
   },
   {
     id: '12-observability-and-slos',
     label: 'Observability',
-    x: 988, y: ROW.keep, w: 175, h: 44,
+    x: 1002, y: ROW.keep, w: 175, h: 44,
     accent: '#2dd4bf',
   },
 
@@ -182,7 +188,7 @@ const NODES = [
     id: 'cn-essential',
     label: 'Networking',
     kind: 'prerequisite',
-    x: 230, y: ROW.lanes, w: 210, h: 44,
+    x: 230, y: ROW.lanes, w: 240, h: 44,
     accent: '#38bdf8',
     href: '/docs/cn-essential/9-proxy-load-balancer-cdn',
   },
@@ -190,7 +196,7 @@ const NODES = [
     id: 'cn-additional',
     label: 'Web & APIs',
     kind: 'prerequisite',
-    x: 565, y: ROW.lanes, w: 210, h: 44,
+    x: 565, y: ROW.lanes, w: 240, h: 44,
     accent: '#a78bfa',
     href: '/docs/cn-additional/5-api-idempotency',
   },
@@ -198,7 +204,7 @@ const NODES = [
     id: 'dbms-additional',
     label: 'Data at Scale',
     kind: 'prerequisite',
-    x: 900, y: ROW.lanes, w: 210, h: 44,
+    x: 900, y: ROW.lanes, w: 240, h: 44,
     accent: '#4ade80',
     href: '/docs/dbms-additional/30-cap-theorem-sql-vs-nosql',
   },
@@ -378,24 +384,31 @@ const EDGES = [
   { from: 'cn-essential', to: '4-web-crawler' },
   { from: 'cn-essential', to: '9-video-streaming', laneOffset: 66 },
 
-  // Web & APIs: chat drops straight into the box below it, so the two
-  // wires that need to get past that box leave either side of it. The one
-  // on the right is shared with autocomplete, which branches off it at
-  // y=665 on the way down.
+  // Web & APIs: two stems, each one a T.
+  //
+  // The centre stem drops straight into chat and autocomplete branches
+  // off it on the way. The second stem has to exist because chat sits
+  // directly below this node and the wires continuing to the lower row
+  // cannot pass through it; it goes down the gap on the left, where the
+  // two questions it serves sit either side of it, so one lane carries
+  // both. Three stems became two by putting autocomplete on the centre
+  // one, which it can share because it leaves above where chat's wire
+  // starts to matter.
+  //
   // Chat needs the connection itself understood; notifications and the
   // scheduler both live or die on idempotency keys.
   { from: 'cn-additional', to: '3-chat-system' },
-  { from: 'cn-additional', to: '5-search-autocomplete', fromOffset: 100 },
+  { from: 'cn-additional', to: '5-search-autocomplete' },
   {
     from: 'cn-additional',
-    to: '8-distributed-job-scheduler',
-    fromOffset: 100,
+    to: '6-notification-system',
+    fromOffset: -94,
     laneOffset: 66,
   },
   {
     from: 'cn-additional',
-    to: '6-notification-system',
-    fromOffset: -90,
+    to: '8-distributed-job-scheduler',
+    fromOffset: -94,
     laneOffset: 66,
   },
 
