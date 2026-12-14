@@ -1,10 +1,10 @@
 {
-  "totalPages": 349,
-  "totalPoints": 710,
+  "totalPages": 354,
+  "totalPoints": 735,
   "difficulties": {
     "easy": 71,
-    "medium": 225,
-    "hard": 53
+    "medium": 227,
+    "hard": 56
   },
   "weights": {
     "easy": 1,
@@ -125,11 +125,11 @@
       "label": "OS Problems"
     },
     "sd-designs": {
-      "pages": 5,
-      "points": 25,
+      "pages": 10,
+      "points": 50,
       "easy": 0,
-      "medium": 2,
-      "hard": 3,
+      "medium": 4,
+      "hard": 6,
       "label": "System Design Questions"
     },
     "sd-essential": {
@@ -422,11 +422,11 @@
       "label": "OS Problems"
     },
     "sd-designs": {
-      "pages": 5,
-      "points": 25,
+      "pages": 10,
+      "points": 50,
       "easy": 0,
-      "medium": 2,
-      "hard": 3,
+      "medium": 4,
+      "hard": 6,
       "group": "sd-designs",
       "label": "System Design Questions"
     },
@@ -5059,6 +5059,171 @@
         {
           "id": "updates-and-sharding",
           "label": "Immutable trie with a trending overlay, and why sharding is by prefix range"
+        },
+        {
+          "id": "mental-model",
+          "label": "The final design and the mental model"
+        }
+      ]
+    },
+    {
+      "id": "6-notification-system",
+      "group": "sd-designs",
+      "block": "sd-designs",
+      "title": "Design a Notification System",
+      "difficulty": "medium",
+      "points": 5,
+      "position": 6,
+      "words": 4154,
+      "url": "/docs/sd-designs/6-notification-system",
+      "checkpoints": [
+        {
+          "id": "scope-and-numbers",
+          "label": "Why the third party's rate limit sets the architecture, and why urgency has to be a first class property"
+        },
+        {
+          "id": "the-queues",
+          "label": "One queue per channel per priority, why the bulkhead costs capacity, and what gets shed first"
+        },
+        {
+          "id": "dedup",
+          "label": "Why a timeout is not a failure, deterministic idempotency keys, and the at-most-once versus at-least-once trade"
+        },
+        {
+          "id": "fanout-and-limits",
+          "label": "Chunked fan-out, jittered backoff, per provider breakers, and why automatic SMS fallback is a spending decision"
+        },
+        {
+          "id": "mental-model",
+          "label": "The final design and the mental model"
+        }
+      ]
+    },
+    {
+      "id": "7-leaderboard",
+      "group": "sd-designs",
+      "block": "sd-designs",
+      "title": "Design a Real-Time Leaderboard",
+      "difficulty": "medium",
+      "points": 5,
+      "position": 7,
+      "words": 3715,
+      "url": "/docs/sd-designs/7-leaderboard",
+      "checkpoints": [
+        {
+          "id": "scope-and-numbers",
+          "label": "Why top N is easy, why exact rank is a count, and why OFFSET makes it worse"
+        },
+        {
+          "id": "the-sorted-set",
+          "label": "Why a skip list with span counts answers rank in log time, separate keys per window, and ties broken inside the score"
+        },
+        {
+          "id": "rank-is-global",
+          "label": "Why a sorted set cannot be sharded, and why top N and my rank are solved separately"
+        },
+        {
+          "id": "approximation",
+          "label": "Histogram buckets for approximate rank, an exact top 10,000, and friends computed on read"
+        },
+        {
+          "id": "mental-model",
+          "label": "The final design and the mental model"
+        }
+      ]
+    },
+    {
+      "id": "8-distributed-job-scheduler",
+      "group": "sd-designs",
+      "block": "sd-designs",
+      "title": "Design a Distributed Job Scheduler",
+      "difficulty": "hard",
+      "points": 5,
+      "position": 8,
+      "words": 4326,
+      "url": "/docs/sd-designs/8-distributed-job-scheduler",
+      "checkpoints": [
+        {
+          "id": "scope-and-numbers",
+          "label": "At-least-once with bounded delay, the midnight spike, and why scheduling and execution must be separate"
+        },
+        {
+          "id": "time-buckets",
+          "label": "Per minute buckets instead of a shared index hotspot, and why the timing wheel is an in-node optimisation"
+        },
+        {
+          "id": "fencing",
+          "label": "Why a lease cannot survive a pause, and why fencing tokens move correctness to the resource"
+        },
+        {
+          "id": "the-spike",
+          "label": "Deterministic jitter, a rate limited dispatcher, and why catch-up defaults to skip"
+        },
+        {
+          "id": "mental-model",
+          "label": "The final design and the mental model"
+        }
+      ]
+    },
+    {
+      "id": "9-video-streaming",
+      "group": "sd-designs",
+      "block": "sd-designs",
+      "title": "Design a Video Streaming Service",
+      "difficulty": "hard",
+      "points": 5,
+      "position": 9,
+      "words": 3854,
+      "url": "/docs/sd-designs/9-video-streaming",
+      "checkpoints": [
+        {
+          "id": "scope-and-numbers",
+          "label": "Why egress dominates the economics, and why the hit ratio matters more than any other number"
+        },
+        {
+          "id": "the-pipeline",
+          "label": "Why a video is 1,200 independent jobs, splitting at keyframes, and the DAG that replaces the single machine"
+        },
+        {
+          "id": "segments-and-abr",
+          "label": "Segment and parallelise, manifests plus immutable segments, and why the player picks the bitrate"
+        },
+        {
+          "id": "delivery",
+          "label": "Two cache tiers for the head and tail, request coalescing against stampedes, and why prefetch works for video"
+        },
+        {
+          "id": "mental-model",
+          "label": "The final design and the mental model"
+        }
+      ]
+    },
+    {
+      "id": "10-file-sync",
+      "group": "sd-designs",
+      "block": "sd-designs",
+      "title": "Design a File Sync Service",
+      "difficulty": "hard",
+      "points": 5,
+      "position": 10,
+      "words": 4079,
+      "url": "/docs/sd-designs/10-file-sync",
+      "checkpoints": [
+        {
+          "id": "scope-and-numbers",
+          "label": "Metadata and blocks as separate services, why content addressing gives dedup, and why most changes are small"
+        },
+        {
+          "id": "metadata-and-journal",
+          "label": "Sharding by user rather than file, why shared folders break that, and the per-user cursor journal"
+        },
+        {
+          "id": "chunking-and-conflicts",
+          "label": "Content-defined chunking against insertions, version vectors for detection, and why both copies are kept"
+        },
+        {
+          "id": "notifications-and-client",
+          "label": "A notification doorbell instead of polling, and why the client needs its own index and a reconciliation scan"
         },
         {
           "id": "mental-model",
