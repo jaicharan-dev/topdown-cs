@@ -23,6 +23,19 @@
  *
  * Same viewBox width as the other three maps, so a label is the same size
  * whichever tab you are on.
+ *
+ * ---- Why there are now six rows ----
+ *
+ * This map held seven nodes in four rows, in three columns. The section
+ * has since grown to seventeen pages, and the old geometry could not take
+ * them: three columns cannot hold four concepts, and appending nodes to a
+ * layout whose wires were placed by hand would have produced exactly the
+ * tangle the comments below spend their time avoiding.
+ *
+ * So the concepts are split across three rows by the question they
+ * answer, rather than by how many fit. Shape the load, build with, keep it
+ * up. A reader scanning down the left of the map reads those three in
+ * order, and each row is a complete thought rather than a shelf.
  */
 
 import React from 'react';
@@ -34,7 +47,7 @@ import RoadmapGraph from '@site/src/components/RoadmapGraph';
 import { topicUrlForPage } from '@site/src/lib/topics';
 
 const VIEW_W = 1130;
-const VIEW_H = 550;
+const VIEW_H = 800;
 
 /** Only this section's own groups. See the note above on the borrowed ones. */
 export const SYSTEM_DESIGN_GROUPS = ['sd-essential', 'sd-designs'];
@@ -42,7 +55,25 @@ export const SYSTEM_DESIGN_GROUPS = ['sd-essential', 'sd-designs'];
 /** The lanes this map sends people into, which live in the CS tab. */
 const PREREQUISITES = ['cn-essential', 'cn-additional', 'dbms-additional'];
 
-const ROW = { start: 56, build: 186, deeper: 316, questions: 446 };
+/**
+ * Six rows, 134 apart, which is the spacing the DSA map uses. `x` and `y`
+ * are the centre of a node, not its corner.
+ *
+ *   start      estimation, which every other number comes from
+ *   load       what you reach for when there is too much traffic
+ *   build      the pieces those are made of
+ *   keep       what keeps it up when a piece fails
+ *   lanes      the groundwork, over in the CS tab
+ *   questions  what an interview actually asks for
+ */
+const ROW = {
+  start: 62,
+  load: 196,
+  build: 330,
+  keep: 464,
+  lanes: 598,
+  questions: 732,
+};
 
 const NODES = [
   // Estimation leads because it is where a system design answer actually
@@ -56,34 +87,93 @@ const NODES = [
     accent: '#818cf8',
   },
 
+  // Shaping the load. The three answers to "there is more traffic than
+  // there is capacity": serve it from somewhere cheaper, refuse some of
+  // it, or do it later.
   {
     id: '2-caching-strategies',
     label: 'Caching',
-    x: 230, y: ROW.build, w: 140, h: 44,
+    x: 230, y: ROW.load, w: 140, h: 44,
     accent: '#2dd4bf',
   },
   {
     id: '3-rate-limiting',
     label: 'Rate Limiting',
-    x: 565, y: ROW.build, w: 170, h: 44,
+    x: 565, y: ROW.load, w: 170, h: 44,
     accent: '#fbbf24',
   },
   {
     id: '4-queues-and-async',
     label: 'Queues & Async',
-    x: 900, y: ROW.build, w: 180, h: 44,
+    x: 900, y: ROW.load, w: 180, h: 44,
     accent: '#fb7185',
   },
 
+  // The pieces those are built from. Each one is reached by asking a
+  // question of the row above it: what happens when the cache misses,
+  // where does the cache live when there are twenty of them, what is in
+  // the queue, and how is any of it found again.
+  {
+    id: '6-timeouts-retries-backoff',
+    label: 'Timeouts & Retries',
+    x: 135, y: ROW.build, w: 195, h: 44,
+    accent: '#f59e0b',
+  },
+  {
+    id: '5-consistent-hashing',
+    label: 'Consistent Hashing',
+    x: 432, y: ROW.build, w: 200, h: 44,
+    accent: '#34d399',
+  },
+  {
+    id: '9-object-storage-and-media',
+    label: 'Object Storage',
+    x: 722, y: ROW.build, w: 180, h: 44,
+    accent: '#60a5fa',
+  },
+  {
+    id: '10-inverted-indexes-and-search',
+    label: 'Search Indexes',
+    x: 1002, y: ROW.build, w: 180, h: 44,
+    accent: '#c084fc',
+  },
+
+  // Keeping it up. Everything in this row is about a piece above it
+  // having failed, which is why it sits underneath rather than beside.
+  {
+    id: '7-circuit-breakers-load-shedding',
+    label: 'Circuit Breakers',
+    x: 145, y: ROW.keep, w: 180, h: 44,
+    accent: '#fb7185',
+  },
+  {
+    id: '11-leader-election-and-locks',
+    label: 'Leader Election',
+    x: 435, y: ROW.keep, w: 180, h: 44,
+    accent: '#818cf8',
+  },
+  {
+    id: '8-availability-and-redundancy',
+    label: 'Availability',
+    x: 712, y: ROW.keep, w: 155, h: 44,
+    accent: '#4ade80',
+  },
+  {
+    id: '12-observability-and-slos',
+    label: 'Observability',
+    x: 988, y: ROW.keep, w: 175, h: 44,
+    accent: '#2dd4bf',
+  },
+
   // The groundwork, in the CS tab. Each one sits under the topic it
-  // actually serves rather than being a decorative row: caching leads into
-  // CDNs and proxies, rate limiting into the HTTP and API lane, and
-  // asynchronous work into the durability and consistency lane.
+  // actually serves rather than being a decorative row: breakers lead
+  // into the proxy and load balancer lane, leader election into the HTTP
+  // and API lane, and availability into durability and consistency.
   {
     id: 'cn-essential',
     label: 'Networking',
     kind: 'prerequisite',
-    x: 230, y: ROW.deeper, w: 160, h: 44,
+    x: 230, y: ROW.lanes, w: 160, h: 44,
     accent: '#38bdf8',
     href: '/docs/cn-essential/9-proxy-load-balancer-cdn',
   },
@@ -91,7 +181,7 @@ const NODES = [
     id: 'cn-additional',
     label: 'Web & APIs',
     kind: 'prerequisite',
-    x: 565, y: ROW.deeper, w: 160, h: 44,
+    x: 565, y: ROW.lanes, w: 160, h: 44,
     accent: '#a78bfa',
     href: '/docs/cn-additional/5-api-idempotency',
   },
@@ -99,33 +189,46 @@ const NODES = [
     id: 'dbms-additional',
     label: 'Data at Scale',
     kind: 'prerequisite',
-    x: 900, y: ROW.deeper, w: 170, h: 44,
+    x: 900, y: ROW.lanes, w: 170, h: 44,
     accent: '#4ade80',
     href: '/docs/dbms-additional/30-cap-theorem-sql-vs-nosql',
   },
-  // The questions themselves. The concepts above are the vocabulary; this
-  // row is what an interview actually asks for, and it is the row the
-  // section exists to fill.
-  // Each one sits directly under the lane it draws on, which is what makes
-  // every wire in the bottom half a straight drop. Left to right this is
-  // not their reading order, and it is not meant to be: the sidebar has
-  // that, and a map is a picture of what leads to what.
+
+  // The questions themselves. The rows above are the vocabulary; this row
+  // is what an interview actually asks for, and it is the row the section
+  // exists to fill.
+  // Each one sits under the lane it draws on, which is what makes every
+  // wire in the bottom half a short drop. Left to right this is not their
+  // reading order, and it is not meant to be: the sidebar has that, and a
+  // map is a picture of what leads to what.
   {
     id: '1-url-shortener',
     label: 'URL Shortener',
-    x: 230, y: ROW.questions, w: 175, h: 44,
+    x: 112, y: ROW.questions, w: 175, h: 44,
     accent: '#f472b6',
+  },
+  {
+    id: '4-web-crawler',
+    label: 'Web Crawler',
+    x: 355, y: ROW.questions, w: 170, h: 44,
+    accent: '#f59e0b',
   },
   {
     id: '3-chat-system',
     label: 'Chat',
-    x: 565, y: ROW.questions, w: 125, h: 44,
+    x: 572, y: ROW.questions, w: 125, h: 44,
     accent: '#38bdf8',
+  },
+  {
+    id: '5-search-autocomplete',
+    label: 'Autocomplete',
+    x: 792, y: ROW.questions, w: 175, h: 44,
+    accent: '#34d399',
   },
   {
     id: '2-news-feed',
     label: 'News Feed',
-    x: 900, y: ROW.questions, w: 155, h: 44,
+    x: 1028, y: ROW.questions, w: 155, h: 44,
     accent: '#c084fc',
   },
 ].map((node) =>
@@ -146,57 +249,123 @@ const NODES = [
 /**
  * Every edge travels exactly one row, so no wire doubles back.
  *
- * Nothing shares a line. Estimation's three leave from three points
- * fifty-five apart along its bottom edge rather than from one stem, and
- * where two wires reach the same question they land forty-five or more
- * apart along its top edge.
+ * Nothing shares a line. Where one node sends several wires they leave
+ * from points 55 apart along its bottom edge rather than from one stem,
+ * and where two wires reach the same node they land 50 or more apart
+ * along its top edge.
  *
- * The horizontal runs never overlap even where they share a lane:
- * estimation's cover 230 to 510 and 620 to 900, and the two in the lower
- * half cover 290 to 510 and 610 to 840.
+ * The horizontal runs never overlap, within any one band. They were
+ * checked numerically rather than by eye, because with twenty four edges
+ * eye is not good enough. In reading order, band by band:
+ *
+ *   start -> load   230..510, 565, 620..900
+ *   load  -> build  135..175, 285..382, 482..565, 722..845, 955..1002
+ *   build -> keep   135..145, 190..375, 432..495, 712..722, 988..1002
+ *   keep  -> lanes  145..230, 435..565, 712..860, 940..988
+ *   lanes -> quest. 112..175, 285..355, 415..510, 565..572,
+ *                   620..792, 840..852, 900..1028
  */
 const EDGES = [
-  {
-    from: '1-back-of-the-envelope',
-    to: '2-caching-strategies',
-    fromOffset: -55,
-  },
+  { from: '1-back-of-the-envelope', to: '2-caching-strategies', fromOffset: -55 },
   { from: '1-back-of-the-envelope', to: '3-rate-limiting' },
   { from: '1-back-of-the-envelope', to: '4-queues-and-async', fromOffset: 55 },
 
-  { from: '2-caching-strategies', to: 'cn-essential' },
-  { from: '3-rate-limiting', to: 'cn-additional' },
-  { from: '4-queues-and-async', to: 'dbms-additional' },
+  // A cache miss is a call to something slower, and the first question
+  // about that call is how long you are willing to wait for it.
+  {
+    from: '2-caching-strategies',
+    to: '6-timeouts-retries-backoff',
+    fromOffset: -55,
+  },
+  // Twenty cache servers is a placement problem before it is a cache
+  // problem, and so is the rate limiter's counter.
+  {
+    from: '2-caching-strategies',
+    to: '5-consistent-hashing',
+    fromOffset: 55,
+    toOffset: -50,
+  },
+  {
+    from: '3-rate-limiting',
+    to: '5-consistent-hashing',
+    toOffset: 50,
+  },
+  // What is in the queue is usually a file somebody uploaded, and what
+  // comes out of the pipeline has to be findable.
+  {
+    from: '4-queues-and-async',
+    to: '9-object-storage-and-media',
+    fromOffset: -55,
+  },
+  {
+    from: '4-queues-and-async',
+    to: '10-inverted-indexes-and-search',
+    fromOffset: 55,
+  },
 
-  // One parent each, and the one that is actually load bearing. The
-  // shortener is a caching and CDN problem wearing a redirect, chat needs
-  // the connection itself understood, and the feed is fan-out at a scale
-  // that is a sharding question.
-  { from: 'cn-essential', to: '1-url-shortener' },
+  // Retrying a dependency that is down is the thing a breaker exists to
+  // stop, and a lease is a timeout wearing a different name: the leader
+  // election page is mostly about a pause outlasting one.
+  { from: '6-timeouts-retries-backoff', to: '7-circuit-breakers-load-shedding' },
+  {
+    from: '6-timeouts-retries-backoff',
+    to: '11-leader-election-and-locks',
+    fromOffset: 55,
+    toOffset: -60,
+  },
+  {
+    from: '5-consistent-hashing',
+    to: '11-leader-election-and-locks',
+    toOffset: 60,
+  },
+  // Durability and availability are different promises, and the storage
+  // page is where the difference is drawn.
+  { from: '9-object-storage-and-media', to: '8-availability-and-redundancy' },
+  { from: '10-inverted-indexes-and-search', to: '12-observability-and-slos' },
+
+  { from: '7-circuit-breakers-load-shedding', to: 'cn-essential' },
+  { from: '11-leader-election-and-locks', to: 'cn-additional' },
+  {
+    from: '8-availability-and-redundancy',
+    to: 'dbms-additional',
+    toOffset: -40,
+  },
+  {
+    from: '12-observability-and-slos',
+    to: 'dbms-additional',
+    toOffset: 40,
+  },
+
+  // One parent each for the questions, and the one that is actually load
+  // bearing. The shortener is a caching and CDN problem wearing a
+  // redirect, the crawler is DNS and HTTP before it is anything else,
+  // chat needs the connection itself understood, and the feed is fan-out
+  // at a scale that is a sharding question.
+  { from: 'cn-essential', to: '1-url-shortener', fromOffset: -55 },
+  { from: 'cn-essential', to: '4-web-crawler', fromOffset: 55 },
   { from: 'cn-additional', to: '3-chat-system' },
+  { from: 'cn-additional', to: '5-search-autocomplete', fromOffset: 55 },
   { from: 'dbms-additional', to: '2-news-feed' },
 
   // Two more that the pages themselves claim.
   //
-  // The shortener's central decision is which redirect status code to
-  // send, and the cost of answering 302 is paid in HTTP caching, which is
-  // the Web and APIs lane rather than the networking one.
+  // The crawler spends its first request on robots.txt and its cheapest
+  // recrawls on conditional requests, both of which are the Web and APIs
+  // lane rather than the networking one.
   //
-  // Chat's store is chosen by one access pattern, a range scan over a
-  // conversation, and sizing and partitioning that is the data at scale
-  // lane. It also leans on idempotency keys, which live in the same lane
-  // it already takes.
+  // Autocomplete shards by prefix range and argues about why, which is
+  // the data at scale lane.
   {
     from: 'cn-additional',
-    to: '1-url-shortener',
+    to: '4-web-crawler',
     fromOffset: -55,
     toOffset: 60,
   },
   {
     from: 'dbms-additional',
-    to: '3-chat-system',
+    to: '5-search-autocomplete',
     fromOffset: -60,
-    toOffset: 45,
+    toOffset: 60,
   },
 ];
 
