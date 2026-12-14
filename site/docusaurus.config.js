@@ -335,7 +335,7 @@ const config = {
             label: 'DSA',
             position: 'left',
             className: 'csf-drawer-only',
-            // All three are the homepage, so a path match marks every one of
+            // Every one of these is the homepage, so a path match marks all of
             // them as the page you are on. A base nothing can match leaves
             // them all unmarked, which is the honest of the two answers: the
             // tab is a query, and the strip on the page says which one.
@@ -346,7 +346,7 @@ const config = {
             label: 'CS Fundamentals',
             position: 'left',
             className: 'csf-drawer-only',
-            // All three are the homepage, so a path match marks every one of
+            // Every one of these is the homepage, so a path match marks all of
             // them as the page you are on. A base nothing can match leaves
             // them all unmarked, which is the honest of the two answers: the
             // tab is a query, and the strip on the page says which one.
@@ -357,7 +357,7 @@ const config = {
             label: 'DB Design',
             position: 'left',
             className: 'csf-drawer-only',
-            // All three are the homepage, so a path match marks every one of
+            // Every one of these is the homepage, so a path match marks all of
             // them as the page you are on. A base nothing can match leaves
             // them all unmarked, which is the honest of the two answers: the
             // tab is a query, and the strip on the page says which one.
@@ -368,10 +368,17 @@ const config = {
             label: 'System Design',
             position: 'left',
             className: 'csf-drawer-only',
-            // All three are the homepage, so a path match marks every one of
+            // Every one of these is the homepage, so a path match marks all of
             // them as the page you are on. A base nothing can match leaves
             // them all unmarked, which is the honest of the two answers: the
             // tab is a query, and the strip on the page says which one.
+            activeBasePath: '/__no_match',
+          },
+          {
+            to: '/?tab=sql',
+            label: 'SQL 50',
+            position: 'left',
+            className: 'csf-drawer-only',
             activeBasePath: '/__no_match',
           },
           // A component rather than a link, because the button now carries

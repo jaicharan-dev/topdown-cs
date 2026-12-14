@@ -1,10 +1,10 @@
 {
-  "totalPages": 383,
-  "totalPoints": 771,
+  "totalPages": 404,
+  "totalPoints": 804,
   "difficulties": {
-    "easy": 93,
-    "medium": 234,
-    "hard": 56
+    "easy": 103,
+    "medium": 244,
+    "hard": 57
   },
   "weights": {
     "easy": 1,
@@ -141,11 +141,11 @@
       "label": "System Design Essential"
     },
     "sql": {
-      "pages": 29,
-      "points": 36,
-      "easy": 22,
-      "medium": 7,
-      "hard": 0,
+      "pages": 50,
+      "points": 69,
+      "easy": 32,
+      "medium": 17,
+      "hard": 1,
       "label": "SQL 50"
     }
   },
@@ -482,6 +482,33 @@
       "hard": 0,
       "group": "sql",
       "label": "Sorting and Grouping"
+    },
+    "sql/5-advanced-select-and-joins": {
+      "pages": 7,
+      "points": 11,
+      "easy": 3,
+      "medium": 4,
+      "hard": 0,
+      "group": "sql",
+      "label": "Advanced Select and Joins"
+    },
+    "sql/6-subqueries": {
+      "pages": 7,
+      "points": 14,
+      "easy": 1,
+      "medium": 5,
+      "hard": 1,
+      "group": "sql",
+      "label": "Subqueries"
+    },
+    "sql/7-string-functions": {
+      "pages": 7,
+      "points": 8,
+      "easy": 6,
+      "medium": 1,
+      "hard": 0,
+      "group": "sql",
+      "label": "Advanced String Functions, Regex, Clause"
     }
   },
   "pages": [
@@ -5790,7 +5817,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
-      "words": 823,
+      "words": 822,
       "url": "/docs/sql/sorting-and-grouping/4-classes-more-than-5-students",
       "leetcode": {
         "number": 596,
@@ -5840,6 +5867,321 @@
       "leetcode": {
         "number": 1045,
         "slug": "customers-who-bought-all-products"
+      }
+    },
+    {
+      "id": "1-the-number-of-employees-which-report-to-each-employee",
+      "group": "sql",
+      "block": "sql/5-advanced-select-and-joins",
+      "title": "1731. The Number of Employees Which Report to Each Employee",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 1,
+      "words": 970,
+      "url": "/docs/sql/advanced-select-and-joins/1-the-number-of-employees-which-report-to-each-employee",
+      "leetcode": {
+        "number": 1731,
+        "slug": "the-number-of-employees-which-report-to-each-employee"
+      }
+    },
+    {
+      "id": "2-primary-department-for-each-employee",
+      "group": "sql",
+      "block": "sql/5-advanced-select-and-joins",
+      "title": "1789. Primary Department for Each Employee",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 2,
+      "words": 1015,
+      "url": "/docs/sql/advanced-select-and-joins/2-primary-department-for-each-employee",
+      "leetcode": {
+        "number": 1789,
+        "slug": "primary-department-for-each-employee"
+      }
+    },
+    {
+      "id": "3-triangle-judgement",
+      "group": "sql",
+      "block": "sql/5-advanced-select-and-joins",
+      "title": "610. Triangle Judgement",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 3,
+      "words": 1078,
+      "url": "/docs/sql/advanced-select-and-joins/3-triangle-judgement",
+      "leetcode": {
+        "number": 610,
+        "slug": "triangle-judgement"
+      }
+    },
+    {
+      "id": "4-consecutive-numbers",
+      "group": "sql",
+      "block": "sql/5-advanced-select-and-joins",
+      "title": "180. Consecutive Numbers",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 4,
+      "words": 1094,
+      "url": "/docs/sql/advanced-select-and-joins/4-consecutive-numbers",
+      "leetcode": {
+        "number": 180,
+        "slug": "consecutive-numbers"
+      }
+    },
+    {
+      "id": "5-product-price-at-a-given-date",
+      "group": "sql",
+      "block": "sql/5-advanced-select-and-joins",
+      "title": "1164. Product Price at a Given Date",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 5,
+      "words": 1133,
+      "url": "/docs/sql/advanced-select-and-joins/5-product-price-at-a-given-date",
+      "leetcode": {
+        "number": 1164,
+        "slug": "product-price-at-a-given-date"
+      }
+    },
+    {
+      "id": "6-last-person-to-fit-in-the-bus",
+      "group": "sql",
+      "block": "sql/5-advanced-select-and-joins",
+      "title": "1204. Last Person to Fit in the Bus",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 6,
+      "words": 1047,
+      "url": "/docs/sql/advanced-select-and-joins/6-last-person-to-fit-in-the-bus",
+      "leetcode": {
+        "number": 1204,
+        "slug": "last-person-to-fit-in-the-bus"
+      }
+    },
+    {
+      "id": "7-count-salary-categories",
+      "group": "sql",
+      "block": "sql/5-advanced-select-and-joins",
+      "title": "1907. Count Salary Categories",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 7,
+      "words": 1091,
+      "url": "/docs/sql/advanced-select-and-joins/7-count-salary-categories",
+      "leetcode": {
+        "number": 1907,
+        "slug": "count-salary-categories"
+      }
+    },
+    {
+      "id": "1-employees-whose-manager-left-the-company",
+      "group": "sql",
+      "block": "sql/6-subqueries",
+      "title": "1978. Employees Whose Manager Left the Company",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 1,
+      "words": 1129,
+      "url": "/docs/sql/subqueries/1-employees-whose-manager-left-the-company",
+      "leetcode": {
+        "number": 1978,
+        "slug": "employees-whose-manager-left-the-company"
+      }
+    },
+    {
+      "id": "2-exchange-seats",
+      "group": "sql",
+      "block": "sql/6-subqueries",
+      "title": "626. Exchange Seats",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 2,
+      "words": 1124,
+      "url": "/docs/sql/subqueries/2-exchange-seats",
+      "leetcode": {
+        "number": 626,
+        "slug": "exchange-seats"
+      }
+    },
+    {
+      "id": "3-movie-rating",
+      "group": "sql",
+      "block": "sql/6-subqueries",
+      "title": "1341. Movie Rating",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 3,
+      "words": 1075,
+      "url": "/docs/sql/subqueries/3-movie-rating",
+      "leetcode": {
+        "number": 1341,
+        "slug": "movie-rating"
+      }
+    },
+    {
+      "id": "4-restaurant-growth",
+      "group": "sql",
+      "block": "sql/6-subqueries",
+      "title": "1321. Restaurant Growth",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 4,
+      "words": 1246,
+      "url": "/docs/sql/subqueries/4-restaurant-growth",
+      "leetcode": {
+        "number": 1321,
+        "slug": "restaurant-growth"
+      }
+    },
+    {
+      "id": "5-friend-requests-ii-who-has-the-most-friends",
+      "group": "sql",
+      "block": "sql/6-subqueries",
+      "title": "602. Friend Requests II: Who Has the Most Friends",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 5,
+      "words": 1015,
+      "url": "/docs/sql/subqueries/5-friend-requests-ii-who-has-the-most-friends",
+      "leetcode": {
+        "number": 602,
+        "slug": "friend-requests-ii-who-has-the-most-friends"
+      }
+    },
+    {
+      "id": "6-investments-in-2016",
+      "group": "sql",
+      "block": "sql/6-subqueries",
+      "title": "585. Investments in 2016",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 6,
+      "words": 1116,
+      "url": "/docs/sql/subqueries/6-investments-in-2016",
+      "leetcode": {
+        "number": 585,
+        "slug": "investments-in-2016"
+      }
+    },
+    {
+      "id": "7-department-top-three-salaries",
+      "group": "sql",
+      "block": "sql/6-subqueries",
+      "title": "185. Department Top Three Salaries",
+      "difficulty": "hard",
+      "points": 3,
+      "position": 7,
+      "words": 1179,
+      "url": "/docs/sql/subqueries/7-department-top-three-salaries",
+      "leetcode": {
+        "number": 185,
+        "slug": "department-top-three-salaries"
+      }
+    },
+    {
+      "id": "1-fix-names-in-a-table",
+      "group": "sql",
+      "block": "sql/7-string-functions",
+      "title": "1667. Fix Names in a Table",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 1,
+      "words": 877,
+      "url": "/docs/sql/string-functions/1-fix-names-in-a-table",
+      "leetcode": {
+        "number": 1667,
+        "slug": "fix-names-in-a-table"
+      }
+    },
+    {
+      "id": "2-patients-with-a-condition",
+      "group": "sql",
+      "block": "sql/7-string-functions",
+      "title": "1527. Patients With a Condition",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 2,
+      "words": 997,
+      "url": "/docs/sql/string-functions/2-patients-with-a-condition",
+      "leetcode": {
+        "number": 1527,
+        "slug": "patients-with-a-condition"
+      }
+    },
+    {
+      "id": "3-delete-duplicate-emails",
+      "group": "sql",
+      "block": "sql/7-string-functions",
+      "title": "196. Delete Duplicate Emails",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 3,
+      "words": 963,
+      "url": "/docs/sql/string-functions/3-delete-duplicate-emails",
+      "leetcode": {
+        "number": 196,
+        "slug": "delete-duplicate-emails"
+      }
+    },
+    {
+      "id": "4-second-highest-salary",
+      "group": "sql",
+      "block": "sql/7-string-functions",
+      "title": "176. Second Highest Salary",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 4,
+      "words": 960,
+      "url": "/docs/sql/string-functions/4-second-highest-salary",
+      "leetcode": {
+        "number": 176,
+        "slug": "second-highest-salary"
+      }
+    },
+    {
+      "id": "5-group-sold-products-by-the-date",
+      "group": "sql",
+      "block": "sql/7-string-functions",
+      "title": "1484. Group Sold Products By The Date",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 5,
+      "words": 914,
+      "url": "/docs/sql/string-functions/5-group-sold-products-by-the-date",
+      "leetcode": {
+        "number": 1484,
+        "slug": "group-sold-products-by-the-date"
+      }
+    },
+    {
+      "id": "6-list-the-products-ordered-in-a-period",
+      "group": "sql",
+      "block": "sql/7-string-functions",
+      "title": "1327. List the Products Ordered in a Period",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 6,
+      "words": 1028,
+      "url": "/docs/sql/string-functions/6-list-the-products-ordered-in-a-period",
+      "leetcode": {
+        "number": 1327,
+        "slug": "list-the-products-ordered-in-a-period"
+      }
+    },
+    {
+      "id": "7-find-users-with-valid-e-mails",
+      "group": "sql",
+      "block": "sql/7-string-functions",
+      "title": "1517. Find Users With Valid E-Mails",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 7,
+      "words": 1072,
+      "url": "/docs/sql/string-functions/7-find-users-with-valid-e-mails",
+      "leetcode": {
+        "number": 1517,
+        "slug": "find-users-with-valid-e-mails"
       }
     }
   ]

@@ -8,6 +8,7 @@ import SystemDesignRoadmap, {
   SYSTEM_DESIGN_GROUPS,
 } from '../components/SystemDesignRoadmap';
 import DsaRoadmap from '../components/DsaRoadmap';
+import SqlRoadmap, { SQL_GROUPS } from '../components/SqlRoadmap';
 import HomeStats from '@site/src/components/HomeStats';
 import manifest from '@site/src/data/contentManifest.json';
 import useProgress from '@site/src/hooks/useProgress';
@@ -31,6 +32,7 @@ const TABS = [
   { id: 'cs', label: 'CS Fundamentals', groups: CS_GROUPS },
   { id: 'db-design', label: 'DB Design', groups: DB_DESIGN_GROUPS },
   { id: 'system-design', label: 'System Design', groups: SYSTEM_DESIGN_GROUPS },
+  { id: 'sql', label: 'SQL 50', groups: SQL_GROUPS },
 ];
 
 const DEFAULT_TAB = TABS[0].id;
@@ -233,6 +235,15 @@ export default function Home() {
             className="csf-tabpanel"
             hidden={activeTab !== 'system-design'}>
             <SystemDesignRoadmap />
+          </div>
+
+          <div
+            role="tabpanel"
+            id="csf-panel-sql"
+            aria-labelledby="csf-tab-sql"
+            className="csf-tabpanel"
+            hidden={activeTab !== 'sql'}>
+            <SqlRoadmap />
           </div>
         </div>
 

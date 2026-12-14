@@ -80,6 +80,7 @@ export function mapForGroup(group) {
   if (group === 'sd-essential' || group === 'sd-designs') {
     return { url: '/?tab=system-design', label: 'System Design' };
   }
+  if (group === 'sql') return { url: '/?tab=sql', label: 'SQL 50' };
   return { url: '/?tab=cs', label: 'CS Fundamentals' };
 }
 
@@ -87,14 +88,16 @@ export function mapForGroup(group) {
  * The blocks either side of this one, so the end of a list is a step in a
  * path rather than a dead end.
  *
- * Only DSA has more than one block in its group, so everywhere else this
- * returns nothing and the page falls back to the link up to the map. That
- * is the honest answer rather than inventing an order across unrelated
- * subjects.
+ * Only DSA and SQL have more than one block in their group, so everywhere
+ * else this returns nothing and the page falls back to the link up to the
+ * map. That is the honest answer rather than inventing an order across
+ * unrelated subjects.
  *
- * DSA block keys carry their own order in the directory name,
- * `dsa/4-two-pointers`, which is the same order the sidebar uses. Reading
- * the number off the key beats keeping a second list in step with it.
+ * Both of their block keys carry their own order in the directory name,
+ * `dsa/4-two-pointers` and `sql/6-subqueries`, which is the same order the
+ * sidebar uses. Reading the number off the key beats keeping a second list
+ * in step with it, and it is why SQL's seven sections chained themselves
+ * together here with no edit.
  */
 function blockOrder(key) {
   const tail = key.split('/').pop();
