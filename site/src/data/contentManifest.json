@@ -1,9 +1,9 @@
 {
-  "totalPages": 368,
-  "totalPoints": 751,
+  "totalPages": 383,
+  "totalPoints": 771,
   "difficulties": {
-    "easy": 83,
-    "medium": 229,
+    "easy": 93,
+    "medium": 234,
     "hard": 56
   },
   "weights": {
@@ -141,10 +141,10 @@
       "label": "System Design Essential"
     },
     "sql": {
-      "pages": 14,
-      "points": 16,
-      "easy": 12,
-      "medium": 2,
+      "pages": 29,
+      "points": 36,
+      "easy": 22,
+      "medium": 7,
       "hard": 0,
       "label": "SQL 50"
     }
@@ -464,6 +464,24 @@
       "hard": 0,
       "group": "sql",
       "label": "Basic Joins"
+    },
+    "sql/3-aggregate-functions": {
+      "pages": 8,
+      "points": 11,
+      "easy": 5,
+      "medium": 3,
+      "hard": 0,
+      "group": "sql",
+      "label": "Basic Aggregate Functions"
+    },
+    "sql/4-sorting-and-grouping": {
+      "pages": 7,
+      "points": 9,
+      "easy": 5,
+      "medium": 2,
+      "hard": 0,
+      "group": "sql",
+      "label": "Sorting and Grouping"
     }
   },
   "pages": [
@@ -5517,7 +5535,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
-      "words": 964,
+      "words": 963,
       "url": "/docs/sql/basic-joins/4-rising-temperature",
       "leetcode": {
         "number": 197,
@@ -5597,6 +5615,231 @@
       "leetcode": {
         "number": 1934,
         "slug": "confirmation-rate"
+      }
+    },
+    {
+      "id": "1-not-boring-movies",
+      "group": "sql",
+      "block": "sql/3-aggregate-functions",
+      "title": "620. Not Boring Movies",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 1,
+      "words": 930,
+      "url": "/docs/sql/aggregate-functions/1-not-boring-movies",
+      "leetcode": {
+        "number": 620,
+        "slug": "not-boring-movies"
+      }
+    },
+    {
+      "id": "2-average-selling-price",
+      "group": "sql",
+      "block": "sql/3-aggregate-functions",
+      "title": "1251. Average Selling Price",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 2,
+      "words": 1140,
+      "url": "/docs/sql/aggregate-functions/2-average-selling-price",
+      "leetcode": {
+        "number": 1251,
+        "slug": "average-selling-price"
+      }
+    },
+    {
+      "id": "3-project-employees-i",
+      "group": "sql",
+      "block": "sql/3-aggregate-functions",
+      "title": "1075. Project Employees I",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 3,
+      "words": 930,
+      "url": "/docs/sql/aggregate-functions/3-project-employees-i",
+      "leetcode": {
+        "number": 1075,
+        "slug": "project-employees-i"
+      }
+    },
+    {
+      "id": "4-percentage-of-users-attended-a-contest",
+      "group": "sql",
+      "block": "sql/3-aggregate-functions",
+      "title": "1633. Percentage of Users Attended a Contest",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 4,
+      "words": 1094,
+      "url": "/docs/sql/aggregate-functions/4-percentage-of-users-attended-a-contest",
+      "leetcode": {
+        "number": 1633,
+        "slug": "percentage-of-users-attended-a-contest"
+      }
+    },
+    {
+      "id": "5-queries-quality-and-percentage",
+      "group": "sql",
+      "block": "sql/3-aggregate-functions",
+      "title": "1211. Queries Quality and Percentage",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 5,
+      "words": 1115,
+      "url": "/docs/sql/aggregate-functions/5-queries-quality-and-percentage",
+      "leetcode": {
+        "number": 1211,
+        "slug": "queries-quality-and-percentage"
+      }
+    },
+    {
+      "id": "6-monthly-transactions-i",
+      "group": "sql",
+      "block": "sql/3-aggregate-functions",
+      "title": "1193. Monthly Transactions I",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 6,
+      "words": 1167,
+      "url": "/docs/sql/aggregate-functions/6-monthly-transactions-i",
+      "leetcode": {
+        "number": 1193,
+        "slug": "monthly-transactions-i"
+      }
+    },
+    {
+      "id": "7-immediate-food-delivery-ii",
+      "group": "sql",
+      "block": "sql/3-aggregate-functions",
+      "title": "1174. Immediate Food Delivery II",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 7,
+      "words": 1205,
+      "url": "/docs/sql/aggregate-functions/7-immediate-food-delivery-ii",
+      "leetcode": {
+        "number": 1174,
+        "slug": "immediate-food-delivery-ii"
+      }
+    },
+    {
+      "id": "8-game-play-analysis-iv",
+      "group": "sql",
+      "block": "sql/3-aggregate-functions",
+      "title": "550. Game Play Analysis IV",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 8,
+      "words": 1036,
+      "url": "/docs/sql/aggregate-functions/8-game-play-analysis-iv",
+      "leetcode": {
+        "number": 550,
+        "slug": "game-play-analysis-iv"
+      }
+    },
+    {
+      "id": "1-number-of-unique-subjects-taught-by-each-teacher",
+      "group": "sql",
+      "block": "sql/4-sorting-and-grouping",
+      "title": "2356. Number of Unique Subjects Taught by Each Teacher",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 1,
+      "words": 857,
+      "url": "/docs/sql/sorting-and-grouping/1-number-of-unique-subjects-taught-by-each-teacher",
+      "leetcode": {
+        "number": 2356,
+        "slug": "number-of-unique-subjects-taught-by-each-teacher"
+      }
+    },
+    {
+      "id": "2-user-activity-for-the-past-30-days-i",
+      "group": "sql",
+      "block": "sql/4-sorting-and-grouping",
+      "title": "1141. User Activity for the Past 30 Days I",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 2,
+      "words": 1007,
+      "url": "/docs/sql/sorting-and-grouping/2-user-activity-for-the-past-30-days-i",
+      "leetcode": {
+        "number": 1141,
+        "slug": "user-activity-for-the-past-30-days-i"
+      }
+    },
+    {
+      "id": "3-product-sales-analysis-iii",
+      "group": "sql",
+      "block": "sql/4-sorting-and-grouping",
+      "title": "1070. Product Sales Analysis III",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 3,
+      "words": 1001,
+      "url": "/docs/sql/sorting-and-grouping/3-product-sales-analysis-iii",
+      "leetcode": {
+        "number": 1070,
+        "slug": "product-sales-analysis-iii"
+      }
+    },
+    {
+      "id": "4-classes-more-than-5-students",
+      "group": "sql",
+      "block": "sql/4-sorting-and-grouping",
+      "title": "596. Classes More Than 5 Students",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 4,
+      "words": 823,
+      "url": "/docs/sql/sorting-and-grouping/4-classes-more-than-5-students",
+      "leetcode": {
+        "number": 596,
+        "slug": "classes-more-than-5-students"
+      }
+    },
+    {
+      "id": "5-find-followers-count",
+      "group": "sql",
+      "block": "sql/4-sorting-and-grouping",
+      "title": "1729. Find Followers Count",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 5,
+      "words": 870,
+      "url": "/docs/sql/sorting-and-grouping/5-find-followers-count",
+      "leetcode": {
+        "number": 1729,
+        "slug": "find-followers-count"
+      }
+    },
+    {
+      "id": "6-biggest-single-number",
+      "group": "sql",
+      "block": "sql/4-sorting-and-grouping",
+      "title": "619. Biggest Single Number",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 6,
+      "words": 980,
+      "url": "/docs/sql/sorting-and-grouping/6-biggest-single-number",
+      "leetcode": {
+        "number": 619,
+        "slug": "biggest-single-number"
+      }
+    },
+    {
+      "id": "7-customers-who-bought-all-products",
+      "group": "sql",
+      "block": "sql/4-sorting-and-grouping",
+      "title": "1045. Customers Who Bought All Products",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 7,
+      "words": 1026,
+      "url": "/docs/sql/sorting-and-grouping/7-customers-who-bought-all-products",
+      "leetcode": {
+        "number": 1045,
+        "slug": "customers-who-bought-all-products"
       }
     }
   ]
