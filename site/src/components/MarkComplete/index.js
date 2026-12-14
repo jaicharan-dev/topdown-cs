@@ -14,7 +14,7 @@
  */
 
 import Link from '@docusaurus/Link';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import CompletionBadge from '@site/src/components/CompletionBadge';
 import { usePageCheckpoints } from '@site/src/components/Checkpoint';
 import useProgress from '@site/src/hooks/useProgress';
@@ -121,9 +121,44 @@ export default function MarkComplete({ contentId }) {
     setAgainUsed(false);
   }, [contentId]);
 
-  if (!contentId) return null;
+  const done = Boolean(contentId) && ready && isComplete(contentId);
 
-  const done = ready && isComplete(contentId);
+  /*
+   * Whether the tick has just been earned, as opposed to merely being
+   * true.
+   *
+   * The tick and the ring are animated on the press, and only on the
+   * press. Keying them off `done` alone would replay the whole thing
+   * every time somebody opened a page they had already finished, which
+   * turns a small reward into a twitch, and would fire it during the
+   * first paint of every completed page on the site.
+   *
+   * Nothing counts until `ready`, and the first ready render only
+   * records where things stand. Without that, a page finished last
+   * March would animate on arrival: `done` is false while the store is
+   * still loading and true a moment later, which is a flip that looks
+   * exactly like a press and is not one.
+   *
+   * Computed before the early return below, because a hook cannot live
+   * after one.
+   */
+  const wasDone = useRef(null);
+  const [justDone, setJustDone] = useState(false);
+  useEffect(() => {
+    if (!ready) return undefined;
+    const before = wasDone.current;
+    wasDone.current = done;
+    // Strictly false to true, so the null of the first look does not
+    // count as "was not done".
+    if (before !== false || !done) return undefined;
+    setJustDone(true);
+    // Cleared again so the attribute is not left on the element: a style
+    // that is always present is a style that cannot announce anything.
+    const timer = setTimeout(() => setJustDone(false), 420);
+    return () => clearTimeout(timer);
+  }, [done, ready]);
+
+  if (!contentId) return null;
 
   // A page with checkpoints is finished by its last tick, so a button here
   // could only disagree with the ticks above it. It reports instead.
@@ -160,6 +195,7 @@ export default function MarkComplete({ contentId }) {
           type="button"
           className={styles.button}
           data-complete={done ? 'true' : 'false'}
+          data-just-done={justDone ? 'true' : undefined}
           disabled={!ready || resolving}
           aria-pressed={done}
           title={done ? 'Click to undo this' : undefined}

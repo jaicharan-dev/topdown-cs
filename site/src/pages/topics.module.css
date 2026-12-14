@@ -256,6 +256,62 @@
   overflow: hidden;
 }
 
+/* A local copy. CSS Modules scopes keyframe names, so a module cannot
+   reach a keyframe declared in the global stylesheet: see the MOTION
+   section of custom.css. The tokens it uses are custom properties,
+   which are not scoped, so those do come from there. */
+@keyframes csf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--csf-rise, 8px));
+  }
+}
+
+/* The rows arrive in reading order rather than all at once.
+   Only the first eight: beyond that nobody is watching, every extra
+   delay is a row that sits invisible for longer than it is worth, and a
+   list of a hundred and sixty nine would take seven seconds to finish
+   arriving. The rest are simply there. */
+.list > li:nth-child(-n + 8) > *,
+.blockList > li:nth-child(-n + 8) > * {
+  animation: csf-rise var(--csf-dur) var(--csf-ease) backwards;
+}
+
+.list > li:nth-child(2) > *,
+.blockList > li:nth-child(2) > * {
+  animation-delay: calc(var(--csf-stagger) * 0.6);
+}
+
+.list > li:nth-child(3) > *,
+.blockList > li:nth-child(3) > * {
+  animation-delay: calc(var(--csf-stagger) * 1.2);
+}
+
+.list > li:nth-child(4) > *,
+.blockList > li:nth-child(4) > * {
+  animation-delay: calc(var(--csf-stagger) * 1.8);
+}
+
+.list > li:nth-child(5) > *,
+.blockList > li:nth-child(5) > * {
+  animation-delay: calc(var(--csf-stagger) * 2.4);
+}
+
+.list > li:nth-child(6) > *,
+.blockList > li:nth-child(6) > * {
+  animation-delay: calc(var(--csf-stagger) * 3);
+}
+
+.list > li:nth-child(7) > *,
+.blockList > li:nth-child(7) > * {
+  animation-delay: calc(var(--csf-stagger) * 3.6);
+}
+
+.list > li:nth-child(8) > *,
+.blockList > li:nth-child(8) > * {
+  animation-delay: calc(var(--csf-stagger) * 4.2);
+}
+
 .list > li + li,
 .blockList > li + li {
   border-top: 1px solid var(--csf-border-subtle);

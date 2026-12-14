@@ -47,8 +47,13 @@ export default function YearHeatmap({ activity, endDay, compact = false }) {
             ))}
           </div>
 
-          {grid.months.map((month) => (
-            <div key={month.key} className={styles.month}>
+          {grid.months.map((month, monthIndex) => (
+            <div
+              key={month.key}
+              className={styles.month}
+              /* Its place in the strip, which is all the stylesheet needs
+                 to work out when this column should arrive. */
+              style={{ '--month-index': monthIndex }}>
               {/* The year sits above its own run of months. Hung off the
                   first month of each year rather than drawn as a separate
                   row, so it cannot drift out of step with the columns it

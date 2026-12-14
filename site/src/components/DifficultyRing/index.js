@@ -20,6 +20,7 @@
 
 import React from 'react';
 import styles from './styles.module.css';
+import useCountUp from '@site/src/hooks/useCountUp';
 
 const SIZE = 132;
 const STROKE = 5;
@@ -46,6 +47,12 @@ const BANDS = [
 ];
 
 export default function DifficultyRing({ breakdown, done, total }) {
+  /* The figure in the middle counts up to itself once, when the store
+     first has a number to show. The arcs do not move with it: they are
+     drawn at their resting length and sweep only on hover, so the two
+     are never animating against each other. */
+  const shownDone = useCountUp(done);
+
   const grandTotal = BANDS.reduce(
     (sum, band) => sum + (breakdown[band.key]?.total || 0),
     0
@@ -112,7 +119,7 @@ export default function DifficultyRing({ breakdown, done, total }) {
         </svg>
 
         <div className={styles.centre}>
-          <div className={styles.done}>{done}</div>
+          <div className={styles.done}>{shownDone}</div>
           <div className={styles.of}>/{total}</div>
           <div className={styles.word}>done</div>
         </div>

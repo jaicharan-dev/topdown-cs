@@ -233,6 +233,74 @@
 }
 
 /* ===================================================================
+   3b. MOTION
+   ===================================================================
+
+   One set of durations and one curve, so that everything on the site
+   accelerates the same way. Two rules hold for every animation here,
+   and they are what keep motion from costing speed:
+
+   1. Only `transform` and `opacity` are animated. They are the two
+      properties the compositor can handle on its own, without asking
+      for layout or paint. Animating width, height, top or box-shadow
+      means recalculating the page on every frame, which is where jank
+      comes from.
+   2. Nothing loops. Every animation is started by a hover, an opening,
+      or a first paint, and then it is finished. An idle tab does no
+      work.
+
+   There is no animation library behind any of this. Framer Motion
+   alone would be heavier than every stylesheet on the site put
+   together, and nothing here needs it.
+   =================================================================== */
+:root {
+  /* Fast out, slow in. The same curve the ring sweep already used. */
+  --csf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --csf-dur-fast: 140ms;
+  --csf-dur: 240ms;
+  --csf-dur-slow: 420ms;
+  /* The gap between one card entering and the next. Small on purpose:
+     at much over 60ms a list of eight reads as a queue forming rather
+     than as a page arriving. */
+  --csf-stagger: 45ms;
+}
+
+/* The keyframes themselves are NOT here, and cannot be.
+ *
+ * Every component on this site styles itself from a .module.css file,
+ * and CSS Modules rewrites an animation name into its own scope whether
+ * or not the keyframe it names is defined in that file. A module asking
+ * for `csf-rise` is really asking for `csf-rise_a1b2`, so a keyframe
+ * declared globally here would never be found and the animation would
+ * silently do nothing at all: no error, no warning, just an element that
+ * sits still. Custom properties are not rewritten, which is why the
+ * durations and the curve above do work from here.
+ *
+ * So each module carries its own copy of the two or three lines it
+ * needs. Four lines repeated three times is the cheaper of the two
+ * mistakes available.
+ */
+
+/* The safety net, and the reason no animation added from here on needs
+   to remember to turn itself off. A reader who has asked their system
+   for less motion gets none of it, including anything added later by
+   somebody who forgets this file exists. Durations are made tiny rather
+   than zero so that anything waiting on a transition or animation event
+   still receives one. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===================================================================
    4. NAVBAR - Frosted glass effect
    =================================================================== */
 @media (min-width: 997px) {

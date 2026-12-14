@@ -27,6 +27,7 @@ import YearHeatmap from '@site/src/components/YearHeatmap';
 import manifest from '@site/src/data/contentManifest.json';
 import useProgress from '@site/src/hooks/useProgress';
 import useCloudSync from '@site/src/hooks/useCloudSync';
+import useCountUp from '@site/src/hooks/useCountUp';
 import useSession from '@site/src/hooks/useSession';
 import { ACCEPTED_TYPES, fileToAvatar, initialsFor } from '@site/src/lib/avatar';
 import { describeNextLevel, levelFromSeconds } from '@site/src/lib/levels';
@@ -148,6 +149,29 @@ function Confirm({
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * One of the three figures, counted up to from zero on first sight.
+ *
+ * Its own component so the hook can be called once per figure: a hook
+ * cannot be called inside a loop or a condition, and three calls in the
+ * parent would be three more things for the parent to carry.
+ *
+ * `format` is how the number becomes words. Read time counts in seconds
+ * and is written as hours and minutes, so the count has to run on the
+ * number and the formatting has to happen per frame rather than once.
+ */
+function Figure({ label, value, format = (n) => n }) {
+  const shown = useCountUp(value);
+  return (
+    <div className={styles.figure}>
+      <dt>{label}</dt>
+      {/* tabular-nums in the stylesheet, or the figure would jitter its
+          own width as the digits change under it. */}
+      <dd>{format(shown)}</dd>
     </div>
   );
 }
@@ -748,18 +772,13 @@ export default function Progress() {
             {/* Three numbers, no paragraph. The grid underneath is the
                 explanation. */}
             <dl className={styles.figures}>
-              <div className={styles.figure}>
-                <dt>Pages</dt>
-                <dd>{summary.completedPages}</dd>
-              </div>
-              <div className={styles.figure}>
-                <dt>Read time</dt>
-                <dd>{formatDuration(activity.totalSeconds)}</dd>
-              </div>
-              <div className={styles.figure}>
-                <dt>Active days</dt>
-                <dd>{activity.activeDays}</dd>
-              </div>
+              <Figure label="Pages" value={summary.completedPages} />
+              <Figure
+                label="Read time"
+                value={activity.totalSeconds}
+                format={formatDuration}
+              />
+              <Figure label="Active days" value={activity.activeDays} />
             </dl>
           </div>
           <YearHeatmap activity={store?.activity} endDay={endDay} />

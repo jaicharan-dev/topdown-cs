@@ -1,3 +1,14 @@
+/* A local copy. CSS Modules scopes keyframe names, so a module cannot
+   reach a keyframe declared in the global stylesheet: see the MOTION
+   section of custom.css. The tokens it uses are custom properties,
+   which are not scoped, so those do come from there. */
+@keyframes csf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--csf-rise, 8px));
+  }
+}
+
 .page {
   /* width: 100% is load bearing. This is a flex item of Docusaurus's column
      main-wrapper, where an auto margin in the cross axis cancels the stretch
@@ -24,6 +35,14 @@
   gap: 1rem;
 }
 
+/* Dimmed until the store has loaded, then up to full. With a transition
+   rather than a snap, because the cards are fading in underneath it and
+   two steps in the same half second read as one arrival rather than as a
+   page that flinched. */
+.page {
+  transition: opacity var(--csf-dur) linear;
+}
+
 .page[data-ready='false'] {
   opacity: 0.55;
 }
@@ -37,6 +56,24 @@
   /* Each section is a scroll target, so it must not sit flush under the
      sticky navbar when it is scrolled to. */
   scroll-margin-top: calc(var(--ifm-navbar-height, 60px) + 1rem);
+
+  /* The four cards arrive in the order they are read rather than all at
+     once. Staggered by position in the page, which is what the reader's
+     eye is doing anyway, and done by nth-child so no component has to
+     carry an index for the stylesheet's benefit. */
+  animation: csf-rise var(--csf-dur-slow) var(--csf-ease) backwards;
+}
+
+.card:nth-child(2) {
+  animation-delay: var(--csf-stagger);
+}
+
+.card:nth-child(3) {
+  animation-delay: calc(var(--csf-stagger) * 2);
+}
+
+.card:nth-child(4) {
+  animation-delay: calc(var(--csf-stagger) * 3);
 }
 
 .sectionHead {

@@ -55,10 +55,32 @@
   padding-right: 2px;
 }
 
+/* A local copy. CSS Modules scopes keyframe names, so a module cannot
+   reach a keyframe declared in the global stylesheet: see the MOTION
+   section of custom.css. */
+@keyframes csf-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 .month {
   display: flex;
   flex-direction: column;
   flex: none;
+
+  /* The year fills in left to right, a month at a time.
+   *
+   * Per month rather than per cell: there are three hundred and
+   * sixty-five cells and animating each one is three hundred and
+   * sixty-five composited layers for a third of a second, which is
+   * exactly the kind of thing that drops frames on a cheap phone. A
+   * dozen columns look the same to the eye and cost a dozen.
+   *
+   * Opacity alone, with no movement, because the strip sits beside a
+   * row of figures and anything that slid would slide against them. */
+  animation: csf-fade var(--csf-dur) linear backwards;
+  animation-delay: calc(var(--month-index, 0) * 28ms);
 }
 
 .weeks {

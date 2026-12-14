@@ -98,6 +98,45 @@
   color: inherit;
 }
 
+/* The tick draws itself, and the ring it sits in gives once underneath.
+ *
+ * This is the most pressed control on the site and the one moment that
+ * is worth something: before, "not done" became "done" between two
+ * frames and the only thing that told you it had worked was that the
+ * word had changed. The path is 18 units long, rounded up to 20 so the
+ * rounded cap has somewhere to finish.
+ *
+ * The icon is mounted only while the page is complete, so the animation
+ * runs on mount and never has to be reset or replayed. Unticking takes
+ * the element away, which is why there is no animation for going back:
+ * undoing something should be quiet. */
+@keyframes csf-tick-draw {
+  from {
+    stroke-dashoffset: 20;
+  }
+}
+
+@keyframes csf-tick-pop {
+  50% {
+    transform: scale(1.14);
+  }
+}
+
+/* Only on the press. `data-just-done` is set for four hundred
+   milliseconds after the tick is earned and then taken off again, so
+   opening a page that was finished last March shows a tick that is
+   simply there, which is what it is. */
+.button[data-just-done] .icon path {
+  stroke-dasharray: 20;
+  animation: csf-tick-draw 260ms var(--csf-ease) backwards 90ms;
+}
+
+.button[data-just-done] .box {
+  /* The give is on the ring rather than on the button, so the row of
+     words beside it does not move. */
+  animation: csf-tick-pop 320ms var(--csf-ease);
+}
+
 /* Done: the accent's outline and ink, with the ring filled in. */
 .button[data-complete='true'] {
   border-color: color-mix(
