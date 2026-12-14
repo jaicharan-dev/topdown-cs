@@ -172,7 +172,9 @@ const NODES = [
     accent: '#2dd4bf',
   },
 
-  // The groundwork, in the CS tab. Each one sits under the topic it
+  // The groundwork, in the CS tab. All three are the same width, because
+  // they are one class of thing and a row of equal boxes reads as one.
+  // Each one sits under the topic it
   // actually serves rather than being a decorative row: breakers lead
   // into the proxy and load balancer lane, leader election into the HTTP
   // and API lane, and availability into durability and consistency.
@@ -180,7 +182,7 @@ const NODES = [
     id: 'cn-essential',
     label: 'Networking',
     kind: 'prerequisite',
-    x: 230, y: ROW.lanes, w: 160, h: 44,
+    x: 230, y: ROW.lanes, w: 210, h: 44,
     accent: '#38bdf8',
     href: '/docs/cn-essential/9-proxy-load-balancer-cdn',
   },
@@ -188,7 +190,7 @@ const NODES = [
     id: 'cn-additional',
     label: 'Web & APIs',
     kind: 'prerequisite',
-    x: 565, y: ROW.lanes, w: 160, h: 44,
+    x: 565, y: ROW.lanes, w: 210, h: 44,
     accent: '#a78bfa',
     href: '/docs/cn-additional/5-api-idempotency',
   },
@@ -196,7 +198,7 @@ const NODES = [
     id: 'dbms-additional',
     label: 'Data at Scale',
     kind: 'prerequisite',
-    x: 900, y: ROW.lanes, w: 170, h: 44,
+    x: 900, y: ROW.lanes, w: 210, h: 44,
     accent: '#4ade80',
     href: '/docs/dbms-additional/30-cap-theorem-sql-vs-nosql',
   },
@@ -288,94 +290,75 @@ const NODES = [
 );
 
 /**
- * Every edge travels exactly one row, so no wire doubles back, with one
- * stated exception: the five wires into the lower questions row travel
- * two, because that row exists only to hold questions that would not fit
- * beside the others and has no meaning of its own to descend from.
+ * Wires share a trunk wherever they can.
  *
- * Those five are routed rather than left to find their own way. Each drops
- * through a GAP between the upper row's nodes, never through a node, and
- * `laneOffset` puts their horizontal run at y=798, below the upper row's
- * boxes and above the lower row's.
+ * The earlier version gave every wire its own departure point, so a node
+ * with four children sprayed four parallel stubs and the lower half of the
+ * map read as spaghetti even though, measured, almost nothing crossed.
+ * Twenty seven wires now leave from seventeen points: children of one node
+ * share a stem and branch off it at different depths, which is what makes a
+ * tree look like a tree.
  *
- * The gaps are measured from what the browser DRAWS, not from `w`. A node
- * renders about 12 wider on each side than its `w` and about 13 taller,
- * because of its stroke and shadow, so the gaps are narrower than the
- * numbers in this file suggest. Measured: 212..258, 452..490, 640..692 and
- * 892..938, and the drops at 230, 485, 645, 900 and 925 sit inside them.
- * Two of them did not, before that padding was accounted for.
+ * `fromOffset` is therefore mostly 0 now. It is used only where a trunk has
+ * to miss something: the two under Web & APIs have to pass either side of
+ * Chat, which sits directly below it.
  *
- * Nothing shares a line. Where one node sends several wires they leave
- * from points 55 apart along its bottom edge rather than from one stem,
- * and where two wires reach the same node they land 50 or more apart
- * along its top edge.
+ * Measured with the padding the browser actually draws, 12 either side of
+ * `w` and 13 above and below `h`: no wire crosses another, and none passes
+ * behind a node.
  *
- * The horizontal runs never overlap, within any one band. They were
- * checked numerically rather than by eye, because with twenty four edges
- * eye is not good enough. In reading order, band by band:
+ * Every edge travels exactly one row, with one stated exception: the five
+ * into the lower questions row travel two, because that row holds the
+ * questions that would not fit beside the others and has no meaning of its
+ * own to descend from. Their trunks drop through the gaps between the
+ * upper row's nodes, measured at 212..258, 452..491, 640..693 and
+ * 892..938, and `laneOffset` puts their horizontal run at y=798, below the
+ * upper row's boxes and above the lower row's.
  *
- *   start -> load   230..510, 565, 620..900
- *   load  -> build  135..175, 285..382, 482..565, 722..845, 955..1002
- *   build -> keep   135..145, 190..375, 432..495, 712..722, 988..1002
+ * Horizontal runs, band by band. Nothing overlaps within a band; runs that
+ * touch do so at a shared trunk, which is one wire splitting rather than
+ * two wires meeting.
+ *
+ *   start -> load   230..565, 565..900          (one trunk, a T)
+ *   load  -> build  135..230, 230..382, 482..565, 722..900, 900..1002
+ *   build -> keep   135..145, 135..375 (y=382), 432..495, 712..722,
+ *                   988..1002
  *   keep  -> lanes  145..230, 435..565, 712..860, 940..988
- *   lanes -> quest. 112..175, 285..355, 415..510, 565 (vertical),
- *                   620..792, 840..852, 975..1028
- *   lanes -> quest2 118..230, 350..485, 580..645, 803..900, 925..1020
- *                   (all at y=798, via the gaps listed above)
+ *   lanes -> quest. 112..230, 230..355, 665..792, 915..1028
+ *   lanes -> quest2 118..230, 350..475, 580..665, 803..915, 915..1020
  */
 const EDGES = [
-  { from: '1-back-of-the-envelope', to: '2-caching-strategies', fromOffset: -55 },
+  // One trunk out of the hub, splitting three ways.
+  { from: '1-back-of-the-envelope', to: '2-caching-strategies' },
   { from: '1-back-of-the-envelope', to: '3-rate-limiting' },
-  { from: '1-back-of-the-envelope', to: '4-queues-and-async', fromOffset: 55 },
+  { from: '1-back-of-the-envelope', to: '4-queues-and-async' },
 
   // A cache miss is a call to something slower, and the first question
-  // about that call is how long you are willing to wait for it.
-  {
-    from: '2-caching-strategies',
-    to: '6-timeouts-retries-backoff',
-    fromOffset: -55,
-  },
-  // Twenty cache servers is a placement problem before it is a cache
-  // problem, and so is the rate limiter's counter.
-  {
-    from: '2-caching-strategies',
-    to: '5-consistent-hashing',
-    fromOffset: 55,
-    toOffset: -50,
-  },
-  {
-    from: '3-rate-limiting',
-    to: '5-consistent-hashing',
-    toOffset: 50,
-  },
+  // about that call is how long you are willing to wait for it. Twenty
+  // cache servers is a placement problem before it is a cache problem, and
+  // so is the rate limiter's counter.
+  { from: '2-caching-strategies', to: '6-timeouts-retries-backoff' },
+  { from: '2-caching-strategies', to: '5-consistent-hashing', toOffset: -50 },
+  { from: '3-rate-limiting', to: '5-consistent-hashing', toOffset: 50 },
+
   // What is in the queue is usually a file somebody uploaded, and what
   // comes out of the pipeline has to be findable.
-  {
-    from: '4-queues-and-async',
-    to: '9-object-storage-and-media',
-    fromOffset: -55,
-  },
-  {
-    from: '4-queues-and-async',
-    to: '10-inverted-indexes-and-search',
-    fromOffset: 55,
-  },
+  { from: '4-queues-and-async', to: '9-object-storage-and-media' },
+  { from: '4-queues-and-async', to: '10-inverted-indexes-and-search' },
 
   // Retrying a dependency that is down is the thing a breaker exists to
-  // stop, and a lease is a timeout wearing a different name: the leader
-  // election page is mostly about a pause outlasting one.
+  // stop. A lease is a timeout wearing a different name, and the leader
+  // election page is mostly about a pause outlasting one, so that wire
+  // leaves the same stem and branches off it higher up.
   { from: '6-timeouts-retries-backoff', to: '7-circuit-breakers-load-shedding' },
   {
     from: '6-timeouts-retries-backoff',
     to: '11-leader-election-and-locks',
-    fromOffset: 55,
     toOffset: -60,
+    laneOffset: -15,
   },
-  {
-    from: '5-consistent-hashing',
-    to: '11-leader-election-and-locks',
-    toOffset: 60,
-  },
+  { from: '5-consistent-hashing', to: '11-leader-election-and-locks', toOffset: 60 },
+
   // Durability and availability are different promises, and the storage
   // page is where the difference is drawn.
   { from: '9-object-storage-and-media', to: '8-availability-and-redundancy' },
@@ -383,85 +366,46 @@ const EDGES = [
 
   { from: '7-circuit-breakers-load-shedding', to: 'cn-essential' },
   { from: '11-leader-election-and-locks', to: 'cn-additional' },
-  {
-    from: '8-availability-and-redundancy',
-    to: 'dbms-additional',
-    toOffset: -40,
-  },
-  {
-    from: '12-observability-and-slos',
-    to: 'dbms-additional',
-    toOffset: 40,
-  },
+  { from: '8-availability-and-redundancy', to: 'dbms-additional', toOffset: -40 },
+  { from: '12-observability-and-slos', to: 'dbms-additional', toOffset: 40 },
 
-  // One parent each for the questions, and the one that is actually load
-  // bearing. The shortener is a caching and CDN problem wearing a
-  // redirect, the crawler is DNS and HTTP before it is anything else,
-  // chat needs the connection itself understood, and the feed is fan-out
-  // at a scale that is a sharding question.
-  { from: 'cn-essential', to: '1-url-shortener', fromOffset: -55 },
-  { from: 'cn-essential', to: '4-web-crawler', fromOffset: 55 },
+  // Networking: one trunk, a T at y=665 for the two questions either side
+  // of it, then the same trunk carries on down to y=798 for video.
+  // The shortener is a caching and CDN problem wearing a redirect, the
+  // crawler is DNS and HTTP before it is anything else, and video is a CDN
+  // question before it is anything else.
+  { from: 'cn-essential', to: '1-url-shortener' },
+  { from: 'cn-essential', to: '4-web-crawler' },
+  { from: 'cn-essential', to: '9-video-streaming', laneOffset: 66 },
+
+  // Web & APIs: chat drops straight into the box below it, so the two
+  // wires that need to get past that box leave either side of it. The one
+  // on the right is shared with autocomplete, which branches off it at
+  // y=665 on the way down.
+  // Chat needs the connection itself understood; notifications and the
+  // scheduler both live or die on idempotency keys.
   { from: 'cn-additional', to: '3-chat-system' },
-  { from: 'cn-additional', to: '5-search-autocomplete', fromOffset: 55 },
-  { from: 'dbms-additional', to: '2-news-feed', fromOffset: 75 },
-
-  // Two more that the pages themselves claim.
-  //
-  // The crawler spends its first request on robots.txt and its cheapest
-  // recrawls on conditional requests, both of which are the Web and APIs
-  // lane rather than the networking one.
-  //
-  // Autocomplete shards by prefix range and argues about why, which is
-  // the data at scale lane.
+  { from: 'cn-additional', to: '5-search-autocomplete', fromOffset: 100 },
   {
     from: 'cn-additional',
-    to: '4-web-crawler',
-    fromOffset: -55,
-    toOffset: 60,
-  },
-  {
-    from: 'dbms-additional',
-    to: '5-search-autocomplete',
-    fromOffset: -60,
-    toOffset: 60,
-  },
-
-  // The five that travel two rows. Each drops through a gap in the row
-  // above and runs horizontally at y=798, between the two question rows.
-  //
-  // Video is a CDN question before it is anything else. Notifications and
-  // the scheduler both live or die on idempotency keys, which is the web
-  // and APIs lane. File sync is a conflict resolution question, which is
-  // why its page opens by sending the reader to CAP, and a leaderboard is
-  // a sharding and hotspot question.
-  {
-    from: 'cn-essential',
-    to: '9-video-streaming',
+    to: '8-distributed-job-scheduler',
+    fromOffset: 100,
     laneOffset: 66,
   },
   {
     from: 'cn-additional',
     to: '6-notification-system',
-    fromOffset: -80,
+    fromOffset: -90,
     laneOffset: 66,
   },
-  {
-    from: 'cn-additional',
-    to: '8-distributed-job-scheduler',
-    fromOffset: 80,
-    laneOffset: 66,
-  },
-  {
-    from: 'dbms-additional',
-    to: '10-file-sync',
-    laneOffset: 66,
-  },
-  {
-    from: 'dbms-additional',
-    to: '7-leaderboard',
-    fromOffset: 25,
-    laneOffset: 66,
-  },
+
+  // Data at Scale: one trunk again, offset 15 to centre it in the gap.
+  // The feed is fan-out at a scale that is a sharding question, file sync
+  // is a conflict resolution question, which is why its page opens by
+  // sending the reader to CAP, and a leaderboard is sharding and hotspots.
+  { from: 'dbms-additional', to: '2-news-feed', fromOffset: 15 },
+  { from: 'dbms-additional', to: '10-file-sync', fromOffset: 15, laneOffset: 66 },
+  { from: 'dbms-additional', to: '7-leaderboard', fromOffset: 15, laneOffset: 66 },
 ];
 
 export default function SystemDesignRoadmap() {
