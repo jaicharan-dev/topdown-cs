@@ -1,10 +1,10 @@
 {
-  "totalPages": 347,
-  "totalPoints": 700,
+  "totalPages": 349,
+  "totalPoints": 710,
   "difficulties": {
     "easy": 71,
-    "medium": 224,
-    "hard": 52
+    "medium": 225,
+    "hard": 53
   },
   "weights": {
     "easy": 1,
@@ -125,11 +125,11 @@
       "label": "OS Problems"
     },
     "sd-designs": {
-      "pages": 3,
-      "points": 15,
+      "pages": 5,
+      "points": 25,
       "easy": 0,
-      "medium": 1,
-      "hard": 2,
+      "medium": 2,
+      "hard": 3,
       "label": "System Design Questions"
     },
     "sd-essential": {
@@ -422,11 +422,11 @@
       "label": "OS Problems"
     },
     "sd-designs": {
-      "pages": 3,
-      "points": 15,
+      "pages": 5,
+      "points": 25,
       "easy": 0,
-      "medium": 1,
-      "hard": 2,
+      "medium": 2,
+      "hard": 3,
       "group": "sd-designs",
       "label": "System Design Questions"
     },
@@ -4993,6 +4993,72 @@
         {
           "id": "ordering-and-groups",
           "label": "Why timestamps cannot order a chat, and what sequences buy"
+        },
+        {
+          "id": "mental-model",
+          "label": "The final design and the mental model"
+        }
+      ]
+    },
+    {
+      "id": "4-web-crawler",
+      "group": "sd-designs",
+      "block": "sd-designs",
+      "title": "Design a Web Crawler",
+      "difficulty": "hard",
+      "points": 5,
+      "position": 4,
+      "words": 3428,
+      "url": "/docs/sd-designs/4-web-crawler",
+      "checkpoints": [
+        {
+          "id": "scope-and-numbers",
+          "label": "What a crawler is for, and the number that shows it is really a dedup problem"
+        },
+        {
+          "id": "the-frontier",
+          "label": "Why the queue has to be per host, and the two layer frontier that does it"
+        },
+        {
+          "id": "dedup",
+          "label": "Normalise, hash, Bloom filter, and the one percent of the web it quietly costs"
+        },
+        {
+          "id": "traps",
+          "label": "Why a correct crawler runs forever, and the five cheap limits that stop it"
+        },
+        {
+          "id": "mental-model",
+          "label": "The final design and the mental model"
+        }
+      ]
+    },
+    {
+      "id": "5-search-autocomplete",
+      "group": "sd-designs",
+      "block": "sd-designs",
+      "title": "Design Search Autocomplete",
+      "difficulty": "medium",
+      "points": 5,
+      "position": 5,
+      "words": 2903,
+      "url": "/docs/sd-designs/5-search-autocomplete",
+      "checkpoints": [
+        {
+          "id": "scope-and-numbers",
+          "label": "Why the traffic is a multiple of search and the corpus fits in RAM"
+        },
+        {
+          "id": "the-trie",
+          "label": "Why the answer is precomputed per prefix, and the trie that stores it"
+        },
+        {
+          "id": "top-k",
+          "label": "References instead of strings, pruning, and the bottom up merge that makes the build linear"
+        },
+        {
+          "id": "updates-and-sharding",
+          "label": "Immutable trie with a trending overlay, and why sharding is by prefix range"
         },
         {
           "id": "mental-model",
