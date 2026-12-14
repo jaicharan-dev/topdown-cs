@@ -29,3 +29,13 @@
 # by hand, so it can be held as long as the hashed assets.
 /katex/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Images and the tooltip script are not content-hashed, so they cannot be
+# held forever: replacing one keeps its name. A day is long enough that a
+# reader moving between pages is not revalidating a favicon on each of
+# them, and short enough that a replacement is live the next day.
+/img/*
+  Cache-Control: public, max-age=86400
+
+/js/*
+  Cache-Control: public, max-age=86400
