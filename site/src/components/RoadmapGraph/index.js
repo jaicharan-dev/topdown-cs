@@ -511,17 +511,62 @@ export default function RoadmapGraph({
   };
 
   // Orthogonal connector: drop, round the corner, traverse, round, drop in.
+  //
+  // `viaX` adds one more pair of turns in front of that: drop, step across
+  // to viaX, drop again, and only then make the usual run. It is for a wire
+  // that has to get past a row it would otherwise pass straight through.
+  //
+  // Without it such a wire needs its own departure point, far enough along
+  // its parent's edge to line up with a clear column, and then two lines
+  // leave one box side by side where a reader expects one. With it the wire
+  // starts on the same stem as its siblings and steps aside on the way
+  // down, which is what a reader reads as one line branching.
+  //
+  // `viaY` is where that step happens, defaulting to halfway to the lane.
+  // Siblings that share x1, viaX and viaY draw the same first three
+  // segments, so they overlap exactly and render as one trunk.
   const getConnectorPath = (edge) => {
     const p = getPorts(edge);
     if (!p) return '';
     const { x1, y1, x2, y2 } = p;
 
-    if (Math.abs(x1 - x2) < 1) return `M ${x1} ${y1} L ${x2} ${y2}`;
-
     // Halfway down by default. `laneOffset` moves the horizontal run to its
     // own lane, so two wires heading the same way out of one node do not lay
     // their long segments on top of each other.
     const laneY = y1 + (y2 - y1) / 2 + (edge.laneOffset || 0);
+
+    if (edge.viaX != null) {
+      const viaX = edge.viaX;
+      const viaY = edge.viaY != null ? edge.viaY : y1 + (laneY - y1) / 2;
+      const d1 = viaX > x1 ? 1 : -1;
+      const d2 = x2 > viaX ? 1 : -1;
+      const r1 = Math.min(
+        18,
+        Math.abs(viaX - x1) / 2,
+        Math.abs(viaY - y1),
+        Math.abs(laneY - viaY) / 2
+      );
+      const r2 = Math.min(
+        18,
+        Math.abs(x2 - viaX) / 2,
+        Math.abs(laneY - viaY) / 2,
+        Math.abs(y2 - laneY)
+      );
+      return [
+        `M ${x1} ${y1}`,
+        `L ${x1} ${viaY - r1}`,
+        `Q ${x1} ${viaY} ${x1 + d1 * r1} ${viaY}`,
+        `L ${viaX - d1 * r1} ${viaY}`,
+        `Q ${viaX} ${viaY} ${viaX} ${viaY + r1}`,
+        `L ${viaX} ${laneY - r2}`,
+        `Q ${viaX} ${laneY} ${viaX + d2 * r2} ${laneY}`,
+        `L ${x2 - d2 * r2} ${laneY}`,
+        `Q ${x2} ${laneY} ${x2} ${laneY + r2}`,
+        `L ${x2} ${y2}`,
+      ].join(' ');
+    }
+
+    if (Math.abs(x1 - x2) < 1) return `M ${x1} ${y1} L ${x2} ${y2}`;
     const dir = x2 > x1 ? 1 : -1;
     const r = Math.min(
       18,

@@ -305,9 +305,9 @@ const NODES = [
  * share a stem and branch off it at different depths, which is what makes a
  * tree look like a tree.
  *
- * `fromOffset` is therefore mostly 0 now. It is used only where a trunk has
- * to miss something: the two under Web & APIs have to pass either side of
- * Chat, which sits directly below it.
+ * `fromOffset` is therefore mostly 0 now. Where a wire has to miss
+ * something on the way down it steps aside mid route with `viaX` instead
+ * of leaving from its own point, so it still starts on its siblings' stem.
  *
  * Measured with the padding the browser actually draws, 12 either side of
  * `w` and 13 above and below `h`: no wire crosses another, and none passes
@@ -384,16 +384,19 @@ const EDGES = [
   { from: 'cn-essential', to: '4-web-crawler' },
   { from: 'cn-essential', to: '9-video-streaming', laneOffset: 66 },
 
-  // Web & APIs: two stems, each one a T.
+  // Web & APIs: one stem, four wires.
   //
-  // The centre stem drops straight into chat and autocomplete branches
-  // off it on the way. The second stem has to exist because chat sits
-  // directly below this node and the wires continuing to the lower row
-  // cannot pass through it; it goes down the gap on the left, where the
-  // two questions it serves sit either side of it, so one lane carries
-  // both. Three stems became two by putting autocomplete on the centre
-  // one, which it can share because it leaves above where chat's wire
-  // starts to matter.
+  // Everything leaves at x=565 and peels off on the way down. Autocomplete
+  // branches right at y=665, chat carries straight on into the box below,
+  // and the two bound for the lower row step across to x=471 at y=650 and
+  // drop from there, which is the `viaX` the graph component grew for this.
+  //
+  // They cannot simply drop at 565, because chat is directly underneath,
+  // and they cannot drop at their own x either: every node in the lower row
+  // sits beneath a node in the upper one, so a straight drop would go
+  // through a box whichever of the two it picked. 471 is the middle of the
+  // only gap within reach, and the two questions it serves sit either side
+  // of it, so one lane at y=798 carries both.
   //
   // Chat needs the connection itself understood; notifications and the
   // scheduler both live or die on idempotency keys.
@@ -402,13 +405,15 @@ const EDGES = [
   {
     from: 'cn-additional',
     to: '6-notification-system',
-    fromOffset: -94,
+    viaX: 471,
+    viaY: 650,
     laneOffset: 66,
   },
   {
     from: 'cn-additional',
     to: '8-distributed-job-scheduler',
-    fromOffset: -94,
+    viaX: 471,
+    viaY: 650,
     laneOffset: 66,
   },
 
