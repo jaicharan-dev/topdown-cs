@@ -51,6 +51,14 @@
  * row pitch went 134 to 156 at the same time, which is breathing room
  * rather than a fix.
  *
+ * The margins are 36 above and 30 below, which is what the other four
+ * maps use. They were briefly 77 and 78, from reading "balanced" as
+ * "equal" without checking what the rest of the site does, and the cost
+ * was 89 units of nothing at a point where this is already the tallest
+ * map here. Every map also arrives at 0.8 zoom anchored at its top edge,
+ * so a fifth of its height is empty below the drawing before any margin
+ * is added; generous margins are more expensive here than they look.
+ *
  * The split row is the tight one, four nodes across: theory at both ends,
  * and its two question nodes pulled in to 440 and 700. That leaves 40
  * clear on the left, 60 in the middle and 60 on the right.
@@ -68,7 +76,7 @@ import RoadmapGraph from '@site/src/components/RoadmapGraph';
 import { topicUrl } from '@site/src/lib/topics';
 
 const VIEW_W = 1130;
-const VIEW_H = 980;
+const VIEW_H = 891;
 
 export const SQL_GROUPS = ['sql'];
 
@@ -89,12 +97,12 @@ export const SQL_COLLECTIONS = [
 
 /** Six rows, 156 apart. Theory shares a row with its questions. */
 const ROW = {
-  entry: 100,
-  joins: 256,
-  aggregates: 412,
-  grouping: 568,
-  split: 724,
-  strings: 880,
+  entry: 59,
+  joins: 215,
+  aggregates: 371,
+  grouping: 527,
+  split: 683,
+  strings: 839,
 };
 
 const COL = { left: 175, spine: 565, right: 950 };
