@@ -71,9 +71,10 @@
  * Splitwise and Ride Hailing each take two wires on their top edge, one
  * from the wallet and one from their theory box. They arrive 70 apart,
  * and the theory wire takes the side its box is on so the two never
- * cross on the way in. E-Commerce takes three, at 710, 755 and 780, in
- * the left-to-right order their sources sit in, so none of them crosses
- * another coming in.
+ * cross on the way in. E-Commerce takes three, evenly spaced at 730,
+ * 780 and 830, in the left-to-right order their sources sit in, so none
+ * of them crosses another coming in. Ride Hailing, in the middle, stays
+ * a straight drop.
  *
  * Nothing crosses anywhere on this map.
  */
@@ -215,16 +216,18 @@ const THEORY = [
     toOffset: 40,
   },
 
-  // Centred in the gap above the hardest two, where the four wires
-  // crossing that gap leave a clear channel between x 395 and x 755.
+  // Out to the right, on the same centre line as State & Workflow two
+  // rows up. It sat at 565 first, which is clear of the wires crossing
+  // that gap but reads as if it were on the spine, and it put a box in
+  // the middle of the one row that has nothing else on it.
   {
     id: 'db-theory/5-reads-and-scale',
     label: 'Reads & Scale',
     kind: 'prerequisite',
-    x: 565, y: ROW.scale, w: 190, h: 42,
+    x: 910, y: ROW.scale, w: 190, h: 42,
     accent: '#94a3b8',
     feeds: '8-ecommerce-amazon-flipkart',
-    toOffset: -70,
+    toOffset: 50,
   },
 ];
 
@@ -297,7 +300,7 @@ const EDGES = [
     from: '5-food-delivery-swiggy-zomato',
     to: '8-ecommerce-amazon-flipkart',
     fromOffset: 50,
-    toOffset: -25,
+    toOffset: -50,
     laneOffset: -55,
   },
 
