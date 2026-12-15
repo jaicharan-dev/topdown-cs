@@ -40,28 +40,37 @@
  *
  * ---- Geometry ----
  *
- * Three rows, 270 apart, on a canvas of 694. It was 130 apart on 374,
- * which made this the widest and shortest map on the site: a long
- * horizontal strip with the theory stranded at the far edges.
+ * Six rows at a pitch of 110, alternating: theory, questions, theory,
+ * questions. Theory sits in the gap between the rows it relates to, and
+ * every wire leaves a bottom edge and lands on a top edge, like the rest
+ * of the site.
  *
- * The extra height is what lets the theory come in. Theory has to sit
- * level with what it serves, because the wires are `side` edges and a
- * side edge between two different rows is no longer a straight line. So
- * how far in a theory node can come is set by what else is on its row,
- * and the answer differs per row, which is why COL has five entries
- * rather than two.
+ * It was built sideways first, with theory level with its case study and
+ * joined by a horizontal `side` edge. That reads fine on the SQL map,
+ * where the spine is one column and the sides are empty. Here the middle
+ * row carries three siblings across the full width, so there was nowhere
+ * for the theory to go but the far edges, and the map came out a wide
+ * strip with boxes stranded at both ends.
  *
- * Reads and Scale is the one that moves furthest. Stock Trading and
- * E-Commerce leave 265 of unused canvas between them, so it sits in the
- * middle of the map at 565 instead of hanging off the right edge.
+ * Giving theory its own rows frees the horizontal space instead of
+ * fighting for it, and the vertical gap a top-to-bottom wire needs is
+ * the same gap that makes the map readable.
  *
- * Theory uses `side` edges so each wire is one straight horizontal line.
- * A node half a row up with an ordinary downward wire was tried on the
- * SQL map and the corner radii collapse to nothing; see the note in
- * RoadmapGraph.
+ * ---- What the lane offsets are doing ----
  *
- * Same viewBox width as the other maps, so a label is the same size
- * whichever tab you are on.
+ * The wallet's three wires have to cross the theory row below it. Left
+ * alone they would run horizontally at the midpoint, which is exactly
+ * where the theory boxes sit, so `laneOffset: -60` lifts that run to
+ * just under the wallet. What crosses the theory row is then three
+ * verticals at x 350, 565 and 780, and the theory boxes are placed to
+ * clear those by 35 either side.
+ *
+ * Splitwise and Ride Hailing each take two wires on their top edge, one
+ * from the wallet and one from their theory box. They arrive 70 apart,
+ * and the theory wire takes the side its box is on so the two never
+ * cross on the way in.
+ *
+ * Nothing crosses anywhere on this map.
  */
 
 import React from 'react';
@@ -73,7 +82,7 @@ import RoadmapGraph from '@site/src/components/RoadmapGraph';
 import { topicUrl } from '@site/src/lib/topics';
 
 const VIEW_W = 1130;
-const VIEW_H = 694;
+const VIEW_H = 668;
 
 export const DB_DESIGN_GROUPS = ['database-design'];
 
@@ -92,24 +101,13 @@ export const DB_DESIGN_COLLECTIONS = [
   'db-theory/5-reads-and-scale',
 ];
 
-const ROW = { foundation: 92, build: 362, deeper: 632 };
-
-/**
- * Theory columns, per row, because how far in they can come depends on
- * what else is on that row.
- *
- * The wallet has a row to itself, so its two sit well in at 278 and 852.
- * The three siblings fill the middle row and leave only the ends, so
- * theory there gets to 145 and 990 and no further. The bottom row has a
- * gap between Stock Trading and E-Commerce that nothing was using, so
- * Reads and Scale goes in the middle of the map rather than off the edge.
- */
-const COL = {
-  wideLeft: 278,
-  wideRight: 852,
-  tightLeft: 145,
-  tightRight: 990,
-  centre: 565,
+const ROW = {
+  groundwork: 62,   // theory: what the wallet rests on
+  foundation: 172,  // Digital Wallet
+  patterns: 282,    // theory: what the three siblings rest on
+  build: 392,       // Splitwise, Food Delivery, Ride Hailing
+  deeper: 502,      // Stock Trading, E-Commerce
+  scale: 612,       // theory: where e-commerce leads
 };
 
 /**
@@ -170,45 +168,58 @@ const QUESTIONS = [
  * sharding and the Buy Box turn up.
  */
 const THEORY = [
+  // Above the wallet, converging on its top edge from either side.
   {
     id: 'db-theory/1-modelling-the-schema',
     label: 'Schema Modelling',
     kind: 'prerequisite',
-    x: COL.wideLeft, y: ROW.foundation, w: 200, h: 42,
+    x: 420, y: ROW.groundwork, w: 200, h: 42,
     accent: '#94a3b8',
     feeds: '1-wallet-payment-system',
+    toOffset: -45,
   },
   {
     id: 'db-theory/2-money-and-ledgers',
     label: 'Money & Ledgers',
     kind: 'prerequisite',
-    x: COL.wideRight, y: ROW.foundation, w: 200, h: 42,
+    x: 710, y: ROW.groundwork, w: 200, h: 42,
     accent: '#94a3b8',
     feeds: '1-wallet-payment-system',
+    toOffset: 45,
   },
+
+  // In the gap the wallet's three wires pass through. Placed to clear
+  // those verticals by 35 on each side, and each lands on the side of
+  // its target that it approaches from.
   {
     id: 'db-theory/4-contention-and-locking',
     label: 'Contention & Locking',
     kind: 'prerequisite',
-    x: COL.tightLeft, y: ROW.build, w: 200, h: 42,
+    x: 215, y: ROW.patterns, w: 200, h: 42,
     accent: '#94a3b8',
     feeds: '4-expense-splitting-splitwise',
+    toOffset: -40,
   },
   {
     id: 'db-theory/3-state-and-workflow',
     label: 'State & Workflow',
     kind: 'prerequisite',
-    x: COL.tightRight, y: ROW.build, w: 190, h: 42,
+    x: 910, y: ROW.patterns, w: 190, h: 42,
     accent: '#94a3b8',
     feeds: '6-cab-booking-uber-ola',
+    toOffset: 40,
   },
+
+  // Below e-commerce rather than above it: indexing, sharding and shard
+  // keys are what that page ends on, so the theory reads as where it
+  // leads rather than what it needs. A straight drop, nothing to clear.
   {
     id: 'db-theory/5-reads-and-scale',
     label: 'Reads & Scale',
     kind: 'prerequisite',
-    x: COL.centre, y: ROW.deeper, w: 190, h: 42,
+    x: 780, y: ROW.scale, w: 190, h: 42,
     accent: '#94a3b8',
-    feeds: '8-ecommerce-amazon-flipkart',
+    fedBy: '8-ecommerce-amazon-flipkart',
   },
 ];
 
@@ -239,16 +250,28 @@ const NODES = [...QUESTIONS, ...THEORY].map((node) =>
  * the two sets never meet.
  */
 const EDGES = [
+  // The wallet's three. laneOffset lifts the shared horizontal run clear
+  // of the theory row below, so only the verticals cross it. Splitwise
+  // and Ride Hailing arrive off centre to leave room for their theory
+  // wire on the other side.
   {
     from: '1-wallet-payment-system',
     to: '4-expense-splitting-splitwise',
     fromOffset: -60,
+    toOffset: 30,
+    laneOffset: -60,
   },
-  { from: '1-wallet-payment-system', to: '5-food-delivery-swiggy-zomato' },
+  {
+    from: '1-wallet-payment-system',
+    to: '5-food-delivery-swiggy-zomato',
+    laneOffset: -60,
+  },
   {
     from: '1-wallet-payment-system',
     to: '6-cab-booking-uber-ola',
     fromOffset: 60,
+    toOffset: -30,
+    laneOffset: -60,
   },
 
   // Straight drops: each of these sits directly under its parent.
@@ -271,7 +294,12 @@ const EDGES = [
     toOffset: -45,
   },
 
-  ...THEORY.map((node) => ({ from: node.id, to: node.feeds, side: true })),
+  // Theory. Ordinary wires now: out of a bottom edge, into a top edge.
+  ...THEORY.map((node) =>
+    node.fedBy
+      ? { from: node.fedBy, to: node.id }
+      : { from: node.id, to: node.feeds, toOffset: node.toOffset }
+  ),
 ];
 
 /** How many checkpoints each question declares, read once at module load. */
