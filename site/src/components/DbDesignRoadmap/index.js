@@ -40,15 +40,25 @@
  *
  * ---- Geometry ----
  *
- * Three rows, 130 apart. Case studies in the middle three columns at 350,
- * 565 and 780; theory in side columns at 118 and 1012. The diamond used
- * to run 230 to 900 and was pulled in to make the side columns, which is
- * the only thing that moved.
+ * Three rows, 270 apart, on a canvas of 694. It was 130 apart on 374,
+ * which made this the widest and shortest map on the site: a long
+ * horizontal strip with the theory stranded at the far edges.
  *
- * Theory sits level with the row it serves and uses `side` edges, so each
- * wire is one straight horizontal line. A node half a row up with an
- * ordinary downward wire was tried on the SQL map and the corner radii
- * collapse to nothing; see the note in RoadmapGraph.
+ * The extra height is what lets the theory come in. Theory has to sit
+ * level with what it serves, because the wires are `side` edges and a
+ * side edge between two different rows is no longer a straight line. So
+ * how far in a theory node can come is set by what else is on its row,
+ * and the answer differs per row, which is why COL has five entries
+ * rather than two.
+ *
+ * Reads and Scale is the one that moves furthest. Stock Trading and
+ * E-Commerce leave 265 of unused canvas between them, so it sits in the
+ * middle of the map at 565 instead of hanging off the right edge.
+ *
+ * Theory uses `side` edges so each wire is one straight horizontal line.
+ * A node half a row up with an ordinary downward wire was tried on the
+ * SQL map and the corner radii collapse to nothing; see the note in
+ * RoadmapGraph.
  *
  * Same viewBox width as the other maps, so a label is the same size
  * whichever tab you are on.
@@ -63,7 +73,7 @@ import RoadmapGraph from '@site/src/components/RoadmapGraph';
 import { topicUrl } from '@site/src/lib/topics';
 
 const VIEW_W = 1130;
-const VIEW_H = 374;
+const VIEW_H = 694;
 
 export const DB_DESIGN_GROUPS = ['database-design'];
 
@@ -82,8 +92,25 @@ export const DB_DESIGN_COLLECTIONS = [
   'db-theory/5-reads-and-scale',
 ];
 
-const ROW = { foundation: 62, build: 192, deeper: 322 };
-const COL = { left: 118, right: 1012 };
+const ROW = { foundation: 92, build: 362, deeper: 632 };
+
+/**
+ * Theory columns, per row, because how far in they can come depends on
+ * what else is on that row.
+ *
+ * The wallet has a row to itself, so its two sit well in at 278 and 852.
+ * The three siblings fill the middle row and leave only the ends, so
+ * theory there gets to 145 and 990 and no further. The bottom row has a
+ * gap between Stock Trading and E-Commerce that nothing was using, so
+ * Reads and Scale goes in the middle of the map rather than off the edge.
+ */
+const COL = {
+  wideLeft: 278,
+  wideRight: 852,
+  tightLeft: 145,
+  tightRight: 990,
+  centre: 565,
+};
 
 /**
  * Case study ids are page ids, which is what lets the checkpoint lookup
@@ -147,7 +174,7 @@ const THEORY = [
     id: 'db-theory/1-modelling-the-schema',
     label: 'Schema Modelling',
     kind: 'prerequisite',
-    x: COL.left, y: ROW.foundation, w: 200, h: 42,
+    x: COL.wideLeft, y: ROW.foundation, w: 200, h: 42,
     accent: '#94a3b8',
     feeds: '1-wallet-payment-system',
   },
@@ -155,7 +182,7 @@ const THEORY = [
     id: 'db-theory/2-money-and-ledgers',
     label: 'Money & Ledgers',
     kind: 'prerequisite',
-    x: COL.right, y: ROW.foundation, w: 200, h: 42,
+    x: COL.wideRight, y: ROW.foundation, w: 200, h: 42,
     accent: '#94a3b8',
     feeds: '1-wallet-payment-system',
   },
@@ -163,7 +190,7 @@ const THEORY = [
     id: 'db-theory/4-contention-and-locking',
     label: 'Contention & Locking',
     kind: 'prerequisite',
-    x: COL.left, y: ROW.build, w: 210, h: 42,
+    x: COL.tightLeft, y: ROW.build, w: 200, h: 42,
     accent: '#94a3b8',
     feeds: '4-expense-splitting-splitwise',
   },
@@ -171,7 +198,7 @@ const THEORY = [
     id: 'db-theory/3-state-and-workflow',
     label: 'State & Workflow',
     kind: 'prerequisite',
-    x: COL.right, y: ROW.build, w: 200, h: 42,
+    x: COL.tightRight, y: ROW.build, w: 190, h: 42,
     accent: '#94a3b8',
     feeds: '6-cab-booking-uber-ola',
   },
@@ -179,7 +206,7 @@ const THEORY = [
     id: 'db-theory/5-reads-and-scale',
     label: 'Reads & Scale',
     kind: 'prerequisite',
-    x: COL.right, y: ROW.deeper, w: 190, h: 42,
+    x: COL.centre, y: ROW.deeper, w: 190, h: 42,
     accent: '#94a3b8',
     feeds: '8-ecommerce-amazon-flipkart',
   },
