@@ -41,9 +41,9 @@
  * ---- Geometry ----
  *
  * Six rows at a pitch of 110, alternating: theory, questions, theory,
- * questions. Theory sits in the gap between the rows it relates to, and
- * every wire leaves a bottom edge and lands on a top edge, like the rest
- * of the site.
+ * questions. Theory always sits above the case study it serves, in the
+ * gap between two question rows, and every wire leaves a bottom edge and
+ * lands on a top edge, like the rest of the site.
  *
  * It was built sideways first, with theory level with its case study and
  * joined by a horizontal `side` edge. That reads fine on the SQL map,
@@ -65,10 +65,15 @@
  * verticals at x 350, 565 and 780, and the theory boxes are placed to
  * clear those by 35 either side.
  *
+ * The same trick runs again a row lower, where Food Delivery's two wires
+ * would otherwise lie across the Reads and Scale row.
+ *
  * Splitwise and Ride Hailing each take two wires on their top edge, one
  * from the wallet and one from their theory box. They arrive 70 apart,
  * and the theory wire takes the side its box is on so the two never
- * cross on the way in.
+ * cross on the way in. E-Commerce takes three, at 710, 755 and 780, in
+ * the left-to-right order their sources sit in, so none of them crosses
+ * another coming in.
  *
  * Nothing crosses anywhere on this map.
  */
@@ -106,8 +111,8 @@ const ROW = {
   foundation: 172,  // Digital Wallet
   patterns: 282,    // theory: what the three siblings rest on
   build: 392,       // Splitwise, Food Delivery, Ride Hailing
-  deeper: 502,      // Stock Trading, E-Commerce
-  scale: 612,       // theory: where e-commerce leads
+  scale: 502,       // theory: what e-commerce rests on
+  deeper: 612,      // Stock Trading, E-Commerce
 };
 
 /**
@@ -210,16 +215,16 @@ const THEORY = [
     toOffset: 40,
   },
 
-  // Below e-commerce rather than above it: indexing, sharding and shard
-  // keys are what that page ends on, so the theory reads as where it
-  // leads rather than what it needs. A straight drop, nothing to clear.
+  // Centred in the gap above the hardest two, where the four wires
+  // crossing that gap leave a clear channel between x 395 and x 755.
   {
     id: 'db-theory/5-reads-and-scale',
     label: 'Reads & Scale',
     kind: 'prerequisite',
-    x: 780, y: ROW.scale, w: 190, h: 42,
+    x: 565, y: ROW.scale, w: 190, h: 42,
     accent: '#94a3b8',
-    fedBy: '8-ecommerce-amazon-flipkart',
+    feeds: '8-ecommerce-amazon-flipkart',
+    toOffset: -70,
   },
 ];
 
@@ -286,20 +291,23 @@ const EDGES = [
     to: '7-stock-trading-zerodha-groww',
     fromOffset: -50,
     toOffset: 45,
+    laneOffset: -55,
   },
   {
     from: '5-food-delivery-swiggy-zomato',
     to: '8-ecommerce-amazon-flipkart',
     fromOffset: 50,
-    toOffset: -45,
+    toOffset: -25,
+    laneOffset: -55,
   },
 
   // Theory. Ordinary wires now: out of a bottom edge, into a top edge.
-  ...THEORY.map((node) =>
-    node.fedBy
-      ? { from: node.fedBy, to: node.id }
-      : { from: node.id, to: node.feeds, toOffset: node.toOffset }
-  ),
+  // All five point the same way, down into the case study they serve.
+  ...THEORY.map((node) => ({
+    from: node.id,
+    to: node.feeds,
+    toOffset: node.toOffset,
+  })),
 ];
 
 /** How many checkpoints each question declares, read once at module load. */
