@@ -12,10 +12,59 @@ sidebar_class_name: sidebar-easy
 
 > **Problem Statement:** You are given two sorted arrays. The first one, `nums1`, holds `m` real values followed by exactly enough spare room for the `n` values in `nums2`. Merge them into `nums1` so it ends up sorted. Do it in place.
 
+---
+
+### Examples
+
 ```text
-Input:  nums1 = [1, 2, 3, 0, 0, 0], m = 3, nums2 = [2, 5, 6], n = 3
-Output: [1, 2, 2, 3, 5, 6]
+Input:  nums1 = [1,2,3,0,0,0], m = 3
+        nums2 = [2,5,6], n = 3
+Output: [1,2,2,3,5,6]
+
+Explanation:
+  The first three slots of nums1 hold its real
+  values and the last three are spare room. All
+  six values end up sorted in nums1 itself.
 ```
+
+```text
+Input:  nums1 = [1], m = 1
+        nums2 = [], n = 0
+Output: [1]
+
+Explanation:
+  nums2 is empty, so there is nothing to merge.
+  A loop that runs while nums2 still has values
+  does nothing at all here, which is correct.
+```
+
+```text
+Input:  nums1 = [0], m = 0
+        nums2 = [1], n = 1
+Output: [1]
+
+Explanation:
+  m is 0, so the single slot in nums1 is spare
+  room rather than a value. The 0 sitting there
+  is padding, and treating it as data is the
+  mistake this case catches.
+```
+
+That last one is worth keeping in mind. `m` and `n` are counts of real values, not sizes of the arrays, and `m` is allowed to be `0`.
+
+---
+
+### Constraints
+
+```text
+nums1.length == m + n
+nums2.length == n
+0 <= m, n <= 200
+1 <= m + n <= 200
+-10^9 <= nums1[i], nums2[j] <= 10^9
+```
+
+The arrays are tiny, so almost anything passes. The reason to care is the follow up, which asks for $O(m + n)$ time, and that rules out sorting the whole thing after a naive copy.
 
 ---
 
@@ -80,6 +129,16 @@ class Solution:
 
 ---
 
+### Common mistakes
+
+**Merging from the front.** This is the instinct, and it destroys data. Take `nums1 = [4, 5, 6, 0, 0, 0]` with `m = 3` and `nums2 = [1, 2, 3]`. The first comparison is `4` against `1`, so `1` is written to position `0` and the `4` that lived there is gone. Nothing else holds a copy of it. The second comparison reads position `0` again, which now says `1`, so `1` looks like the smallest remaining value a second time. The run finishes with `[1, 1, 1, 1, 2, 3]`. Start at the back, where every slot you write into is spare room.
+
+**Running the loop while `i >= 0` instead of `j >= 0`.** The two are not interchangeable. Same input: the back-to-front merge writes `6`, then `5`, then `4`, and now `i` is `-1`. The loop sees that and stops, leaving `1`, `2` and `3` in `nums2` and never copying them. The result is `[4, 5, 6, 4, 5, 6]`. Values left over in `nums1` are already in place, so `nums1` emptying is harmless; values left over in `nums2` still have to be moved, so `nums2` is the one to wait for.
+
+**Starting `i` at `m` rather than `m - 1`.** `m` is a count, and the last real value sits at `m - 1`. Starting at `m` reads the first slot of padding. With `nums1 = [1, 2, 3, 0, 0, 0]`, `m = 3` and `nums2 = [2, 5, 6]`, the reader begins on that padding `0`, which loses every comparison, so all of `nums2` is written first and the merge ends at `[1, 2, 3, 2, 5, 6]`. That is not even sorted, and the `3` never moved.
+
+---
+
 ### Time and space complexity
 
 #### Time: $O(m + n)$
@@ -90,7 +149,7 @@ Every pass of the loop places exactly one value and never revisits it. There are
 
 Three indices. The merge happens inside the array you were given, using the spare room it already came with.
 
-Merging forwards into a temporary array and copying back would also be $O(m + n)$ time, but it would cost $O(m + n)$ extra memory, which is exactly what the back-to-front trick avoids.
+Merging forwards into a temporary array and copying back would also be $O(m + n)$ time, but it would cost $O(m + n)$ extra memory, which is exactly what the back-to-front approach avoids.
 
 ---
 

@@ -12,10 +12,52 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** You are given an array `nums`. Find every group of three different positions whose values add up to zero. The same triplet of values must not appear twice in your answer.
 
+---
+
+### Examples
+
 ```text
-Input:  nums = [-1, 0, 1, 2, -1, -4]
-Output: [[-1, -1, 2], [-1, 0, 1]]
+Input:  nums = [-1,0,1,2,-1,-4]
+Output: [[-1,-1,2],[-1,0,1]]
+
+Explanation:
+  There are two -1s at different positions, so
+  [-1,-1,2] uses both and is allowed. Sorting
+  first gives [-4,-1,-1,0,1,2], which is the
+  order the walk below works in.
 ```
+
+```text
+Input:  nums = [0,1,1]
+Output: []
+
+Explanation:
+  No three of these add to zero, so the answer
+  is the empty list rather than any kind of
+  null or failure.
+```
+
+```text
+Input:  nums = [0,0,0,0]
+Output: [[0,0,0]]
+
+Explanation:
+  Four zeros give many ways to pick three
+  positions, but they are all the same triplet
+  of values, so it is reported once. This is
+  the case that catches missing de-duplication.
+```
+
+---
+
+### Constraints
+
+```text
+3 <= nums.length <= 3000
+-10^5 <= nums[i] <= 10^5
+```
+
+Three thousand values makes $O(n^2)$ comfortable and $O(n^3)$ hopeless, which points straight at sorting plus a pair walk. Note there is no guarantee the input is sorted or distinct, so both are yours to deal with.
 
 ---
 
@@ -27,7 +69,7 @@ Hold the first number still. Whatever it is, the other two have to add up to exa
 
 So: sort the array, then take each value in turn as the fixed one, and walk two fingers through everything to its right looking for the pair that finishes the job.
 
-Sorting costs a little, and it pays for itself twice: it makes the two-finger walk possible, and it puts equal values next to each other, which is what makes the duplicates manageable.
+Sorting costs a little, and it is worth the cost twice over: it makes the two-finger walk possible, and it puts equal values next to each other, which is what makes the duplicates manageable.
 
 ---
 
@@ -103,13 +145,23 @@ class Solution:
 
 ---
 
+### Common mistakes
+
+**Skipping a repeated anchor by looking forward.** Writing `if nums[i] == nums[i + 1]: continue` reads naturally and throws away real answers. It skips the **first** of a repeated pair rather than the second, and the first is the one that can see both copies. On `nums = [-1, 0, 1, 2, -1, -4]`, sorted to `[-4, -1, -1, 0, 1, 2]`, the anchor at index `1` is a `-1` and so is index `2`, so the forward check skips index `1`. The anchor at index `2` then runs its walk over `[0, 1, 2]` only, which cannot see the other `-1`. The result is `[[-1, 0, 1]]` and `[-1, -1, 2]` is lost. Compare backwards, with `i > 0 and nums[i] == nums[i - 1]`, which skips the later copy instead.
+
+**Not de-duplicating the pair after a hit.** The anchor skip handles one source of duplicates and there is a second one inside the walk. Take `nums = [-2, 0, 0, 2, 2]`. Anchored on `-2`, the fingers find `0 + 2 = 2` and record `[-2, 0, 2]`. Both move inward and land on the other `0` and the other `2`, which also sum to `2`, so `[-2, 0, 2]` is recorded a second time. The answer comes back as `[[-2,0,2],[-2,0,2]]`. After recording a hit, walk each finger past any repeat of the value it just left.
+
+**Forgetting to sort.** Every part of this depends on order: the two-finger walk, the duplicate skips, and the positive early exit. Run the same code on `[-1, 0, 1, 2, -1, -4]` without sorting it and the walk cannot steer, because a larger sum no longer means move the right finger left. On that input it finds nothing at all and returns `[]`, when there are two valid triplets. Sorting is the first line of the method, not a tidying step.
+
+---
+
 ### Time and space complexity
 
 #### Time: $O(n^2)$
 
 Sorting costs $O(n \log n)$. Then every value gets a turn as the anchor, which is `n` turns, and each turn runs a two-finger walk that covers the rest of the array once, which is at most `n` steps. That makes $O(n^2)$, and it swallows the sorting cost entirely.
 
-Testing every possible triplet directly would be $O(n^3)$, so sorting buys a whole factor of `n`.
+Testing every possible triplet directly would be $O(n^3)$, so what sorting gets you is a whole factor of `n`.
 
 #### Space: $O(1)$ beyond the answer
 

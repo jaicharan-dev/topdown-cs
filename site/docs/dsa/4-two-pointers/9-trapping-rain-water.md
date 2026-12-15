@@ -12,10 +12,55 @@ sidebar_class_name: sidebar-hard
 
 > **Problem Statement:** You are given an array of bar heights, each bar one unit wide. Rain falls on them. Work out how much water stays trapped between the bars.
 
+---
+
+### Examples
+
 ```text
-Input:  height = [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]
+Input:  height = [0,1,0,2,1,0,1,3,2,1,2,1]
 Output: 6
+
+Explanation:
+  The dip at index 2 holds 1, the wide dip from
+  index 4 to 6 holds 1 + 2 + 1, and the dip at
+  index 9 holds 1. That is 6 units in total.
 ```
+
+```text
+Input:  height = [4,2,0,3,2,5]
+Output: 9
+
+Explanation:
+  Everything between the 4 and the 5 fills to
+  height 4, the shorter of the two walls. The
+  bars in between are 2, 0, 3 and 2, so they
+  hold 2 + 4 + 1 + 2 = 9.
+```
+
+```text
+Input:  height = [3,0,3]
+Output: 3
+
+Explanation:
+  One bar of height 0 between two walls of
+  height 3 holds 3. Small, but it is the case
+  that catches a total which goes negative
+  before it is added up.
+```
+
+---
+
+### Constraints
+
+```text
+n == height.length
+1 <= n <= 2 * 10^4
+0 <= height[i] <= 10^5
+```
+
+A single bar is a legal input, and it holds nothing. The two-pointer loop handles that without a special case, because `left < right` is false immediately and it returns `0`.
+
+Heights go to `10^5` over `2 x 10^4` bars, so the total can run into the hundreds of millions. That is comfortable in a 64-bit integer and would overflow a 32-bit one in some languages.
 
 ---
 
@@ -26,7 +71,11 @@ Forget the whole skyline and stand on one bar. How much water sits on top of **t
 Water sitting above it has to be held in by something on the left and something on the right. The tallest bar to the left and the tallest bar to the right are the two walls, and water fills up to the shorter of those two before spilling over it. Then subtract the bar you are standing on, since it takes up some of that space:
 
 ```text
-water on this bar = the shorter of (tallest left wall, tallest right wall)  -  this bar's height
+wall = the shorter of
+         (tallest bar to the left,
+          tallest bar to the right)
+
+water on this bar = wall - this bar's height
 ```
 
 Add that up over every bar and you have the answer. So the real question is how to know both tallest walls without scanning the whole array for each bar.
@@ -43,7 +92,7 @@ Walk one pointer in from each end, remembering the tallest bar each one has met 
 
 Say the left bar is the shorter of the two. You do not know the tallest bar on the entire right side, and you do not need to. You know there is a bar over at the right pointer that is **at least as tall as the left bar**, so the true right wall is at least that tall. That means the shorter of the two walls must be `left_max`, and the water on this bar is settled by `left_max` alone. Add it and move on.
 
-That is the trick: the side with the smaller bar can always be resolved with only the information you already have. The taller side waits.
+That is the key idea: the side with the smaller bar can always be resolved with only the information you already have. The taller side waits.
 
 This is the same bargain as **Container With Most Water**, with the outcome reversed. There, the shorter wall is the limit, so you throw it away to look for something better. Here, the shorter side is the one you can settle, so you bank its water and step past it.
 
@@ -86,6 +135,16 @@ class Solution:
 ```
 
 Updating the running maximum before adding the water is what keeps the result from going negative. If the current bar is the tallest seen so far, it becomes the maximum and contributes zero, which is correct: nothing sits on top of the tallest bar.
+
+---
+
+### Common mistakes
+
+**Adding the water before updating the running maximum.** Swap those two lines and a bar taller than anything seen so far contributes a negative amount. On `height = [3, 0, 3]` the first step works the right side, where `right_max` is still `0` and the bar is `3`, so the total starts at `0 - 3 = -3`. The next step adds `3`, and the function returns `0` instead of `3`. On the long example it returns `2` instead of `6`. The maximum has to take the current bar into account first, so the tallest bar contributes exactly zero rather than a negative.
+
+**Settling the taller side instead of the shorter one.** The whole argument depends on direction. Only the shorter side is safe to resolve, because the bar at the other pointer guarantees the far wall is at least that tall. Flip the comparison and you are settling a bar whose real limit you have not established yet, using a running maximum that may still grow. On the long example it returns `5` rather than `6`, quietly one short. A near-miss like that is far harder to spot than a crash.
+
+**Using the shorter of the two current bars as the water level.** This is Container With Most Water's formula brought to the wrong problem, and the two look similar enough that it happens often. The level over a bar is set by the tallest bars on each side, not by the two bars the pointers happen to be standing on right now. On the long example it returns `0`, because the side being settled is the shorter one, so `min(height[left], height[right])` is that bar's own height and every contribution is zero. Use the running maximum for the side you are settling.
 
 ---
 

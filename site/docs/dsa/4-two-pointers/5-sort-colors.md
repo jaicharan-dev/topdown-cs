@@ -12,10 +12,52 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** You are given an array holding only the values `0`, `1` and `2`. Sort it in place so all the `0`s come first, then the `1`s, then the `2`s. Do it in a single pass, without calling a sorting function.
 
+---
+
+### Examples
+
 ```text
-Input:  nums = [2, 0, 2, 1, 1, 0]
-Output: [0, 0, 1, 1, 2, 2]
+Input:  nums = [2,0,2,1,1,0]
+Output: [0,0,1,1,2,2]
+
+Explanation:
+  Two of each value, so the finished array is
+  three blocks of two.
 ```
+
+```text
+Input:  nums = [2,0,1]
+Output: [0,1,2]
+
+Explanation:
+  The 2 at the front swaps to the back on the
+  very first step, and the value it brings
+  forward has never been looked at. The scanner
+  has to examine it rather than step past it.
+```
+
+```text
+Input:  nums = [1,0]
+Output: [0,1]
+
+Explanation:
+  Only two values, and the 0 is the last one.
+  A loop that stops before the final position
+  never reaches it and returns [1,0]. This is
+  the case that catches that off by one.
+```
+
+---
+
+### Constraints
+
+```text
+n == nums.length
+1 <= n <= 300
+nums[i] is either 0, 1, or 2.
+```
+
+Three hundred values is nothing, so speed is not the real test here. The follow up is, and it asks for one pass and constant space, which is what rules out the obvious counting answer.
 
 ---
 
@@ -26,7 +68,7 @@ With only three possible values, the finished array is three blocks: zeros, then
 So the array can be thought of as four regions while the work is going on:
 
 ```text
-[ settled zeros | settled ones | not looked at yet | settled twos ]
+[ sorted 0s | sorted 1s | unexamined | sorted 2s ]
 ```
 
 Three markers hold those regions apart. `low` is the first slot after the zeros. `high` is the last slot before the twos. `i` is the scanner, walking through the unexamined middle.
@@ -85,6 +127,16 @@ class Solution:
             else:
                 i += 1
 ```
+
+---
+
+### Common mistakes
+
+**Advancing `i` after swapping a `2`.** The value that comes back from `high` has never been examined, and stepping over it means it is never checked. Take `nums = [1, 2, 0]`. The `1` is left alone and `i` moves to `1`. The `2` there swaps with position `2`, giving `[1, 0, 2]`, and `high` drops to `1`. If `i` also advances it becomes `2`, which is past `high`, so the loop ends and the answer is `[1, 0, 2]`. The `0` that was just swapped into the middle was never looked at. Leave `i` where it is and the next pass sees that `0`, sends it to the front, and produces `[0, 1, 2]`.
+
+**Writing `while i < high` instead of `while i <= high`.** The two markers can land on the same slot, and that slot still holds an unexamined value. On `nums = [1, 0]`, `i` and `high` both start able to move: the `1` at position `0` is left alone and `i` becomes `1`. Now `i < high` is `1 < 1`, which is false, so the loop stops without ever looking at the `0` at position `1`. The answer comes back as `[1, 0]`. With `<=` that last slot is examined, the `0` is swapped down, and the result is `[0, 1]`.
+
+**Moving `low` without moving `i` on a `0`.** It is tempting to treat the `0` case like the `2` case and leave the scanner alone. It is not symmetric, and it does not terminate. On `nums = [0, 0]`, `i` stays at `0` while `low` climbs: `0`, then `1`, then `2`. At that point the swap reads `nums[2]` on a two element array and raises an `IndexError`. The `2` case leaves `i` still because the incoming value is unknown; the `0` case advances it because the incoming value has already been seen and can only be a `1`.
 
 ---
 

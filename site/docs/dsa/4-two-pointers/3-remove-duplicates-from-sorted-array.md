@@ -12,10 +12,54 @@ sidebar_class_name: sidebar-easy
 
 > **Problem Statement:** You are given a sorted array `nums`. Remove the repeats in place so each value appears once, keeping the original order, and return how many distinct values there are. Whatever sits beyond that count does not matter.
 
+---
+
+### Examples
+
 ```text
-Input:  nums = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4]
-Output: 5, with nums starting [0, 1, 2, 3, 4, ...]
+Input:  nums = [1,1,2]
+Output: 2, nums starts [1,2]
+
+Explanation:
+  Two distinct values, so the answer is 2 and
+  the first two slots hold them. Slot 2 can be
+  anything at all; nobody checks it.
 ```
+
+```text
+Input:  nums = [0,0,1,1,1,2,2,3,3,4]
+Output: 5, nums starts [0,1,2,3,4]
+
+Explanation:
+  Five distinct values. Note the run of three
+  1s in the middle, which has to collapse to a
+  single 1 rather than to two.
+```
+
+```text
+Input:  nums = [1,1,1]
+Output: 1, nums starts [1]
+
+Explanation:
+  Every value is the same, so the answer is 1.
+  An array with no distinct second value is the
+  case that catches an off by one in where the
+  writer starts, so it is worth testing.
+```
+
+---
+
+### Constraints
+
+```text
+1 <= nums.length <= 3 * 10^4
+-100 <= nums[i] <= 100
+nums is sorted in non-decreasing order.
+```
+
+The array is never empty, so the length zero case cannot happen. It is still cheap to guard against, and the guard costs nothing.
+
+Note the sorted guarantee. It is not decoration; it is the entire reason one comparison is enough.
 
 ---
 
@@ -35,7 +79,9 @@ Nothing is ever deleted. Deleting from the middle of an array means shifting eve
 
 The first value is always distinct, so start the writer at position `1` and the reader at position `1` too.
 
-The comparison worth getting right is **what the reader compares against**. It is not the previous slot in the array, which may already have been overwritten. It is the last value actually kept, which lives at `write - 1`. Comparing against the last kept value is what makes a run of three or four identical numbers collapse correctly.
+The comparison worth getting right is **what the reader compares against**. The useful answer is the last value actually kept, which lives at `write - 1`. Think of it that way and a run of four identical numbers collapses correctly without any special handling, because the thing being compared against does not move while the run is being skipped.
+
+Comparing against `nums[read - 1]` also happens to work here, and plenty of correct solutions do it. It is worth knowing why. The writer never gets ahead of the reader, so the only slot it can overwrite in time to matter is `read - 1` itself, and when it does, the value it writes there is the one just kept. Either comparison is defensible. `write - 1` is the one that says what you mean.
 
 ---
 
@@ -64,13 +110,23 @@ class Solution:
         write = 1
 
         for read in range(1, len(nums)):
-            # compare against the last value kept, not the previous slot
+            # compare against the last value kept
             if nums[read] != nums[write - 1]:
                 nums[write] = nums[read]
                 write += 1
 
         return write
 ```
+
+---
+
+### Common mistakes
+
+**Starting the writer at `0`.** It looks tidier and it breaks on exactly one shape of input. With `write` at `0`, the first comparison is against `nums[-1]`, which in Python is the **last** element of the array. On `nums = [1, 1, 1]` that is `1`, the same as everything else, so no value is ever written and the function returns `0`. The correct answer is `1`. On `[0, 0, 1, 1, 1, 2, 2, 3, 3, 4]` the same bug returns `5`, the right answer, which is what makes it so easy to ship. The first value is always distinct, so count it before the loop starts and begin at `1`.
+
+**Actually deleting the repeats.** Reaching for `del nums[i]` inside a loop fails twice over. It is $O(n)$ per deletion, which makes the whole thing $O(n^2)$, and the array shrinks underneath the index. On `nums = [1, 1, 1, 2]`, deleting the repeat at position `1` leaves `[1, 1, 2]` and the index moves to `2`, which has stepped straight over the `1` that slid down into position `1`. The run ends with `[1, 1, 2]` and a returned count of `3`. Nothing needs deleting; compacting to the front is the whole method.
+
+**Returning the array rather than the count.** The judge reads `nums` for the values and the returned integer for how many of them to look at. Returning a list where an `int` belongs either fails to compile in a typed language or compares as wrong immediately, even though the array itself is correct.
 
 ---
 

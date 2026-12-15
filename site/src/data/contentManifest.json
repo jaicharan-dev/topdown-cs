@@ -3349,7 +3349,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "words": 778,
+      "words": 1275,
       "url": "/docs/dsa/two-pointers/2-merge-sorted-array",
       "leetcode": {
         "number": 88,
@@ -3364,7 +3364,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
-      "words": 675,
+      "words": 1170,
       "url": "/docs/dsa/two-pointers/3-remove-duplicates-from-sorted-array",
       "leetcode": {
         "number": 26,
@@ -3379,7 +3379,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
-      "words": 607,
+      "words": 1004,
       "url": "/docs/dsa/two-pointers/4-move-zeroes",
       "leetcode": {
         "number": 283,
@@ -3394,7 +3394,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 780,
+      "words": 1246,
       "url": "/docs/dsa/two-pointers/5-sort-colors",
       "leetcode": {
         "number": 75,
@@ -3409,7 +3409,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "words": 683,
+      "words": 1159,
       "url": "/docs/dsa/two-pointers/6-two-sum-ii",
       "leetcode": {
         "number": 167,
@@ -3424,7 +3424,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "words": 958,
+      "words": 1420,
       "url": "/docs/dsa/two-pointers/7-3sum",
       "leetcode": {
         "number": 15,
@@ -3439,7 +3439,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "words": 923,
+      "words": 1330,
       "url": "/docs/dsa/two-pointers/8-container-with-most-water",
       "leetcode": {
         "number": 11,
@@ -3454,7 +3454,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 9,
-      "words": 868,
+      "words": 1375,
       "url": "/docs/dsa/two-pointers/9-trapping-rain-water",
       "leetcode": {
         "number": 42,

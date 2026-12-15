@@ -12,10 +12,55 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** You are given a sorted array `numbers` and a `target`. Find the two values that add up to the target and return their positions, counting from one rather than zero. You must use only a constant amount of extra memory.
 
+---
+
+### Examples
+
 ```text
-Input:  numbers = [2, 7, 11, 15], target = 9
-Output: [1, 2]
+Input:  numbers = [2,7,11,15], target = 9
+Output: [1,2]
+
+Explanation:
+  2 + 7 = 9. They sit at index 0 and index 1,
+  and this problem counts from one, so the
+  answer is [1,2] and not [0,1].
 ```
+
+```text
+Input:  numbers = [-1,0], target = -1
+Output: [1,2]
+
+Explanation:
+  Values can be negative and the target can be
+  too. Nothing about the method changes; the
+  sum is still compared against the target.
+```
+
+```text
+Input:  numbers = [3,3], target = 6
+Output: [1,2]
+
+Explanation:
+  The two values are equal but they are two
+  different positions, which is allowed. What
+  is not allowed is using one position twice,
+  and that is what this case catches.
+```
+
+---
+
+### Constraints
+
+```text
+2 <= numbers.length <= 3 * 10^4
+-1000 <= numbers[i] <= 1000
+numbers is sorted in non-decreasing order.
+-1000 <= target <= 1000
+The tests are generated such that there is
+exactly one solution.
+```
+
+Two things to read off this. "Non-decreasing" means equal values are allowed to sit side by side, which is the `[3,3]` case above. And "exactly one solution" means the loop never has to decide between candidates, so the first hit can be returned straight away.
 
 ---
 
@@ -79,6 +124,16 @@ class Solution:
 
         return []
 ```
+
+---
+
+### Common mistakes
+
+**Returning zero-based positions.** This problem is the odd one out: almost every other array problem on the site counts from zero, and this one counts from one. On `numbers = [2, 7, 11, 15]` with `target = 9`, the pointers land on index `0` and index `1`, so a solution that returns them raw gives `[0, 1]` when the expected answer is `[1, 2]`. The logic is perfect and the submission is still wrong. Add `1` to both at the point of return.
+
+**Writing `while left <= right`.** With `<=` the two fingers are allowed to land on the same position, and then a value gets paired with itself. Take `numbers = [1, 2, 3]` and `target = 2`. The fingers close in without finding a real pair until both sit on index `0`, where the sum is `1 + 1 = 2`, which matches. The function returns `[1, 1]`, using one element twice. The guarantee of exactly one solution means this input never appears on the judge, but the same bug reaches a wrong pair on inputs that do. Use `<`, which stops the fingers one step earlier.
+
+**Moving the pointer that cannot help.** Getting the direction backwards is easy to do and produces no error, just a sweep that goes nowhere. On `numbers = [2, 7, 11, 15]` with `target = 9`, the first sum is `17`, which is too big. Moving the **left** finger instead of the right makes the next sum `7 + 15 = 22`, further from the target than before. Every step makes it worse, the fingers meet with nothing found, and the function returns `[]`. Too big means lower the top; too small means raise the bottom.
 
 ---
 

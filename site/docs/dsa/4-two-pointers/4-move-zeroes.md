@@ -12,10 +12,51 @@ sidebar_class_name: sidebar-easy
 
 > **Problem Statement:** You are given an array `nums`. Move every `0` to the end while keeping the non-zero values in their original order. Do it in place, without making a copy.
 
+---
+
+### Examples
+
 ```text
-Input:  nums = [0, 1, 0, 3, 12]
-Output: [1, 3, 12, 0, 0]
+Input:  nums = [0,1,0,3,12]
+Output: [1,3,12,0,0]
+
+Explanation:
+  The non-zero values keep the order they were
+  already in, 1 then 3 then 12, and both zeros
+  are pushed to the back.
 ```
+
+```text
+Input:  nums = [0]
+Output: [0]
+
+Explanation:
+  One value and it is a zero, so there is
+  nothing to move. The writer never advances
+  and the array is already correct.
+```
+
+```text
+Input:  nums = [1,0,1]
+Output: [1,1,0]
+
+Explanation:
+  The two 1s are different elements that happen
+  to be equal. They must stay in their original
+  order, which rules out any answer that sorts
+  or reorders the non-zero values.
+```
+
+---
+
+### Constraints
+
+```text
+1 <= nums.length <= 10^4
+-2^31 <= nums[i] <= 2^31 - 1
+```
+
+Values can be negative, so "non-zero" is the test, not "positive". The follow up asks you to keep the number of operations down, which is what the swap version does by finishing in one sweep.
 
 ---
 
@@ -37,9 +78,9 @@ When the reader is on a zero, nothing happens and it moves on. When the reader i
 
 The swap is what makes this a single pass. Whatever was sitting at the writer's slot is either a zero or the same element the reader is already on, so sending it to the reader's position is always safe. Zeros get pushed backwards, one swap at a time, and they stay in the only place left for them.
 
-Order is preserved for free. Non-zeros are written in exactly the order the reader meets them, and the reader never goes backwards.
+Order is preserved without any extra work. Non-zeros are written in exactly the order the reader meets them, and the reader never goes backwards.
 
-The alternative is to copy the non-zeros forward and then fill the rest with zeros, which is two passes instead of one. Both are fine; the swap version is tidier and does the same work in one sweep.
+The alternative is to copy the non-zeros forward and then fill the rest with zeros, which is two passes instead of one. Both are fine; the swap version is tidier and gets the same answer in one sweep.
 
 ---
 
@@ -70,6 +111,16 @@ class Solution:
                 nums[write], nums[read] = nums[read], nums[write]
                 write += 1
 ```
+
+---
+
+### Common mistakes
+
+**Swapping on every element instead of only the non-zeros.** Move the `write += 1` outside the `if` and the writer advances in lockstep with the reader. Every swap is then a slot with itself, which does nothing at all. On `nums = [0, 1, 0, 3, 12]` the array comes back as `[0, 1, 0, 3, 12]`, completely unchanged, and the bug is easy to miss because no exception is raised and no value is corrupted. The writer must only move when something is actually written.
+
+**Copying the non-zeros forward and forgetting to fill the tail.** The two-pass version writes `nums[write] = nums[read]` rather than swapping, which leaves the original copy behind. Without the second pass that overwrites everything from `write` onward with zeros, `[0, 1, 0, 3, 12]` finishes as `[1, 3, 12, 3, 12]`. The first three slots are right and the tail is stale data. Either swap, or write forward and then zero the rest; doing half of the second one is the failure.
+
+**Building a new list.** `nz = [x for x in nums if x != 0]` followed by padding looks like a clean answer and returns the right values, but it never touches `nums`. The judge reads `nums` itself, which is still `[0, 1, 0, 3, 12]` after the call. If you do build a new list, you have to copy it back with `nums[:] = ...`, and at that point you have spent $O(n)$ memory the problem told you not to spend.
 
 ---
 
