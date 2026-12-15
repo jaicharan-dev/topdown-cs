@@ -3,7 +3,10 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { useHistory, useLocation } from '@docusaurus/router';
 import React, { useCallback, useEffect, useState } from 'react';
 import CsRoadmap, { CS_GROUPS } from '../components/CsRoadmap';
-import DbDesignRoadmap, { DB_DESIGN_GROUPS } from '../components/DbDesignRoadmap';
+import DbDesignRoadmap, {
+  DB_DESIGN_GROUPS,
+  DB_DESIGN_COLLECTIONS,
+} from '../components/DbDesignRoadmap';
 import SystemDesignRoadmap, {
   SYSTEM_DESIGN_GROUPS,
 } from '../components/SystemDesignRoadmap';
@@ -33,7 +36,12 @@ import { checkpointsFor, summarise } from '@site/src/lib/progressStore';
 const TABS = [
   { id: 'dsa', label: 'DSA', groups: ['dsa'] },
   { id: 'cs', label: 'CS Fundamentals', groups: CS_GROUPS },
-  { id: 'db-design', label: 'DB Design', groups: DB_DESIGN_GROUPS },
+  {
+    id: 'db-design',
+    label: 'DB Design',
+    groups: DB_DESIGN_GROUPS,
+    collections: DB_DESIGN_COLLECTIONS,
+  },
   { id: 'system-design', label: 'System Design', groups: SYSTEM_DESIGN_GROUPS },
   { id: 'sql', label: 'SQL', groups: SQL_GROUPS, collections: SQL_COLLECTIONS },
 ];

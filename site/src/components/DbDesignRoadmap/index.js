@@ -7,19 +7,50 @@
  * the whole of DSA is a hundred and twenty-six thousand across a hundred
  * and sixty-nine. A lane of one box was the wrong shape for that.
  *
- * Each node is one question and its bar is that question's checkpoints, so
- * the map shows where somebody is INSIDE a question rather than only
- * whether they have finished one. On pages this long that is the whole
- * difference between a progress bar and a progress bar worth looking at.
+ * Each case study's bar is its checkpoints, so the map shows where
+ * somebody is INSIDE a question rather than only whether they have
+ * finished one. On pages this long that is the difference between a
+ * progress bar and a progress bar worth looking at.
  *
- * The edges are the order the pages themselves claim. The wallet says it is
- * "the first and shortest ... deliberately the foundation for the rest",
- * and every later page links back to the ones above it: stock trading
- * references Splitwise, food delivery and ride hailing; e-commerce
- * references all four. Nothing here was invented to make the picture
- * tidier.
+ * The edges between case studies are the order the pages themselves
+ * claim. The wallet says it is "the first and shortest ... deliberately
+ * the foundation for the rest", and every later page links back to the
+ * ones above it: stock trading references Splitwise, food delivery and
+ * ride hailing; e-commerce references all four. Nothing there was
+ * invented to make the picture tidier.
  *
- * Same viewBox width as the other two maps, so a label is the same size
+ * ---- The theory, out to the sides ----
+ *
+ * Counting what the six case studies derive from scratch: reservations in
+ * all six, ledgers in five, idempotency in four, surrogate keys in four,
+ * state machines in three. None of those had a page anywhere on the site,
+ * so each case study taught them again from nothing.
+ *
+ * Five collections fix that, hung beside the case study that needs them
+ * most. Eight of the twenty-six pages are new; the other eighteen were
+ * already written in DBMS and are referenced rather than copied, because
+ * progress is keyed by page id and a copy would be a second id that never
+ * ticks when the original does. See COLLECTIONS in the manifest script.
+ *
+ * They replace the two dashed DBMS lane boxes that used to sit at the
+ * top. Those pointed at thirty-five pages, of which maybe half are
+ * relevant here, and said only "read all of this first". The collections
+ * point at the eighteen that matter, grouped by the question they answer,
+ * and sit beside the point of use rather than in front of it.
+ *
+ * ---- Geometry ----
+ *
+ * Three rows, 130 apart. Case studies in the middle three columns at 350,
+ * 565 and 780; theory in side columns at 118 and 1012. The diamond used
+ * to run 230 to 900 and was pulled in to make the side columns, which is
+ * the only thing that moved.
+ *
+ * Theory sits level with the row it serves and uses `side` edges, so each
+ * wire is one straight horizontal line. A node half a row up with an
+ * ordinary downward wire was tried on the SQL map and the corner radii
+ * collapse to nothing; see the note in RoadmapGraph.
+ *
+ * Same viewBox width as the other maps, so a label is the same size
  * whichever tab you are on.
  */
 
@@ -29,52 +60,39 @@ import useProgress from '@site/src/hooks/useProgress';
 import { checkpointsFor, sectionSeconds } from '@site/src/lib/progressStore';
 import { formatDuration } from '@site/src/lib/timeTracker';
 import RoadmapGraph from '@site/src/components/RoadmapGraph';
-import { topicUrlForPage } from '@site/src/lib/topics';
+import { topicUrl } from '@site/src/lib/topics';
 
 const VIEW_W = 1130;
-const VIEW_H = 550;
+const VIEW_H = 374;
 
 export const DB_DESIGN_GROUPS = ['database-design'];
 
-const ROW = { groundwork: 56, foundation: 186, build: 316, deeper: 446 };
+/**
+ * The theory collections, so the homepage tab counts their pages too.
+ * Eighteen of them also belong to CS Fundamentals and are counted there
+ * as well, deliberately: each tab answers how much of this subject you
+ * have done, and one page can honestly be part of two. The site total is
+ * unaffected, because summarise() walks the pages once.
+ */
+export const DB_DESIGN_COLLECTIONS = [
+  'db-theory/1-modelling-the-schema',
+  'db-theory/2-money-and-ledgers',
+  'db-theory/3-state-and-workflow',
+  'db-theory/4-contention-and-locking',
+  'db-theory/5-reads-and-scale',
+];
+
+const ROW = { foundation: 62, build: 192, deeper: 322 };
+const COL = { left: 118, right: 1012 };
 
 /**
- * Node ids are page ids, which is what lets the checkpoint lookup work with
- * no translation table. The hrefs are derived from the same ids below.
+ * Case study ids are page ids, which is what lets the checkpoint lookup
+ * work with no translation table. Theory ids are collection keys.
  */
-const NODES = [
-  // The groundwork, in the CS tab, drawn dashed because it belongs to
-  // another section. Both are load bearing rather than nice to have: every
-  // page here writes create table with primary keys, unique constraints
-  // and indexes and reasons about transactions, which is DBMS Essential,
-  // and the wallet page alone links out to crash recovery and isolation
-  // levels six times between them.
-  //
-  // Deliberately NOT counted in this tab's total, for the same reason as
-  // the system design map: one page has one id, so reading a DBMS page
-  // anywhere ticks it everywhere, and counting them here would open DB
-  // Design at a third complete for somebody who has not read a word of it.
-  {
-    id: 'dbms-essential',
-    label: 'DBMS Essential',
-    kind: 'prerequisite',
-    x: 390, y: ROW.groundwork, w: 175, h: 44,
-    accent: '#4ade80',
-    href: '/docs/dbms-essential/1-what-is-a-transaction',
-  },
-  {
-    id: 'dbms-additional',
-    label: 'DBMS Additional',
-    kind: 'prerequisite',
-    x: 740, y: ROW.groundwork, w: 185, h: 44,
-    accent: '#fb7185',
-    href: '/docs/dbms-additional/35-crash-recovery-and-idempotency',
-  },
-
+const QUESTIONS = [
   {
     id: '1-wallet-payment-system',
     label: 'Digital Wallet',
-    hub: true,
     x: 565, y: ROW.foundation, w: 185, h: 48,
     accent: '#38bdf8',
   },
@@ -82,7 +100,7 @@ const NODES = [
   {
     id: '4-expense-splitting-splitwise',
     label: 'Splitwise',
-    x: 230, y: ROW.build, w: 150, h: 44,
+    x: 350, y: ROW.build, w: 150, h: 44,
     accent: '#a78bfa',
   },
   {
@@ -94,33 +112,82 @@ const NODES = [
   {
     id: '6-cab-booking-uber-ola',
     label: 'Ride Hailing',
-    x: 900, y: ROW.build, w: 165, h: 44,
+    x: 780, y: ROW.build, w: 165, h: 44,
     accent: '#4ade80',
   },
 
   {
     id: '7-stock-trading-zerodha-groww',
     label: 'Stock Trading',
-    x: 230, y: ROW.deeper, w: 170, h: 44,
+    x: 350, y: ROW.deeper, w: 170, h: 44,
     accent: '#facc15',
   },
   {
     id: '8-ecommerce-amazon-flipkart',
     label: 'E-Commerce',
-    x: 900, y: ROW.deeper, w: 160, h: 44,
+    x: 780, y: ROW.deeper, w: 160, h: 44,
     accent: '#fb7185',
   },
-].map((node) =>
-  // Only a lane opens a list. The six questions are one page each, so a
-  // list of one would be a click that said nothing.
-  node.kind === 'prerequisite' && node.href
-    ? { ...node, href: topicUrlForPage(node.href) }
-    :
-  // A lane carries its own href, because there is no page whose id is
-  // "dbms-essential" and deriving one would quietly send it to the
-  // homepage.
-  node.href
-    ? node
+];
+
+/**
+ * Theory, level with the case study it serves.
+ *
+ * `kind: 'prerequisite'` is the renderer's style for supporting material
+ * rather than the main line, which is what these are, and eighteen of the
+ * pages behind them do live in another tab.
+ *
+ * Money beside the wallet because the wallet is the ledger page. State
+ * beside ride hailing because that and food delivery are the state
+ * machines. Reads beside e-commerce because that is where search,
+ * sharding and the Buy Box turn up.
+ */
+const THEORY = [
+  {
+    id: 'db-theory/1-modelling-the-schema',
+    label: 'Schema Modelling',
+    kind: 'prerequisite',
+    x: COL.left, y: ROW.foundation, w: 200, h: 42,
+    accent: '#94a3b8',
+    feeds: '1-wallet-payment-system',
+  },
+  {
+    id: 'db-theory/2-money-and-ledgers',
+    label: 'Money & Ledgers',
+    kind: 'prerequisite',
+    x: COL.right, y: ROW.foundation, w: 200, h: 42,
+    accent: '#94a3b8',
+    feeds: '1-wallet-payment-system',
+  },
+  {
+    id: 'db-theory/4-contention-and-locking',
+    label: 'Contention & Locking',
+    kind: 'prerequisite',
+    x: COL.left, y: ROW.build, w: 210, h: 42,
+    accent: '#94a3b8',
+    feeds: '4-expense-splitting-splitwise',
+  },
+  {
+    id: 'db-theory/3-state-and-workflow',
+    label: 'State & Workflow',
+    kind: 'prerequisite',
+    x: COL.right, y: ROW.build, w: 200, h: 42,
+    accent: '#94a3b8',
+    feeds: '6-cab-booking-uber-ola',
+  },
+  {
+    id: 'db-theory/5-reads-and-scale',
+    label: 'Reads & Scale',
+    kind: 'prerequisite',
+    x: COL.right, y: ROW.deeper, w: 190, h: 42,
+    accent: '#94a3b8',
+    feeds: '8-ecommerce-amazon-flipkart',
+  },
+];
+
+const NODES = [...QUESTIONS, ...THEORY].map((node) =>
+  node.kind === 'prerequisite'
+    ? { ...node, href: topicUrl(node.id) || '/' }
     : {
         ...node,
         href: manifest.pages.find((page) => page.id === node.id)?.url || '/',
@@ -128,29 +195,23 @@ const NODES = [
 );
 
 /**
- * Every edge travels exactly one row, so no wire doubles back.
+ * Every case study edge travels exactly one row, so no wire doubles back.
  *
- * Nothing here shares a line with anything else. The three wires out of
- * the wallet leave from three points sixty apart along its bottom edge
- * rather than from one, and the two out of food delivery leave fifty
- * apart, so each connection is its own line from end to end instead of a
- * stem that splits. The DSA map lets a hub's wires share a stem; this one
- * is small enough that separate reads better than a trunk.
+ * Nothing shares a line with anything else. The three wires out of the
+ * wallet leave from three points sixty apart along its bottom edge rather
+ * than from one, and the two out of food delivery leave fifty apart, so
+ * each connection is its own line end to end instead of a stem that
+ * splits. The DSA map lets a hub's wires share a stem; this one is small
+ * enough that separate reads better than a trunk.
  *
  * Arrivals are spread the same way. Two wires reach Stock Trading and two
  * reach E-Commerce, so each pair lands forty-five apart along the top
  * edge rather than on the same pixel.
  *
- * The horizontal runs never overlap even where they share a lane: the
- * wallet's two diagonals cover 230 to 505 and 625 to 900, and food
- * delivery's cover 275 to 515 and 615 to 855, so there is clear air
- * between each pair.
+ * Theory wires are horizontal and the case study wires are vertical, so
+ * the two sets never meet.
  */
 const EDGES = [
-  // Both lanes land on the wallet, ninety apart along its top edge.
-  { from: 'dbms-essential', to: '1-wallet-payment-system', toOffset: -45 },
-  { from: 'dbms-additional', to: '1-wallet-payment-system', toOffset: 45 },
-
   {
     from: '1-wallet-payment-system',
     to: '4-expense-splitting-splitwise',
@@ -182,11 +243,13 @@ const EDGES = [
     fromOffset: 50,
     toOffset: -45,
   },
+
+  ...THEORY.map((node) => ({ from: node.id, to: node.feeds, side: true })),
 ];
 
 /** How many checkpoints each question declares, read once at module load. */
 const TOTALS = Object.fromEntries(
-  NODES.map((node) => [
+  QUESTIONS.map((node) => [
     node.id,
     manifest.pages.find((page) => page.id === node.id)?.checkpoints?.length || 0,
   ])
@@ -196,14 +259,14 @@ export default function DbDesignRoadmap() {
   const { store } = useProgress();
 
   const progressFor = (nodeId) => {
-    // A borrowed lane reports its whole group, which is the honest number
-    // for it: the node stands for the lane, not for one page.
-    const group = manifest.groups[nodeId];
-    if (group) {
-      const done = manifest.pages.filter(
-        (page) => page.group === nodeId && store?.completed?.[page.id]
-      ).length;
-      return { done: Math.min(done, group.pages), total: group.pages };
+    // A theory node counts its member pages, which are spread across this
+    // group and two DBMS blocks, so it has to go by id.
+    const collection = manifest.collections[nodeId];
+    if (collection) {
+      return {
+        done: collection.members.filter((id) => store?.completed?.[id]).length,
+        total: collection.pages,
+      };
     }
 
     const total = TOTALS[nodeId] || 0;
@@ -228,7 +291,7 @@ export default function DbDesignRoadmap() {
       segmented
       idPrefix="csf-dbd"
       title="Schema design"
-      label="Database design questions, and the order they build on each other"
+      label="Database design questions, and the theory each one rests on"
     />
   );
 }

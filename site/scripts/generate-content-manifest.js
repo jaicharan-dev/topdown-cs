@@ -120,6 +120,70 @@ const COLLECTIONS = {
       '28-debugging-and-optimizing-slow-queries',
     ],
   },
+
+  // ---- DB Design ----
+  //
+  // The six case studies each re-derive the same handful of techniques:
+  // reservations appear in all six, ledgers in five, idempotency in four.
+  // None of those had a page. Eight are new here; the other eighteen were
+  // already written in DBMS and are referenced rather than copied, so a
+  // reader working through the DBMS side sees it counted in both places.
+  'db-theory/1-modelling-the-schema': {
+    label: 'Modelling the Schema',
+    group: 'database-design',
+    pages: [
+      '12-er-diagrams-entities-attributes-relationships',
+      '1-surrogate-and-natural-keys',
+      '7-normalization-concept-and-purpose',
+      '8-normalization-3nf-example',
+      '9-bcnf-vs-3nf',
+      '10-denormalization-use-cases-risks',
+    ],
+  },
+  'db-theory/2-money-and-ledgers': {
+    label: 'Money and Ledgers',
+    group: 'database-design',
+    pages: [
+      '2-representing-money',
+      '3-double-entry-ledgers',
+      '34-isolation-levels-read-committed-vs-serializable',
+    ],
+  },
+  'db-theory/3-state-and-workflow': {
+    label: 'State and Workflow',
+    group: 'database-design',
+    pages: [
+      '4-state-machines-in-the-schema',
+      '6-the-outbox-pattern',
+      '35-crash-recovery-and-idempotency',
+    ],
+  },
+  'db-theory/4-contention-and-locking': {
+    label: 'Contention and Locking',
+    group: 'database-design',
+    pages: [
+      '13-isolation-levels-and-anomalies',
+      '14-dirty-read-nonrepeatable-read-phantom-read',
+      '16-optimistic-vs-pessimistic-locking',
+      '15-deadlocks-detection-handling-prevention',
+      '5-reservations-and-holds',
+    ],
+  },
+  'db-theory/5-reads-and-scale': {
+    label: 'Reads and Scale',
+    group: 'database-design',
+    pages: [
+      '17-database-indexes-internal-data-structures',
+      '19-clustered-vs-nonclustered-indexes',
+      '21-composite-index-column-order',
+      '20-when-not-to-index',
+      '8-proximity-search',
+      '27-views-vs-materialized-views',
+      '7-derived-values-and-caches',
+      '32-database-replication-vs-sharding',
+      '33-shard-keys-and-hotspot-pitfalls',
+    ],
+  }
 };
 
 /**

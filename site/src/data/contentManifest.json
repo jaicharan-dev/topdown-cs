@@ -1,10 +1,10 @@
 {
-  "totalPages": 413,
-  "totalPoints": 938,
+  "totalPages": 421,
+  "totalPoints": 956,
   "difficulties": {
     "easy": 104,
-    "medium": 251,
-    "hard": 58
+    "medium": 257,
+    "hard": 60
   },
   "weights": {
     "easy": 1,
@@ -45,11 +45,11 @@
       "label": "Code Tracing"
     },
     "database-design": {
-      "pages": 6,
-      "points": 67,
+      "pages": 14,
+      "points": 85,
       "easy": 0,
-      "medium": 5,
-      "hard": 1,
+      "medium": 11,
+      "hard": 3,
       "label": "DB Design"
     },
     "dbms-additional": {
@@ -187,11 +187,11 @@
       "label": "Code Tracing"
     },
     "database-design": {
-      "pages": 6,
-      "points": 67,
+      "pages": 14,
+      "points": 85,
       "easy": 0,
-      "medium": 5,
-      "hard": 1,
+      "medium": 11,
+      "hard": 3,
       "group": "database-design",
       "label": "DB Design"
     },
@@ -639,6 +639,105 @@
         "dbms-essential",
         "dbms-additional"
       ]
+    },
+    "db-theory/1-modelling-the-schema": {
+      "label": "Modelling the Schema",
+      "group": "database-design",
+      "pages": 6,
+      "points": 10,
+      "easy": 2,
+      "medium": 4,
+      "hard": 0,
+      "members": [
+        "12-er-diagrams-entities-attributes-relationships",
+        "1-surrogate-and-natural-keys",
+        "7-normalization-concept-and-purpose",
+        "8-normalization-3nf-example",
+        "9-bcnf-vs-3nf",
+        "10-denormalization-use-cases-risks"
+      ],
+      "borrowed": [
+        "dbms-additional",
+        "dbms-essential"
+      ]
+    },
+    "db-theory/2-money-and-ledgers": {
+      "label": "Money and Ledgers",
+      "group": "database-design",
+      "pages": 3,
+      "points": 7,
+      "easy": 0,
+      "medium": 2,
+      "hard": 1,
+      "members": [
+        "2-representing-money",
+        "3-double-entry-ledgers",
+        "34-isolation-levels-read-committed-vs-serializable"
+      ],
+      "borrowed": [
+        "dbms-additional"
+      ]
+    },
+    "db-theory/3-state-and-workflow": {
+      "label": "State and Workflow",
+      "group": "database-design",
+      "pages": 3,
+      "points": 6,
+      "easy": 0,
+      "medium": 3,
+      "hard": 0,
+      "members": [
+        "4-state-machines-in-the-schema",
+        "6-the-outbox-pattern",
+        "35-crash-recovery-and-idempotency"
+      ],
+      "borrowed": [
+        "dbms-additional"
+      ]
+    },
+    "db-theory/4-contention-and-locking": {
+      "label": "Contention and Locking",
+      "group": "database-design",
+      "pages": 5,
+      "points": 11,
+      "easy": 0,
+      "medium": 4,
+      "hard": 1,
+      "members": [
+        "13-isolation-levels-and-anomalies",
+        "14-dirty-read-nonrepeatable-read-phantom-read",
+        "16-optimistic-vs-pessimistic-locking",
+        "15-deadlocks-detection-handling-prevention",
+        "5-reservations-and-holds"
+      ],
+      "borrowed": [
+        "dbms-essential",
+        "dbms-additional"
+      ]
+    },
+    "db-theory/5-reads-and-scale": {
+      "label": "Reads and Scale",
+      "group": "database-design",
+      "pages": 9,
+      "points": 18,
+      "easy": 1,
+      "medium": 7,
+      "hard": 1,
+      "members": [
+        "17-database-indexes-internal-data-structures",
+        "19-clustered-vs-nonclustered-indexes",
+        "21-composite-index-column-order",
+        "20-when-not-to-index",
+        "8-proximity-search",
+        "27-views-vs-materialized-views",
+        "7-derived-values-and-caches",
+        "32-database-replication-vs-sharding",
+        "33-shard-keys-and-hotspot-pitfalls"
+      ],
+      "borrowed": [
+        "dbms-essential",
+        "dbms-additional"
+      ]
     }
   },
   "pages": [
@@ -1017,6 +1116,17 @@
       "url": "/docs/code-tracing/8-code-trace-rectangle-square-lsp"
     },
     {
+      "id": "1-surrogate-and-natural-keys",
+      "group": "database-design",
+      "block": "database-design",
+      "title": "Surrogate vs Natural Keys",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 1,
+      "words": 1570,
+      "url": "/docs/database-design/patterns/1-surrogate-and-natural-keys"
+    },
+    {
       "id": "1-wallet-payment-system",
       "group": "database-design",
       "block": "database-design",
@@ -1048,6 +1158,28 @@
           "label": "The final schema and the mental model"
         }
       ]
+    },
+    {
+      "id": "2-representing-money",
+      "group": "database-design",
+      "block": "database-design",
+      "title": "Representing Money",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 2,
+      "words": 1523,
+      "url": "/docs/database-design/patterns/2-representing-money"
+    },
+    {
+      "id": "3-double-entry-ledgers",
+      "group": "database-design",
+      "block": "database-design",
+      "title": "Double-Entry Ledgers",
+      "difficulty": "hard",
+      "points": 3,
+      "position": 3,
+      "words": 1655,
+      "url": "/docs/database-design/patterns/3-double-entry-ledgers"
     },
     {
       "id": "4-expense-splitting-splitwise",
@@ -1087,6 +1219,17 @@
       ]
     },
     {
+      "id": "4-state-machines-in-the-schema",
+      "group": "database-design",
+      "block": "database-design",
+      "title": "State Machines in the Schema",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 4,
+      "words": 1508,
+      "url": "/docs/database-design/patterns/4-state-machines-in-the-schema"
+    },
+    {
       "id": "5-food-delivery-swiggy-zomato",
       "group": "database-design",
       "block": "database-design",
@@ -1120,6 +1263,17 @@
       ]
     },
     {
+      "id": "5-reservations-and-holds",
+      "group": "database-design",
+      "block": "database-design",
+      "title": "Reservations, Holds and Overselling",
+      "difficulty": "hard",
+      "points": 3,
+      "position": 5,
+      "words": 1741,
+      "url": "/docs/database-design/patterns/5-reservations-and-holds"
+    },
+    {
       "id": "6-cab-booking-uber-ola",
       "group": "database-design",
       "block": "database-design",
@@ -1151,6 +1305,28 @@
           "label": "Partitioning, sharding, the final schema and the mental model"
         }
       ]
+    },
+    {
+      "id": "6-the-outbox-pattern",
+      "group": "database-design",
+      "block": "database-design",
+      "title": "The Outbox Pattern",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 6,
+      "words": 1433,
+      "url": "/docs/database-design/patterns/6-the-outbox-pattern"
+    },
+    {
+      "id": "7-derived-values-and-caches",
+      "group": "database-design",
+      "block": "database-design",
+      "title": "Derived Values: Cache It and Prove It",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 7,
+      "words": 1586,
+      "url": "/docs/database-design/patterns/7-derived-values-and-caches"
     },
     {
       "id": "7-stock-trading-zerodha-groww",
@@ -1217,6 +1393,17 @@
           "label": "Sharding, the final schema and the mental model"
         }
       ]
+    },
+    {
+      "id": "8-proximity-search",
+      "group": "database-design",
+      "block": "database-design",
+      "title": "Proximity Search and Matching",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 8,
+      "words": 1619,
+      "url": "/docs/database-design/patterns/8-proximity-search"
     },
     {
       "id": "9-bcnf-vs-3nf",
