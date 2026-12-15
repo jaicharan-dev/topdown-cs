@@ -958,19 +958,25 @@ export default function RoadmapGraph({
                         card and a connector leaves from the bottom centre, so
                         this corner is the only space reliably free.
 
-                        The points, and only the points. It used to be the
-                        number of pages or checkpoints, which reads as a
-                        point value whether or not it is one, and since a
-                        checkpoint is worth its page's difficulty the two
-                        differ: the wallet is five checkpoints and ten
-                        points. Showing the count made the reweighting look
-                        like it had never happened.
+                        How much there is to read: pages, or checkpoints on
+                        the maps whose nodes are one long question. That is
+                        what somebody looking at a map wants off a box, and
+                        it is the number the bar above it is divided into,
+                        so the two agree.
+
+                        It showed points for a while instead. Points are
+                        the better measure of effort, since a hard page is
+                        worth three times an easy one, but on a box they
+                        answer a question nobody is asking while standing
+                        in front of a map. They stay on the topic pages and
+                        in the label below, where there is room to say what
+                        they are.
 
                         No unit and no fraction. The bar directly above is
                         what shows progress, and the node's done state
                         styles the whole card, so a second progress readout
                         here was repeating what the picture already said. */}
-                    {points > 0 && (
+                    {total > 0 && (
                       <text
                         x={node.w / 2}
                         y={node.h / 2 + 14}
@@ -978,7 +984,7 @@ export default function RoadmapGraph({
                         pointerEvents="none"
                         aria-hidden="true"
                         className="csf-graph-node-count">
-                        {points}
+                        {total}
                       </text>
                     )}
                   </g>
