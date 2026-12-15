@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Aggregate Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">AVG</span>
 
-**Background:** [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md) · [primary, unique and foreign keys](../../dbms-essential/2-primary-unique-foreign-key.md)
+**Background:** [NULL and three-valued logic](../0-essentials/1-null-and-three-valued-logic.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md) · [primary, unique and foreign keys](../../dbms-essential/2-primary-unique-foreign-key.md)
 
 > **Problem Statement:** `Project` has `project_id` and `employee_id`, keyed on both. `Employee` has `employee_id`, `name` and `experience_years`. Report the **average experience years of all the employees for each project**, rounded to 2 digits.
 

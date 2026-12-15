@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">String Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">CONCAT</span>
 
-**Background:** [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md) · [when not to index](../../dbms-additional/20-when-not-to-index.md)
+**Background:** [sargability](../0-essentials/6-sargability.md) · [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md) · [when not to index](../../dbms-additional/20-when-not-to-index.md)
 
 > **Problem Statement:** `Users` has `user_id` and `name`. Fix the names so that **only the first character is uppercase** and the rest are lowercase. Return the result ordered by `user_id`.
 

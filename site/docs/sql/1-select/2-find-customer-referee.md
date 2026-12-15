@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Select</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">NULL</span>
 
-**Background:** [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md) · [when not to index](../../dbms-additional/20-when-not-to-index.md)
+**Background:** [NULL and three-valued logic](../0-essentials/1-null-and-three-valued-logic.md) · [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md) · [when not to index](../../dbms-additional/20-when-not-to-index.md)
 
 > **Problem Statement:** Table `Customer` has `id`, `name`, and `referee_id`, the id of the customer who referred them. Find the names of the customers **not** referred by the customer with `id = 2`.
 

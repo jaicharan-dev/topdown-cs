@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Subqueries</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">CASE</span>
 
-**Background:** [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [views vs materialized views](../../dbms-additional/27-views-vs-materialized-views.md)
+**Background:** [window functions](../0-essentials/2-window-functions.md) · [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [views vs materialized views](../../dbms-additional/27-views-vs-materialized-views.md)
 
 > **Problem Statement:** `Seat` has `id`, a continuous increment, and `student`. **Swap the seats of every two consecutive students.** If the number of students is odd, the last one keeps their seat. Return the result ordered by `id`.
 

@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Subqueries</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">NOT IN</span>
 
-**Background:** [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md) · [SQL join types](../../dbms-essential/5-sql-join-types.md) · [primary, unique and foreign keys](../../dbms-essential/2-primary-unique-foreign-key.md)
+**Background:** [NULL and three-valued logic](../0-essentials/1-null-and-three-valued-logic.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md) · [SQL join types](../../dbms-essential/5-sql-join-types.md)
 
 > **Problem Statement:** `Employees` has `employee_id`, `name`, `manager_id` and `salary`. When a manager leaves, their row is deleted but their reports keep the old `manager_id`. Find the ids of employees whose salary is **strictly less than 30000** and **whose manager has left**. Order by `employee_id`.
 

@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sorting and Grouping</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Greatest n per group</span>
 
-**Background:** [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
+**Background:** [window functions](../0-essentials/2-window-functions.md) · [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
 
 > **Problem Statement:** `Sales` has `sale_id`, `product_id`, `year`, `quantity` and `price`, keyed on `(sale_id, year)`. Select the `product_id`, `year`, `quantity` and `price` for the **first year** each product was sold.
 

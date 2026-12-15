@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Subqueries</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">UNION ALL</span>
 
-**Background:** [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md) · [normalization](../../dbms-essential/7-normalization-concept-and-purpose.md)
+**Background:** [UNION, INTERSECT and EXCEPT](../0-essentials/4-set-operators.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md) · [normalization](../../dbms-essential/7-normalization-concept-and-purpose.md)
 
 > **Problem Statement:** `RequestAccepted` has `requester_id`, `accepter_id` and `accept_date`, keyed on the first two. Find the person with the **most friends** and how many they have. It is guaranteed that exactly one person has the most.
 

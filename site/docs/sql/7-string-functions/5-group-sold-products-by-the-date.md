@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">String Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">GROUP_CONCAT</span>
 
-**Background:** [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
+**Background:** [dates and times](../0-essentials/5-dates-and-times.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
 
 > **Problem Statement:** `Activities` has `sell_date` and `product`, with duplicates. For each date, report the **number of different products** sold and **their names as a comma-separated list, sorted lexicographically**. Order by `sell_date`.
 

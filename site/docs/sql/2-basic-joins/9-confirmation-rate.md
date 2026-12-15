@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Basic Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Conditional aggregation</span>
 
-**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
+**Background:** [NULL and three-valued logic](../0-essentials/1-null-and-three-valued-logic.md) · [SQL join types](../../dbms-essential/5-sql-join-types.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
 
 > **Problem Statement:** `Signups` has `user_id` and `time_stamp`. `Confirmations` has `user_id`, `time_stamp` and `action`, which is `'confirmed'` or `'timeout'`. The **confirmation rate** of a user is the number of confirmed messages divided by the total number of requested messages, rounded to 2 decimal places. A user who requested no messages has a rate of **0**. Return `user_id` and `confirmation_rate`.
 

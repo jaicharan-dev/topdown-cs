@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Basic Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">LEFT JOIN</span>
 
-**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md)
+**Background:** [NULL and three-valued logic](../0-essentials/1-null-and-three-valued-logic.md) · [SQL join types](../../dbms-essential/5-sql-join-types.md)
 
 > **Problem Statement:** `Employee` has `empId`, `name`, `supervisor` and `salary`. `Bonus` has `empId` and `bonus`, and not every employee is in it. Report the `name` and `bonus` of every employee whose bonus is **less than 1000**. An employee with no bonus row counts.
 

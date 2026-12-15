@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Advanced Select and Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">LAG</span>
 
-**Background:** [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
+**Background:** [LAG, LEAD and frames](../0-essentials/3-lag-lead-and-frames.md) · [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
 
 > **Problem Statement:** `Logs` has `id`, an auto-incrementing primary key starting at 1, and `num`. Find all numbers that appear **at least three times consecutively**. Return them in a column called `ConsecutiveNums`.
 

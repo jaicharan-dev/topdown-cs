@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Advanced Select and Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">UNION ALL</span>
 
-**Background:** [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
+**Background:** [UNION, INTERSECT and EXCEPT](../0-essentials/4-set-operators.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
 
 > **Problem Statement:** `Accounts` has `account_id` and `income`. Count the accounts in each salary category: **Low Salary** below 20000, **Average Salary** from 20000 to 50000 inclusive, and **High Salary** above 50000. Return **all three categories**, including those with no accounts.
 

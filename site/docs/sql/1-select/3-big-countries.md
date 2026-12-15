@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Select</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">WHERE</span>
 
-**Background:** [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md) · [when not to index](../../dbms-additional/20-when-not-to-index.md)
+**Background:** [sargability](../0-essentials/6-sargability.md) · [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md) · [when not to index](../../dbms-additional/20-when-not-to-index.md)
 
 > **Problem Statement:** Table `World` has `name`, `continent`, `area`, `population` and `gdp`. A country is **big** if its area is at least 3,000,000, **or** its population is at least 25,000,000. Return the name, population and area of the big countries.
 

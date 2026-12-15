@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Aggregate Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Retention</span>
 
-**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
+**Background:** [dates and times](../0-essentials/5-dates-and-times.md) · [SQL join types](../../dbms-essential/5-sql-join-types.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
 
 > **Problem Statement:** `Activity` has `player_id`, `device_id`, `event_date` and `games_played`, keyed on `(player_id, event_date)`. Report the **fraction of players who logged in again on the day immediately after the day they first logged in**, rounded to 2 decimal places.
 

@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Select</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">String functions</span>
 
-**Background:** [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md) · [when not to index](../../dbms-additional/20-when-not-to-index.md)
+**Background:** [sargability](../0-essentials/6-sargability.md) · [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md) · [when not to index](../../dbms-additional/20-when-not-to-index.md)
 
 > **Problem Statement:** Table `Tweets` has `tweet_id` and `content`. A tweet is **invalid** if the number of characters in its content is **strictly greater than 15**. Return the ids of the invalid tweets.
 

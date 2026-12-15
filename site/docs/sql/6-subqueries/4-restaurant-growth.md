@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Subqueries</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Moving average</span>
 
-**Background:** [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md) · [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md)
+**Background:** [LAG, LEAD and frames](../0-essentials/3-lag-lead-and-frames.md) · [dates and times](../0-essentials/5-dates-and-times.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
 
 > **Problem Statement:** `Customer` has `customer_id`, `name`, `visited_on` and `amount`. Compute the **moving average** of the restaurant's takings over a **seven day window**, being the current day and the six before it. Report `visited_on`, the window's total `amount`, and `average_amount` rounded to 2 decimals, ordered by `visited_on`. The result starts from the **seventh day onward**.
 

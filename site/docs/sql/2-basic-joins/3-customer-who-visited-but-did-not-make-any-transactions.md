@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Basic Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Anti join</span>
 
-**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
+**Background:** [NULL and three-valued logic](../0-essentials/1-null-and-three-valued-logic.md) · [SQL join types](../../dbms-essential/5-sql-join-types.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
 
 > **Problem Statement:** `Visits` has `visit_id` and `customer_id`. `Transactions` has `transaction_id`, `visit_id` and `amount`. Find the users who visited **without making any transactions**, and how many times each of them did so. Return `customer_id` and `count_no_trans`, in any order.
 

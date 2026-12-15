@@ -1,10 +1,10 @@
 {
-  "totalPages": 404,
-  "totalPoints": 920,
+  "totalPages": 410,
+  "totalPoints": 932,
   "difficulties": {
-    "easy": 103,
-    "medium": 244,
-    "hard": 57
+    "easy": 104,
+    "medium": 248,
+    "hard": 58
   },
   "weights": {
     "easy": 1,
@@ -141,11 +141,11 @@
       "label": "System Design Essential"
     },
     "sql": {
-      "pages": 50,
-      "points": 69,
-      "easy": 32,
-      "medium": 17,
-      "hard": 1,
+      "pages": 56,
+      "points": 81,
+      "easy": 33,
+      "medium": 21,
+      "hard": 2,
       "label": "SQL"
     }
   },
@@ -446,6 +446,15 @@
       "hard": 1,
       "group": "sd-essential",
       "label": "System Design Essential"
+    },
+    "sql/0-essentials": {
+      "pages": 6,
+      "points": 12,
+      "easy": 1,
+      "medium": 4,
+      "hard": 1,
+      "group": "sql",
+      "label": "SQL Essentials"
     },
     "sql/1-select": {
       "pages": 5,
@@ -5435,6 +5444,72 @@
       "url": "/docs/sd-essential/12-observability-and-slos"
     },
     {
+      "id": "1-null-and-three-valued-logic",
+      "group": "sql",
+      "block": "sql/0-essentials",
+      "title": "NULL and Three-Valued Logic",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 1,
+      "words": 2347,
+      "url": "/docs/sql/essentials/1-null-and-three-valued-logic"
+    },
+    {
+      "id": "2-window-functions",
+      "group": "sql",
+      "block": "sql/0-essentials",
+      "title": "Window Functions: What OVER() Actually Does",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 2,
+      "words": 1938,
+      "url": "/docs/sql/essentials/2-window-functions"
+    },
+    {
+      "id": "3-lag-lead-and-frames",
+      "group": "sql",
+      "block": "sql/0-essentials",
+      "title": "LAG, LEAD and Window Frames",
+      "difficulty": "hard",
+      "points": 3,
+      "position": 3,
+      "words": 2134,
+      "url": "/docs/sql/essentials/3-lag-lead-and-frames"
+    },
+    {
+      "id": "4-set-operators",
+      "group": "sql",
+      "block": "sql/0-essentials",
+      "title": "UNION, INTERSECT and EXCEPT",
+      "difficulty": "easy",
+      "points": 1,
+      "position": 4,
+      "words": 1932,
+      "url": "/docs/sql/essentials/4-set-operators"
+    },
+    {
+      "id": "5-dates-and-times",
+      "group": "sql",
+      "block": "sql/0-essentials",
+      "title": "Dates and Times in SQL",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 5,
+      "words": 2134,
+      "url": "/docs/sql/essentials/5-dates-and-times"
+    },
+    {
+      "id": "6-sargability",
+      "group": "sql",
+      "block": "sql/0-essentials",
+      "title": "Sargability: Why Your Index Is Not Being Used",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 6,
+      "words": 2255,
+      "url": "/docs/sql/essentials/6-sargability"
+    },
+    {
       "id": "1-recyclable-and-low-fat-products",
       "group": "sql",
       "block": "sql/1-select",
@@ -5442,7 +5517,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "words": 702,
+      "words": 704,
       "url": "/docs/sql/select/1-recyclable-and-low-fat-products",
       "leetcode": {
         "number": 1757,
@@ -5457,7 +5532,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "words": 845,
+      "words": 850,
       "url": "/docs/sql/select/2-find-customer-referee",
       "leetcode": {
         "number": 584,
@@ -5472,7 +5547,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
-      "words": 798,
+      "words": 800,
       "url": "/docs/sql/select/3-big-countries",
       "leetcode": {
         "number": 595,
@@ -5502,7 +5577,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 5,
-      "words": 742,
+      "words": 744,
       "url": "/docs/sql/select/5-invalid-tweets",
       "leetcode": {
         "number": 1683,
@@ -5547,7 +5622,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
-      "words": 1077,
+      "words": 1082,
       "url": "/docs/sql/basic-joins/3-customer-who-visited-but-did-not-make-any-transactions",
       "leetcode": {
         "number": 1581,
@@ -5562,7 +5637,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
-      "words": 977,
+      "words": 976,
       "url": "/docs/sql/basic-joins/4-rising-temperature",
       "leetcode": {
         "number": 197,
@@ -5577,7 +5652,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 5,
-      "words": 1096,
+      "words": 1100,
       "url": "/docs/sql/basic-joins/5-average-time-of-process-per-machine",
       "leetcode": {
         "number": 1661,
@@ -5592,7 +5667,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 6,
-      "words": 907,
+      "words": 912,
       "url": "/docs/sql/basic-joins/6-employee-bonus",
       "leetcode": {
         "number": 577,
@@ -5607,7 +5682,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 7,
-      "words": 1111,
+      "words": 1116,
       "url": "/docs/sql/basic-joins/7-students-and-examinations",
       "leetcode": {
         "number": 1280,
@@ -5637,7 +5712,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
-      "words": 1205,
+      "words": 1210,
       "url": "/docs/sql/basic-joins/9-confirmation-rate",
       "leetcode": {
         "number": 1934,
@@ -5682,7 +5757,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
-      "words": 940,
+      "words": 945,
       "url": "/docs/sql/aggregate-functions/3-project-employees-i",
       "leetcode": {
         "number": 1075,
@@ -5727,7 +5802,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "words": 1175,
+      "words": 1177,
       "url": "/docs/sql/aggregate-functions/6-monthly-transactions-i",
       "leetcode": {
         "number": 1193,
@@ -5742,7 +5817,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "words": 1215,
+      "words": 1218,
       "url": "/docs/sql/aggregate-functions/7-immediate-food-delivery-ii",
       "leetcode": {
         "number": 1174,
@@ -5757,7 +5832,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "words": 1044,
+      "words": 1048,
       "url": "/docs/sql/aggregate-functions/8-game-play-analysis-iv",
       "leetcode": {
         "number": 550,
@@ -5787,7 +5862,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "words": 1015,
+      "words": 1019,
       "url": "/docs/sql/sorting-and-grouping/2-user-activity-for-the-past-30-days-i",
       "leetcode": {
         "number": 1141,
@@ -5802,7 +5877,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "words": 1011,
+      "words": 1014,
       "url": "/docs/sql/sorting-and-grouping/3-product-sales-analysis-iii",
       "leetcode": {
         "number": 1070,
@@ -5847,7 +5922,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 6,
-      "words": 990,
+      "words": 992,
       "url": "/docs/sql/sorting-and-grouping/6-biggest-single-number",
       "leetcode": {
         "number": 619,
@@ -5892,7 +5967,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "words": 1025,
+      "words": 1029,
       "url": "/docs/sql/advanced-select-and-joins/2-primary-department-for-each-employee",
       "leetcode": {
         "number": 1789,
@@ -5922,7 +5997,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "words": 1104,
+      "words": 1109,
       "url": "/docs/sql/advanced-select-and-joins/4-consecutive-numbers",
       "leetcode": {
         "number": 180,
@@ -5937,7 +6012,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 1143,
+      "words": 1146,
       "url": "/docs/sql/advanced-select-and-joins/5-product-price-at-a-given-date",
       "leetcode": {
         "number": 1164,
@@ -5952,7 +6027,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "words": 1057,
+      "words": 1062,
       "url": "/docs/sql/advanced-select-and-joins/6-last-person-to-fit-in-the-bus",
       "leetcode": {
         "number": 1204,
@@ -5967,7 +6042,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "words": 1099,
+      "words": 1104,
       "url": "/docs/sql/advanced-select-and-joins/7-count-salary-categories",
       "leetcode": {
         "number": 1907,
@@ -5982,7 +6057,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "words": 1143,
+      "words": 1142,
       "url": "/docs/sql/subqueries/1-employees-whose-manager-left-the-company",
       "leetcode": {
         "number": 1978,
@@ -5997,7 +6072,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "words": 1135,
+      "words": 1138,
       "url": "/docs/sql/subqueries/2-exchange-seats",
       "leetcode": {
         "number": 626,
@@ -6012,7 +6087,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "words": 1083,
+      "words": 1088,
       "url": "/docs/sql/subqueries/3-movie-rating",
       "leetcode": {
         "number": 1341,
@@ -6027,7 +6102,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "words": 1256,
+      "words": 1259,
       "url": "/docs/sql/subqueries/4-restaurant-growth",
       "leetcode": {
         "number": 1321,
@@ -6042,7 +6117,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 1021,
+      "words": 1026,
       "url": "/docs/sql/subqueries/5-friend-requests-ii-who-has-the-most-friends",
       "leetcode": {
         "number": 602,
@@ -6057,7 +6132,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "words": 1126,
+      "words": 1129,
       "url": "/docs/sql/subqueries/6-investments-in-2016",
       "leetcode": {
         "number": 585,
@@ -6072,7 +6147,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 7,
-      "words": 1195,
+      "words": 1194,
       "url": "/docs/sql/subqueries/7-department-top-three-salaries",
       "leetcode": {
         "number": 185,
@@ -6087,7 +6162,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "words": 886,
+      "words": 888,
       "url": "/docs/sql/string-functions/1-fix-names-in-a-table",
       "leetcode": {
         "number": 1667,
@@ -6102,7 +6177,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "words": 1006,
+      "words": 1008,
       "url": "/docs/sql/string-functions/2-patients-with-a-condition",
       "leetcode": {
         "number": 1527,
@@ -6132,7 +6207,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "words": 972,
+      "words": 974,
       "url": "/docs/sql/string-functions/4-second-highest-salary",
       "leetcode": {
         "number": 176,
@@ -6147,7 +6222,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 5,
-      "words": 918,
+      "words": 922,
       "url": "/docs/sql/string-functions/5-group-sold-products-by-the-date",
       "leetcode": {
         "number": 1484,
@@ -6177,7 +6252,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 7,
-      "words": 1081,
+      "words": 1083,
       "url": "/docs/sql/string-functions/7-find-users-with-valid-e-mails",
       "leetcode": {
         "number": 1517,

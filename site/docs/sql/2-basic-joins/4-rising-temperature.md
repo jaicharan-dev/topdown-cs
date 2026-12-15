@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Basic Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Self join</span>
 
-**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md) · [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md)
+**Background:** [LAG, LEAD and frames](../0-essentials/3-lag-lead-and-frames.md) · [dates and times](../0-essentials/5-dates-and-times.md) · [SQL join types](../../dbms-essential/5-sql-join-types.md)
 
 > **Problem Statement:** `Weather` has `id`, `recordDate` and `temperature`, one row per date. Find the `id` of all dates where the temperature was **higher than the previous day**.
 

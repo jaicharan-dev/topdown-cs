@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sorting and Grouping</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Date ranges</span>
 
-**Background:** [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md) · [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md)
+**Background:** [dates and times](../0-essentials/5-dates-and-times.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md) · [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md)
 
 > **Problem Statement:** `Activity` has `user_id`, `session_id`, `activity_date` and `activity_type`. Find the **daily active user count** for the 30 day period **ending 2019-07-27 inclusively**. A user is active on a day if they made at least one activity that day. Do not report days with zero active users.
 

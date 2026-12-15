@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">String Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">NULL</span>
 
-**Background:** [second highest salary without LIMIT](../../dbms-additional/22-second-highest-salary-without-limit.md) · [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md)
+**Background:** [NULL and three-valued logic](../0-essentials/1-null-and-three-valued-logic.md) · [window functions](../0-essentials/2-window-functions.md) · [second highest salary without LIMIT](../../dbms-additional/22-second-highest-salary-without-limit.md)
 
 > **Problem Statement:** `Employee` has `id` and `salary`. Report the **second highest distinct salary**. If there is no second highest, report `null`.
 

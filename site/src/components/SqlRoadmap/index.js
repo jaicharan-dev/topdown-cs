@@ -5,12 +5,19 @@
  * rather than for that one study plan, so later material can land beside
  * it without the tab lying about what is in it.
  *
- * Seven nodes rather than fifty, one per section of the study plan. The
- * other maps make a node a topic and the DSA map makes one a category of
- * questions; fifty boxes would be a list with lines drawn on it, which is
- * not a map of anything.
+ * Eight nodes rather than fifty six, one per section. The other maps make
+ * a node a topic and the DSA map makes one a category of questions; fifty
+ * six boxes would be a list with lines drawn on it, which is not a map of
+ * anything.
  *
  * ---- Why this shape ----
+ *
+ * SQL Essentials sits at the top because it is the only section that is
+ * not a set of questions. It is the theory the fifty keep reaching for,
+ * NULL and three-valued logic, what OVER actually does, frames, the set
+ * operators, dates, sargability, and every one of the fifty now links back
+ * into it from a Background line. A reader can skip it and start at Select;
+ * the wire says which way the dependency runs, not that it is compulsory.
  *
  * The study plan is a sequence, and a sequence drawn honestly is a column
  * of seven, which is tall and says nothing. What the column hides is that
@@ -61,25 +68,33 @@ import RoadmapGraph from '@site/src/components/RoadmapGraph';
 import { topicUrl } from '@site/src/lib/topics';
 
 const VIEW_W = 1130;
-const VIEW_H = 800;
+const VIEW_H = 934;
 
 export const SQL_GROUPS = ['sql'];
 
-/** Six rows, 134 apart, which is the pitch the other maps use. */
+/** Seven rows, 134 apart, which is the pitch the other maps use. */
 const ROW = {
-  entry: 62,
-  joins: 196,
-  aggregates: 330,
-  grouping: 464,
-  split: 598,
-  strings: 732,
+  essentials: 62,
+  entry: 196,
+  joins: 330,
+  aggregates: 464,
+  grouping: 598,
+  split: 732,
+  strings: 866,
 };
 
 const NODES = [
+  // Theory rather than questions, which is why it is the only node above
+  // the spine rather than on it.
+  {
+    id: 'sql/0-essentials',
+    label: 'SQL Essentials',
+    x: 565, y: ROW.essentials, w: 200, h: 48,
+    accent: '#c084fc',
+  },
   {
     id: 'sql/1-select',
     label: 'Select',
-    hub: true,
     x: 565, y: ROW.entry, w: 155, h: 48,
     accent: '#60a5fa',
   },
@@ -129,7 +144,7 @@ const NODES = [
  * Every edge travels exactly one row, so no wire doubles back or passes a
  * box it does not end at.
  *
- * The top three are dead vertical, because those nodes share a column. The
+ * The top four are dead vertical, because those nodes share a column. The
  * four around the split leave and arrive 45 either side of centre rather
  * than from one point, so each is its own line end to end. Seven wires is
  * few enough that separate reads better than a shared stem, which is the
@@ -141,6 +156,7 @@ const NODES = [
  * air between each pair.
  */
 const EDGES = [
+  { from: 'sql/0-essentials', to: 'sql/1-select' },
   { from: 'sql/1-select', to: 'sql/2-basic-joins' },
   { from: 'sql/2-basic-joins', to: 'sql/3-aggregate-functions' },
   { from: 'sql/3-aggregate-functions', to: 'sql/4-sorting-and-grouping' },

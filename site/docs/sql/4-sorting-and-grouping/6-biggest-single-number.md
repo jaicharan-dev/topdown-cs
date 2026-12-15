@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sorting and Grouping</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">NULL</span>
 
-**Background:** [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md) · [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md)
+**Background:** [NULL and three-valued logic](../0-essentials/1-null-and-three-valued-logic.md) · [window functions](../0-essentials/2-window-functions.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
 
 > **Problem Statement:** `MyNumbers` has a single column `num`, with duplicates. A **single number** is one that appears exactly once. Find the **largest single number**. If there is none, report `null`.
 

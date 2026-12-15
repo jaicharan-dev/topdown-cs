@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Subqueries</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">UNION ALL</span>
 
-**Background:** [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md) · [query execution order](../../dbms-essential/6-sql-query-execution-order.md)
+**Background:** [UNION, INTERSECT and EXCEPT](../0-essentials/4-set-operators.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md) · [query execution order](../../dbms-essential/6-sql-query-execution-order.md)
 
 > **Problem Statement:** `Movies` has `movie_id` and `title`. `Users` has `user_id` and `name`. `MovieRating` has `movie_id`, `user_id`, `rating` and `created_at`. Report two things in a single column called `results`:
 > 1. the **name of the user who rated the most movies**; ties broken by the lexicographically smaller name

@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-hard
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Subqueries</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">DENSE_RANK</span>
 
-**Background:** [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [second highest salary without LIMIT](../../dbms-additional/22-second-highest-salary-without-limit.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
+**Background:** [window functions](../0-essentials/2-window-functions.md) · [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [second highest salary without LIMIT](../../dbms-additional/22-second-highest-salary-without-limit.md)
 
 > **Problem Statement:** `Employee` has `id`, `name`, `salary` and `departmentId`. `Department` has `id` and `name`. A **high earner** in a department is an employee whose salary is among the **top three unique salaries** for that department. Find the high earners in each department.
 

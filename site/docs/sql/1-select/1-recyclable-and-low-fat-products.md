@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Select</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">WHERE</span>
 
-**Background:** [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md) · [composite index column order](../../dbms-additional/21-composite-index-column-order.md)
+**Background:** [sargability](../0-essentials/6-sargability.md) · [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md) · [composite index column order](../../dbms-additional/21-composite-index-column-order.md)
 
 > **Problem Statement:** Table `Products` has a `product_id`, and two columns `low_fats` and `recyclable` that each hold `'Y'` or `'N'`. Find the ids of products that are both low fat and recyclable.
 

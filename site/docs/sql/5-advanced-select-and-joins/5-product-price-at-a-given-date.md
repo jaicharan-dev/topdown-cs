@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Advanced Select and Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Point in time</span>
 
-**Background:** [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
+**Background:** [window functions](../0-essentials/2-window-functions.md) · [dates and times](../0-essentials/5-dates-and-times.md) · [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md)
 
 > **Problem Statement:** `Products` has `product_id`, `new_price` and `change_date`, keyed on `(product_id, change_date)`. Find the price of **all products** on **2019-08-16**. Assume every product cost **10** before its first change.
 

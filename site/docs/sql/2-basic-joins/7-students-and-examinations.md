@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Basic Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">CROSS JOIN</span>
 
-**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md)
+**Background:** [NULL and three-valued logic](../0-essentials/1-null-and-three-valued-logic.md) · [SQL join types](../../dbms-essential/5-sql-join-types.md)
 
 > **Problem Statement:** `Students` has `student_id` and `student_name`. `Subjects` has `subject_name`. `Examinations` has `student_id` and `subject_name`, one row per sitting, with duplicates. Find **how many times each student attended each exam**, including the combinations with zero attendances. Order by `student_id`, then `subject_name`.
 

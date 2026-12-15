@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Aggregate Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Date grouping</span>
 
-**Background:** [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md) · [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md)
+**Background:** [dates and times](../0-essentials/5-dates-and-times.md) · [sargability](../0-essentials/6-sargability.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
 
 > **Problem Statement:** `Transactions` has `id`, `country`, `state` (`'approved'` or `'declined'`), `amount` and `trans_date`. For each **month and country**, report the number of transactions, their total amount, the number of **approved** ones, and the total amount of the approved ones.
 

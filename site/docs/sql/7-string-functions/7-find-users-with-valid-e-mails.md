@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">String Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">REGEXP</span>
 
-**Background:** [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md) · [when not to index](../../dbms-additional/20-when-not-to-index.md)
+**Background:** [sargability](../0-essentials/6-sargability.md) · [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md) · [when not to index](../../dbms-additional/20-when-not-to-index.md)
 
 > **Problem Statement:** `Users` has `user_id`, `name` and `mail`. Find the users with a **valid email**, meaning a prefix followed by the domain `@leetcode.com`. The prefix **starts with a letter** and may then contain letters, digits, underscore `_`, period `.` and dash `-`.
 

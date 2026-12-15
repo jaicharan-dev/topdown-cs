@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Basic Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Self join</span>
 
-**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
+**Background:** [dates and times](../0-essentials/5-dates-and-times.md) · [SQL join types](../../dbms-essential/5-sql-join-types.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
 
 > **Problem Statement:** `Activity` has `machine_id`, `process_id`, `activity_type` (either `'start'` or `'end'`) and `timestamp`. Each process on each machine has exactly one start row and one end row. Find the **average time each machine takes to complete a process**, rounded to 3 decimal places.
 

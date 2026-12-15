@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Advanced Select and Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">UNION</span>
 
-**Background:** [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
+**Background:** [UNION, INTERSECT and EXCEPT](../0-essentials/4-set-operators.md) · [window functions](../0-essentials/2-window-functions.md) · [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md)
 
 > **Problem Statement:** `Employee` has `employee_id`, `department_id` and `primary_flag`, keyed on the first two. An employee can belong to several departments. If an employee belongs to **only one** department, `primary_flag` is `'N'` for that row and it is still their primary department. Report each employee's primary department.
 
