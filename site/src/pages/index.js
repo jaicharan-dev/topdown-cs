@@ -8,7 +8,10 @@ import SystemDesignRoadmap, {
   SYSTEM_DESIGN_GROUPS,
 } from '../components/SystemDesignRoadmap';
 import DsaRoadmap from '../components/DsaRoadmap';
-import SqlRoadmap, { SQL_GROUPS } from '../components/SqlRoadmap';
+import SqlRoadmap, {
+  SQL_GROUPS,
+  SQL_COLLECTIONS,
+} from '../components/SqlRoadmap';
 import HomeStats from '@site/src/components/HomeStats';
 import manifest from '@site/src/data/contentManifest.json';
 import useProgress from '@site/src/hooks/useProgress';
@@ -32,7 +35,7 @@ const TABS = [
   { id: 'cs', label: 'CS Fundamentals', groups: CS_GROUPS },
   { id: 'db-design', label: 'DB Design', groups: DB_DESIGN_GROUPS },
   { id: 'system-design', label: 'System Design', groups: SYSTEM_DESIGN_GROUPS },
-  { id: 'sql', label: 'SQL', groups: SQL_GROUPS },
+  { id: 'sql', label: 'SQL', groups: SQL_GROUPS, collections: SQL_COLLECTIONS },
 ];
 
 const DEFAULT_TAB = TABS[0].id;
@@ -96,6 +99,19 @@ export default function Home() {
    */
   const tabProgress = (tab) => {
     const groups = new Set(tab.groups);
+
+    // A tab may also claim pages by id, through a collection, which is how
+    // SQL counts the ten DBMS pages that are as much SQL as they are DBMS.
+    // Those pages belong to the CS tab as well and are counted there too,
+    // on purpose: each tab answers "how much of this subject have I done",
+    // and the same page can honestly be part of two subjects. The site
+    // total is unaffected, because summarise() walks the pages once rather
+    // than adding the tabs up.
+    const claimed = new Set();
+    for (const key of tab.collections || []) {
+      for (const id of manifest.collections[key]?.members || []) claimed.add(id);
+    }
+
     let done = 0;
     let total = 0;
 
@@ -105,7 +121,10 @@ export default function Home() {
     // one of those pages four fifths filled. One number per tab, and it is
     // the one the map is drawing.
     for (const page of manifest.pages) {
-      if (!groups.has(page.group)) continue;
+      // A page in the tab's own group, or borrowed by one of its
+      // collections. Set membership keeps a local theory page that is both
+      // from being counted twice.
+      if (!groups.has(page.group) && !claimed.has(page.id)) continue;
       const marks = page.checkpoints ? page.checkpoints.length : 0;
       if (marks) {
         total += marks;

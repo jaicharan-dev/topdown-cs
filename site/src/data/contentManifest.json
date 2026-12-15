@@ -1,9 +1,9 @@
 {
-  "totalPages": 410,
-  "totalPoints": 932,
+  "totalPages": 413,
+  "totalPoints": 938,
   "difficulties": {
     "easy": 104,
-    "medium": 248,
+    "medium": 251,
     "hard": 58
   },
   "weights": {
@@ -141,10 +141,10 @@
       "label": "System Design Essential"
     },
     "sql": {
-      "pages": 56,
-      "points": 81,
+      "pages": 59,
+      "points": 87,
       "easy": 33,
-      "medium": 21,
+      "medium": 24,
       "hard": 2,
       "label": "SQL"
     }
@@ -448,10 +448,10 @@
       "label": "System Design Essential"
     },
     "sql/0-essentials": {
-      "pages": 6,
-      "points": 12,
+      "pages": 9,
+      "points": 18,
       "easy": 1,
-      "medium": 4,
+      "medium": 7,
       "hard": 1,
       "group": "sql",
       "label": "SQL Essentials"
@@ -518,6 +518,127 @@
       "hard": 0,
       "group": "sql",
       "label": "Advanced String Functions, Regex, Clause"
+    }
+  },
+  "collections": {
+    "sql-theory/1-query-mechanics": {
+      "label": "Query Mechanics",
+      "group": "sql",
+      "pages": 3,
+      "points": 4,
+      "easy": 2,
+      "medium": 1,
+      "hard": 0,
+      "members": [
+        "6-sql-query-execution-order",
+        "4-where-vs-having",
+        "5-sql-join-types"
+      ],
+      "borrowed": [
+        "dbms-essential"
+      ]
+    },
+    "sql-theory/2-nulls-and-duplicates": {
+      "label": "NULL and Duplicates",
+      "group": "sql",
+      "pages": 3,
+      "points": 5,
+      "easy": 1,
+      "medium": 2,
+      "hard": 0,
+      "members": [
+        "1-null-and-three-valued-logic",
+        "8-distinct-and-duplicates",
+        "2-primary-unique-foreign-key"
+      ],
+      "borrowed": [
+        "dbms-essential"
+      ]
+    },
+    "sql-theory/3-shaping-results": {
+      "label": "Shaping Results",
+      "group": "sql",
+      "pages": 2,
+      "points": 3,
+      "easy": 1,
+      "medium": 1,
+      "hard": 0,
+      "members": [
+        "7-case-and-conditional-aggregation",
+        "4-set-operators"
+      ],
+      "borrowed": []
+    },
+    "sql-theory/4-text-and-dates": {
+      "label": "Text and Dates",
+      "group": "sql",
+      "pages": 2,
+      "points": 4,
+      "easy": 0,
+      "medium": 2,
+      "hard": 0,
+      "members": [
+        "9-string-functions",
+        "5-dates-and-times"
+      ],
+      "borrowed": []
+    },
+    "sql-theory/5-window-functions": {
+      "label": "Window Functions",
+      "group": "sql",
+      "pages": 3,
+      "points": 7,
+      "easy": 0,
+      "medium": 2,
+      "hard": 1,
+      "members": [
+        "2-window-functions",
+        "3-lag-lead-and-frames",
+        "23-rank-vs-dense-rank-vs-row-number"
+      ],
+      "borrowed": [
+        "dbms-additional"
+      ]
+    },
+    "sql-theory/6-subquery-forms": {
+      "label": "Subquery Forms",
+      "group": "sql",
+      "pages": 5,
+      "points": 11,
+      "easy": 0,
+      "medium": 4,
+      "hard": 1,
+      "members": [
+        "25-cte-vs-subquery",
+        "26-recursive-cte-use-cases",
+        "22-second-highest-salary-without-limit",
+        "24-employees-earning-more-than-manager",
+        "27-views-vs-materialized-views"
+      ],
+      "borrowed": [
+        "dbms-additional"
+      ]
+    },
+    "sql-theory/7-query-performance": {
+      "label": "Query Performance",
+      "group": "sql",
+      "pages": 6,
+      "points": 12,
+      "easy": 1,
+      "medium": 4,
+      "hard": 1,
+      "members": [
+        "6-sargability",
+        "17-database-indexes-internal-data-structures",
+        "19-clustered-vs-nonclustered-indexes",
+        "20-when-not-to-index",
+        "21-composite-index-column-order",
+        "28-debugging-and-optimizing-slow-queries"
+      ],
+      "borrowed": [
+        "dbms-essential",
+        "dbms-additional"
+      ]
     }
   },
   "pages": [
@@ -5508,6 +5629,39 @@
       "position": 6,
       "words": 2255,
       "url": "/docs/sql/essentials/6-sargability"
+    },
+    {
+      "id": "7-case-and-conditional-aggregation",
+      "group": "sql",
+      "block": "sql/0-essentials",
+      "title": "CASE and Conditional Aggregation",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 7,
+      "words": 2036,
+      "url": "/docs/sql/essentials/7-case-and-conditional-aggregation"
+    },
+    {
+      "id": "8-distinct-and-duplicates",
+      "group": "sql",
+      "block": "sql/0-essentials",
+      "title": "DISTINCT and Duplicates",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 8,
+      "words": 2065,
+      "url": "/docs/sql/essentials/8-distinct-and-duplicates"
+    },
+    {
+      "id": "9-string-functions",
+      "group": "sql",
+      "block": "sql/0-essentials",
+      "title": "String Functions and Pattern Matching",
+      "difficulty": "medium",
+      "points": 2,
+      "position": 9,
+      "words": 2046,
+      "url": "/docs/sql/essentials/9-string-functions"
     },
     {
       "id": "1-recyclable-and-low-fat-products",

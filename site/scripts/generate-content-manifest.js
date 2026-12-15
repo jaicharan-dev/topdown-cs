@@ -29,6 +29,100 @@ const ROUTE_BASE = '/docs';
 const POINTS = { easy: 1, medium: 2, hard: 3 };
 
 /**
+ * Collections: a named reading list that spans directories.
+ *
+ * A block is a folder, so a page belongs to exactly one. That is the right
+ * model for almost everything here and the wrong one for SQL theory, where
+ * ten of the pages a SQL reader needs are sitting in DBMS Essential and
+ * DBMS Additional because that is also where a DBMS reader needs them.
+ *
+ * Copying those pages into docs/sql would be the obvious fix and would
+ * break the thing that makes this worth doing. Progress is stored against
+ * a page id, so one page read anywhere counts everywhere; a copy is a
+ * second id, and then the same page read in DBMS stays unread in SQL. The
+ * point of this is that somebody can work through the SQL part of DBMS
+ * from the SQL tab and have it count in both places, so the pages must
+ * stay single and be *referenced* twice.
+ *
+ * Hence a collection: a label and an ordered list of page ids, resolved
+ * against the manifest at generation time so a typo or a renamed page
+ * fails the build rather than quietly drawing an empty node. It behaves
+ * like a block for the map and the topic list and moves nothing on disk.
+ *
+ * The seven below divide SQL theory by the question it answers, and each
+ * one hangs off the map beside the section of questions that needs it.
+ * Order inside a collection is reading order, not directory order.
+ */
+const COLLECTIONS = {
+  'sql-theory/1-query-mechanics': {
+    label: 'Query Mechanics',
+    group: 'sql',
+    pages: [
+      '6-sql-query-execution-order',
+      '4-where-vs-having',
+      '5-sql-join-types',
+    ],
+  },
+  'sql-theory/2-nulls-and-duplicates': {
+    label: 'NULL and Duplicates',
+    group: 'sql',
+    pages: [
+      '1-null-and-three-valued-logic',
+      '8-distinct-and-duplicates',
+      '2-primary-unique-foreign-key',
+    ],
+  },
+  'sql-theory/3-shaping-results': {
+    label: 'Shaping Results',
+    group: 'sql',
+    pages: [
+      '7-case-and-conditional-aggregation',
+      '4-set-operators',
+    ],
+  },
+  'sql-theory/4-text-and-dates': {
+    label: 'Text and Dates',
+    group: 'sql',
+    pages: [
+      '9-string-functions',
+      '5-dates-and-times',
+    ],
+  },
+  'sql-theory/5-window-functions': {
+    label: 'Window Functions',
+    group: 'sql',
+    pages: [
+      '2-window-functions',
+      '3-lag-lead-and-frames',
+      '23-rank-vs-dense-rank-vs-row-number',
+    ],
+  },
+  'sql-theory/6-subquery-forms': {
+    label: 'Subquery Forms',
+    group: 'sql',
+    pages: [
+      '25-cte-vs-subquery',
+      '26-recursive-cte-use-cases',
+      '22-second-highest-salary-without-limit',
+      '24-employees-earning-more-than-manager',
+      '27-views-vs-materialized-views',
+    ],
+  },
+  'sql-theory/7-query-performance': {
+    label: 'Query Performance',
+    group: 'sql',
+    pages: [
+      '6-sargability',
+      '17-database-indexes-internal-data-structures',
+      '19-clustered-vs-nonclustered-indexes',
+      '20-when-not-to-index',
+      '21-composite-index-column-order',
+      '28-debugging-and-optimizing-slow-queries',
+    ],
+  },
+};
+
+/**
  * Human labels for the top-level blocks, matching the cards on the homepage
  * so the two never disagree. Anything not listed falls back to a title-cased
  * directory name.
@@ -380,6 +474,37 @@ function generate() {
     totalPoints += page.points;
   }
 
+  // Resolve the collections against the pages we just read. An id that
+  // does not exist is a build failure rather than a silently short list,
+  // because the failure mode otherwise is a node on the map whose progress
+  // bar is quietly wrong and nobody notices for a month.
+  const byId = new Map(pages.map((page) => [page.id, page]));
+  const collections = {};
+  for (const [key, spec] of Object.entries(COLLECTIONS)) {
+    const missing = spec.pages.filter((id) => !byId.has(id));
+    if (missing.length) {
+      throw new Error(
+        `[content-manifest] collection "${key}" names ${missing.length} ` +
+          `page(s) that do not exist: ${missing.join(', ')}`
+      );
+    }
+    const members = spec.pages.map((id) => byId.get(id));
+    collections[key] = {
+      label: spec.label,
+      group: spec.group,
+      pages: members.length,
+      points: members.reduce((sum, page) => sum + page.points, 0),
+      easy: members.filter((page) => page.difficulty === 'easy').length,
+      medium: members.filter((page) => page.difficulty === 'medium').length,
+      hard: members.filter((page) => page.difficulty === 'hard').length,
+      // The ids, in reading order, which is what the listing walks.
+      members: spec.pages,
+      // Where these pages actually live, so the listing can say so.
+      borrowed: [...new Set(members.map((page) => page.group))]
+        .filter((group) => group !== spec.group),
+    };
+  }
+
   const manifest = {
     totalPages: pages.length,
     totalPoints,
@@ -387,6 +512,7 @@ function generate() {
     weights: POINTS,
     groups,
     blocks,
+    collections,
     pages,
   };
 

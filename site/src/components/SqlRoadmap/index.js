@@ -1,62 +1,51 @@
 /**
  * The SQL section, as one flowchart.
  *
- * The section holds LeetCode's SQL 50 today and is named for the subject
- * rather than for that one study plan, so later material can land beside
- * it without the tab lying about what is in it.
+ * Two tracks, drawn as two columns.
  *
- * Eight nodes rather than fifty six, one per section. The other maps make
- * a node a topic and the DSA map makes one a category of questions; fifty
- * six boxes would be a list with lines drawn on it, which is not a map of
- * anything.
+ * Down the middle, the questions: LeetCode's SQL 50, one node per section
+ * of the study plan. Out to the sides, the theory, one node per collection,
+ * each sitting half a row above the section of questions it serves and
+ * wired into it.
  *
- * ---- Why this shape ----
+ * ---- Why the theory is sideways rather than first ----
  *
- * SQL Essentials sits at the top because it is the only section that is
- * not a set of questions. It is the theory the fifty keep reaching for,
- * NULL and three-valued logic, what OVER actually does, frames, the set
- * operators, dates, sargability, and every one of the fifty now links back
- * into it from a Background line. A reader can skip it and start at Select;
- * the wire says which way the dependency runs, not that it is compulsory.
+ * It began as a single SQL Essentials node above Select, and that was
+ * wrong. Window frames and sargability are not things you need before
+ * writing your first SELECT, and a box at the top of a map reads as a gate
+ * whether or not it is one. Putting the theory first told the reader to
+ * work through nineteen thousand words before the easiest question on the
+ * site.
  *
- * The study plan is a sequence, and a sequence drawn honestly is a column
- * of seven, which is tall and says nothing. What the column hides is that
- * the last three sections do not depend on each other in a line: advanced
- * joins and subqueries both grow out of sorting and grouping, separately,
- * and the string section leans on both. So the spine splits once and
- * rejoins once, which is the shape the content actually has.
+ * Divided by the question it answers and hung beside the point of use, it
+ * says something truer: here is what these questions are about, read it
+ * when you want it. Query Mechanics sits by Select, window frames sit by
+ * the section where the window functions finally turn up.
  *
- * The dependencies are the ones the pages themselves claim, not an opinion
- * imposed afterwards:
+ * ---- Why a node can be a collection ----
  *
- *   Select feeds everything. NULL is not a value, sargability and the
- *   clause evaluation order are all introduced there and used in every
- *   later section.
+ * Ten of these theory pages live in DBMS Essential and DBMS Additional,
+ * because a DBMS reader needs them too. They are not copied here. Progress
+ * is keyed by page id, so one page listed in two places and read in either
+ * counts in both, and copying would produce a second id and break exactly
+ * that. A collection is a label and a list of page ids; the files never
+ * move. See COLLECTIONS in scripts/generate-content-manifest.js.
  *
- *   Basic Joins feeds Aggregate Functions, because five of those eight
- *   pages aggregate over a join and the first thing they have to check is
- *   whether the join can multiply rows.
+ * ---- Geometry ----
  *
- *   Aggregate Functions feeds Sorting and Grouping, which is where the
- *   counting family settled in the former gets used to decide what a
- *   GROUP BY can and cannot produce.
+ * Six rows at the 134 pitch the other maps use, starting at 120 rather
+ * than 62 to leave headroom for the first theory node, which sits 67 above
+ * its row and would otherwise be off the top of the canvas.
  *
- *   Sorting and Grouping feeds both Advanced Select and Joins and
- *   Subqueries. Greatest n per group arrives in the first and is picked up
- *   by both, and the empty-group rule from Biggest Single Number is what
- *   Count Salary Categories and Second Highest Salary are built on.
+ * Three columns: theory left at 170, the spine at 565, theory right at 945.
+ * The split row carries four nodes and is the tight one, so its two
+ * question nodes are pulled in to 450 and 700, which leaves 37 clear
+ * either side of the theory columns.
  *
- *   Both of those feed String Functions, whose Second Highest Salary needs
- *   DENSE_RANK from Department Top Three Salaries, and whose List the
- *   Products Ordered in a Period is the WHERE against HAVING distinction
- *   from the grouping section.
- *
- * Node ids are manifest block keys, so the progress lookup needs no
- * translation table and a renamed directory breaks the build rather than
- * silently drawing an empty bar.
- *
- * Same viewBox width as the other four maps, so a label is the same size
- * whichever tab you are on.
+ * Every theory edge runs from a node half a row up and off to one side,
+ * down into the spine. The renderer draws source bottom to target top, so
+ * a sideways node on the same row would draw a wire backwards; the half
+ * row offset is what makes an existing connector do the right thing.
  */
 
 import React from 'react';
@@ -68,66 +57,78 @@ import RoadmapGraph from '@site/src/components/RoadmapGraph';
 import { topicUrl } from '@site/src/lib/topics';
 
 const VIEW_W = 1130;
-const VIEW_H = 934;
+const VIEW_H = 884;
 
 export const SQL_GROUPS = ['sql'];
 
-/** Seven rows, 134 apart, which is the pitch the other maps use. */
+/**
+ * The theory collections this map draws, so the homepage tab can count
+ * their pages too. A reader working the SQL side of DBMS from this tab
+ * should see it in the tab's own total.
+ */
+export const SQL_COLLECTIONS = [
+  'sql-theory/1-query-mechanics',
+  'sql-theory/2-nulls-and-duplicates',
+  'sql-theory/3-shaping-results',
+  'sql-theory/4-text-and-dates',
+  'sql-theory/5-window-functions',
+  'sql-theory/6-subquery-forms',
+  'sql-theory/7-query-performance',
+];
+
+/** Six question rows, 134 apart. */
 const ROW = {
-  essentials: 62,
-  entry: 196,
-  joins: 330,
-  aggregates: 464,
-  grouping: 598,
-  split: 732,
-  strings: 866,
+  entry: 120,
+  joins: 254,
+  aggregates: 388,
+  grouping: 522,
+  split: 656,
+  strings: 790,
 };
 
-const NODES = [
-  // Theory rather than questions, which is why it is the only node above
-  // the spine rather than on it.
-  {
-    id: 'sql/0-essentials',
-    label: 'SQL Essentials',
-    x: 565, y: ROW.essentials, w: 200, h: 48,
-    accent: '#c084fc',
-  },
+/** A theory node sits this far above the row it feeds. */
+const LIFT = 67;
+
+const COL = { left: 170, spine: 565, right: 945 };
+
+const QUESTIONS = [
   {
     id: 'sql/1-select',
     label: 'Select',
-    x: 565, y: ROW.entry, w: 155, h: 48,
+    x: COL.spine, y: ROW.entry, w: 155, h: 48,
     accent: '#60a5fa',
   },
   {
     id: 'sql/2-basic-joins',
     label: 'Basic Joins',
-    x: 565, y: ROW.joins, w: 175, h: 44,
+    x: COL.spine, y: ROW.joins, w: 175, h: 44,
     accent: '#34d399',
   },
   {
     id: 'sql/3-aggregate-functions',
     label: 'Aggregate Functions',
-    x: 565, y: ROW.aggregates, w: 225, h: 44,
+    x: COL.spine, y: ROW.aggregates, w: 225, h: 44,
     accent: '#fb923c',
   },
   {
     id: 'sql/4-sorting-and-grouping',
     label: 'Sorting & Grouping',
-    x: 565, y: ROW.grouping, w: 210, h: 44,
+    x: COL.spine, y: ROW.grouping, w: 210, h: 44,
     accent: '#a78bfa',
   },
 
-  // The spine splits. Neither of these two depends on the other.
+  // The spine splits. Neither of these two depends on the other. Pulled in
+  // from 380 and 760 to make room for the theory columns on this row.
   {
     id: 'sql/5-advanced-select-and-joins',
     label: 'Advanced Select & Joins',
-    x: 380, y: ROW.split, w: 245, h: 44,
+    x: 450, y: ROW.split, w: 235, h: 44,
     accent: '#38bdf8',
   },
   {
     id: 'sql/6-subqueries',
     label: 'Subqueries',
-    x: 760, y: ROW.split, w: 165, h: 44,
+    x: 700, y: ROW.split, w: 165, h: 44,
     accent: '#f43f5e',
   },
 
@@ -135,28 +136,90 @@ const NODES = [
   {
     id: 'sql/7-string-functions',
     label: 'String Functions',
-    x: 565, y: ROW.strings, w: 200, h: 44,
+    x: COL.spine, y: ROW.strings, w: 200, h: 44,
     accent: '#facc15',
   },
-].map((node) => ({ ...node, href: topicUrl(node.id) || '/' }));
+];
 
 /**
- * Every edge travels exactly one row, so no wire doubles back or passes a
- * box it does not end at.
+ * Theory, alternating sides so no two consecutive wires come from the same
+ * direction. `kind: 'prerequisite'` is the renderer's existing style for a
+ * node that is supporting material rather than the main line, which is
+ * what these are, and several of them genuinely do live in another tab.
+ */
+const THEORY = [
+  {
+    id: 'sql-theory/1-query-mechanics',
+    label: 'Query Mechanics',
+    kind: 'prerequisite',
+    x: COL.left, y: ROW.entry - LIFT, w: 210, h: 42,
+    accent: '#94a3b8',
+    feeds: 'sql/1-select',
+  },
+  {
+    id: 'sql-theory/2-nulls-and-duplicates',
+    label: 'NULL & Duplicates',
+    kind: 'prerequisite',
+    x: COL.right, y: ROW.joins - LIFT, w: 215, h: 42,
+    accent: '#94a3b8',
+    feeds: 'sql/2-basic-joins',
+  },
+  {
+    id: 'sql-theory/3-shaping-results',
+    label: 'Shaping Results',
+    kind: 'prerequisite',
+    x: COL.left, y: ROW.aggregates - LIFT, w: 205, h: 42,
+    accent: '#94a3b8',
+    feeds: 'sql/3-aggregate-functions',
+  },
+  {
+    id: 'sql-theory/4-text-and-dates',
+    label: 'Text & Dates',
+    kind: 'prerequisite',
+    x: COL.right, y: ROW.grouping - LIFT, w: 180, h: 42,
+    accent: '#94a3b8',
+    feeds: 'sql/4-sorting-and-grouping',
+  },
+  {
+    id: 'sql-theory/5-window-functions',
+    label: 'Window Functions',
+    kind: 'prerequisite',
+    x: COL.left, y: ROW.split - LIFT, w: 215, h: 42,
+    accent: '#94a3b8',
+    feeds: 'sql/5-advanced-select-and-joins',
+  },
+  {
+    id: 'sql-theory/6-subquery-forms',
+    label: 'Subquery Forms',
+    kind: 'prerequisite',
+    x: COL.right, y: ROW.split - LIFT, w: 200, h: 42,
+    accent: '#94a3b8',
+    feeds: 'sql/6-subqueries',
+  },
+  {
+    id: 'sql-theory/7-query-performance',
+    label: 'Query Performance',
+    kind: 'prerequisite',
+    x: COL.left, y: ROW.strings - LIFT, w: 220, h: 42,
+    accent: '#94a3b8',
+    feeds: 'sql/7-string-functions',
+  },
+];
+
+const NODES = [...QUESTIONS, ...THEORY].map((node) => ({
+  ...node,
+  href: topicUrl(node.id) || '/',
+}));
+
+/**
+ * The spine, then one wire per theory node into the section it serves.
  *
- * The top four are dead vertical, because those nodes share a column. The
- * four around the split leave and arrive 45 either side of centre rather
- * than from one point, so each is its own line end to end. Seven wires is
- * few enough that separate reads better than a shared stem, which is the
- * same call the DB Design map makes and the opposite of the one the System
- * Design map needs at twenty-seven.
- *
- * The horizontal runs do not overlap. At the split the two lanes cover
- * 380..520 and 610..760; at the rejoin, the same. Ninety pixels of clear
- * air between each pair.
+ * The four around the split leave and arrive 45 either side of centre so
+ * each is its own line end to end. Theory wires land offset too, on the
+ * side the theory node sits, so a question node with both a spine wire and
+ * a theory wire does not take them both on the same point.
  */
 const EDGES = [
-  { from: 'sql/0-essentials', to: 'sql/1-select' },
   { from: 'sql/1-select', to: 'sql/2-basic-joins' },
   { from: 'sql/2-basic-joins', to: 'sql/3-aggregate-functions' },
   { from: 'sql/3-aggregate-functions', to: 'sql/4-sorting-and-grouping' },
@@ -166,40 +229,50 @@ const EDGES = [
     to: 'sql/5-advanced-select-and-joins',
     fromOffset: -45,
   },
-  {
-    from: 'sql/4-sorting-and-grouping',
-    to: 'sql/6-subqueries',
-    fromOffset: 45,
-  },
+  { from: 'sql/4-sorting-and-grouping', to: 'sql/6-subqueries', fromOffset: 45 },
 
   {
     from: 'sql/5-advanced-select-and-joins',
     to: 'sql/7-string-functions',
     toOffset: -45,
   },
-  {
-    from: 'sql/6-subqueries',
-    to: 'sql/7-string-functions',
-    toOffset: 45,
-  },
+  { from: 'sql/6-subqueries', to: 'sql/7-string-functions', toOffset: 45 },
+
+  ...THEORY.map((node) => ({
+    from: node.id,
+    to: node.feeds,
+    // Land left of centre for a node on the left, right of centre for one
+    // on the right, so the theory wire and the spine wire stay apart.
+    toOffset: node.x < COL.spine ? -40 : 40,
+  })),
 ];
 
 export default function SqlRoadmap() {
   const { store } = useProgress();
 
-  // Completed pages per block. All zeros until the store loads after
+  // Completed pages, by block for the question nodes and by id for the
+  // theory ones, since a collection's members are spread across three
+  // different blocks. Both are empty until the store loads after
   // hydration, so the server markup and the first client render agree.
-  const doneByBlock = React.useMemo(() => {
+  const { doneByBlock, doneById } = React.useMemo(() => {
     const done = store && store.completed ? store.completed : {};
-    const out = {};
+    const byBlock = {};
     for (const page of manifest.pages) {
-      if (done[page.id]) out[page.block] = (out[page.block] || 0) + 1;
+      if (done[page.id]) byBlock[page.block] = (byBlock[page.block] || 0) + 1;
     }
-    return out;
+    return { doneByBlock: byBlock, doneById: done };
   }, [store]);
 
-  /** done and total for a node, both from the manifest so they cannot disagree. */
+  /** done and total for a node, whether it is a block or a collection. */
   const progressFor = (nodeId) => {
+    const collection = manifest.collections[nodeId];
+    if (collection) {
+      return {
+        done: collection.members.filter((id) => doneById[id]).length,
+        total: collection.pages,
+      };
+    }
+
     const block = manifest.blocks[nodeId];
     if (!block) return { done: 0, total: 0 };
     return {
@@ -223,7 +296,7 @@ export default function SqlRoadmap() {
       meta={readingTime}
       idPrefix="csf-sql"
       title="SQL"
-      label="SQL, by section and what each one builds on"
+      label="SQL questions by section, and the theory each one rests on"
     />
   );
 }

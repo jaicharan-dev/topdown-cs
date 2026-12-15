@@ -25,8 +25,27 @@ const WPM = 200;
  * down, so a new block needs no second edit.
  */
 export const SLUG_FOR_BLOCK = new Map(
-  Object.keys(manifest.blocks).map((block) => [block, block.replace(/\//g, '-')])
+  [...Object.keys(manifest.blocks), ...Object.keys(manifest.collections)].map(
+    (block) => [block, block.replace(/\//g, '-')]
+  )
 );
+
+/**
+ * A block or a collection, whichever knows this key.
+ *
+ * The two have the same shape on purpose, label, group, pages, points and
+ * the difficulty counts, so everything downstream can treat them alike. The
+ * only difference is how the member pages are found, which is pagesInBlock's
+ * problem rather than anybody else's.
+ */
+export function blockInfo(key) {
+  return manifest.blocks[key] || manifest.collections[key] || null;
+}
+
+/** True for a curated list that borrows pages from another section. */
+export function isCollection(key) {
+  return Boolean(manifest.collections[key]);
+}
 
 export const BLOCK_FOR_SLUG = new Map(
   [...SLUG_FOR_BLOCK].map(([block, slug]) => [slug, block])
@@ -56,8 +75,19 @@ export function topicUrlForPage(url) {
   return topicUrl(blockForPageUrl(url)) || url;
 }
 
-/** Every page in a block, in the order the sidebar shows them. */
+/**
+ * Every page in a block, in the order the sidebar shows them.
+ *
+ * A collection instead lists its pages by id, in reading order rather than
+ * directory order, because its members come from three different folders
+ * and their position numbers mean nothing next to each other.
+ */
 export function pagesInBlock(block) {
+  const collection = manifest.collections[block];
+  if (collection) {
+    const byId = new Map(manifest.pages.map((page) => [page.id, page]));
+    return collection.members.map((id) => byId.get(id)).filter(Boolean);
+  }
   return manifest.pages
     .filter((page) => page.block === block)
     .sort((a, b) => a.position - b.position);
@@ -106,16 +136,21 @@ function blockOrder(key) {
 }
 
 export function siblingBlocks(block) {
-  const group = manifest.blocks[block]?.group;
+  // Collections chain among themselves and blocks among themselves, because
+  // they are two parallel tracks through the same subject rather than one
+  // sequence. Walking off the end of the theory should not drop you into
+  // the questions.
+  const family = manifest.collections[block] ? manifest.collections : manifest.blocks;
+  const group = family[block]?.group;
   if (!group) return { prev: null, next: null };
 
-  const keys = Object.keys(manifest.blocks)
-    .filter((key) => manifest.blocks[key].group === group)
+  const keys = Object.keys(family)
+    .filter((key) => family[key].group === group)
     .sort((a, b) => blockOrder(a) - blockOrder(b) || a.localeCompare(b));
 
   const at = keys.indexOf(block);
   const describe = (key) =>
-    key ? { key, label: manifest.blocks[key].label, url: topicUrl(key) } : null;
+    key ? { key, label: family[key].label, url: topicUrl(key) } : null;
 
   return {
     prev: at > 0 ? describe(keys[at - 1]) : null,

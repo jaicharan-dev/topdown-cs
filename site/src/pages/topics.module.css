@@ -60,6 +60,18 @@
   opacity: 0.62;
 }
 
+/* The line under a collection's counts saying its pages are shared with
+   another section. Dimmer and smaller than the lede, because it answers a
+   question the reader has not asked yet and should not compete with the
+   heading. */
+.note {
+  margin: 0.45rem 0 0;
+  max-width: 46ch;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  opacity: 0.5;
+}
+
 .dot {
   margin: 0 0.45rem;
   opacity: 0.45;

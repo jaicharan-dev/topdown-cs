@@ -34,6 +34,8 @@ import useProgress from '@site/src/hooks/useProgress';
 import { timesLabel } from '@site/src/lib/progressStore';
 import {
   BLOCK_FOR_SLUG,
+  blockInfo,
+  isCollection,
   mapForGroup,
   minutesFor,
   pagesInBlock,
@@ -168,7 +170,10 @@ function AllBlocks() {
       <h1 className={styles.heading}>Every block</h1>
       <p className={styles.lede}>Pick a block to see what is in it.</p>
       <ul className={styles.blockList}>
-        {Object.entries(manifest.blocks).map(([key, block]) => (
+        {[
+          ...Object.entries(manifest.blocks),
+          ...Object.entries(manifest.collections),
+        ].map(([key, block]) => (
           <li key={key}>
             <Link className={styles.blockRow} to={topicUrl(key)}>
               <span className={styles.blockLabel}>{block.label}</span>
@@ -185,7 +190,8 @@ function AllBlocks() {
 }
 
 function Block({ blockKey }) {
-  const block = manifest.blocks[blockKey];
+  const block = blockInfo(blockKey);
+  const borrowed = isCollection(blockKey) ? block.borrowed : [];
   const { store, isComplete, completionCount } = useProgress();
   const pages = useMemo(() => pagesInBlock(blockKey), [blockKey]);
   const [band, setBand] = useState('all');
@@ -245,12 +251,29 @@ function Block({ blockKey }) {
           <div className={styles.heroText}>
             <h1 className={styles.heading}>{block.label}</h1>
             <p className={styles.lede}>
-              {block.pages} question{block.pages === 1 ? '' : 's'}
+              {block.pages}{' '}
+              {isCollection(blockKey)
+                ? `page${block.pages === 1 ? '' : 's'}`
+                : `question${block.pages === 1 ? '' : 's'}`}
               <span className={styles.dot}>&middot;</span>
               {block.points} point{block.points === 1 ? '' : 's'}
               <span className={styles.dot}>&middot;</span>
               about {minutesAll} min
             </p>
+
+            {/* Some of these pages live in DBMS, because a DBMS reader
+                needs them too. They are not copies: the same page is
+                listed in both places and ticking it anywhere ticks it
+                everywhere, which is the point of listing it twice. */}
+            {borrowed.length > 0 ? (
+              <p className={styles.note}>
+                Some of these pages also sit in{' '}
+                {borrowed
+                  .map((group) => manifest.groups[group]?.label || group)
+                  .join(' and ')}
+                . Reading one there marks it done here too.
+              </p>
+            ) : null}
           </div>
 
           {/* Named, not just "continue". Knowing which question it is
@@ -387,8 +410,8 @@ export default function Topics() {
   const { search } = useLocation();
   const slug = new URLSearchParams(search).get('b') || '';
   const blockKey = BLOCK_FOR_SLUG.get(slug) || '';
-  const known = Boolean(blockKey && manifest.blocks[blockKey]);
-  const title = known ? manifest.blocks[blockKey].label : 'Every block';
+  const known = Boolean(blockKey && blockInfo(blockKey));
+  const title = known ? blockInfo(blockKey).label : 'Every block';
 
   return (
     <Layout
