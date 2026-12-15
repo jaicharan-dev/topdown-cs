@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Subqueries</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">UNION ALL</span>
 
+**Background:** [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md) · [normalization](../../dbms-essential/7-normalization-concept-and-purpose.md)
+
 > **Problem Statement:** `RequestAccepted` has `requester_id`, `accepter_id` and `accept_date`, keyed on the first two. Find the person with the **most friends** and how many they have. It is guaranteed that exactly one person has the most.
 
 ```text
@@ -64,7 +66,7 @@ WITH counts AS (...),
 SELECT id, num FROM ranked WHERE rk = 1;
 ```
 
-`RANK` keeps every row tied for first, which is the `ROW_NUMBER` against `RANK` distinction from Product Sales Analysis III. Knowing when a problem's guarantee is carrying your solution is worth as much as the solution: this one leans on it entirely.
+`RANK` keeps every row tied for first, which is the `ROW_NUMBER` against `RANK` distinction from [Product Sales Analysis III](../4-sorting-and-grouping/3-product-sales-analysis-iii.md). Knowing when a problem's guarantee is carrying your solution is worth as much as the solution: this one leans on it entirely.
 
 ---
 
@@ -114,7 +116,7 @@ Two scans of `RequestAccepted`, concatenated, then a hash aggregate by id and a 
 
 Two scans is the honest cost of unfolding a symmetric relation. The alternative, a `UNION ALL` replaced by a join against a tiny two-row list, is not simpler. Some engines can read the table once and emit both projections, but you should not count on it.
 
-The top-1 sort is the heap from Movie Rating: keep the best seen so far, discard the rest, one pass over the groups.
+The top-1 sort is the heap from [Movie Rating](../6-subqueries/3-movie-rating.md): keep the best seen so far, discard the rest, one pass over the groups.
 
 The wider point is about **data modelling**, and it is why this problem is worth doing. A symmetric relationship can be stored two ways:
 

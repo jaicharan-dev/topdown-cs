@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Select</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">DISTINCT</span>
 
+**Background:** [query execution order](../../dbms-essential/6-sql-query-execution-order.md) · [primary, unique and foreign keys](../../dbms-essential/2-primary-unique-foreign-key.md)
+
 > **Problem Statement:** Table `Views` records that a viewer looked at an article: `article_id`, `author_id`, `viewer_id`, `view_date`. The table has **no primary key** and may contain duplicate rows. Find all the authors who viewed at least one of their own articles, returning the id as `id`, sorted ascending.
 
 ```text

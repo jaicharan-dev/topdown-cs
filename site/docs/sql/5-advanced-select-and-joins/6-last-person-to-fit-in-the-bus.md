@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Advanced Select and Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Running total</span>
 
+**Background:** [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
+
 > **Problem Statement:** `Queue` has `person_id`, `person_name`, `weight` and `turn`, where `turn` is unique and gives the boarding order. The bus holds **1000 kg**. Find the `person_name` of the **last person who can board** without exceeding the limit.
 
 ```text
@@ -81,7 +83,7 @@ Sorted by `turn`:
 
 John Cena brings the total to exactly 1000. The limit is "cannot exceed", so exactly 1000 is allowed and `<=` is correct. With `<` the answer would be Alex, and the example is built to catch precisely that.
 
-Note the input rows are not in turn order, which is the other thing being tested. The cumulative sum must follow `turn`, not the order the rows happen to sit in. This is the point from Not Boring Movies about unordered results, now mattering for correctness rather than presentation: a running total computed in the wrong order is meaningless.
+Note the input rows are not in turn order, which is the other thing being tested. The cumulative sum must follow `turn`, not the order the rows happen to sit in. This is the point from [Not Boring Movies](../3-aggregate-functions/1-not-boring-movies.md) about unordered results, now mattering for correctness rather than presentation: a running total computed in the wrong order is meaningless.
 
 ---
 

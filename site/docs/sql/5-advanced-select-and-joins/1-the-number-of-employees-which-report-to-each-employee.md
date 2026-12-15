@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Advanced Select and Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Self join</span>
 
+**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md) · [employees earning more than their manager](../../dbms-additional/24-employees-earning-more-than-manager.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
+
 > **Problem Statement:** `Employees` has `employee_id`, `name`, `reports_to` and `age`. For each employee with **at least one** person reporting to them, report `employee_id`, `name`, the number of reports, and the **average age of those reports rounded to the nearest integer**. Order by `employee_id`.
 
 ```text
@@ -29,7 +31,7 @@ Input:                                     Output:
 
 ### Picture it
 
-The adjacency list from Managers with at Least 5 Direct Reports, asking for two numbers instead of one: how many report to each manager, and how old they are on average.
+The adjacency list from [Managers with at Least 5 Direct Reports](../2-basic-joins/8-managers-with-at-least-5-direct-reports.md), asking for two numbers instead of one: how many report to each manager, and how old they are on average.
 
 The structural part you have already done. What is new is that **both numbers come from the same side of the same join**, and that the rounding here has a wrinkle worth knowing about.
 

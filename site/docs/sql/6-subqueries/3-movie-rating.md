@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Subqueries</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">UNION ALL</span>
 
+**Background:** [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md) · [query execution order](../../dbms-essential/6-sql-query-execution-order.md)
+
 > **Problem Statement:** `Movies` has `movie_id` and `title`. `Users` has `user_id` and `name`. `MovieRating` has `movie_id`, `user_id`, `rating` and `created_at`. Report two things in a single column called `results`:
 > 1. the **name of the user who rated the most movies**; ties broken by the lexicographically smaller name
 > 2. the **title of the movie with the highest average rating in February 2020**; ties broken by the lexicographically smaller title
@@ -57,9 +59,9 @@ ORDER BY AVG(r.rating) DESC, m.title
 LIMIT 1
 ```
 
-**The tiebreak is part of the sort.** `ORDER BY COUNT(*) DESC, u.name` sorts by count descending and uses the name only among equal counts. Ascending, because "lexicographically smaller" wins. This is the pattern from Percentage of Users Attended a Contest, and here it is required rather than tidy: without it, which of two tied users you get is undefined, and the grader expects a specific one.
+**The tiebreak is part of the sort.** `ORDER BY COUNT(*) DESC, u.name` sorts by count descending and uses the name only among equal counts. Ascending, because "lexicographically smaller" wins. This is the pattern from [Percentage of Users Attended a Contest](../3-aggregate-functions/4-percentage-of-users-attended-a-contest.md), and here it is required rather than tidy: without it, which of two tied users you get is undefined, and the grader expects a specific one.
 
-**The date filter is a half-open range.** `>= '2020-02-01' AND < '2020-03-01'` covers February regardless of whether `created_at` is a `DATE` or a `DATETIME`, and regardless of how many days February has. Compare `BETWEEN '2020-02-01' AND '2020-02-29'`, which needs you to know 2020 was a leap year and still truncates a `DATETIME` at midnight on the 29th. The half-open form from User Activity for the Past 30 Days I knows neither fact and is right anyway.
+**The date filter is a half-open range.** `>= '2020-02-01' AND < '2020-03-01'` covers February regardless of whether `created_at` is a `DATE` or a `DATETIME`, and regardless of how many days February has. Compare `BETWEEN '2020-02-01' AND '2020-02-29'`, which needs you to know 2020 was a leap year and still truncates a `DATETIME` at midnight on the 29th. The half-open form from [User Activity for the Past 30 Days I](../4-sorting-and-grouping/2-user-activity-for-the-past-30-days-i.md) knows neither fact and is right anyway.
 
 **Combining them.** `UNION ALL`, not `UNION`: the two answers are unrelated, and if a user and a movie happened to share a name, `UNION` would deduplicate and return one row instead of two. That is a real possibility and a silent wrong answer.
 
@@ -123,7 +125,7 @@ Two independent plans, each a join, a group, a sort and a limit, concatenated.
 
 That optimisation is one reason to prefer `ORDER BY ... LIMIT 1` over computing a `MAX` in a subquery and matching back to it: it is one pass, and it makes the tiebreak expressible, which a `MAX` does not.
 
-The output column name comes from the **first** branch, which is why the alias `results` is on the first `SELECT`. Putting it only on the second does nothing. This is the `UNION` column-naming rule from Primary Department for Each Employee, now mattering because the grader checks the column name.
+The output column name comes from the **first** branch, which is why the alias `results` is on the first `SELECT`. Putting it only on the second does nothing. This is the `UNION` column-naming rule from [Primary Department for Each Employee](../5-advanced-select-and-joins/2-primary-department-for-each-employee.md), now mattering because the grader checks the column name.
 
 ---
 

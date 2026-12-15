@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sorting and Grouping</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">COUNT DISTINCT</span>
 
+**Background:** [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md) · [primary, unique and foreign keys](../../dbms-essential/2-primary-unique-foreign-key.md)
+
 > **Problem Statement:** `Teacher` has `teacher_id`, `subject_id` and `dept_id`, with all three forming the primary key. Calculate the **number of unique subjects** each teacher teaches.
 
 ```text

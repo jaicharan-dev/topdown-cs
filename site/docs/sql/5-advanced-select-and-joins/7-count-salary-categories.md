@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Advanced Select and Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">UNION ALL</span>
 
+**Background:** [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
+
 > **Problem Statement:** `Accounts` has `account_id` and `income`. Count the accounts in each salary category: **Low Salary** below 20000, **Average Salary** from 20000 to 50000 inclusive, and **High Salary** above 50000. Return **all three categories**, including those with no accounts.
 
 ```text
@@ -30,7 +32,7 @@ Input:                    Output:
 
 Three buckets to fill from one column. The difficulty is in the output: **Average Salary** has zero accounts and must still appear with a count of 0.
 
-This is the limitation flagged in Find Followers Count and User Activity for the Past 30 Days I, now as the entire problem: a `GROUP BY` can only produce groups the data contains. No account falls in the middle band, so no such group exists, and no amount of grouping will invent it.
+This is the limitation flagged in [Find Followers Count](../4-sorting-and-grouping/5-find-followers-count.md) and [User Activity for the Past 30 Days I](../4-sorting-and-grouping/2-user-activity-for-the-past-30-days-i.md), now as the entire problem: a `GROUP BY` can only produce groups the data contains. No account falls in the middle band, so no such group exists, and no amount of grouping will invent it.
 
 ---
 
@@ -61,7 +63,7 @@ UNION ALL
 SELECT 'High Salary', COUNT(*) FROM Accounts WHERE income > 50000;
 ```
 
-The reason this works is the rule from Biggest Single Number: **`COUNT(*)` with no `GROUP BY` always returns exactly one row**, and zero when nothing matched. Each branch therefore produces its row regardless, and the category label is a constant rather than something derived from a row. Three branches, three rows, guaranteed.
+The reason this works is the rule from [Biggest Single Number](../4-sorting-and-grouping/6-biggest-single-number.md): **`COUNT(*)` with no `GROUP BY` always returns exactly one row**, and zero when nothing matched. Each branch therefore produces its row regardless, and the category label is a constant rather than something derived from a row. Three branches, three rows, guaranteed.
 
 **A list of categories, left joined.** Manufacture the three rows, then attach the counts:
 
@@ -77,7 +79,7 @@ LEFT JOIN Accounts a
 GROUP BY c.category;
 ```
 
-Same idea as Students and Examinations: build the complete set of output rows first, then left join the data onto it, and `COUNT(column)` rather than `COUNT(*)` so an unmatched category counts 0.
+Same idea as [Students and Examinations](../2-basic-joins/7-students-and-examinations.md): build the complete set of output rows first, then left join the data onto it, and `COUNT(column)` rather than `COUNT(*)` so an unmatched category counts 0.
 
 The first is clearer and faster here. The second is the one that generalises, because when the categories live in a real table rather than in the query text, the left join is all you need and the `UNION ALL` version would have to be rewritten every time somebody adds a band.
 
@@ -124,7 +126,7 @@ FROM Accounts WHERE income > 50000;
 
 ### What the database actually does
 
-Three scans of `Accounts`, each counting a filtered subset, concatenated. `UNION ALL` rather than `UNION` because the three categories are distinct by construction and there is nothing to deduplicate, so paying for a deduplication pass would be waste. Same reasoning as Primary Department for Each Employee.
+Three scans of `Accounts`, each counting a filtered subset, concatenated. `UNION ALL` rather than `UNION` because the three categories are distinct by construction and there is nothing to deduplicate, so paying for a deduplication pass would be waste. Same reasoning as [Primary Department for Each Employee](../5-advanced-select-and-joins/2-primary-department-for-each-employee.md).
 
 Three scans is the cost of this shape. One pass is possible with conditional aggregation:
 

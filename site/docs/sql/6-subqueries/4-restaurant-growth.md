@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Subqueries</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Moving average</span>
 
+**Background:** [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md) · [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md)
+
 > **Problem Statement:** `Customer` has `customer_id`, `name`, `visited_on` and `amount`. Compute the **moving average** of the restaurant's takings over a **seven day window**, being the current day and the six before it. Report `visited_on`, the window's total `amount`, and `average_amount` rounded to 2 decimals, ordered by `visited_on`. The result starts from the **seventh day onward**.
 
 ```text
@@ -46,7 +48,7 @@ FROM Customer GROUP BY visited_on
 
 Everything else operates on that. If you apply a window directly to the raw table, the window counts rows rather than days, and the answer is wrong in a way that looks plausible.
 
-**Then the window.** A seven day window is the frame clause from Last Person to Fit in the Bus, bounded on both sides:
+**Then the window.** A seven day window is the frame clause from [Last Person to Fit in the Bus](../5-advanced-select-and-joins/6-last-person-to-fit-in-the-bus.md), bounded on both sides:
 
 ```sql
 SUM(day_total) OVER (ORDER BY visited_on ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)
@@ -68,7 +70,7 @@ which is defined in terms of dates rather than row positions. Worth knowing it e
 WHERE visited_on >= (SELECT MIN(visited_on) FROM Customer) + INTERVAL 6 DAY
 ```
 
-The filter has to come **after** the window is computed, which means another level of nesting, because a `WHERE` runs before window functions are evaluated. That ordering is worth adding to the clause-order list from Managers with at Least 5 Direct Reports:
+The filter has to come **after** the window is computed, which means another level of nesting, because a `WHERE` runs before window functions are evaluated. That ordering is worth adding to the clause-order list from [Managers with at Least 5 Direct Reports](../2-basic-joins/8-managers-with-at-least-5-direct-reports.md):
 
 ```text
 FROM -> WHERE -> GROUP BY -> HAVING -> window functions -> SELECT -> ORDER BY -> LIMIT

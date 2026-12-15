@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Aggregate Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Scalar subquery</span>
 
+**Background:** [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md) · [query execution order](../../dbms-essential/6-sql-query-execution-order.md)
+
 > **Problem Statement:** `Users` has `user_id` and `user_name`. `Register` has `contest_id` and `user_id`, keyed on both. Find the **percentage of all users** registered in each contest, rounded to 2 decimal places. Order by percentage **descending**, and by `contest_id` ascending where percentages tie.
 
 ```text
@@ -68,7 +70,7 @@ Three details in that one line are each worth more than the problem.
 
 **The ordering has two keys.** `ORDER BY percentage DESC, contest_id` sorts by percentage first, and uses `contest_id` only to break ties among equal percentages. Contests 208, 209 and 210 are all at 100, and they come out in id order because of the second key. Without it, their relative order would be undefined, and a grader comparing row by row would fail intermittently rather than consistently, which is the worst kind of failure to debug.
 
-Note the sort can use the alias `percentage`, because `ORDER BY` runs after `SELECT`. The clause order from Managers with at Least 5 Direct Reports, in use.
+Note the sort can use the alias `percentage`, because `ORDER BY` runs after `SELECT`. The clause order from [Managers with at Least 5 Direct Reports](../2-basic-joins/8-managers-with-at-least-5-direct-reports.md), in use.
 
 ---
 

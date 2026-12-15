@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Basic Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Self join</span>
 
+**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md) · [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md)
+
 > **Problem Statement:** `Weather` has `id`, `recordDate` and `temperature`, one row per date. Find the `id` of all dates where the temperature was **higher than the previous day**.
 
 ```text
@@ -92,7 +94,7 @@ WHERE today.temperature > yesterday.temperature;
 
 It reads `Weather` twice, as two independent inputs, and joins them. The table is not literally duplicated on disk; the engine just opens two cursors over the same data, and the buffer cache means the second read mostly hits pages already in memory.
 
-The join condition is the interesting part for performance. Written as above, `today.recordDate = yesterday.recordDate + INTERVAL 1 DAY`, one side is a bare column and the other is an expression, so an index on `recordDate` **can** be used: the engine computes the expression for each `yesterday` row and seeks into the index for the matching `today`. Written the other way around, with a function wrapped around `today.recordDate`, the index on the seek side becomes useless, which is the same non-sargability rule from Invalid Tweets showing up in a join.
+The join condition is the interesting part for performance. Written as above, `today.recordDate = yesterday.recordDate + INTERVAL 1 DAY`, one side is a bare column and the other is an expression, so an index on `recordDate` **can** be used: the engine computes the expression for each `yesterday` row and seeks into the index for the matching `today`. Written the other way around, with a function wrapped around `today.recordDate`, the index on the seek side becomes useless, which is the same non-sargability rule from [Invalid Tweets](../1-select/5-invalid-tweets.md) showing up in a join.
 
 There is a better tool for this once you have met it. A **window function** can look at the previous row directly, without a second copy of the table:
 

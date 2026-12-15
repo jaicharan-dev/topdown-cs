@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sorting and Grouping</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Date ranges</span>
 
+**Background:** [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md) · [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md)
+
 > **Problem Statement:** `Activity` has `user_id`, `session_id`, `activity_date` and `activity_type`. Find the **daily active user count** for the 30 day period **ending 2019-07-27 inclusively**. A user is active on a day if they made at least one activity that day. Do not report days with zero active users.
 
 ```text
@@ -68,7 +70,7 @@ COUNT(DISTINCT user_id)
 
 Same decision as the previous problem, arrived at from the wording rather than from the key.
 
-**Why no zero days.** A day with no activity has no rows, so it forms no group and never appears. The question says not to report those, so nothing is needed. Had it asked for every day including the empty ones, no `GROUP BY` could produce them, and you would need a calendar table and the `CROSS JOIN` from Students and Examinations. Worth noticing the symmetry: **a `GROUP BY` can only produce groups the data already contains.**
+**Why no zero days.** A day with no activity has no rows, so it forms no group and never appears. The question says not to report those, so nothing is needed. Had it asked for every day including the empty ones, no `GROUP BY` could produce them, and you would need a calendar table and the `CROSS JOIN` from [Students and Examinations](../2-basic-joins/7-students-and-examinations.md). Worth noticing the symmetry: **a `GROUP BY` can only produce groups the data already contains.**
 
 ---
 
@@ -103,7 +105,7 @@ GROUP BY activity_date;
 
 Filter to the window, then group by date and count distinct users per group.
 
-The `WHERE` here is the one that can genuinely use an index, and it is worth seeing why after so many that could not. `activity_date` is compared directly to constants, with no function wrapped around it, so an index on `activity_date` lets the engine **seek to the start of the range and scan forward**, touching only the thirty days rather than all of history. That is the payoff for keeping the column bare, and the contrast with Monthly Transactions I, where `DATE_FORMAT(trans_date, ...)` made the same kind of index useless, is the clearest illustration of sargability there is.
+The `WHERE` here is the one that can genuinely use an index, and it is worth seeing why after so many that could not. `activity_date` is compared directly to constants, with no function wrapped around it, so an index on `activity_date` lets the engine **seek to the start of the range and scan forward**, touching only the thirty days rather than all of history. That is the payoff for keeping the column bare, and the contrast with [Monthly Transactions I](../3-aggregate-functions/6-monthly-transactions-i.md), where `DATE_FORMAT(trans_date, ...)` made the same kind of index useless, is the clearest illustration of sargability there is.
 
 Written the other way, the index is lost:
 

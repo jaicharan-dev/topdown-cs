@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Subqueries</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Window counting</span>
 
+**Background:** [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
+
 > **Problem Statement:** `Insurance` has `pid`, `tiv_2015`, `tiv_2016`, `lat` and `lon`. Report the **sum of `tiv_2016`**, rounded to 2 decimals, for the policyholders who:
 > - have the **same `tiv_2015`** as one or more other policyholders, **and**
 > - are **not** located in the same city as any other policyholder, where a city is the `(lat, lon)` pair.
@@ -58,7 +60,7 @@ FROM Insurance
 
 Two windows over the same rows, partitioned differently. This is the real argument for window functions over `GROUP BY`: **one row can belong to several different groupings at once**, and a `GROUP BY` can only collapse along one of them. `PARTITION BY lat, lon` partitions on the pair, which is what "same city" means.
 
-Then filter on both and sum, remembering from Restaurant Growth that a window function cannot be filtered in the same `WHERE`, so this needs one level of nesting.
+Then filter on both and sum, remembering from [Restaurant Growth](../6-subqueries/4-restaurant-growth.md) that a window function cannot be filtered in the same `WHERE`, so this needs one level of nesting.
 
 **Correlated subqueries**, the pre-window form:
 
@@ -76,7 +78,7 @@ WHERE tiv_2015 IN (SELECT tiv_2015 FROM Insurance GROUP BY tiv_2015 HAVING COUNT
   AND (lat, lon) IN (SELECT lat, lon FROM Insurance GROUP BY lat, lon HAVING COUNT(*) = 1)
 ```
 
-Note the second one is phrased as `IN` a list of unique cities rather than `NOT IN` a list of shared ones. Both express the same condition and the `IN` form avoids the `NOT IN` null trap from Employees Whose Manager Left the Company entirely. When you can state a condition positively, do.
+Note the second one is phrased as `IN` a list of unique cities rather than `NOT IN` a list of shared ones. Both express the same condition and the `IN` form avoids the `NOT IN` null trap from [Employees Whose Manager Left the Company](../6-subqueries/1-employees-whose-manager-left-the-company.md) entirely. When you can state a condition positively, do.
 
 **Two things to be careful about.**
 
@@ -131,7 +133,7 @@ An engine cannot share work between `PARTITION BY tiv_2015` and `PARTITION BY la
 
 The `IN` version is also around two passes: each grouped subquery is materialised once into a small list, then probed. For this problem all three are instant; the ordering between them only matters at scale, and there the window and `IN` forms are comparable and the correlated form is not.
 
-A detail about the rounding. `SUM` of a `DECIMAL` is exact, so `ROUND(..., 2)` here is formatting rather than error correction. Had `tiv_2016` been a `FLOAT`, the sum of many values would accumulate real error and the rounding would be hiding it rather than tidying it. This is the `DECIMAL` point from Average Time of Process per Machine, and money columns are the reason it keeps coming up.
+A detail about the rounding. `SUM` of a `DECIMAL` is exact, so `ROUND(..., 2)` here is formatting rather than error correction. Had `tiv_2016` been a `FLOAT`, the sum of many values would accumulate real error and the rounding would be hiding it rather than tidying it. This is the `DECIMAL` point from [Average Time of Process per Machine](../2-basic-joins/5-average-time-of-process-per-machine.md), and money columns are the reason it keeps coming up.
 
 ---
 

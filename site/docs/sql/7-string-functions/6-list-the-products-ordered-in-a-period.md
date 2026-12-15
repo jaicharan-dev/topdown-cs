@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">String Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">WHERE vs HAVING</span>
 
+**Background:** [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md) · [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md)
+
 > **Problem Statement:** `Products` has `product_id`, `product_name` and `product_category`. `Orders` has `product_id`, `order_date` and `unit`. Get the names of the products with **at least 100 units ordered in February 2020**, and the amount.
 
 ```text
@@ -37,7 +39,7 @@ Two conditions, and they belong in two different clauses, which is the entire po
 
 ### How to think about it
 
-The clause-order list from Managers with at Least 5 Direct Reports answers this directly:
+The clause-order list from [Managers with at Least 5 Direct Reports](../2-basic-joins/8-managers-with-at-least-5-direct-reports.md) answers this directly:
 
 ```text
 FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY
@@ -56,9 +58,9 @@ Swapping them does not work in either direction. `WHERE SUM(...) >= 100` is an e
 
 **Why the month cannot go in `HAVING` even in principle.** The sum must be over February's orders only. Product 2 ordered 30 units in January and 80 in February. Including January gives 110, which clears 100, and the expected answer excludes product 2 entirely. Filtering before grouping is what makes the sum mean the right thing, and this example is built to catch exactly that mistake.
 
-**The date range.** Half-open again, `>= '2020-02-01' AND < '2020-03-01'`, for the reasons from Movie Rating: it needs no knowledge of February's length, it is right in a leap year, and it does not truncate at midnight if the column is a `DATETIME`.
+**The date range.** Half-open again, `>= '2020-02-01' AND < '2020-03-01'`, for the reasons from [Movie Rating](../6-subqueries/3-movie-rating.md): it needs no knowledge of February's length, it is right in a leap year, and it does not truncate at midnight if the column is a `DATETIME`.
 
-**"At least 100" is `>= 100`.** Product 1 totals exactly 100 and is in the answer, so the boundary is load-bearing, as in Classes More Than 5 Students.
+**"At least 100" is `>= 100`.** Product 1 totals exactly 100 and is in the answer, so the boundary is load-bearing, as in [Classes More Than 5 Students](../4-sorting-and-grouping/4-classes-more-than-5-students.md).
 
 The join is inner, since a product with no February orders should not appear and an order always names a real product.
 
@@ -101,7 +103,7 @@ Filter the orders by date, join to products, group, sum, filter the groups.
 
 The order in that sentence is the performance story. Filtering **before** the join means the join operates on February's orders rather than on all of history, so the number of rows flowing through the expensive part is as small as it can be. An optimiser does this reordering for you, a transformation called **predicate pushdown**: it moves a filter as close to the data source as it can, because every row eliminated early is a row that costs nothing later.
 
-That is also why keeping the function off `order_date` matters, as in User Activity for the Past 30 Days I. With a bare column and an index, the engine seeks to 2020-02-01 and scans one month. With `WHERE MONTH(order_date) = 2`, it reads every order ever placed, computes a month for each, and discards almost all of them, and it would also wrongly include February of every other year.
+That is also why keeping the function off `order_date` matters, as in [User Activity for the Past 30 Days I](../4-sorting-and-grouping/2-user-activity-for-the-past-30-days-i.md). With a bare column and an index, the engine seeks to 2020-02-01 and scans one month. With `WHERE MONTH(order_date) = 2`, it reads every order ever placed, computes a month for each, and discards almost all of them, and it would also wrongly include February of every other year.
 
 `HAVING` cannot be pushed down, by definition: it needs the completed sums. So the useful instinct is that **anything expressible in `WHERE` should be in `WHERE`**, since only those conditions can reduce work early. A condition in `HAVING` that does not mention an aggregate is both slower and, for an outer join or a multi-row group, potentially wrong.
 

@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">String Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">GROUP_CONCAT</span>
 
+**Background:** [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
+
 > **Problem Statement:** `Activities` has `sell_date` and `product`, with duplicates. For each date, report the **number of different products** sold and **their names as a comma-separated list, sorted lexicographically**. Order by `sell_date`.
 
 ```text
@@ -63,7 +65,7 @@ Note `ORDER BY product` inside the function is unrelated to the statement's own 
 | SQL Server | `STRING_AGG(x, ',') WITHIN GROUP (ORDER BY x)` |
 | SQLite | `GROUP_CONCAT(x, ',')`, with no ordering support |
 
-Same idea, four spellings, and SQLite cannot sort within the group at all. This is the string-function portability point from Fix Names in a Table, at its worst.
+Same idea, four spellings, and SQLite cannot sort within the group at all. This is the string-function portability point from [Fix Names in a Table](../7-string-functions/1-fix-names-in-a-table.md), at its worst.
 
 ---
 
@@ -104,7 +106,7 @@ SET SESSION group_concat_max_len = 1000000;
 
 raises it. That this is a session variable with a small default is a strong hint about what the function is for: assembling a short label for display, not moving a dataset around as text.
 
-Which leads to the design point. A comma-separated list is fine as **output**, for a report or a UI cell. It is the wrong thing to **store**, for every reason set out in Patients With a Condition: you cannot index it, you cannot join on it, you cannot constrain it, and getting the elements back out means string splitting. `GROUP_CONCAT` builds the thing that problem had to pick apart. Build it at the edge, where the data is being displayed, and keep it out of your tables.
+Which leads to the design point. A comma-separated list is fine as **output**, for a report or a UI cell. It is the wrong thing to **store**, for every reason set out in [Patients With a Condition](../7-string-functions/2-patients-with-a-condition.md): you cannot index it, you cannot join on it, you cannot constrain it, and getting the elements back out means string splitting. `GROUP_CONCAT` builds the thing that problem had to pick apart. Build it at the edge, where the data is being displayed, and keep it out of your tables.
 
 On cost: the aggregate holds the whole string per group in memory while building it, so unlike `SUM` or `COUNT`, its memory grows with the data in each group. Combined with the `DISTINCT` set, a group with many distinct values is doing real work.
 

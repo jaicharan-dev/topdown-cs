@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Aggregate Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Weighted average</span>
 
+**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
+
 > **Problem Statement:** `Prices` has `product_id`, `start_date`, `end_date` and `price`: the price that applied during that window. `UnitsSold` has `product_id`, `purchase_date` and `units`. Find the **average selling price** of each product, rounded to 2 decimal places. A product with no sales has an average of `0`.
 
 ```text
@@ -132,7 +134,7 @@ A range join, then grouping and arithmetic.
 
 This is why a range join with no equality beside it is a thing to be wary of on large tables. The usual index to help is a composite one on `(product_id, start_date, end_date)`, which lets the engine seek to the product and then scan a short run of date windows rather than all of them.
 
-On rounding: round once, at the end. Rounding each sale's revenue before summing would accumulate error, and the result would differ in the last place on a long enough list. Same rule as Average Time of Process per Machine.
+On rounding: round once, at the end. Rounding each sale's revenue before summing would accumulate error, and the result would differ in the last place on a long enough list. Same rule as [Average Time of Process per Machine](../2-basic-joins/5-average-time-of-process-per-machine.md).
 
 ---
 

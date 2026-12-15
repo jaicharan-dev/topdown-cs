@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Aggregate Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Greatest n per group</span>
 
+**Background:** [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
+
 > **Problem Statement:** `Delivery` has `delivery_id`, `customer_id`, `order_date` and `customer_pref_delivery_date`. An order is **immediate** if the preferred date equals the order date, and **scheduled** otherwise. Find the percentage of immediate orders among the **first order of every customer**, rounded to 2 decimal places.
 
 ```text
@@ -46,7 +48,7 @@ SELECT customer_id, MIN(order_date), customer_pref_delivery_date  -- wrong
 FROM Delivery GROUP BY customer_id;
 ```
 
-`MIN(order_date)` is correct, but `customer_pref_delivery_date` is not aggregated and not grouped, so there is no defined answer for it: the group has several and the query has not said which. A strict engine rejects this outright. MySQL with `ONLY_FULL_GROUP_BY` disabled returns an arbitrary one, which is worse, because it looks like it worked. This is the same point as Students and Examinations, now causing a real bug: **an aggregate tells you the minimum value, not the row it came from.**
+`MIN(order_date)` is correct, but `customer_pref_delivery_date` is not aggregated and not grouped, so there is no defined answer for it: the group has several and the query has not said which. A strict engine rejects this outright. MySQL with `ONLY_FULL_GROUP_BY` disabled returns an arbitrary one, which is worse, because it looks like it worked. This is the same point as [Students and Examinations](../2-basic-joins/7-students-and-examinations.md), now causing a real bug: **an aggregate tells you the minimum value, not the row it came from.**
 
 Three standard ways to get the row.
 
@@ -80,7 +82,7 @@ SELECT * FROM (
 
 This is the general answer. `PARTITION BY` restarts the numbering per customer, `ORDER BY` decides what first means, and changing `= 1` to `<= 3` gives you the top three with no other edit. It also reads the table once. Learn this one; the other two are what you write when the engine has no window functions.
 
-With the first orders isolated, the percentage is conditional aggregation exactly as in Queries Quality and Percentage:
+With the first orders isolated, the percentage is conditional aggregation exactly as in [Queries Quality and Percentage](../3-aggregate-functions/5-queries-quality-and-percentage.md):
 
 ```sql
 ROUND(AVG(order_date = customer_pref_delivery_date) * 100, 2)

@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">String Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">CONCAT</span>
 
+**Background:** [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md) · [when not to index](../../dbms-additional/20-when-not-to-index.md)
+
 > **Problem Statement:** `Users` has `user_id` and `name`. Fix the names so that **only the first character is uppercase** and the rest are lowercase. Return the result ordered by `user_id`.
 
 ```text
@@ -100,7 +102,7 @@ The interesting point is what this query is **not** doing: it is not changing th
 UPDATE Users SET name = CONCAT(UPPER(LEFT(name, 1)), LOWER(SUBSTRING(name, 2)));
 ```
 
-Which of those you want is a real decision. Repairing on read means every query has to remember the rule and the bad data stays bad. Repairing on write means fixing it once, and then **the data is clean only until the next bad insert**, so it usually wants a constraint or a trigger to stay clean. This is the same observation as the default price of 10 in Product Price at a Given Date: a rule living in a query is a rule that every future query has to know about.
+Which of those you want is a real decision. Repairing on read means every query has to remember the rule and the bad data stays bad. Repairing on write means fixing it once, and then **the data is clean only until the next bad insert**, so it usually wants a constraint or a trigger to stay clean. This is the same observation as the default price of 10 in [Product Price at a Given Date](../5-advanced-select-and-joins/5-product-price-at-a-given-date.md): a rule living in a query is a rule that every future query has to know about.
 
 One caution if you ever run the `UPDATE`: it is not idempotent in the presence of names that are legitimately mixed case. `'McDonald'` becomes `'Mcdonald'`, and `"O'Brien"` and `'van der Berg'` have their own conventions. Title casing is a genuinely hard problem that looks like an easy one, and the correct answer for human names is usually to store what the person typed.
 

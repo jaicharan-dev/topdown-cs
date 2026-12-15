@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Advanced Select and Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Point in time</span>
 
+**Background:** [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
+
 > **Problem Statement:** `Products` has `product_id`, `new_price` and `change_date`, keyed on `(product_id, change_date)`. Find the price of **all products** on **2019-08-16**. Assume every product cost **10** before its first change.
 
 ```text
@@ -40,7 +42,7 @@ This is a **point in time** query, and it is one of the most practically useful 
 
 Three parts, and each is a pattern you have met.
 
-**1. The most recent change on or before the date.** Filter to changes up to 2019-08-16, then take the latest per product. That is greatest n per group from Immediate Food Delivery II, with `MAX` instead of `MIN`:
+**1. The most recent change on or before the date.** Filter to changes up to 2019-08-16, then take the latest per product. That is greatest n per group from [Immediate Food Delivery II](../3-aggregate-functions/7-immediate-food-delivery-ii.md), with `MAX` instead of `MIN`:
 
 ```sql
 SELECT product_id, MAX(change_date) AS d
@@ -68,7 +70,7 @@ LEFT JOIN ...
 
 `SELECT DISTINCT product_id FROM Products` stands in for a products table the schema does not have. Then `IFNULL(price, 10)` supplies the default.
 
-The structure is worth naming because it recurs: **take the full population, left join the thing that may be missing, supply a default.** Students and Examinations built the population with a `CROSS JOIN`; here it comes from a `DISTINCT`. Same idea, which is that a query cannot report a row that does not exist, so the row has to be created before the data is attached.
+The structure is worth naming because it recurs: **take the full population, left join the thing that may be missing, supply a default.** [Students and Examinations](../2-basic-joins/7-students-and-examinations.md) built the population with a `CROSS JOIN`; here it comes from a `DISTINCT`. Same idea, which is that a query cannot report a row that does not exist, so the row has to be created before the data is attached.
 
 ---
 
@@ -100,7 +102,7 @@ LEFT JOIN (
   ON c.product_id = p.product_id AND c.rn = 1;
 ```
 
-A shorter equivalent, using `UNION ALL` for the two disjoint cases as in Primary Department for Each Employee:
+A shorter equivalent, using `UNION ALL` for the two disjoint cases as in [Primary Department for Each Employee](../5-advanced-select-and-joins/2-primary-department-for-each-employee.md):
 
 ```sql
 SELECT product_id, new_price AS price
@@ -127,7 +129,7 @@ Filter by date, rank within each product, keep the top one, then outer join onto
 
 The index that matters is on `(product_id, change_date)`, which the primary key already provides. With it, finding each product's latest change before a date is a **backward seek**: position at `(product, '2019-08-16')` in the index and step back one entry. No scan, no sort, no ranking. That is why this shape is efficient even on a large change log, and why the key's column order matters: `(change_date, product_id)` would not support it.
 
-Worth knowing about the second query above: `NOT IN` is used there against a subquery on `product_id`, which is non-nullable, so it is safe. Had that column been nullable, `NOT IN` would return nothing at all, which is the trap from Customer Who Visited but Did Not Make Any Transactions. `NOT EXISTS` would be the safer habit.
+Worth knowing about the second query above: `NOT IN` is used there against a subquery on `product_id`, which is non-nullable, so it is safe. Had that column been nullable, `NOT IN` would return nothing at all, which is the trap from [Customer Who Visited but Did Not Make Any Transactions](../2-basic-joins/3-customer-who-visited-but-did-not-make-any-transactions.md). `NOT EXISTS` would be the safer habit.
 
 On the default of 10: it is a **business rule living in the query**, which is worth noticing as a design smell rather than a technique. A real schema would carry an opening price row per product so that the log was complete and no query needed to know the magic number. Every place that queries this table has to remember the 10, and the day one of them forgets, the numbers disagree and nobody can tell which is right.
 

@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">String Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">REGEXP</span>
 
+**Background:** [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md) · [when not to index](../../dbms-additional/20-when-not-to-index.md)
+
 > **Problem Statement:** `Users` has `user_id`, `name` and `mail`. Find the users with a **valid email**, meaning a prefix followed by the domain `@leetcode.com`. The prefix **starts with a letter** and may then contain letters, digits, underscore `_`, period `.` and dash `-`.
 
 ```text
@@ -101,7 +103,7 @@ A full scan, running the regex engine against every row. There is no index that 
 
 So **regex matching is always linear in the table**, and the practical consequences are worth stating:
 
-- Validate on the way **in**, not on the way out. A `CHECK` constraint on the column rejects a bad address at insert time, and then no query ever has to ask. The alternative is every reader re-validating forever, which is the same argument as the default price in Product Price at a Given Date and the title casing in Fix Names in a Table.
+- Validate on the way **in**, not on the way out. A `CHECK` constraint on the column rejects a bad address at insert time, and then no query ever has to ask. The alternative is every reader re-validating forever, which is the same argument as the default price in [Product Price at a Given Date](../5-advanced-select-and-joins/5-product-price-at-a-given-date.md) and the title casing in [Fix Names in a Table](../7-string-functions/1-fix-names-in-a-table.md).
 - If you must query it, pair the regex with an indexed condition that narrows the rows first. The optimiser will apply the cheap filter and run the regex only on survivors.
 
 A closing caveat about this specific task, since it comes up in real work. **This pattern is not an email validator**, it is this problem's rule. Real addresses permit quoted local parts, plus-addressing, internationalised domains and a great deal more; the RFC 5322 grammar is notoriously large, and the regexes claiming to implement it are famously unreadable and still wrong at the edges. The practical answer in production is to check for an `@` with something either side, and then **send a confirmation email**, because the only reliable test of whether an address works is whether mail arrives.

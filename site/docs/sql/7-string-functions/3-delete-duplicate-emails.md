@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">String Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">DELETE</span>
 
+**Background:** [primary, unique and foreign keys](../../dbms-essential/2-primary-unique-foreign-key.md) · [what a transaction is](../../dbms-essential/1-what-is-a-transaction.md)
+
 > **Problem Statement:** `Person` has `id` and `email`. **Delete** all duplicate emails, keeping only the one with the **smallest id** for each address.
 
 ```text

@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Basic Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">LEFT JOIN</span>
 
+**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md)
+
 > **Problem Statement:** `Employee` has `empId`, `name`, `supervisor` and `salary`. `Bonus` has `empId` and `bonus`, and not every employee is in it. Report the `name` and `bonus` of every employee whose bonus is **less than 1000**. An employee with no bonus row counts.
 
 ```text
@@ -30,7 +32,7 @@ Employee                                 Bonus            Output
 
 A payroll list and a shorter bonus list. You want everyone whose bonus is small, and **no bonus at all is the smallest bonus there is**, so people missing from the bonus list belong in the answer.
 
-Everything here you have already seen: the `LEFT JOIN` from problem 1 of this section, and the `NULL` rule from Find Customer Referee. The reason this problem exists is that the two of them together catch people out, because the `NULL`s now come from the join rather than from the data.
+Everything here you have already seen: the `LEFT JOIN` from problem 1 of this section, and the `NULL` rule from [Find Customer Referee](../1-select/2-find-customer-referee.md). The reason this problem exists is that the two of them together catch people out, because the `NULL`s now come from the join rather than from the data.
 
 ---
 

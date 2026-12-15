@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Aggregate Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Retention</span>
 
+**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
+
 > **Problem Statement:** `Activity` has `player_id`, `device_id`, `event_date` and `games_played`, keyed on `(player_id, event_date)`. Report the **fraction of players who logged in again on the day immediately after the day they first logged in**, rounded to 2 decimal places.
 
 ```text
@@ -53,7 +55,7 @@ JOIN Activity a ON a.player_id = f.player_id
                AND a.event_date = f.first_day + INTERVAL 1 DAY
 ```
 
-The date arithmetic point from Rising Temperature applies: use real interval arithmetic rather than adding 1 to a date as a number, so month ends behave.
+The date arithmetic point from [Rising Temperature](../2-basic-joins/4-rising-temperature.md) applies: use real interval arithmetic rather than adding 1 to a date as a number, so month ends behave.
 
 **The division.** Count the players who matched, over all players:
 
@@ -61,7 +63,7 @@ The date arithmetic point from Rising Temperature applies: use real interval ari
 ROUND(COUNT(a.player_id) / COUNT(*), 2)
 ```
 
-with the first-day set on the left of a `LEFT JOIN`, so every player survives. Then `COUNT(a.player_id)` counts only the matched ones, because `COUNT(column)` skips nulls, while `COUNT(*)` counts every player. That is the Students and Examinations distinction doing real work: **the same `LEFT JOIN` supplies both the numerator and the denominator**, and the two counting functions pick out each.
+with the first-day set on the left of a `LEFT JOIN`, so every player survives. Then `COUNT(a.player_id)` counts only the matched ones, because `COUNT(column)` skips nulls, while `COUNT(*)` counts every player. That is the [Students and Examinations](../2-basic-joins/7-students-and-examinations.md) distinction doing real work: **the same `LEFT JOIN` supplies both the numerator and the denominator**, and the two counting functions pick out each.
 
 The equivalent form, if you prefer the division explicit:
 
@@ -69,7 +71,7 @@ The equivalent form, if you prefer the division explicit:
 ROUND(COUNT(DISTINCT a.player_id) * 1.0 / (SELECT COUNT(DISTINCT player_id) FROM Activity), 2)
 ```
 
-which is the scalar subquery from Percentage of Users Attended a Contest. Both are fine. The `LEFT JOIN` version is one pass and does not repeat the definition of the population in two places, which is the better habit: when a numerator and denominator are defined separately, they can drift apart when somebody edits one of them.
+which is the scalar subquery from [Percentage of Users Attended a Contest](../3-aggregate-functions/4-percentage-of-users-attended-a-contest.md). Both are fine. The `LEFT JOIN` version is one pass and does not repeat the definition of the population in two places, which is the better habit: when a numerator and denominator are defined separately, they can drift apart when somebody edits one of them.
 
 ---
 

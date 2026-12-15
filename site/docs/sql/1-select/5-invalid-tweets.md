@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Select</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">String functions</span>
 
+**Background:** [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md) · [when not to index](../../dbms-additional/20-when-not-to-index.md)
+
 > **Problem Statement:** Table `Tweets` has `tweet_id` and `content`. A tweet is **invalid** if the number of characters in its content is **strictly greater than 15**. Return the ids of the invalid tweets.
 
 ```text
@@ -40,7 +42,7 @@ The only new idea is a function in the `WHERE` clause. Up to now the conditions 
 WHERE CHAR_LENGTH(content) > 15
 ```
 
-Note `>` and not `>=`. The question says **strictly greater than 15**, so a tweet of exactly 15 characters is valid. As with the thresholds in Big Countries, the wording decides the operator.
+Note `>` and not `>=`. The question says **strictly greater than 15**, so a tweet of exactly 15 characters is valid. As with the thresholds in [Big Countries](../1-select/3-big-countries.md), the wording decides the operator.
 
 Then the part worth actually learning here: **which length function.**
 

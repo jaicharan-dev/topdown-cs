@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Aggregate Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Date grouping</span>
 
+**Background:** [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md) · [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md)
+
 > **Problem Statement:** `Transactions` has `id`, `country`, `state` (`'approved'` or `'declined'`), `amount` and `trans_date`. For each **month and country**, report the number of transactions, their total amount, the number of **approved** ones, and the total amount of the approved ones.
 
 ```text
@@ -74,7 +76,7 @@ A neater form of the same thing, for counting:
 COUNT(CASE WHEN state = 'approved' THEN 1 END)   -- no ELSE: nulls are skipped by COUNT
 ```
 
-Here the missing `ELSE` is correct, because `COUNT` of a column ignores nulls, so the non-approved rows contribute nothing. Compare Confirmation Rate, where a missing `ELSE` inside `AVG` was a bug. The difference is what the aggregate does with the nulls: `COUNT` skipping them gives the right count, while `AVG` skipping them shrinks the denominator. Standard SQL also offers `COUNT(*) FILTER (WHERE state = 'approved')`, which says it most plainly, though MySQL does not support it.
+Here the missing `ELSE` is correct, because `COUNT` of a column ignores nulls, so the non-approved rows contribute nothing. Compare [Confirmation Rate](../2-basic-joins/9-confirmation-rate.md), where a missing `ELSE` inside `AVG` was a bug. The difference is what the aggregate does with the nulls: `COUNT` skipping them gives the right count, while `AVG` skipping them shrinks the denominator. Standard SQL also offers `COUNT(*) FILTER (WHERE state = 'approved')`, which says it most plainly, though MySQL does not support it.
 
 ---
 
@@ -124,7 +126,7 @@ One pass, one hash table keyed by the `(month, country)` pair, each entry carryi
 
 The notable cost is that **grouping by a function of a column cannot use an index on that column**. This is non-sargability again, now applying to `GROUP BY` rather than `WHERE`: an index on `trans_date` orders rows by date, which would let the engine group by date without sorting, but it cannot group by `DATE_FORMAT(trans_date, ...)` the same way, because the index does not store that value.
 
-In practice a monthly report over a large table is handled one of two ways: a **generated column** holding the month, indexed, as in Invalid Tweets; or a `WHERE` restricting to a date range so that only the relevant slice is scanned, which is what a real reporting query would do rather than aggregating all history every time.
+In practice a monthly report over a large table is handled one of two ways: a **generated column** holding the month, indexed, as in [Invalid Tweets](../1-select/5-invalid-tweets.md); or a `WHERE` restricting to a date range so that only the relevant slice is scanned, which is what a real reporting query would do rather than aggregating all history every time.
 
 One more trap, for when you write this against real data. If `trans_date` is a `DATETIME` rather than a `DATE`, grouping by the raw column would give one group per second, and even `DATE(trans_date)` gives one per day. The formatting function is what collapses it to the granularity you want, and picking the wrong granularity produces a correct query answering a question nobody asked.
 

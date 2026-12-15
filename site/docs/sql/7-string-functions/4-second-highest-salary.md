@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">String Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">NULL</span>
 
+**Background:** [second highest salary without LIMIT](../../dbms-additional/22-second-highest-salary-without-limit.md) · [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md)
+
 > **Problem Statement:** `Employee` has `id` and `salary`. Report the **second highest distinct salary**. If there is no second highest, report `null`.
 
 ```text
@@ -29,7 +31,7 @@ Input:              Output:        Second case:   Output:
 
 Salaries ranked highest first, and you want the one in second place. With a single employee there is no second place, and the answer must be a row containing `null` rather than no row at all.
 
-That second requirement is the same as in Biggest Single Number, and it defeats the first thing everybody writes.
+That second requirement is the same as in [Biggest Single Number](../4-sorting-and-grouping/6-biggest-single-number.md), and it defeats the first thing everybody writes.
 
 ---
 
@@ -74,7 +76,7 @@ SELECT DISTINCT salary FROM (
 ) t WHERE rnk = 2;
 ```
 
-`DENSE_RANK` rather than `RANK` or `ROW_NUMBER`, for the reason established in Department Top Three Salaries: the question is about distinct **values**, and `DENSE_RANK` numbers distinct values. With salaries `300, 300, 200`, `ROW_NUMBER` makes the second 300 and `DENSE_RANK` makes it 200.
+`DENSE_RANK` rather than `RANK` or `ROW_NUMBER`, for the reason established in [Department Top Three Salaries](../6-subqueries/7-department-top-three-salaries.md): the question is about distinct **values**, and `DENSE_RANK` numbers distinct values. With salaries `300, 300, 200`, `ROW_NUMBER` makes the second 300 and `DENSE_RANK` makes it 200.
 
 This version also returns no rows when there is no second salary, so it needs the same outer wrapping. That is worth noticing: **the window function is the most general tool and it does not solve the empty-result problem**, which is a separate concern about result shape rather than about ranking.
 
@@ -102,7 +104,7 @@ WHERE salary < (SELECT MAX(salary) FROM Employee);
 
 ### What the database actually does
 
-Two passes over `Employee`: one for the inner maximum, one for the filtered maximum. The inner subquery is uncorrelated, so it is evaluated once and treated as a constant, as in Percentage of Users Attended a Contest.
+Two passes over `Employee`: one for the inner maximum, one for the filtered maximum. The inner subquery is uncorrelated, so it is evaluated once and treated as a constant, as in [Percentage of Users Attended a Contest](../3-aggregate-functions/4-percentage-of-users-attended-a-contest.md).
 
 With an index on `salary`, both maxima are index reads rather than scans: the largest value is the last entry in the index, and the largest below a bound is a backward seek from that bound. So this is two index probes on a large table, which is as cheap as it gets.
 

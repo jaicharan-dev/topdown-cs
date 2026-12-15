@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Aggregate Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">ORDER BY</span>
 
+**Background:** [query execution order](../../dbms-essential/6-sql-query-execution-order.md)
+
 > **Problem Statement:** `Cinema` has `id`, `movie`, `description` and `rating`. Report the movies with an **odd-numbered id** and a description that is **not** `'boring'`. Order the result by `rating` **descending**.
 
 ```text
@@ -47,7 +49,7 @@ WHERE id % 2 = 1
 
 One caution for when you leave this problem behind: for **negative** numbers, `-3 % 2` is `-1` in MySQL, PostgreSQL and SQL Server, not `1`. So `% 2 = 1` misses negative odd numbers, and the robust test is `% 2 != 0`. Ids are positive here, so either works, but the habit of writing `!= 0` costs nothing and is right everywhere.
 
-**Not boring.** `description != 'boring'`. The `NULL` question from Find Customer Referee applies in principle: if a description could be null, this would drop it. The schema here does not allow nulls in `description`, so a plain `!=` is correct. The point is that you **checked**, rather than that you added `OR IS NULL` reflexively.
+**Not boring.** `description != 'boring'`. The `NULL` question from [Find Customer Referee](../1-select/2-find-customer-referee.md) applies in principle: if a description could be null, this would drop it. The schema here does not allow nulls in `description`, so a plain `!=` is correct. The point is that you **checked**, rather than that you added `OR IS NULL` reflexively.
 
 Watch the case as well. `!=` on strings in MySQL is case-insensitive by default, because the usual collation is `utf8mb4_0900_ai_ci`, where `ci` means case-insensitive. So `'Boring'` would also be excluded. In PostgreSQL, which is case-sensitive, it would not be. This is a real portability difference and worth knowing before it surprises you.
 
@@ -87,14 +89,14 @@ ORDER BY rating DESC;
 
 Scan, filter, sort.
 
-Neither condition can use an index. `id % 2` wraps the column in arithmetic, which is the non-sargability rule from Invalid Tweets, and `!=` is unindexable in general because it matches nearly everything: an index helps you find a value, not avoid one.
+Neither condition can use an index. `id % 2` wraps the column in arithmetic, which is the non-sargability rule from [Invalid Tweets](../1-select/5-invalid-tweets.md), and `!=` is unindexable in general because it matches nearly everything: an index helps you find a value, not avoid one.
 
 The sort is the part with a real cost. Sorting is $O(n \log n)$ on the rows that survived the filter, and if they do not fit in the memory the engine is allowed, it spills to disk and slows down sharply. Two things follow:
 
 - **Filter before you sort**, which SQL already does for you: `WHERE` runs before `ORDER BY`, so only surviving rows are sorted. This is why the clause order in the language is not arbitrary.
 - An index on `rating` could supply the rows already in order, letting the engine skip the sort. It would only choose that if reading the table in index order were cheaper than scanning and sorting, which for a small table it is not.
 
-The other thing worth stating once: **a sort is the only way to guarantee order.** Without `ORDER BY`, a result's order is whatever the plan happened to produce. Change the plan, add an index, grow the table past a threshold, and the order changes with no warning and no error. This came up in Recyclable and Low Fat Products and it is worth repeating, because the bug it causes appears months after the query was written.
+The other thing worth stating once: **a sort is the only way to guarantee order.** Without `ORDER BY`, a result's order is whatever the plan happened to produce. Change the plan, add an index, grow the table past a threshold, and the order changes with no warning and no error. This came up in [Recyclable and Low Fat Products](../1-select/1-recyclable-and-low-fat-products.md) and it is worth repeating, because the bug it causes appears months after the query was written.
 
 ---
 

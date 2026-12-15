@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Basic Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Conditional aggregation</span>
 
+**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
+
 > **Problem Statement:** `Signups` has `user_id` and `time_stamp`. `Confirmations` has `user_id`, `time_stamp` and `action`, which is `'confirmed'` or `'timeout'`. The **confirmation rate** of a user is the number of confirmed messages divided by the total number of requested messages, rounded to 2 decimal places. A user who requested no messages has a rate of **0**. Return `user_id` and `confirmation_rate`.
 
 ```text
@@ -39,7 +41,7 @@ For each person you want the fraction confirmed. The two hard parts are expressi
 
 ### How to think about it
 
-**Everyone in `Signups` must appear**, including user 6 who has no confirmation rows, so it is a `LEFT JOIN` with `Signups` on the left. This is the same shape as Employee Bonus, and as there the unmatched rows need care at the end.
+**Everyone in `Signups` must appear**, including user 6 who has no confirmation rows, so it is a `LEFT JOIN` with `Signups` on the left. This is the same shape as [Employee Bonus](../2-basic-joins/6-employee-bonus.md), and as there the unmatched rows need care at the end.
 
 Now the rate. A rate is confirmed divided by total, and there is a neat way to write it:
 
@@ -55,7 +57,7 @@ That form relies on MySQL treating a boolean as 1 or 0. The portable version say
 AVG(CASE WHEN action = 'confirmed' THEN 1 ELSE 0 END)
 ```
 
-This is **conditional aggregation**, the same tool used in Average Time of Process per Machine, in its other common form: there a `CASE` picked out a value, here it turns a condition into a number so an aggregate can work on it. Once it is familiar, counts and sums of subsets stop needing subqueries:
+This is **conditional aggregation**, the same tool used in [Average Time of Process per Machine](../2-basic-joins/5-average-time-of-process-per-machine.md), in its other common form: there a `CASE` picked out a value, here it turns a condition into a number so an aggregate can work on it. Once it is familiar, counts and sums of subsets stop needing subqueries:
 
 ```sql
 COUNT(CASE WHEN action = 'confirmed' THEN 1 END)   -- count of confirmed
@@ -73,7 +75,7 @@ AVG(CASE WHEN action = 'confirmed' THEN 1 WHEN action = 'timeout' THEN 0 END)  -
 
 The second has no branch matching a null action, so the `CASE` returns `NULL`, and `AVG` **ignores nulls**: with nothing left to average it returns `NULL` rather than 0. That would need an `IFNULL` around the whole thing to fix. The difference between these two lines is one `ELSE`, and it is the difference between `0.00` and `null` in the output.
 
-That aggregates skip nulls is the rule underneath both this and the `COUNT(*)` against `COUNT(column)` distinction from Students and Examinations. It is the single most useful thing to know about aggregate functions.
+That aggregates skip nulls is the rule underneath both this and the `COUNT(*)` against `COUNT(column)` distinction from [Students and Examinations](../2-basic-joins/7-students-and-examinations.md). It is the single most useful thing to know about aggregate functions.
 
 ---
 

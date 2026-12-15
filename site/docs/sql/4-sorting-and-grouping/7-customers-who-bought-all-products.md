@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sorting and Grouping</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Relational division</span>
 
+**Background:** [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md) · [SQL join types](../../dbms-essential/5-sql-join-types.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
+
 > **Problem Statement:** `Customer` has `customer_id` and `product_key`, with duplicates allowed. `Product` has `product_key` as its primary key. Report the ids of the customers who bought **all** the products in `Product`.
 
 ```text
@@ -56,7 +58,7 @@ HAVING COUNT(DISTINCT product_key) = (SELECT COUNT(*) FROM Product);
 
 `DISTINCT` is **required**. The table allows duplicates, so a customer who bought product 5 three times has three rows, and a plain `COUNT(*)` of 3 would match a catalogue of 3 while they had only ever bought one product. That is a wrong answer that looks right, and it is the single thing to get correct in this problem.
 
-The scalar subquery `(SELECT COUNT(*) FROM Product)` is uncorrelated and evaluated once, exactly as in Percentage of Users Attended a Contest.
+The scalar subquery `(SELECT COUNT(*) FROM Product)` is uncorrelated and evaluated once, exactly as in [Percentage of Users Attended a Contest](../3-aggregate-functions/4-percentage-of-users-attended-a-contest.md).
 
 **Rewrite two: there is no product this customer did not buy.**
 
@@ -111,7 +113,7 @@ HAVING COUNT(DISTINCT product_key) = (SELECT COUNT(*) FROM Product);
 
 Count the catalogue once, then hash aggregate `Customer` by id maintaining a distinct set per customer, then compare each to the constant.
 
-The cost is the distinct set per group, the same consideration as in Number of Unique Subjects Taught by Each Teacher: memory grows with the number of distinct products per customer rather than staying fixed. For a retail catalogue of a hundred thousand items and millions of customers, this is the part that hurts, and the usual industrial answer is a bitmap per customer rather than a set.
+The cost is the distinct set per group, the same consideration as in [Number of Unique Subjects Taught by Each Teacher](../4-sorting-and-grouping/1-number-of-unique-subjects-taught-by-each-teacher.md): memory grows with the number of distinct products per customer rather than staying fixed. For a retail catalogue of a hundred thousand items and millions of customers, this is the part that hurts, and the usual industrial answer is a bitmap per customer rather than a set.
 
 The `NOT EXISTS` version has a very different profile. It is a nested loop whose inner query can **stop at the first product the customer is missing**, so a customer who bought nothing is rejected after one probe. With an index on `(customer_id, product_key)` each probe is a seek. On wide catalogues where most customers fail early, that early exit can beat the counting version, which has to build the full distinct set for every customer before it can reject them.
 

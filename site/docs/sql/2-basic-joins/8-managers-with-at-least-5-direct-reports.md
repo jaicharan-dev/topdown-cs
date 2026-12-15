@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Basic Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">HAVING</span>
 
+**Background:** [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md) · [SQL join types](../../dbms-essential/5-sql-join-types.md) · [employees earning more than their manager](../../dbms-additional/24-employees-earning-more-than-manager.md)
+
 > **Problem Statement:** `Employee` has `id`, `name`, `department` and `managerId`, where `managerId` is the id of another row in the same table and is `null` for someone with no manager. Find the managers with **at least five direct reports**. Return their `name`.
 
 ```text
@@ -72,7 +74,7 @@ ORDER BY  arrange the output            <- can use those aliases
 
 The practical rule: **a condition on individual rows goes in `WHERE`, a condition on an aggregate goes in `HAVING`.** Putting a non-aggregate condition in `HAVING` usually still works and is slower, because the rows were carried through the grouping before being discarded.
 
-"At least five" is `>= 5`, the same reading-the-wording point as Big Countries.
+"At least five" is `>= 5`, the same reading-the-wording point as [Big Countries](../1-select/3-big-countries.md).
 
 ---
 

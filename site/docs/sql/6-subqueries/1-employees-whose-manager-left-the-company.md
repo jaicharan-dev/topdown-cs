@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Subqueries</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">NOT IN</span>
 
+**Background:** [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md) · [SQL join types](../../dbms-essential/5-sql-join-types.md) · [primary, unique and foreign keys](../../dbms-essential/2-primary-unique-foreign-key.md)
+
 > **Problem Statement:** `Employees` has `employee_id`, `name`, `manager_id` and `salary`. When a manager leaves, their row is deleted but their reports keep the old `manager_id`. Find the ids of employees whose salary is **strictly less than 30000** and **whose manager has left**. Order by `employee_id`.
 
 ```text
@@ -40,7 +42,7 @@ This is a **dangling foreign key**, which a real database would prevent with a f
 
 Two conditions, and the salary one is easy: `salary < 30000`, strictly, so exactly 30000 does not qualify.
 
-The manager condition is the anti join from Customer Who Visited but Did Not Make Any Transactions: keep the employees whose `manager_id` matches no employee's `employee_id`.
+The manager condition is the anti join from [Customer Who Visited but Did Not Make Any Transactions](../2-basic-joins/3-customer-who-visited-but-did-not-make-any-transactions.md): keep the employees whose `manager_id` matches no employee's `employee_id`.
 
 ```sql
 WHERE salary < 30000

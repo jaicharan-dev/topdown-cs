@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Subqueries</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">CASE</span>
 
+**Background:** [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [views vs materialized views](../../dbms-additional/27-views-vs-materialized-views.md)
+
 > **Problem Statement:** `Seat` has `id`, a continuous increment, and `student`. **Swap the seats of every two consecutive students.** If the number of students is odd, the last one keeps their seat. Return the result ordered by `id`.
 
 ```text
@@ -49,7 +51,7 @@ Look at what happens to each id:
 
 The rule is almost entirely parity: **odd ids gain one, even ids lose one.** The only exception is an odd id that is also the last one, which has no partner.
 
-So the new id is a three-branch `CASE`, using the `CASE` expression from Triangle Judgement:
+So the new id is a three-branch `CASE`, using the `CASE` expression from [Triangle Judgement](../5-advanced-select-and-joins/3-triangle-judgement.md):
 
 ```sql
 CASE WHEN id % 2 = 1 AND id = (SELECT MAX(id) FROM Seat) THEN id
@@ -60,9 +62,9 @@ END
 
 **Branch order matters here**, and it is the first time it has. The last-student case is also an odd case, so if the plain odd branch came first it would match and add one, producing an id of 6 for a five-seat classroom. `CASE` stops at the first match, so the more specific condition has to be written first. Reordering those two lines is a correct-looking edit that breaks the query.
 
-The `(SELECT MAX(id) FROM Seat)` is an uncorrelated scalar subquery, computed once, exactly as in Percentage of Users Attended a Contest. Note it is `MAX(id)` rather than `COUNT(*)`: the problem says the ids are a continuous increment so they agree, but the question being asked is "is this the last seat", which is about the largest id.
+The `(SELECT MAX(id) FROM Seat)` is an uncorrelated scalar subquery, computed once, exactly as in [Percentage of Users Attended a Contest](../3-aggregate-functions/4-percentage-of-users-attended-a-contest.md). Note it is `MAX(id)` rather than `COUNT(*)`: the problem says the ids are a continuous increment so they agree, but the question being asked is "is this the last seat", which is about the largest id.
 
-Then `ORDER BY` the computed id. Without it the rows come back in whatever order the scan produced, which here would be the original order with relabelled ids, and the output would look almost right. Same point as Not Boring Movies, costing correctness rather than tidiness.
+Then `ORDER BY` the computed id. Without it the rows come back in whatever order the scan produced, which here would be the original order with relabelled ids, and the output would look almost right. Same point as [Not Boring Movies](../3-aggregate-functions/1-not-boring-movies.md), costing correctness rather than tidiness.
 
 A neater arithmetic form exists, worth seeing because it is how this is usually written:
 
@@ -114,7 +116,7 @@ FROM Seat
 ORDER BY id;
 ```
 
-`ORDER BY id` here refers to the **computed** column, not the table's, because `ORDER BY` runs after `SELECT` and the alias shadows the original. That is the clause-order point from Article Views I, and here it is load-bearing: ordering by the table's `id` would undo the swap.
+`ORDER BY id` here refers to the **computed** column, not the table's, because `ORDER BY` runs after `SELECT` and the alias shadows the original. That is the clause-order point from [Article Views I](../1-select/4-article-views-i.md), and here it is load-bearing: ordering by the table's `id` would undo the swap.
 
 ---
 

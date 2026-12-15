@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Basic Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">LEFT JOIN</span>
 
+**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md) · [primary, unique and foreign keys](../../dbms-essential/2-primary-unique-foreign-key.md)
+
 > **Problem Statement:** `Employees` holds `id` and `name`. `EmployeeUNI` holds `id` and `unique_id`, but not every employee has one. Show the `unique_id` of each user. **If a user has no unique id, show null.** Return `unique_id` and `name`.
 
 ```text

@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Basic Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">INNER JOIN</span>
 
+**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md) · [primary, unique and foreign keys](../../dbms-essential/2-primary-unique-foreign-key.md)
+
 > **Problem Statement:** `Sales` has `sale_id`, `product_id`, `year`, `quantity` and `price`, with `(sale_id, year)` as its primary key. `Product` has `product_id` and `product_name`. Report the `product_name`, `year` and `price` for each sale.
 
 ```text

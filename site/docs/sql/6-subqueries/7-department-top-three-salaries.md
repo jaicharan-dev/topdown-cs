@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-hard
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Subqueries</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">DENSE_RANK</span>
 
+**Background:** [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [second highest salary without LIMIT](../../dbms-additional/22-second-highest-salary-without-limit.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
+
 > **Problem Statement:** `Employee` has `id`, `name`, `salary` and `departmentId`. `Department` has `id` and `name`. A **high earner** in a department is an employee whose salary is among the **top three unique salaries** for that department. Find the high earners in each department.
 
 ```text
@@ -39,7 +41,7 @@ Two people on 85000 occupy **one** salary level between them, not two. So a depa
 
 ### How to think about it
 
-This is top n per group, the pattern from Immediate Food Delivery II and Product Sales Analysis III, with the hardest of the three ranking behaviours. The three window functions differ exactly in how they treat ties, and here that difference decides the answer:
+This is top n per group, the pattern from [Immediate Food Delivery II](../3-aggregate-functions/7-immediate-food-delivery-ii.md) and [Product Sales Analysis III](../4-sorting-and-grouping/3-product-sales-analysis-iii.md), with the hardest of the three ranking behaviours. The three window functions differ exactly in how they treat ties, and here that difference decides the answer:
 
 For IT's salaries `90000, 85000, 85000, 70000, 69000`:
 
@@ -120,7 +122,7 @@ This says "fewer than three distinct salaries beat mine", which is the definitio
 
 Sort by `(departmentId, salary DESC)`, then one pass assigning dense ranks, resetting the counter at each department boundary and incrementing it only when the salary changes. Then filter to rank 3 or less, then join to `Department` for the name.
 
-The correlated version is $O(n^2)$ within each department: for each employee, scan the department again counting distinct higher salaries. A thousand employees in one department is around a million comparisons, against one sort of a thousand rows. This is the same gap as in Last Person to Fit in the Bus, and the same signal: **a correlated subquery counting rows that compare against the current row is a window function written the slow way.**
+The correlated version is $O(n^2)$ within each department: for each employee, scan the department again counting distinct higher salaries. A thousand employees in one department is around a million comparisons, against one sort of a thousand rows. This is the same gap as in [Last Person to Fit in the Bus](../5-advanced-select-and-joins/6-last-person-to-fit-in-the-bus.md), and the same signal: **a correlated subquery counting rows that compare against the current row is a window function written the slow way.**
 
 An index on `(departmentId, salary)` supplies the sort order directly, so the window needs no sorting at all and the whole thing becomes a single ordered scan. That index is also what a real payroll system would have, for unrelated reasons, which is often how it goes: the index you need for ranking is usually already there for filtering.
 

@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Basic Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Self join</span>
 
+**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md) · [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
+
 > **Problem Statement:** `Activity` has `machine_id`, `process_id`, `activity_type` (either `'start'` or `'end'`) and `timestamp`. Each process on each machine has exactly one start row and one end row. Find the **average time each machine takes to complete a process**, rounded to 3 decimal places.
 
 ```text
@@ -35,7 +37,7 @@ A machine log where starting a job and finishing it are two separate lines. A st
 
 So you pair them up: for every start, find the end belonging to the same machine and the same process. Once start and end are on one row, the duration is a subtraction, and the rest is averaging.
 
-This is the same move as Rising Temperature, applied to a different relationship. There the pair was defined by dates one apart; here it is defined by **sharing an identity but differing in a label**.
+This is the same move as [Rising Temperature](../2-basic-joins/4-rising-temperature.md), applied to a different relationship. There the pair was defined by dates one apart; here it is defined by **sharing an identity but differing in a label**.
 
 ---
 

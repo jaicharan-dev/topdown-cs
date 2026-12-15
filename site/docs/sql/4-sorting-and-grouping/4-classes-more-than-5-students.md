@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sorting and Grouping</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">HAVING</span>
 
+**Background:** [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md) · [query execution order](../../dbms-essential/6-sql-query-execution-order.md)
+
 > **Problem Statement:** `Courses` has `student` and `class`, keyed on both. Find all the classes that have **at least five students**.
 
 ```text
@@ -45,11 +47,11 @@ This is the plainest `GROUP BY` plus `HAVING` there is, which makes it the right
 
 The general habit: **read the question body, not the title**, and when a count has a boundary, check what the example does at exactly that boundary. This example was clearly built to catch `> 5`.
 
-**Why no `DISTINCT`.** The key is `(student, class)`, so a student appears at most once per class. A plain `COUNT(*)` therefore counts students correctly. Had the table allowed a student to enrol twice, `COUNT(DISTINCT student)` would be needed, as in Number of Unique Subjects Taught by Each Teacher.
+**Why no `DISTINCT`.** The key is `(student, class)`, so a student appears at most once per class. A plain `COUNT(*)` therefore counts students correctly. Had the table allowed a student to enrol twice, `COUNT(DISTINCT student)` would be needed, as in [Number of Unique Subjects Taught by Each Teacher](../4-sorting-and-grouping/1-number-of-unique-subjects-taught-by-each-teacher.md).
 
 This is the second time the primary key has settled the question, and it is worth making the habit explicit: **before writing a count, read the key to find out whether the thing you are counting can repeat.** It takes a second and it is the difference between a correct query and a plausible one.
 
-**`HAVING`, not `WHERE`.** The condition is on a count, which does not exist until after grouping, so it goes in `HAVING`. The clause order from Managers with at Least 5 Direct Reports:
+**`HAVING`, not `WHERE`.** The condition is on a count, which does not exist until after grouping, so it goes in `HAVING`. The clause order from [Managers with at Least 5 Direct Reports](../2-basic-joins/8-managers-with-at-least-5-direct-reports.md):
 
 ```text
 FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY

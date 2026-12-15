@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Advanced Select and Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">CASE</span>
 
+**Background:** [query execution order](../../dbms-essential/6-sql-query-execution-order.md)
+
 > **Problem Statement:** `Triangle` has `x`, `y` and `z`, three line segment lengths. For **every** row, report whether the three can form a triangle, as `'Yes'` or `'No'` in a column called `triangle`.
 
 ```text
@@ -52,7 +54,7 @@ Checking all three is necessary. Only the longest side can fail the test, but th
 CASE WHEN condition THEN 'Yes' ELSE 'No' END
 ```
 
-`CASE` produces a **value**, so it belongs anywhere a value belongs: in `SELECT` to compute a column, in `WHERE` as part of a condition, in `ORDER BY` for custom sort orders, and inside an aggregate, which is how conditional aggregation worked in Confirmation Rate and Monthly Transactions I. It is not a statement and there is no `IF` block in SQL; `CASE` is the whole of the language's branching.
+`CASE` produces a **value**, so it belongs anywhere a value belongs: in `SELECT` to compute a column, in `WHERE` as part of a condition, in `ORDER BY` for custom sort orders, and inside an aggregate, which is how conditional aggregation worked in [Confirmation Rate](../2-basic-joins/9-confirmation-rate.md) and [Monthly Transactions I](../3-aggregate-functions/6-monthly-transactions-i.md). It is not a statement and there is no `IF` block in SQL; `CASE` is the whole of the language's branching.
 
 Two forms exist, and the difference is worth knowing:
 
@@ -124,7 +126,7 @@ CASE WHEN x IS NULL OR y IS NULL OR z IS NULL THEN NULL
      ELSE 'No' END
 ```
 
-This is the third distinct way `NULL` has mattered so far: it broke a filter in Find Customer Referee, it made the anti join work in Customer Who Visited, and here it would quietly collapse a three-valued answer into two.
+This is the third distinct way `NULL` has mattered so far: it broke a filter in [Find Customer Referee](../1-select/2-find-customer-referee.md), it made the anti join work in Customer Who Visited, and here it would quietly collapse a three-valued answer into two.
 
 ---
 

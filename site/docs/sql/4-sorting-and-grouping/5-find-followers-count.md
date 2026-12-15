@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sorting and Grouping</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">GROUP BY</span>
 
+**Background:** [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md) · [primary, unique and foreign keys](../../dbms-essential/2-primary-unique-foreign-key.md)
+
 > **Problem Statement:** `Followers` has `user_id` and `follower_id`, keyed on both. For each user, return the **number of followers**. Order the result by `user_id` ascending.
 
 ```text
@@ -53,7 +55,7 @@ Three things to be sure of.
 
 **Nobody with zero followers appears.** A user followed by no one has no rows in this table, so there is no group for them. The output has three users because three users have at least one follower, not because there are three users in the system.
 
-That is correct for this question, which asks for the number of followers "for each user" from this table's point of view. If you wanted every registered user including the unfollowed ones, you would need a `Users` table and the `LEFT JOIN` from Students and Examinations, and the unfollowed would come out at 0. The principle, worth stating once more because it decides the shape of so many queries:
+That is correct for this question, which asks for the number of followers "for each user" from this table's point of view. If you wanted every registered user including the unfollowed ones, you would need a `Users` table and the `LEFT JOIN` from [Students and Examinations](../2-basic-joins/7-students-and-examinations.md), and the unfollowed would come out at 0. The principle, worth stating once more because it decides the shape of so many queries:
 
 > A `GROUP BY` can only produce groups the data already contains. Zero is not something counting can discover; it has to come from a row that already exists.
 

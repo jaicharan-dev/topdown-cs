@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Advanced Select and Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">LAG</span>
 
+**Background:** [ROW_NUMBER vs RANK vs DENSE_RANK](../../dbms-additional/23-rank-vs-dense-rank-vs-row-number.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
+
 > **Problem Statement:** `Logs` has `id`, an auto-incrementing primary key starting at 1, and `num`. Find all numbers that appear **at least three times consecutively**. Return them in a column called `ConsecutiveNums`.
 
 ```text
@@ -33,7 +35,7 @@ Input:            Output:
 
 A tape of readings. You want the values that held steady for three readings in a row.
 
-Rising Temperature needed to see two adjacent rows and joined the table to itself once. Three adjacent rows needs it twice, and from there the cost of the approach is obvious: n in a row means n minus one joins, and a query that has to be rewritten when the number changes.
+[Rising Temperature](../2-basic-joins/4-rising-temperature.md) needed to see two adjacent rows and joined the table to itself once. Three adjacent rows needs it twice, and from there the cost of the approach is obvious: n in a row means n minus one joins, and a query that has to be rewritten when the number changes.
 
 ---
 
@@ -72,7 +74,7 @@ This version has three advantages, and they are the reasons window functions exi
 - **It does not assume contiguous ids.** It uses the row *before this one in id order*, which is what adjacency on a tape actually means. The join's `id + 1` asks a different and more fragile question.
 - **It scales by editing a number.** Five in a row is three `LAG` calls, not four joins.
 
-For the first two rows, `LAG` has nothing to reach back to and returns `NULL`, so the comparison is `NULL`, so those rows are not kept. That is correct without any special handling, and it is the `NULL` rule from Find Customer Referee working in your favour again.
+For the first two rows, `LAG` has nothing to reach back to and returns `NULL`, so the comparison is `NULL`, so those rows are not kept. That is correct without any special handling, and it is the `NULL` rule from [Find Customer Referee](../1-select/2-find-customer-referee.md) working in your favour again.
 
 ---
 
@@ -120,7 +122,7 @@ A window function has three parts, and this one uses only the middle one:
 FUNCTION() OVER (PARTITION BY ... ORDER BY ... ROWS BETWEEN ... AND ...)
 ```
 
-`PARTITION BY` restarts the computation per group, as in Immediate Food Delivery II. `ORDER BY` defines the sequence, which is what `LAG` needs. The frame clause defines which surrounding rows a frame-sensitive function sees, and matters for running totals rather than for `LAG`.
+`PARTITION BY` restarts the computation per group, as in [Immediate Food Delivery II](../3-aggregate-functions/7-immediate-food-delivery-ii.md). `ORDER BY` defines the sequence, which is what `LAG` needs. The frame clause defines which surrounding rows a frame-sensitive function sees, and matters for running totals rather than for `LAG`.
 
 Worth knowing for the general case: the "**gaps and islands**" problem. Finding the longest run, or every run of three or more rather than just which values have one, is solved by subtracting a row number from the sequence value, so that consecutive rows yield a constant that identifies the run:
 

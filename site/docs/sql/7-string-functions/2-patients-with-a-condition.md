@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">String Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">LIKE</span>
 
+**Background:** [how indexes work](../../dbms-essential/17-database-indexes-internal-data-structures.md) · [when not to index](../../dbms-additional/20-when-not-to-index.md)
+
 > **Problem Statement:** `Patients` has `patient_id`, `patient_name` and `conditions`, a **space-separated list** of condition codes. Find the patients who have **Type I Diabetes**, whose codes start with the prefix `DIAB1`.
 
 ```text
@@ -113,7 +115,7 @@ A full scan testing two patterns per row. There is no way around the scan, and t
 
 A B-tree index on a text column stores the values **in sorted order**, which makes it excellent at finding strings by their **prefix**: everything beginning `DIAB1` sits together, so `LIKE 'DIAB1%'` on an indexed column is a range scan. That is why the first pattern alone could use an index.
 
-`LIKE '% DIAB1%'` cannot, because a leading wildcard means the match can start anywhere, and sorted order tells you nothing about what appears in the middle of a string. **A leading `%` kills the index**, every time, in every engine. It is the string equivalent of the non-sargability rule from Invalid Tweets.
+`LIKE '% DIAB1%'` cannot, because a leading wildcard means the match can start anywhere, and sorted order tells you nothing about what appears in the middle of a string. **A leading `%` kills the index**, every time, in every engine. It is the string equivalent of the non-sargability rule from [Invalid Tweets](../1-select/5-invalid-tweets.md).
 
 When you genuinely need to search inside text, the answer is a different kind of index:
 

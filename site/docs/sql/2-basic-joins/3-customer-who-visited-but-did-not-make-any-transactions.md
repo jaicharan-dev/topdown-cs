@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Basic Joins</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Anti join</span>
 
+**Background:** [SQL join types](../../dbms-essential/5-sql-join-types.md) · [CTEs vs subqueries](../../dbms-additional/25-cte-vs-subquery.md)
+
 > **Problem Statement:** `Visits` has `visit_id` and `customer_id`. `Transactions` has `transaction_id`, `visit_id` and `amount`. Find the users who visited **without making any transactions**, and how many times each of them did so. Return `customer_id` and `count_no_trans`, in any order.
 
 ```text
@@ -56,7 +58,7 @@ The `WHERE` is doing something slightly unusual, and it is worth seeing clearly.
 
 This is the one case where testing a joined column for `IS NULL` is the point rather than a mistake, and it is why **the column you test must come from the right table and must be one that is never null there.** A nullable column cannot distinguish "no match" from "matched a row whose value is null". A primary key is the safe choice, every time.
 
-Earlier, in Find Customer Referee, the lesson was that `NULL` silently drops rows you wanted. Here the same mechanism is the tool. Both come from the same fact: `NULL` means absence, and a `LEFT JOIN` creates absence where there was no match.
+Earlier, in [Find Customer Referee](../1-select/2-find-customer-referee.md), the lesson was that `NULL` silently drops rows you wanted. Here the same mechanism is the tool. Both come from the same fact: `NULL` means absence, and a `LEFT JOIN` creates absence where there was no match.
 
 With the window-shopping visits identified, the rest is counting. `GROUP BY customer_id` collapses each customer's visits into one row, and `COUNT(*)` says how many were collapsed.
 

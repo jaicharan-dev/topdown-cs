@@ -10,6 +10,8 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Aggregate Functions</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Conditional aggregation</span>
 
+**Background:** [WHERE vs HAVING](../../dbms-essential/4-where-vs-having.md)
+
 > **Problem Statement:** `Queries` has `query_name`, `result`, `position` and `rating`. For each `query_name` report two numbers, both rounded to 2 decimals:
 > - **quality**: the average of `rating / position`
 > - **poor_query_percentage**: the percentage of queries with a `rating` **below 3**
@@ -34,7 +36,7 @@ Input:                                        Output:
 
 Search results with a rank and a star rating. A good search engine puts the good results near the top, so a result's value is its rating **discounted by how far down it sat**. Rating 5 at position 1 is excellent; rating 5 at position 200 is nearly worthless because nobody scrolled that far.
 
-Two numbers come out of each query name, and the instructive part is that one of them really is an average of ratios while the other is a proportion. After Average Selling Price warned against averaging ratios, having a problem where averaging ratios is correct is the clearest way to see what the actual rule is.
+Two numbers come out of each query name, and the instructive part is that one of them really is an average of ratios while the other is a proportion. After [Average Selling Price](../3-aggregate-functions/2-average-selling-price.md) warned against averaging ratios, having a problem where averaging ratios is correct is the clearest way to see what the actual rule is.
 
 ---
 
@@ -54,7 +56,7 @@ So the rule is not "never average a ratio". It is:
 
 Here each search result is one result. There it was 100 units against 15.
 
-**Poor query percentage.** The proportion of rows with `rating < 3`, as a percentage. This is the conditional aggregation from Confirmation Rate, scaled by 100:
+**Poor query percentage.** The proportion of rows with `rating < 3`, as a percentage. This is the conditional aggregation from [Confirmation Rate](../2-basic-joins/9-confirmation-rate.md), scaled by 100:
 
 ```sql
 AVG(CASE WHEN rating < 3 THEN 1 ELSE 0 END) * 100
@@ -129,7 +131,7 @@ SELECT query_name,
   ...
 ```
 
-reads the table again per group, correlated, which is the pattern Percentage of Users Attended a Contest warned about. One `GROUP BY` with two aggregates reads it once.
+reads the table again per group, correlated, which is the pattern [Percentage of Users Attended a Contest](../3-aggregate-functions/4-percentage-of-users-attended-a-contest.md) warned about. One `GROUP BY` with two aggregates reads it once.
 
 On the division: `rating / position` with both columns integers returns a decimal in MySQL rather than truncating, which is why no `* 1.0` is needed here. PostgreSQL would do integer division and give `5/2 = 2`, so the portable form is `rating * 1.0 / position`. Worth writing that way by habit, since a query that is right in one engine and silently wrong in another is worse than one that fails.
 
