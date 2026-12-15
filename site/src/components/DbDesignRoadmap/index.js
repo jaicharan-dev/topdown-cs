@@ -255,6 +255,18 @@ const TOTALS = Object.fromEntries(
   ])
 );
 
+/**
+ * And what each is worth, which is not the same number. A checkpoint
+ * counts for its page's difficulty, so the wallet's five checkpoints are
+ * ten points and e-commerce's five are fifteen.
+ */
+const POINTS = Object.fromEntries(
+  QUESTIONS.map((node) => [
+    node.id,
+    manifest.pages.find((page) => page.id === node.id)?.points || 0,
+  ])
+);
+
 export default function DbDesignRoadmap() {
   const { store } = useProgress();
 
@@ -266,13 +278,19 @@ export default function DbDesignRoadmap() {
       return {
         done: collection.members.filter((id) => store?.completed?.[id]).length,
         total: collection.pages,
+        points: collection.points,
       };
     }
 
     const total = TOTALS[nodeId] || 0;
     if (!total) return { done: 0, total: 0 };
     const ticked = Object.keys(checkpointsFor(store, nodeId)).length;
-    return { done: Math.min(ticked, total), total, unit: 'checkpoint' };
+    return {
+      done: Math.min(ticked, total),
+      total,
+      unit: 'checkpoint',
+      points: POINTS[nodeId] || 0,
+    };
   };
 
   // Only shown once there is some: "0m" beside a heading is a reproach,

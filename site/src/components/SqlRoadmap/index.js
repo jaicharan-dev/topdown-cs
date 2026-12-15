@@ -284,6 +284,7 @@ export default function SqlRoadmap() {
       return {
         done: collection.members.filter((id) => doneById[id]).length,
         total: collection.pages,
+        points: collection.points,
       };
     }
 
@@ -292,6 +293,7 @@ export default function SqlRoadmap() {
     return {
       done: Math.min(doneByBlock[nodeId] || 0, block.pages),
       total: block.pages,
+      points: block.points,
     };
   };
 

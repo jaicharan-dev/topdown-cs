@@ -220,13 +220,15 @@ export default function CsRoadmap() {
     if (nodeId === 'cs-all') {
       let done = 0;
       let total = 0;
+      let points = 0;
       for (const id of CS_GROUPS) {
         const group = manifest.groups[id];
         if (!group) continue;
         total += group.pages;
+        points += group.points;
         done += Math.min(doneByGroup[id] || 0, group.pages);
       }
-      return { done, total };
+      return { done, total, points };
     }
 
     const group = manifest.groups[nodeId];
@@ -234,6 +236,7 @@ export default function CsRoadmap() {
     return {
       done: Math.min(doneByGroup[nodeId] || 0, group.pages),
       total: group.pages,
+      points: group.points,
     };
   };
 

@@ -141,7 +141,11 @@ export default function DsaRoadmap() {
     const block = BLOCK_FOR_NODE[nodeId];
     if (!block || !manifest.blocks[block]) return { done: 0, total: 0 };
     const total = manifest.blocks[block].pages;
-    return { done: Math.min(doneByBlock[block] || 0, total), total };
+    return {
+      done: Math.min(doneByBlock[block] || 0, total),
+      total,
+      points: manifest.blocks[block].points,
+    };
   };
 
   // Only shown once there is some: "0m" beside a heading is a

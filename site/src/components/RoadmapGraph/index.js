@@ -772,7 +772,12 @@ export default function RoadmapGraph({
                 // pages; the ones whose nodes are a single long question
                 // count that question's checkpoints, and calling those
                 // "5 pages" to a screen reader is simply false.
-                const { done, total, unit = 'page' } = progressFor(node.id);
+                const {
+                  done,
+                  total,
+                  unit = 'page',
+                  points = 0,
+                } = progressFor(node.id);
                 const hasProgress = done > 0 && total > 0;
                 const railWidth = node.w - 36;
                 const doneState =
@@ -830,11 +835,12 @@ export default function RoadmapGraph({
                     {...(node.href ? { tabIndex: '0', role: 'button' } : {})}
                     aria-label={
                       hasProgress
-                        ? `${node.label}, ${done} of ${total} done`
+                        ? `${node.label}, ${done} of ${total} done` +
+                          (points ? `, worth ${points} points` : '')
                         : total > 0
                           ? `${node.label}, ${total} ${unit}${
                               total === 1 ? '' : 's'
-                            }`
+                            }` + (points ? `, worth ${points} points` : '')
                           : node.label
                     }>
                     <rect
@@ -950,15 +956,29 @@ export default function RoadmapGraph({
 
                     {/* Just under the card, right aligned: the label fills the
                         card and a connector leaves from the bottom centre, so
-                        this corner is the only space reliably free. */}
-                    {total > 0 && (
+                        this corner is the only space reliably free.
+
+                        The points, and only the points. It used to be the
+                        number of pages or checkpoints, which reads as a
+                        point value whether or not it is one, and since a
+                        checkpoint is worth its page's difficulty the two
+                        differ: the wallet is five checkpoints and ten
+                        points. Showing the count made the reweighting look
+                        like it had never happened.
+
+                        No unit and no fraction. The bar directly above is
+                        what shows progress, and the node's done state
+                        styles the whole card, so a second progress readout
+                        here was repeating what the picture already said. */}
+                    {points > 0 && (
                       <text
                         x={node.w / 2}
                         y={node.h / 2 + 14}
                         textAnchor="end"
                         pointerEvents="none"
+                        aria-hidden="true"
                         className="csf-graph-node-count">
-                        {hasProgress ? `${done}/${total}` : total}
+                        {points}
                       </text>
                     )}
                   </g>

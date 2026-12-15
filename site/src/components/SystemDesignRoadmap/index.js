@@ -446,6 +446,7 @@ export default function SystemDesignRoadmap() {
       return {
         done: Math.min(doneByGroup[nodeId] || 0, group.pages),
         total: group.pages,
+        points: group.points,
       };
     }
 
@@ -458,9 +459,18 @@ export default function SystemDesignRoadmap() {
     const marks = page.checkpoints ? page.checkpoints.length : 0;
     if (marks) {
       const ticked = Object.keys(checkpointsFor(store, nodeId)).length;
-      return { done: Math.min(ticked, marks), total: marks, unit: 'checkpoint' };
+      return {
+        done: Math.min(ticked, marks),
+        total: marks,
+        unit: 'checkpoint',
+        points: page.points,
+      };
     }
-    return { done: store?.completed?.[nodeId] ? 1 : 0, total: 1 };
+    return {
+      done: store?.completed?.[nodeId] ? 1 : 0,
+      total: 1,
+      points: page.points,
+    };
   };
 
   // Only this section's reading time. The CN and DBMS lanes report their
