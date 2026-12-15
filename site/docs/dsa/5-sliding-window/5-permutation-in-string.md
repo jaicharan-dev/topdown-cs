@@ -12,10 +12,53 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** You are given two strings `s1` and `s2`. Return `true` if any rearrangement of `s1` appears as a stretch inside `s2`.
 
+---
+
+### Examples
+
 ```text
 Input:  s1 = "ab", s2 = "eidbaooo"
 Output: true
+
+Explanation:
+  ba sits at index 3, and ba is a rearrangement
+  of ab. Note that ab itself never appears, so
+  a plain substring test would say false.
 ```
+
+```text
+Input:  s1 = "ab", s2 = "eidboaoo"
+Output: false
+
+Explanation:
+  The a and the b are both present but never
+  next to each other. A permutation has to
+  occupy one unbroken stretch.
+```
+
+```text
+Input:  s1 = "ab", s2 = "ba"
+Output: true
+
+Explanation:
+  The match is the very first window, and there
+  is nothing after it to slide onto. Code that
+  only compares after sliding never checks this
+  one and returns false.
+```
+
+---
+
+### Constraints
+
+```text
+1 <= s1.length, s2.length <= 10^4
+s1 and s2 consist of lowercase English letters.
+```
+
+`s1` may be longer than `s2`, which makes the answer `false` with no window to place.
+
+Both strings are at least one character, so there is no empty-input case to reason about.
 
 ---
 
@@ -92,6 +135,16 @@ class Solution:
 
         return False
 ```
+
+---
+
+### Common mistakes
+
+**Never checking the first window.** The loop that slides the window starts after the first one is already built, so the first position is only tested if you test it explicitly before the loop. On `s1 = "ab"` and `s2 = "ba"` the two strings are the same length, the loop body never runs, and the function returns `false` when the answer is `true`. Longer inputs hide this, since a later window usually matches anyway: on `"ab"` and `"eidbaooo"` the same broken code returns `true` and looks fine.
+
+**Testing for a substring instead of a permutation.** Reaching for `s1 in s2` answers a different question. On `s1 = "ab"` and `s2 = "eidbaooo"` it returns `false`, because the literal `ab` never appears, but `ba` does and that is a permutation, so the answer is `true`. The letters are allowed to be in any order inside the window.
+
+**Comparing sets of letters rather than counts.** A set loses the quantities, so `aab` and `abb` look identical to it. On `s1 = "aab"` and `s2 = "abb"` the set version returns `true` when the correct answer is `false`. The window has to hold the same letters *in the same numbers*, which is what a counter compares and a set cannot.
 
 ---
 

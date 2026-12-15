@@ -12,10 +12,52 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** You are given an array of `0`s and `1`s and a budget `k`. You may flip up to `k` zeros into ones. Find the longest run of consecutive ones you can end up with.
 
+---
+
+### Examples
+
 ```text
-Input:  nums = [1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0], k = 2
+Input:  nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2
 Output: 6
+
+Explanation:
+  Flip the two zeros at index 4 and 5 and the
+  stretch from index 3 to index 9 becomes six
+  ones. The zero at index 3 is left outside.
 ```
+
+```text
+Input:  nums = [0,0,0,1], k = 4
+Output: 4
+
+Explanation:
+  The budget is larger than the number of
+  zeros, so the whole array can be made ones.
+  A budget bigger than the array is allowed.
+```
+
+```text
+Input:  nums = [0,0,1,1,0,0], k = 0
+Output: 2
+
+Explanation:
+  No flips at all, so the answer is the longest
+  run of ones that is already there. A window
+  holding exactly k zeros is legal, and with
+  k = 0 that means no zeros.
+```
+
+---
+
+### Constraints
+
+```text
+1 <= nums.length <= 10^5
+nums[i] is either 0 or 1.
+0 <= k <= nums.length
+```
+
+Only zeros and ones, so the spending is a single integer rather than a table of counts. `k` can be `0`, and it can be the whole length, and the same loop handles both with no special case.
 
 ---
 
@@ -41,7 +83,9 @@ Two details worth noticing:
 
 **The shrink is a `while`, not an `if`.** After a zero arrives you may need to discard several ones before reaching the zero that actually refunds your budget.
 
-**You never need to know which zeros you flipped.** Only how many are in the window. That is the whole reason this is a counting problem rather than a search.
+An `if` here happens to return the same answer, for the same reason the high-water count works in **Longest Repeating Character Replacement**: the window then slides instead of shrinking, and it only ever grows when a legal window allows it. The `while` is still the version to write, because it keeps the window genuinely legal at every step, so its width always means what it says.
+
+**You never need to know which zeros you flipped.** Only how many are in the window. That is why this is a counting problem rather than a search.
 
 ---
 
@@ -83,6 +127,16 @@ class Solution:
 
         return best
 ```
+
+---
+
+### Common mistakes
+
+**Shrinking while `zeros >= k` instead of `zeros > k`.** The budget is spendable, so a window holding exactly `k` zeros is legal and must be kept. With `>=`, the window is torn down the moment it uses its full allowance. On `nums = [1,1,0,1,1]` with `k = 1`, the correct answer is `5`, the whole array with its single zero flipped. The `>=` version returns `2`. On the long example with `k = 2` it returns `5` instead of `6`.
+
+**Refunding a flip for every value that leaves.** Only a zero leaving the window gives a flip back; a one leaving gives nothing. Drop the `if nums[left] == 0` test and the spending falls every time the left edge moves, so the window thinks it has budget it never had. On `[1,1,1,0,0,0,1,1,1,1,0]` with `k = 2` it returns `9`, which is longer than any stretch of that array containing only two zeros.
+
+**Recording the best before the repair.** Measure the window straight after the new value arrives and you measure it while it is still over budget. On the long example with `k = 2` the window reaches 7 wide holding three zeros, and that 7 is recorded and returned instead of `6`. Repair first, measure second.
 
 ---
 

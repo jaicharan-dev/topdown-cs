@@ -12,10 +12,54 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** You are given two strings `s` and `p`. Find every position in `s` where an anagram of `p` begins, and return those positions in any order.
 
+---
+
+### Examples
+
 ```text
 Input:  s = "cbaebabacd", p = "abc"
-Output: [0, 6]
+Output: [0,6]
+
+Explanation:
+  cba at index 0 and bac at index 6 both hold
+  one a, one b and one c, so both are anagrams
+  of abc. Order inside the window never
+  matters, only the counts.
 ```
+
+```text
+Input:  s = "abab", p = "ab"
+Output: [0,1,2]
+
+Explanation:
+  Windows may overlap. ab, ba and ab all
+  qualify, so every starting position is in
+  the answer.
+```
+
+```text
+Input:  s = "abb", p = "aab"
+Output: []
+
+Explanation:
+  The window abb has the same distinct letters
+  as aab but not the same quantities. Comparing
+  sets of letters would wrongly match here, so
+  counts are what the comparison needs.
+```
+
+---
+
+### Constraints
+
+```text
+1 <= s.length, p.length <= 3 * 10^4
+s and p consist of lowercase English letters.
+```
+
+`p` may be longer than `s`, in which case no window fits and the answer is empty.
+
+Lowercase only, so both tallies are capped at 26 entries and comparing them is constant work.
 
 ---
 
@@ -88,6 +132,16 @@ class Solution:
 
         return out
 ```
+
+---
+
+### Common mistakes
+
+**Recording the right edge instead of the window's start.** The problem asks where each anagram *begins*. When the window ending at `right` matches, its start is `right - width + 1`. Append `right` and you report the last character of each match rather than the first: on `s = "cbaebabacd"` with `p = "abc"` the output is `[0, 8]` where it should be `[0, 6]`. The first entry is right by accident, because the initial window is checked before the loop, which makes this harder to spot.
+
+**Comparing sets of letters rather than counts.** A set says which letters are present and says nothing about how many, so it cannot tell `aab` from `abb`. On `s = "abbab"` with `p = "aab"` the set version reports `[0, 1, 2]` when the correct answer is `[]`, because every window of width three there happens to contain both an `a` and a `b`. An anagram is about quantities, so the comparison has to be between counts.
+
+**Assuming a leftover zero count is harmless.** Decrementing a letter to zero without deleting the entry leaves a tally like `{'a': 1, 'b': 0}`, which is not the same object as `{'a': 1}`. On Python 3.10 and later `Counter.__eq__` ignores zero counts, so this quietly works. Before 3.10 `Counter` used plain dictionary equality, where `{'a': 1, 'b': 0} == {'a': 1}` is `False`, and the same code misses matches. Deleting the entry costs one line and is correct on every version, which is why the code below does it.
 
 ---
 

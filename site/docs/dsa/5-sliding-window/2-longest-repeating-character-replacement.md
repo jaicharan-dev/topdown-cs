@@ -12,10 +12,53 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** You are given a string `s` of uppercase letters and a budget `k`. You may change up to `k` characters into any other letters. Find the length of the longest stretch you can turn into a single repeated letter.
 
+---
+
+### Examples
+
+```text
+Input:  s = "ABAB", k = 2
+Output: 4
+
+Explanation:
+  Change both Bs into As and the whole string
+  is one repeated letter. Length 4.
+```
+
 ```text
 Input:  s = "AABABBA", k = 1
 Output: 4
+
+Explanation:
+  The best stretch is AABA, which is 4 long and
+  has three As, so one change turns it into
+  AAAA. Any 5 long stretch here would need two.
 ```
+
+```text
+Input:  s = "ABCDE", k = 1
+Output: 2
+
+Explanation:
+  Every letter is different, so a stretch of
+  length L needs L - 1 changes. With a budget
+  of 1 the answer is 2, not 1. A window is
+  always allowed to spend its whole budget.
+```
+
+---
+
+### Constraints
+
+```text
+1 <= s.length <= 10^5
+s consists of only uppercase English letters.
+0 <= k <= s.length
+```
+
+`k` can be `0`, meaning no changes at all, which reduces the problem to the longest run of one repeated letter. It can also be as large as the whole string, in which case the answer is the whole string.
+
+Only 26 possible letters is what keeps the counts at constant size.
 
 ---
 
@@ -28,7 +71,9 @@ Whichever one already appears the most, obviously. Every other character in that
 So for a stretch to be achievable:
 
 ```text
-characters that must change = length of the stretch - count of its most common letter
+changes needed =
+    length of the stretch
+    - count of its most common letter
 ```
 
 and that number has to be within `k`. Otherwise the stretch costs more changes than you are allowed, and it is out of reach.
@@ -91,6 +136,16 @@ class Solution:
 ```
 
 Note the `if` rather than a `while`. The left edge moves at most one step per character, which is what makes the window slide instead of collapsing.
+
+---
+
+### Common mistakes
+
+**Testing `> k` as `>= k`.** The budget is what you are allowed to spend, not what you must stay under. Writing `if (right - left + 1) - max_count >= k` shrinks a window that is exactly affordable. On `s = "AABABBA"` with `k = 1`, the window `AAB` needs exactly one change, which is allowed, but the `>=` test evicts it anyway. The answer comes back as `2` instead of `4`. On `"ABAB"` with `k = 2` it gives `3` instead of `4`. Shrink only when the cost has gone past the budget.
+
+**Recording the best before the shrink rather than after.** The window is measured while it is still over budget, so the function reports a stretch it could not actually afford. On `"AABABBA"` with `k = 1`, the window reaches `AABAB`, which is 5 long and needs 2 changes. Measured before the left edge moves, that 5 is recorded and returned. The real answer is `4`. Measure after the window has been made legal again.
+
+**Not decrementing the count when the left edge moves.** The letter leaving the window has to leave the counts too. Skip `counts[s[left]] -= 1` and the tallies describe letters that are no longer there, so the window looks cheaper than it is and never shrinks enough. On `"AABABBA"` with `k = 1` it returns `5` instead of `4`. This one is easy to miss because the `max_count` high-water mark is deliberately never recalculated, which can make a stale count look like a design decision rather than a bug.
 
 ---
 

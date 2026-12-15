@@ -3469,7 +3469,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
-      "words": 703,
+      "words": 1141,
       "url": "/docs/dsa/sliding-window/1-longest-substring-without-repeating-characters",
       "leetcode": {
         "number": 3,
@@ -3484,7 +3484,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "words": 740,
+      "words": 1180,
       "url": "/docs/dsa/sliding-window/2-longest-repeating-character-replacement",
       "leetcode": {
         "number": 424,
@@ -3499,7 +3499,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "words": 660,
+      "words": 1101,
       "url": "/docs/dsa/sliding-window/3-max-consecutive-ones-iii",
       "leetcode": {
         "number": 1004,
@@ -3514,7 +3514,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "words": 720,
+      "words": 1138,
       "url": "/docs/dsa/sliding-window/4-find-all-anagrams-in-a-string",
       "leetcode": {
         "number": 438,
@@ -3529,7 +3529,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 692,
+      "words": 1060,
       "url": "/docs/dsa/sliding-window/5-permutation-in-string",
       "leetcode": {
         "number": 567,
@@ -3544,7 +3544,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "words": 720,
+      "words": 1152,
       "url": "/docs/dsa/sliding-window/6-minimum-size-subarray-sum",
       "leetcode": {
         "number": 209,
@@ -3559,7 +3559,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 7,
-      "words": 872,
+      "words": 1301,
       "url": "/docs/dsa/sliding-window/7-minimum-window-substring",
       "leetcode": {
         "number": 76,
@@ -3574,7 +3574,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 8,
-      "words": 804,
+      "words": 1219,
       "url": "/docs/dsa/sliding-window/8-sliding-window-maximum",
       "leetcode": {
         "number": 239,

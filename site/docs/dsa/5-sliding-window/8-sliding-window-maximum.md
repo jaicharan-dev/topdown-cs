@@ -12,10 +12,54 @@ sidebar_class_name: sidebar-hard
 
 > **Problem Statement:** You are given an array `nums` and a window of width `k` that slides from the left end to the right end, one step at a time. Report the largest value in the window at each of its positions.
 
+---
+
+### Examples
+
 ```text
-Input:  nums = [1, 3, -1, -3, 5, 3, 6, 7], k = 3
-Output: [3, 3, 5, 5, 6, 7]
+Input:  nums = [1,3,-1,-3,5,3,6,7], k = 3
+Output: [3,3,5,5,6,7]
+
+Explanation:
+  Six windows fit in eight values. The 3 wins
+  the first two, then 5 takes over, then 6,
+  then 7. Values can be negative.
 ```
+
+```text
+Input:  nums = [7,2,4], k = 2
+Output: [7,4]
+
+Explanation:
+  The second window is [2,4], so the 7 has
+  already slid out and must not be reported.
+  This is the case that catches an off by one
+  in the expiry test.
+```
+
+```text
+Input:  nums = [9,9,9], k = 2
+Output: [9,9]
+
+Explanation:
+  Equal values are separate elements with
+  separate positions. Holding values rather
+  than positions makes them indistinguishable.
+```
+
+---
+
+### Constraints
+
+```text
+1 <= nums.length <= 10^5
+-10^4 <= nums[i] <= 10^4
+1 <= k <= nums.length
+```
+
+`k` may equal the whole array, giving a single window, and it may be `1`, giving back the array unchanged. The same loop handles both.
+
+A hundred thousand values rules out rescanning each window, which would be $O(n k)$.
 
 ---
 
@@ -93,6 +137,16 @@ class Solution:
 
 ---
 
+### Common mistakes
+
+**Testing expiry as `candidates[0] < i - k`.** A position is outside a window of width `k` ending at `i` once it is at or before `i - k`, so the test needs `<=`. With `<`, an element that has just left the window survives one extra step. On `nums = [7, 2, 4]` with `k = 2` the second window is `[2, 4]`, but the stale `7` is still at the front and gets reported, giving `[7, 7]` instead of `[7, 4]`. The long example passes this bug untouched, because its maximum is evicted from the back before it ever has a chance to expire.
+
+**Storing values instead of positions.** Without positions there is no way to tell which element is leaving, so expiry has to guess by comparing values, and equal values are indistinguishable. On `nums = [3, 3, 1, 1]` with `k = 2`, the first `3` slides out and the value-based check removes the front `3`, which is actually the second one and still in range. The output is `[3, 1, 1]` where it should be `[3, 3, 1]`. Positions are what make step three possible.
+
+**Recording from `i >= k` instead of `i >= k - 1`.** The window is full as soon as `k` elements have been seen, and after `k` elements the last index is `k - 1`. Starting one step late skips the very first window: on the long example the output is `[3, 5, 5, 6, 7]`, five values where six are expected. A result that is one short is a reliable sign of this.
+
+---
+
 ### Time and space complexity
 
 #### Time: $O(n)$
@@ -103,7 +157,7 @@ The naive approach of scanning each window is $O(n k)$, which for a large window
 
 #### Space: $O(k)$
 
-The queue never holds more than one position per slot in the window, since anything that falls out of range is dropped from the front.
+The queue never holds more than one position per slot in the window, since anything that has slid out of range is dropped from the front.
 
 ---
 

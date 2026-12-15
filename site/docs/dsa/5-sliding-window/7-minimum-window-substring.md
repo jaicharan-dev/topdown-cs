@@ -12,10 +12,56 @@ sidebar_class_name: sidebar-hard
 
 > **Problem Statement:** You are given strings `s` and `t`. Find the shortest stretch of `s` that contains every character of `t`, including repeats. If no such stretch exists, return an empty string.
 
+---
+
+### Examples
+
 ```text
 Input:  s = "ADOBECODEBANC", t = "ABC"
 Output: "BANC"
+
+Explanation:
+  ADOBEC also contains all three letters, but
+  it is 6 long and BANC is 4. Extra letters in
+  between are allowed, they just cost width.
 ```
+
+```text
+Input:  s = "a", t = "aa"
+Output: ""
+
+Explanation:
+  The list asks for two a's and s has only one,
+  so no window qualifies. Anything that tracks
+  which letters are present rather than how
+  many would wrongly answer "a" here.
+```
+
+```text
+Input:  s = "ADOBECODEBANC", t = "AABC"
+Output: "ADOBECODEBA"
+
+Explanation:
+  Two a's are needed now, and the only stretch
+  holding both along with a b and a c runs from
+  the start to the second a.
+```
+
+---
+
+### Constraints
+
+```text
+m == s.length
+n == t.length
+1 <= m, n <= 10^5
+s and t consist of uppercase and lowercase
+English letters.
+```
+
+Case matters, so `A` and `a` are different characters and the alphabet is 52 wide, not 26.
+
+`t` may contain the same letter more than once, which is the detail most wrong answers lose.
 
 ---
 
@@ -107,6 +153,16 @@ class Solution:
 
         return s[best_start:best_start + best_len]
 ```
+
+---
+
+### Common mistakes
+
+**Setting `required` to `len(t)` instead of the number of distinct letters.** `have` counts letters that are fully stocked, so it can never rise above the number of distinct letters in `t`. If `t` has a repeat, the two numbers differ and the window is never considered valid. With `s = "AABC"` and `t = "AABC"`, `len(t)` is `4` but there are only `3` distinct letters, so `have` tops out at `3`, the inner loop never runs, and the function returns `""` when the whole string is the answer. On `t = "ABC"` the two numbers happen to be equal, which is why this passes the headline example and fails on repeats.
+
+**Tracking which letters are present rather than how many.** A set says `t = "aa"` needs an `a` and stops there. On `s = "a"` with `t = "aa"` that reports `"a"` when the correct answer is `""`, and on `s = "ABAC"` with `t = "AAB"` it reports `"AB"` instead of `"ABA"`. The shopping list has quantities, so the basket has to be counted, not just checked off.
+
+**Dropping `have` on `<=` rather than `<`.** When a letter leaves, the window stops being valid only once its count falls *below* what is needed. Testing `window[leaving] <= need[leaving]` fires one step early, while the count is still exactly right, so the loop stops shrinking a window that is still valid. On `s = "ADOBECODEBANC"` with `t = "ABC"` it returns `"ADOBEC"`, the first valid window it finds, and never squeezes down to `"BANC"`.
 
 ---
 

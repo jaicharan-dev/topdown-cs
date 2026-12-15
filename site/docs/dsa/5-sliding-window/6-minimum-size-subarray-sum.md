@@ -12,10 +12,54 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** You are given an array of positive numbers and a `target`. Find the shortest stretch of the array whose sum reaches the target or goes past it. If no stretch does, return `0`.
 
+---
+
+### Examples
+
 ```text
-Input:  target = 7, nums = [2, 3, 1, 2, 4, 3]
+Input:  target = 7, nums = [2,3,1,2,4,3]
 Output: 2
+
+Explanation:
+  [4,3] sums to 7, which reaches the target,
+  and no single number does. Longer stretches
+  qualify too, but we want the shortest.
 ```
+
+```text
+Input:  target = 4, nums = [1,4,4]
+Output: 1
+
+Explanation:
+  A single 4 already reaches the target, so the
+  answer is 1. The sum has to reach the target
+  or pass it, not equal it exactly.
+```
+
+```text
+Input:  target = 11, nums = [1,1,1,1,1,1,1,1]
+Output: 0
+
+Explanation:
+  The whole array only sums to 8, so nothing
+  qualifies and the answer is 0 rather than
+  some default length. This is the case that
+  catches a missing "never qualified" check.
+```
+
+---
+
+### Constraints
+
+```text
+1 <= target <= 10^9
+1 <= nums.length <= 10^5
+1 <= nums[i] <= 10^4
+```
+
+Read `1 <= nums[i]` carefully, because the whole method rests on it. Every number is strictly positive, so adding always raises the sum and removing always lowers it.
+
+The target can reach `10^9` while the array sums to at most `10^9` as well, so "nothing qualifies" is a real case and not a theoretical one.
 
 ---
 
@@ -79,6 +123,16 @@ class Solution:
 
         return best if best <= len(nums) else 0
 ```
+
+---
+
+### Common mistakes
+
+**Returning the sentinel when nothing qualified.** Starting `best` at `len(nums) + 1` is the easy way to mean "not found", but it has to be translated back into `0` at the end. Forget that and `target = 11` with `nums = [1,1,1,1,1,1,1,1]` returns `9`, which is both wrong and longer than the array it supposedly describes. The sum never reaches `11`, so the loop never records anything and the sentinel falls straight through.
+
+**Shrinking with `if` instead of `while`.** One number arriving can leave the window with slack enough to drop several from the left, and only a loop will take them all. With an `if`, the left edge moves one step per arrival at most and the window stays fatter than the shortest one. On `target = 7` with `nums = [2,3,1,2,4,3]` the result is `4` instead of `2`, and on `target = 4` with `nums = [1,4,4]` it is `2` instead of `1`. This matters here in a way it does not on the "longest" problems, where a window that fails to shrink is harmless.
+
+**Recording the length after shrinking rather than before.** Inside the loop the window is still valid when you enter it and may not be once the left edge has moved. Measure after the move and you measure a window whose sum has already dropped below the target. On `target = 7` with `nums = [2,3,1,2,4,3]` that returns `1`, claiming a single element reaches `7` when the largest one is `4`. Measure first, then shrink.
 
 ---
 
