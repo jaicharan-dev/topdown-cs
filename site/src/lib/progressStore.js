@@ -996,7 +996,14 @@ export function summarise(store, manifest) {
     // the last tick writes the completion itself; it happens after a merge,
     // where two devices held different halves of the same page.
     const finished = Boolean(done[page.id]) || (total > 0 && ticked >= total);
-    const points = total ? ticked : finished ? page.points : 0;
+
+    // A ticked checkpoint is worth its page's difficulty weight, matching
+    // how the manifest totals them: a page's points are its checkpoint
+    // count times that weight. Scoring a tick as 1 here while the manifest
+    // weighted it would put the ceiling out of reach, so the weight is read
+    // from the manifest rather than written down twice.
+    const weight = manifest.weights?.[page.difficulty] || 1;
+    const points = total ? ticked * weight : finished ? page.points : 0;
 
     if (!finished && !points) continue;
 

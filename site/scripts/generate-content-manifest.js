@@ -290,21 +290,40 @@ function generate() {
       .split(/\s+/)
       .filter(Boolean).length;
 
-    // One point per checkpoint on a page that has them, the difficulty
-    // weight on a page that does not.
+    // A checkpoint is worth its page's difficulty weight; a page without
+    // checkpoints is worth that weight once.
     //
-    // The old rule gave the Splitwise page, twelve thousand words and about
-    // an hour, two points, the same as any other medium page and twice a
-    // seven hundred word Two Sum. The ladder was not slightly off about the
-    // design section; it was off by a factor of five, and nobody could see
-    // it because the number looked reasonable next to its neighbours.
+    // Two corrections, a year apart. The first: the Splitwise page, twelve
+    // thousand words and about an hour, scored two points, the same as any
+    // other medium page and twice a seven hundred word Two Sum. Counting
+    // checkpoints fixed the gross version of that.
+    //
+    // The second is this one. `checkpoints.length || POINTS[difficulty]`
+    // reads as a sensible fallback and is actually a cliff: the difficulty
+    // weight stops applying the moment a page has checkpoints, so a hard
+    // design and an easy one with five checkpoints each scored the same.
+    // That contradicts the line above POINTS, which says a harder page is
+    // worth more toward a rank. Multiplying restores it.
+    //
+    // Only sixteen pages carry checkpoints, the six DB Design questions and
+    // the ten System Design ones, so this moves exactly the two sections
+    // whose pages are an hour of reading apiece and nothing else. DB Design
+    // goes from 3.9% of the site's points to 7.3% against a 6.6% share of
+    // its words, and System Design from 9.3% to 16.8%. DSA comes down from
+    // 39.9% to 34.9% by dilution rather than by being penalised.
+    //
+    // summarise() in progressStore scores a part-read page as its ticked
+    // checkpoints, so it multiplies by the same weight from manifest.weights.
+    // The two have to agree or the ladder cannot reach 100%: totalPoints
+    // would count the weighted figure while completedPoints counted raw
+    // ticks, and the bar would stop at 804 of 920 with every page read.
     const page = {
       id,
       group,
       block,
       title: fm.title || id,
       difficulty,
-      points: checkpoints.length || POINTS[difficulty],
+      points: (checkpoints.length || 1) * POINTS[difficulty],
       position: Number(fm.sidebar_position) || 0,
       words,
       url: routeFor(relPath, id),
