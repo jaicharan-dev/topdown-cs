@@ -80,7 +80,7 @@ export function mapForGroup(group) {
   if (group === 'sd-essential' || group === 'sd-designs') {
     return { url: '/?tab=system-design', label: 'System Design' };
   }
-  if (group === 'sql') return { url: '/?tab=sql', label: 'SQL 50' };
+  if (group === 'sql') return { url: '/?tab=sql', label: 'SQL' };
   return { url: '/?tab=cs', label: 'CS Fundamentals' };
 }
 

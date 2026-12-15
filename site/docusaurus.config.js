@@ -376,7 +376,7 @@ const config = {
           },
           {
             to: '/?tab=sql',
-            label: 'SQL 50',
+            label: 'SQL',
             position: 'left',
             className: 'csf-drawer-only',
             activeBasePath: '/__no_match',

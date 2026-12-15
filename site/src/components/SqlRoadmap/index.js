@@ -1,5 +1,9 @@
 /**
- * LeetCode's SQL 50, as one flowchart.
+ * The SQL section, as one flowchart.
+ *
+ * The section holds LeetCode's SQL 50 today and is named for the subject
+ * rather than for that one study plan, so later material can land beside
+ * it without the tab lying about what is in it.
  *
  * Seven nodes rather than fifty, one per section of the study plan. The
  * other maps make a node a topic and the DSA map makes one a category of
@@ -202,8 +206,8 @@ export default function SqlRoadmap() {
       progressFor={progressFor}
       meta={readingTime}
       idPrefix="csf-sql"
-      title="SQL 50"
-      label="LeetCode's SQL 50, by section and what each one builds on"
+      title="SQL"
+      label="SQL, by section and what each one builds on"
     />
   );
 }

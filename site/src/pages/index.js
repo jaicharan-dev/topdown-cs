@@ -32,7 +32,7 @@ const TABS = [
   { id: 'cs', label: 'CS Fundamentals', groups: CS_GROUPS },
   { id: 'db-design', label: 'DB Design', groups: DB_DESIGN_GROUPS },
   { id: 'system-design', label: 'System Design', groups: SYSTEM_DESIGN_GROUPS },
-  { id: 'sql', label: 'SQL 50', groups: SQL_GROUPS },
+  { id: 'sql', label: 'SQL', groups: SQL_GROUPS },
 ];
 
 const DEFAULT_TAB = TABS[0].id;

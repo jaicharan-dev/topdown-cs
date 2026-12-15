@@ -50,7 +50,7 @@ const BLOCK_LABELS = {
   'sd-essential': 'System Design Essential',
   'sd-designs': 'System Design Questions',
   dsa: 'DSA',
-  sql: 'SQL 50',
+  sql: 'SQL',
 };
 
 function titleCase(dirName) {
