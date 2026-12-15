@@ -33,19 +33,30 @@
  *
  * ---- Geometry ----
  *
- * Six rows at the 134 pitch the other maps use, starting at 120 rather
- * than 62 to leave headroom for the first theory node, which sits 67 above
- * its row and would otherwise be off the top of the canvas.
+ * Three columns. Questions down the spine at 565, theory out at 175 and
+ * 950, and a theory node sits on the SAME row as the questions it serves,
+ * joined by a straight horizontal line.
  *
- * Three columns: theory left at 170, the spine at 565, theory right at 945.
- * The split row carries four nodes and is the tight one, so its two
- * question nodes are pulled in to 450 and 700, which leaves 37 clear
- * either side of the theory columns.
+ * It was drawn the other way first, with each theory node half a row up
+ * and an ordinary downward wire into the spine. That looked cramped, and
+ * the reason is in the connector: the default geometry lays its
+ * horizontal run halfway between the source's bottom and the target's
+ * top, which here was about twenty pixels apart while the wire travelled
+ * four hundred sideways. The corner radii clamp to whatever vertical
+ * space is left, so they collapsed to nothing and every wire came out a
+ * flat staple pinned against the row above.
  *
- * Every theory edge runs from a node half a row up and off to one side,
- * down into the spine. The renderer draws source bottom to target top, so
- * a sideways node on the same row would draw a wire backwards; the half
- * row offset is what makes an existing connector do the right thing.
+ * Level with its target, a sideways wire is one straight horizontal line
+ * and the problem disappears, so the renderer learned `side` edges. The
+ * row pitch went 134 to 156 at the same time, which is breathing room
+ * rather than a fix.
+ *
+ * The split row is the tight one, four nodes across: theory at both ends,
+ * and its two question nodes pulled in to 440 and 700. That leaves 40
+ * clear on the left, 60 in the middle and 60 on the right.
+ *
+ * Nothing crosses. The spine's wires run vertically in the bands between
+ * rows; the theory wires run horizontally along the rows themselves.
  */
 
 import React from 'react';
@@ -57,7 +68,7 @@ import RoadmapGraph from '@site/src/components/RoadmapGraph';
 import { topicUrl } from '@site/src/lib/topics';
 
 const VIEW_W = 1130;
-const VIEW_H = 884;
+const VIEW_H = 980;
 
 export const SQL_GROUPS = ['sql'];
 
@@ -76,26 +87,23 @@ export const SQL_COLLECTIONS = [
   'sql-theory/7-query-performance',
 ];
 
-/** Six question rows, 134 apart. */
+/** Six rows, 156 apart. Theory shares a row with its questions. */
 const ROW = {
-  entry: 120,
-  joins: 254,
-  aggregates: 388,
-  grouping: 522,
-  split: 656,
-  strings: 790,
+  entry: 100,
+  joins: 256,
+  aggregates: 412,
+  grouping: 568,
+  split: 724,
+  strings: 880,
 };
 
-/** A theory node sits this far above the row it feeds. */
-const LIFT = 67;
-
-const COL = { left: 170, spine: 565, right: 945 };
+const COL = { left: 175, spine: 565, right: 950 };
 
 const QUESTIONS = [
   {
     id: 'sql/1-select',
     label: 'Select',
-    x: COL.spine, y: ROW.entry, w: 155, h: 48,
+    x: COL.spine, y: ROW.entry, w: 155, h: 46,
     accent: '#60a5fa',
   },
   {
@@ -122,7 +130,7 @@ const QUESTIONS = [
   {
     id: 'sql/5-advanced-select-and-joins',
     label: 'Advanced Select & Joins',
-    x: 450, y: ROW.split, w: 235, h: 44,
+    x: 440, y: ROW.split, w: 235, h: 44,
     accent: '#38bdf8',
   },
   {
@@ -142,17 +150,19 @@ const QUESTIONS = [
 ];
 
 /**
- * Theory, alternating sides so no two consecutive wires come from the same
- * direction. `kind: 'prerequisite'` is the renderer's existing style for a
- * node that is supporting material rather than the main line, which is
- * what these are, and several of them genuinely do live in another tab.
+ * Theory, level with the questions it explains and alternating sides so
+ * no two consecutive wires come from the same direction.
+ *
+ * `kind: 'prerequisite'` is the renderer's existing style for supporting
+ * material rather than the main line, which is what these are, and ten of
+ * the pages behind them genuinely do live in another tab.
  */
 const THEORY = [
   {
     id: 'sql-theory/1-query-mechanics',
     label: 'Query Mechanics',
     kind: 'prerequisite',
-    x: COL.left, y: ROW.entry - LIFT, w: 210, h: 42,
+    x: COL.left, y: ROW.entry, w: 210, h: 44,
     accent: '#94a3b8',
     feeds: 'sql/1-select',
   },
@@ -160,7 +170,7 @@ const THEORY = [
     id: 'sql-theory/2-nulls-and-duplicates',
     label: 'NULL & Duplicates',
     kind: 'prerequisite',
-    x: COL.right, y: ROW.joins - LIFT, w: 215, h: 42,
+    x: COL.right, y: ROW.joins, w: 215, h: 44,
     accent: '#94a3b8',
     feeds: 'sql/2-basic-joins',
   },
@@ -168,7 +178,7 @@ const THEORY = [
     id: 'sql-theory/3-shaping-results',
     label: 'Shaping Results',
     kind: 'prerequisite',
-    x: COL.left, y: ROW.aggregates - LIFT, w: 205, h: 42,
+    x: COL.left, y: ROW.aggregates, w: 205, h: 44,
     accent: '#94a3b8',
     feeds: 'sql/3-aggregate-functions',
   },
@@ -176,7 +186,7 @@ const THEORY = [
     id: 'sql-theory/4-text-and-dates',
     label: 'Text & Dates',
     kind: 'prerequisite',
-    x: COL.right, y: ROW.grouping - LIFT, w: 180, h: 42,
+    x: COL.right, y: ROW.grouping, w: 180, h: 44,
     accent: '#94a3b8',
     feeds: 'sql/4-sorting-and-grouping',
   },
@@ -184,7 +194,7 @@ const THEORY = [
     id: 'sql-theory/5-window-functions',
     label: 'Window Functions',
     kind: 'prerequisite',
-    x: COL.left, y: ROW.split - LIFT, w: 215, h: 42,
+    x: COL.left, y: ROW.split, w: 215, h: 44,
     accent: '#94a3b8',
     feeds: 'sql/5-advanced-select-and-joins',
   },
@@ -192,7 +202,7 @@ const THEORY = [
     id: 'sql-theory/6-subquery-forms',
     label: 'Subquery Forms',
     kind: 'prerequisite',
-    x: COL.right, y: ROW.split - LIFT, w: 200, h: 42,
+    x: COL.right, y: ROW.split, w: 200, h: 44,
     accent: '#94a3b8',
     feeds: 'sql/6-subqueries',
   },
@@ -200,7 +210,7 @@ const THEORY = [
     id: 'sql-theory/7-query-performance',
     label: 'Query Performance',
     kind: 'prerequisite',
-    x: COL.left, y: ROW.strings - LIFT, w: 220, h: 42,
+    x: COL.left, y: ROW.strings, w: 220, h: 44,
     accent: '#94a3b8',
     feeds: 'sql/7-string-functions',
   },
@@ -212,12 +222,10 @@ const NODES = [...QUESTIONS, ...THEORY].map((node) => ({
 }));
 
 /**
- * The spine, then one wire per theory node into the section it serves.
+ * The spine down the middle, then one sideways wire per theory node.
  *
  * The four around the split leave and arrive 45 either side of centre so
- * each is its own line end to end. Theory wires land offset too, on the
- * side the theory node sits, so a question node with both a spine wire and
- * a theory wire does not take them both on the same point.
+ * each is its own line end to end.
  */
 const EDGES = [
   { from: 'sql/1-select', to: 'sql/2-basic-joins' },
@@ -238,13 +246,11 @@ const EDGES = [
   },
   { from: 'sql/6-subqueries', to: 'sql/7-string-functions', toOffset: 45 },
 
-  ...THEORY.map((node) => ({
-    from: node.id,
-    to: node.feeds,
-    // Land left of centre for a node on the left, right of centre for one
-    // on the right, so the theory wire and the spine wire stay apart.
-    toOffset: node.x < COL.spine ? -40 : 40,
-  })),
+  // One straight horizontal line each, edge to edge, because the theory
+  // node and its questions share a row. No offsets: a side wire leaves a
+  // vertical face and the spine wires leave horizontal ones, so the two
+  // never land on the same point.
+  ...THEORY.map((node) => ({ from: node.id, to: node.feeds, side: true })),
 ];
 
 export default function SqlRoadmap() {

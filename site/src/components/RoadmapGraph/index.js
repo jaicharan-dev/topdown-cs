@@ -528,7 +528,51 @@ export default function RoadmapGraph({
   const getConnectorPath = (edge) => {
     const p = getPorts(edge);
     if (!p) return '';
-    const { x1, y1, x2, y2 } = p;
+    const { x1, y1, x2, y2, source, target } = p;
+
+    // `side` leaves and arrives on the vertical edges instead of the
+    // horizontal ones, for a node that sits beside its neighbour rather
+    // than above it.
+    //
+    // The default geometry assumes downward flow: it leaves the bottom and
+    // arrives at the top, and lays its horizontal run halfway between the
+    // two. Put two nodes on one row and that halfway point has nowhere to
+    // go, so the wire becomes a flat staple with corner radii crushed to
+    // nothing, which is what a sideways edge looked like before this
+    // existed. Worse, a node slightly below its neighbour draws its wire
+    // backwards, up and over itself.
+    //
+    // On one row the two y values match and this is a single straight
+    // line, which is the whole point: the reader sees the two boxes are
+    // joined without a wire drawing attention to itself.
+    if (edge.side) {
+      const goRight = target.x > source.x;
+      const sx = source.x + (goRight ? source.w / 2 : -source.w / 2);
+      const tx = target.x + (goRight ? -target.w / 2 : target.w / 2);
+      const sy = source.y + (edge.fromOffset || 0);
+      const ty = target.y + (edge.toOffset || 0);
+
+      if (Math.abs(sy - ty) < 1) return `M ${sx} ${sy} L ${tx} ${ty}`;
+
+      // Not level: out, turn, run vertically in a lane of its own, turn in.
+      const laneX = sx + (tx - sx) / 2 + (edge.laneOffset || 0);
+      const dx = laneX > sx ? 1 : -1;
+      const dy = ty > sy ? 1 : -1;
+      const r = Math.min(
+        18,
+        Math.abs(laneX - sx),
+        Math.abs(tx - laneX),
+        Math.abs(ty - sy) / 2
+      );
+      return [
+        `M ${sx} ${sy}`,
+        `L ${laneX - dx * r} ${sy}`,
+        `Q ${laneX} ${sy} ${laneX} ${sy + dy * r}`,
+        `L ${laneX} ${ty - dy * r}`,
+        `Q ${laneX} ${ty} ${laneX + dx * r} ${ty}`,
+        `L ${tx} ${ty}`,
+      ].join(' ');
+    }
 
     // Halfway down by default. `laneOffset` moves the horizontal run to its
     // own lane, so two wires heading the same way out of one node do not lay
