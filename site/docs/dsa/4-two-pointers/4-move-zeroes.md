@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Two Pointers</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Slow & Fast Pointers</span>
 
-> **Problem Statement:** You are given an array `nums`. Move every `0` to the end while keeping the non-zero values in their original order. Do it in place, without making a copy.
+> **Problem Statement:** Move every `0` in `nums` to the end, keeping the non-zero values in their original relative order. Modify the array in place, without making a copy.
 
 ---
 

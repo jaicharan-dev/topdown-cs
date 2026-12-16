@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-hard
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Two Pointers</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Dynamic Bottleneck</span>
 
-> **Problem Statement:** You are given an array of bar heights, each bar one unit wide. Rain falls on them. Work out how much water stays trapped between the bars.
+> **Problem Statement:** Each value in `height` is the height of a bar one unit wide. Return how many units of water stay trapped between the bars after rain falls on them.
 
 ---
 

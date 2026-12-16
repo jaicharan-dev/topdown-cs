@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-hard
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sliding Window</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Monotonic Queue</span>
 
-> **Problem Statement:** You are given an array `nums` and a window of width `k` that slides from the left end to the right end, one step at a time. Report the largest value in the window at each of its positions.
+> **Problem Statement:** A window of width `k` slides across `nums` one position at a time, from the left end to the right. Return the largest value in the window at each of its positions.
 
 ---
 

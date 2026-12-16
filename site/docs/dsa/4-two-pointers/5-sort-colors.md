@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Two Pointers</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Dutch National Flag</span>
 
-> **Problem Statement:** You are given an array holding only the values `0`, `1` and `2`. Sort it in place so all the `0`s come first, then the `1`s, then the `2`s. Do it in a single pass, without calling a sorting function.
+> **Problem Statement:** Sort `nums`, which holds only the values `0`, `1` and `2`, so the `0`s come first, then the `1`s, then the `2`s. Do it in place, in a single pass, without calling a sorting function.
 
 ---
 

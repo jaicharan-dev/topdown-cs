@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Two Pointers</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Opposite Ends</span>
 
-> **Problem Statement:** You are given an array `nums`. Find every group of three different positions whose values add up to zero. The same triplet of values must not appear twice in your answer.
+> **Problem Statement:** Return every triplet of values from `nums`, taken from three different positions, that adds up to zero. No triplet of values may appear twice in the answer, and the triplets may come back in any order.
 
 ---
 

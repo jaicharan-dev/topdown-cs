@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sliding Window</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Dynamic Window</span>
 
-> **Problem Statement:** You are given an array of positive numbers and a `target`. Find the shortest stretch of the array whose sum reaches the target or goes past it. If no stretch does, return `0`.
+> **Problem Statement:** Return the length of the shortest contiguous subarray of `nums` whose sum is at least `target`, or `0` if no subarray reaches it. Every value in `nums` is positive.
 
 ---
 

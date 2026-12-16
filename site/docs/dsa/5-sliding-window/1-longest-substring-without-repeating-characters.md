@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sliding Window</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Dynamic Window</span>
 
-> **Problem Statement:** You are given a string `s`. Find the length of the longest stretch of it that contains no repeated characters.
+> **Problem Statement:** Return the length of the longest substring of `s` that contains no repeated character. A substring is an unbroken stretch, not a subsequence.
 
 ---
 

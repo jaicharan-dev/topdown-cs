@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sliding Window</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Fixed Window</span>
 
-> **Problem Statement:** You are given two strings `s1` and `s2`. Return `true` if any rearrangement of `s1` appears as a stretch inside `s2`.
+> **Problem Statement:** Return `true` if any rearrangement of `s1` appears as a substring of `s2`. The match must be an unbroken stretch using exactly the letters of `s1`, counts included.
 
 ---
 

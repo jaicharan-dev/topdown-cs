@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Two Pointers</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Opposite Ends</span>
 
-> **Problem Statement:** You are given a sorted array `numbers` and a `target`. Find the two values that add up to the target and return their positions, counting from one rather than zero. You must use only a constant amount of extra memory.
+> **Problem Statement:** Exactly one pair of values in the sorted array `numbers` adds up to `target`. Return their two positions, counting from one rather than zero. Use only constant extra memory.
 
 ---
 

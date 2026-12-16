@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Two Pointers</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Opposite Ends</span>
 
-> **Problem Statement:** You are given an array `height`. Each number is the height of a vertical line standing on the x-axis. Pick two lines so that the water held between them is as much as possible, and return that amount of water.
+> **Problem Statement:** Each value in `height` is a vertical line standing on the x-axis. Return the largest amount of water two of those lines can hold between them, which is the shorter of the two lines times the distance separating them.
 
 ---
 

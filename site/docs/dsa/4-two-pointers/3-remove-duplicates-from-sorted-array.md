@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Two Pointers</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Slow & Fast Pointers</span>
 
-> **Problem Statement:** You are given a sorted array `nums`. Remove the repeats in place so each value appears once, keeping the original order, and return how many distinct values there are. Whatever sits beyond that count does not matter.
+> **Problem Statement:** Rearrange the sorted array `nums` in place so that each distinct value appears once, in its original order, filling the first `k` positions. Return `k`. Whatever sits beyond position `k` is ignored.
 
 ---
 

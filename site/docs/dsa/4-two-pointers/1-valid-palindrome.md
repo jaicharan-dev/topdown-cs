@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Two Pointers</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Opposite Ends</span>
 
-> **Problem Statement:** You are given a string `s`. Decide whether it reads the same forwards and backwards. Ignore capital letters, and ignore every character that is not a letter or a digit.
+> **Problem Statement:** Return `true` if `s` reads the same forwards and backwards, ignoring case and skipping every character that is not a letter or a digit.
 
 ---
 

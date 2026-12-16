@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sliding Window</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Fixed Window</span>
 
-> **Problem Statement:** You are given two strings `s` and `p`. Find every position in `s` where an anagram of `p` begins, and return those positions in any order.
+> **Problem Statement:** Return every starting index in `s` where an anagram of `p` begins, in any order. An anagram uses exactly the letters of `p`, counts included, in any arrangement.
 
 ---
 

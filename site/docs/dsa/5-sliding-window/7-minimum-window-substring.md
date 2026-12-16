@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-hard
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sliding Window</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Dynamic Window</span>
 
-> **Problem Statement:** You are given strings `s` and `t`. Find the shortest stretch of `s` that contains every character of `t`, including repeats. If no such stretch exists, return an empty string.
+> **Problem Statement:** Return the shortest substring of `s` that contains every character of `t`, repeats included, or the empty string if there is none. The characters may appear in any order inside it.
 
 ---
 

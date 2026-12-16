@@ -3334,7 +3334,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "words": 1574,
+      "words": 1568,
       "url": "/docs/dsa/two-pointers/1-valid-palindrome",
       "leetcode": {
         "number": 125,
@@ -3349,7 +3349,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "words": 1275,
+      "words": 1278,
       "url": "/docs/dsa/two-pointers/2-merge-sorted-array",
       "leetcode": {
         "number": 88,
@@ -3364,7 +3364,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
-      "words": 1170,
+      "words": 1165,
       "url": "/docs/dsa/two-pointers/3-remove-duplicates-from-sorted-array",
       "leetcode": {
         "number": 26,
@@ -3379,7 +3379,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
-      "words": 1004,
+      "words": 1001,
       "url": "/docs/dsa/two-pointers/4-move-zeroes",
       "leetcode": {
         "number": 283,
@@ -3394,7 +3394,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 1246,
+      "words": 1241,
       "url": "/docs/dsa/two-pointers/5-sort-colors",
       "leetcode": {
         "number": 75,
@@ -3409,7 +3409,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "words": 1159,
+      "words": 1148,
       "url": "/docs/dsa/two-pointers/6-two-sum-ii",
       "leetcode": {
         "number": 167,
@@ -3424,7 +3424,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "words": 1420,
+      "words": 1425,
       "url": "/docs/dsa/two-pointers/7-3sum",
       "leetcode": {
         "number": 15,
@@ -3439,7 +3439,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "words": 1330,
+      "words": 1329,
       "url": "/docs/dsa/two-pointers/8-container-with-most-water",
       "leetcode": {
         "number": 11,
@@ -3454,7 +3454,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 9,
-      "words": 1375,
+      "words": 1377,
       "url": "/docs/dsa/two-pointers/9-trapping-rain-water",
       "leetcode": {
         "number": 42,
@@ -3469,7 +3469,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
-      "words": 1141,
+      "words": 1144,
       "url": "/docs/dsa/sliding-window/1-longest-substring-without-repeating-characters",
       "leetcode": {
         "number": 3,
@@ -3484,7 +3484,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "words": 1180,
+      "words": 1172,
       "url": "/docs/dsa/sliding-window/2-longest-repeating-character-replacement",
       "leetcode": {
         "number": 424,
@@ -3499,7 +3499,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "words": 1101,
+      "words": 1095,
       "url": "/docs/dsa/sliding-window/3-max-consecutive-ones-iii",
       "leetcode": {
         "number": 1004,
@@ -3514,7 +3514,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "words": 1138,
+      "words": 1140,
       "url": "/docs/dsa/sliding-window/4-find-all-anagrams-in-a-string",
       "leetcode": {
         "number": 438,
@@ -3529,7 +3529,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 1060,
+      "words": 1067,
       "url": "/docs/dsa/sliding-window/5-permutation-in-string",
       "leetcode": {
         "number": 567,
@@ -3544,7 +3544,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "words": 1152,
+      "words": 1148,
       "url": "/docs/dsa/sliding-window/6-minimum-size-subarray-sum",
       "leetcode": {
         "number": 209,
@@ -3559,7 +3559,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 7,
-      "words": 1301,
+      "words": 1302,
       "url": "/docs/dsa/sliding-window/7-minimum-window-substring",
       "leetcode": {
         "number": 76,
@@ -3574,7 +3574,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 8,
-      "words": 1219,
+      "words": 1212,
       "url": "/docs/dsa/sliding-window/8-sliding-window-maximum",
       "leetcode": {
         "number": 239,

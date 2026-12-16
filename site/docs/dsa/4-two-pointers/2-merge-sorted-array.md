@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Two Pointers</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Reverse Three Pointers</span>
 
-> **Problem Statement:** You are given two sorted arrays. The first one, `nums1`, holds `m` real values followed by exactly enough spare room for the `n` values in `nums2`. Merge them into `nums1` so it ends up sorted. Do it in place.
+> **Problem Statement:** Merge the sorted array `nums2` into the sorted array `nums1` so that `nums1` ends up sorted. `nums1` holds its `m` real values followed by exactly `n` spare slots, one for each value of `nums2`. Do it in place, writing into those slots.
 
 ---
 

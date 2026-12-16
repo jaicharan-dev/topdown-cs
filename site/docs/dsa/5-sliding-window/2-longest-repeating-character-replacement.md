@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sliding Window</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Dynamic Window</span>
 
-> **Problem Statement:** You are given a string `s` of uppercase letters and a budget `k`. You may change up to `k` characters into any other letters. Find the length of the longest stretch you can turn into a single repeated letter.
+> **Problem Statement:** Return the length of the longest substring of `s` that can be made into a single repeated letter by changing at most `k` of its characters. `s` holds uppercase letters only.
 
 ---
 

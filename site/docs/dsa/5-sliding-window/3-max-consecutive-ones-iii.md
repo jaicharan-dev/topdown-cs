@@ -10,7 +10,7 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sliding Window</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Dynamic Window</span>
 
-> **Problem Statement:** You are given an array of `0`s and `1`s and a budget `k`. You may flip up to `k` zeros into ones. Find the longest run of consecutive ones you can end up with.
+> **Problem Statement:** Return the length of the longest run of consecutive `1`s you can produce in the binary array `nums` by flipping at most `k` of its zeros to ones.
 
 ---
 
