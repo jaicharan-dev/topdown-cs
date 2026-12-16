@@ -10,12 +10,53 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Arrays & Hashing</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Matrix Manipulation</span>
 
-> **Problem Statement:** You are given a square matrix representing an image. Turn it 90 degrees clockwise, changing the matrix you were given rather than building a new one.
+> **Problem Statement:** Rotate the `n x n` matrix `matrix` by 90 degrees clockwise. Modify it in place: you may not allocate a second matrix and return that instead.
+
+---
+
+### Examples
 
 ```text
-Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
-Output: [[7, 4, 1], [8, 5, 2], [9, 6, 3]]
+Input:  matrix = [[1,2,3],[4,5,6],[7,8,9]]
+Output: [[7,4,1],[8,5,2],[9,6,3]]
+
+Explanation:
+  The first column read bottom to top, 7 4 1,
+  becomes the first row. The centre 5 does not
+  move, and neither does any diagonal cell.
 ```
+
+```text
+Input:  matrix = [[1,2],[3,4]]
+Output: [[3,1],[4,2]]
+
+Explanation:
+  The smallest case with anything to move. Four
+  cells rotate as a single cycle.
+```
+
+```text
+Input:  matrix = [[1]]
+Output: [[1]]
+
+Explanation:
+  One cell, which is its own diagonal, so
+  nothing happens. Both loops run zero times.
+```
+
+---
+
+### Constraints
+
+```text
+n == matrix.length == matrix[i].length
+1 <= n <= 20
+-1000 <= matrix[i][j] <= 1000
+```
+
+The matrix is always square, which is what makes the transpose-then-reverse pair work. The same approach on a rectangular matrix is not even shape-correct, since rotating an `m x n` matrix gives an `n x m` one, and that cannot be done in place.
+
+At most 20 on a side, so there is no performance pressure here at all. The whole difficulty is the index work.
 
 ---
 
@@ -91,6 +132,16 @@ class Solution:
 ```
 
 For an anticlockwise rotation the same two moves work, in the other order: reverse each row first, then flip along the diagonal.
+
+---
+
+### Common mistakes
+
+**Starting the inner transpose loop at `j = 0`.** That visits every pair of cells twice, once as `(i, j)` and once as `(j, i)`, and the second swap undoes the first. The transpose becomes a no-op, so all that is left is the row reversal: on the 3 by 3 example the result is `[[3,2,1],[6,5,4],[9,8,7]]`, which is each row reversed and nothing rotated. Start the inner loop at `j = i + 1` so only the half above the diagonal is visited.
+
+**Reversing the rows before transposing.** Both moves are needed and the order decides the direction. Reverse first and you get an anticlockwise rotation: the 3 by 3 example comes back as `[[3,6,9],[2,5,8],[1,4,7]]` instead of `[[7,4,1],[8,5,2],[9,6,3]]`. Transpose then reverse rows is clockwise; reverse rows then transpose is anticlockwise. Worth knowing both, since interviewers ask for the other direction.
+
+**Building a new matrix and returning it.** The signature returns `None` and the judge inspects the matrix it handed you, so a function that computes the right answer into a fresh list leaves the caller's matrix untouched. The rotation is correct and the test still fails, reporting the original `[[1,2,3],[4,5,6],[7,8,9]]`. If you do build one, copy it back with `matrix[:] = result`, though at that point you have spent the $O(n^2)$ memory the problem was steering you away from.
 
 ---
 

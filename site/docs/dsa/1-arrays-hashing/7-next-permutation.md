@@ -10,12 +10,56 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Arrays & Hashing</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Permutations</span>
 
-> **Problem Statement:** Treat the array as one arrangement of its numbers. Rearrange it into the next bigger arrangement, in the order you would get by listing every arrangement from smallest to largest. If it is already the biggest, turn it into the smallest. Do it in place, without extra memory.
+> **Problem Statement:** Rearrange `nums` into the next permutation of the same numbers in lexicographic order. If it is already the last permutation, rearrange it into the first. Do it in place, with constant extra memory.
+
+---
+
+### Examples
 
 ```text
-Input:  nums = [1, 2, 3]
-Output: [1, 3, 2]
+Input:  nums = [1,2,3]
+Output: [1,3,2]
+
+Explanation:
+  Listing the arrangements in order gives 123,
+  132, 213, 231, 312, 321. The one after 123
+  is 132.
 ```
+
+```text
+Input:  nums = [3,2,1]
+Output: [1,2,3]
+
+Explanation:
+  This is the last arrangement, so it wraps
+  around to the first. There is no pivot here,
+  and reversing the whole array is what the
+  wrap amounts to.
+```
+
+```text
+Input:  nums = [2,2,1]
+Output: [1,2,2]
+
+Explanation:
+  Equal neighbours are not a climb, so the
+  pivot search must step over them. Treating
+  2, 2 as a rise makes the swap scan run off
+  the front of the array.
+```
+
+---
+
+### Constraints
+
+```text
+1 <= nums.length <= 100
+0 <= nums[i] <= 100
+```
+
+Values may repeat, which is the detail that decides the two comparison operators in the code below.
+
+A single element is legal: it has no pivot, so it wraps to itself and nothing changes.
 
 ---
 
@@ -86,6 +130,16 @@ class Solution:
 ```
 
 When no pivot is found, `pivot` ends at `-1`, so step three reverses from position `0`, which handles the wrap-around case without a separate branch.
+
+---
+
+### Common mistakes
+
+**Testing the pivot with `>` instead of `>=`.** Equal neighbours are not an increase, so the search has to walk over them. With a strict `>`, the walk stops on a flat pair and calls it a pivot even though nothing to its right is larger. The swap scan then looks for a value greater than the pivot, finds none, and walks off the front of the array: on `nums = [2, 2, 1]` it raises `IndexError`, and on `[1, 1, 1]` the same. The array falls or holds level, so the test is `nums[pivot] >= nums[pivot + 1]`.
+
+**Never reversing the tail.** Swapping the pivot up is only half the job; the tail is still in descending order, which is its largest arrangement, so the result overshoots badly. On `nums = [1, 5, 4, 3, 2]` the swap alone gives `[2, 5, 4, 3, 1]` when the next permutation is `[2, 1, 3, 4, 5]`. After the pivot rises, everything behind it must be as small as it can be.
+
+**Reversing only when a pivot was found.** Putting the reversal inside the `if pivot >= 0` branch breaks the wrap-around, because that case is exactly the one with no pivot. On `nums = [3, 2, 1]` the function returns `[3, 2, 1]` unchanged when it should return `[1, 2, 3]`. Leaving `pivot` at `-1` and reversing from `pivot + 1`, which is `0`, handles the wrap with no separate branch, which is why the code is written that way.
 
 ---
 

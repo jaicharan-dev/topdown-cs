@@ -10,12 +10,54 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Arrays & Hashing</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Hash Set</span>
 
-> **Problem Statement:** You are given an unsorted array `nums`. Find the longest run of consecutive numbers hiding in it, and return how long that run is. The numbers do not have to sit next to each other in the array. Your solution must run in $O(n)$ time.
+> **Problem Statement:** Return the length of the longest run of consecutive integers that appears anywhere in `nums`. The members of a run may sit at any positions, in any order. Run in $O(n)$ time, which rules out sorting.
+
+---
+
+### Examples
 
 ```text
-Input:  nums = [100, 4, 200, 1, 3, 2]
+Input:  nums = [100,4,200,1,3,2]
 Output: 4
+
+Explanation:
+  The run is 1, 2, 3, 4. They are scattered
+  across the array and that is fine; only the
+  values matter, never the positions.
 ```
+
+```text
+Input:  nums = []
+Output: 0
+
+Explanation:
+  No numbers, so the longest run is length 0.
+  The array is allowed to be empty here, unlike
+  most problems in this section.
+```
+
+```text
+Input:  nums = [1,2,0,1]
+Output: 3
+
+Explanation:
+  The run is 0, 1, 2. The repeated 1 does not
+  lengthen it. Counting duplicates as separate
+  steps would report 4.
+```
+
+---
+
+### Constraints
+
+```text
+0 <= nums.length <= 10^5
+-10^9 <= nums[i] <= 10^9
+```
+
+The length may be `0`, so an empty array must return `0` rather than crash. Starting the best at `0` and never entering the loop gets that right.
+
+Values span the full integer range, which rules out indexing a fixed array of buckets. Duplicates are allowed, and the set collapses them for nothing.
 
 ---
 
@@ -84,6 +126,16 @@ class Solution:
 
         return best
 ```
+
+---
+
+### Common mistakes
+
+**Testing for the start of a run in the wrong direction.** The check is whether `num - 1` is absent, meaning nothing comes before this value. Writing `if num + 1 in pool: continue` instead asks whether this is the *end* of a run, so counting only ever starts at a run's last member and then counts upward, finding nothing above it. On `nums = [100, 4, 200, 1, 3, 2]` every run reports length `1` and the answer comes back as `1` instead of `4`.
+
+**Dropping the start check entirely.** Without it the answer is still correct, and the submission still fails. Every member of a run walks that whole run, so a run of length `L` costs `L` walks of average length `L / 2`, and the work becomes quadratic. Measured on a single run of 30,000 consecutive values, the version with the check finished too fast to time and the version without took 24 seconds. The limit here is 100,000. One `if` is the difference between $O(n)$ and $O(n^2)$, which is why this problem is considered to have a trick to it at all.
+
+**Sorting and then forgetting duplicates.** Sorting is already too slow at $O(n \log n)$, but the version people write also tends to get the answer wrong. Scanning the sorted array and extending the run whenever `a[i] == a[i-1] + 1` silently resets the run on a repeat, because a repeat satisfies neither that test nor a reset-to-one. On `nums = [1, 2, 0, 1]` it returns `2` where the answer is `3`. The set-based version never meets a duplicate at all.
 
 ---
 

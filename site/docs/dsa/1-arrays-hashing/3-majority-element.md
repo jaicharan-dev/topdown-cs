@@ -10,12 +10,55 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Arrays & Hashing</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Boyer-Moore Voting</span>
 
-> **Problem Statement:** You are given an array `nums` of length `n`. One value appears more than `n / 2` times. Return that value. You may assume such a value always exists.
+> **Problem Statement:** One value in `nums` appears more than `n / 2` times, where `n` is the length of the array. Return that value. It is guaranteed to exist, so you never have to report its absence.
+
+---
+
+### Examples
 
 ```text
-Input:  nums = [2, 2, 1, 1, 1, 2, 2]
-Output: 2
+Input:  nums = [3,2,3]
+Output: 3
+
+Explanation:
+  3 appears twice out of three, which is more
+  than half. Note the majority has to beat
+  half, not merely tie with it.
 ```
+
+```text
+Input:  nums = [2,2,1,1,1,2,2]
+Output: 2
+
+Explanation:
+  2 appears four times out of seven. The
+  candidate changes twice along the way, which
+  is normal and not a sign of trouble.
+```
+
+```text
+Input:  nums = [6,5,5]
+Output: 5
+
+Explanation:
+  The majority is not the first element. Code
+  that adopts nums[0] as the candidate and then
+  counts it a second time reports 6 here.
+```
+
+---
+
+### Constraints
+
+```text
+n == nums.length
+1 <= n <= 5 * 10^4
+-10^9 <= nums[i] <= 10^9
+```
+
+A single element is a legal input, and it is its own majority.
+
+Values range over the full integer span, so there is no counting array to reach for. The follow up asks for $O(1)$ space, which is what rules the dictionary out.
 
 ---
 
@@ -80,6 +123,16 @@ class Solution:
 
         return candidate
 ```
+
+---
+
+### Common mistakes
+
+**Updating the count before testing whether it is zero.** The adoption has to happen first, or the current number is compared against a candidate that has already been discarded. Written the other way round, the first element is compared against `None`, which does not match, so the count goes to `-1` and never returns to zero for the right reason. On `nums = [2, 2, 1, 1, 1, 2, 2]` the function returns `None`. Test for zero, adopt, then count.
+
+**Seeding the candidate with `nums[0]` and the count with `1`, then looping from the start.** The first element gets counted twice, once by the seeding and once by the loop. On `nums = [6, 5, 5]` the `6` reaches a count of two before the fives can cancel it, and the function returns `6` instead of `5`. Either start with a count of zero and loop over everything, or seed and start the loop at index `1`.
+
+**Returning the count instead of the candidate.** They are different things, and this is easy to do because both variables are live at the end. On `nums = [2, 2, 1, 1, 1, 2, 2]` it returns `1`, which happens to be a value in the array, so it looks like a plausible answer rather than an obvious type error. The count is how many supporters survived the cancelling, not a frequency and not an answer.
 
 ---
 

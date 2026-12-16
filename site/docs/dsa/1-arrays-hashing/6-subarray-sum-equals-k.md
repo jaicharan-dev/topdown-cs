@@ -10,12 +10,55 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Arrays & Hashing</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Prefix Sums</span>
 
-> **Problem Statement:** You are given an array of integers `nums` and a number `k`. Count how many contiguous stretches of the array add up to `k`. A stretch means neighbouring elements, not a selection picked from anywhere.
+> **Problem Statement:** Count the contiguous subarrays of `nums` whose elements sum to exactly `k`. Contiguous means an unbroken stretch, and two subarrays that overlap are each counted.
+
+---
+
+### Examples
 
 ```text
-Input:  nums = [1, 1, 1], k = 2
+Input:  nums = [1,1,1], k = 2
 Output: 2
+
+Explanation:
+  Positions 0 to 1 and positions 1 to 2. They
+  share the middle element and are still two
+  separate answers.
 ```
+
+```text
+Input:  nums = [1,2,3], k = 3
+Output: 2
+
+Explanation:
+  The single 3, and the stretch 1 + 2. A
+  subarray of one element counts.
+```
+
+```text
+Input:  nums = [1,-1,0], k = 0
+Output: 3
+
+Explanation:
+  [1,-1], [0] and [1,-1,0] all sum to 0.
+  Negatives and zeros are allowed, which is
+  what rules out a sliding window: a window
+  cannot know whether growing will help.
+```
+
+---
+
+### Constraints
+
+```text
+1 <= nums.length <= 2 * 10^4
+-1000 <= nums[i] <= 1000
+-10^7 <= k <= 10^7
+```
+
+Read the negative lower bound on `nums[i]` carefully. It is the single most important line here, because every sliding window solution to this problem is wrong, and this is the clause that makes it wrong.
+
+`k` may be negative or zero as well.
 
 ---
 
@@ -26,7 +69,9 @@ Walk the array keeping a running total of everything you have added so far.
 Now suppose your running total is `7` right now, and `k` is `2`. If at some earlier point in the walk the running total was `5`, then everything you added between that moment and now came to exactly `2`. That stretch is one of the answers.
 
 ```text
-sum of a stretch = running total now  -  running total before the stretch started
+sum of a stretch =
+    running total now
+    - running total before it started
 ```
 
 So the only thing worth asking at each step is: how many times have I previously stood at a running total of `running - k`? Each of those earlier moments marks the start of a stretch ending right here.
@@ -87,6 +132,16 @@ class Solution:
 
         return total
 ```
+
+---
+
+### Common mistakes
+
+**Forgetting to seed the dictionary with a running total of `0` seen once.** That entry stands for the moment before the walk starts, and without it no subarray that begins at index `0` is ever counted. On `nums = [1, 1, 1]` with `k = 2` the answer comes back as `1` instead of `2`, and on `nums = [2]` with `k = 2` it is `0` instead of `1`. The missing count is always exactly the prefixes, which makes the result look nearly right.
+
+**Recording the current running total before looking up the one you need.** Do it in that order and the current position can match itself, which counts an empty subarray. It only shows when `k` is `0`, where `running - k` equals `running`. On `nums = [1, -1, 0]` with `k = 0` the count comes back as `6` instead of `3`. Look up first, then record.
+
+**Reaching for a sliding window.** It is the natural instinct after the sliding window topic and it cannot work here, because negatives break the one property a window needs: that growing it raises the sum and shrinking it lowers the sum. On `nums = [1, -1, 1]` with `k = 1` a window returns `2` where the answer is `3`. Prefix sums do not care about sign, which is why they are the tool for this one.
 
 ---
 

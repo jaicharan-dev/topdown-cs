@@ -10,12 +10,56 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Arrays & Hashing</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Hash Map</span>
 
-> **Problem Statement:** You are given an array of integers `nums` and a number `target`. Find the two numbers that add up to `target` and return their positions. There is exactly one answer, and you cannot use the same element twice.
+> **Problem Statement:** Exactly one pair of numbers in `nums` adds up to `target`. Return the indices of those two numbers, in any order. You may not use the same index twice.
+
+---
+
+### Examples
 
 ```text
-Input:  nums = [2, 7, 11, 15], target = 9
-Output: [0, 1]
+Input:  nums = [2,7,11,15], target = 9
+Output: [0,1]
+
+Explanation:
+  2 + 7 = 9, and they sit at index 0 and 1.
+  Returning [1,0] would be accepted too.
 ```
+
+```text
+Input:  nums = [3,2,4], target = 6
+Output: [1,2]
+
+Explanation:
+  2 + 4 = 6. The first element is not part of
+  the answer, so code that assumes index 0 is
+  always involved fails here.
+```
+
+```text
+Input:  nums = [3,3], target = 6
+Output: [0,1]
+
+Explanation:
+  The two 3s are different elements, so using
+  both is fine. Using index 0 twice is not.
+  This is the case that catches a lookup done
+  in the wrong order.
+```
+
+---
+
+### Constraints
+
+```text
+2 <= nums.length <= 10^4
+-10^9 <= nums[i] <= 10^9
+-10^9 <= target <= 10^9
+Only one valid answer exists.
+```
+
+At least two elements always, so there is no empty or single-element case to guard.
+
+Values can be negative and can repeat. Neither troubles the dictionary approach, because it keys on the value and stores the index.
 
 ---
 
@@ -74,6 +118,16 @@ class Solution:
 
         return []
 ```
+
+---
+
+### Common mistakes
+
+**Writing into the dictionary before looking in it.** The order of those two lines is the whole correctness argument. On `nums = [3, 3]` with `target = 6`, writing first records `3 -> 0`, then the lookup for the partner `3` finds that entry and the function returns `[0, 0]`, which uses one element twice. The expected answer is `[0, 1]`. The headline example `[2, 7, 11, 15]` returns `[0, 1]` either way, so this ships easily. Ask the dictionary about the partner first; only an element seen on an *earlier* step can be a legitimate partner.
+
+**Letting the brute-force inner loop start at `i`.** If you fall back to the nested-loop version, the inner index has to begin at `i + 1`. Starting it at `i` tests each element against itself: on `nums = [3, 2, 4]` with `target = 6`, the first test is `3 + 3 = 6` and the function returns `[0, 0]`. The correct answer is `[1, 2]`.
+
+**Returning the values instead of the indices.** The problem asks where the numbers are, not what they are. On `nums = [2, 7, 11, 15]` with `target = 9` that means `[2, 7]` where `[0, 1]` was expected. The algorithm is right and the submission is wrong, which is the most frustrating way to fail.
 
 ---
 

@@ -10,12 +10,58 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Arrays & Hashing</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Matrix Manipulation</span>
 
-> **Problem Statement:** You are given a matrix. Wherever a cell holds `0`, set its whole row and its whole column to `0`. Change the matrix you were given, and use only a constant amount of extra memory.
+> **Problem Statement:** Wherever the `m x n` matrix holds a `0`, set that cell's entire row and entire column to `0`. Modify it in place, using constant extra memory beyond the matrix itself.
+
+---
+
+### Examples
 
 ```text
-Input:  matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]
-Output: [[1, 0, 1], [0, 0, 0], [1, 0, 1]]
+Input:  matrix = [[1,1,1],[1,0,1],[1,1,1]]
+Output: [[1,0,1],[0,0,0],[1,0,1]]
+
+Explanation:
+  One zero at the centre wipes the middle row
+  and the middle column. The four corners are
+  in neither, so they survive.
 ```
+
+```text
+Input:  matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]
+Output: [[0,0,0,0],[0,4,5,0],[0,3,1,0]]
+
+Explanation:
+  Two zeros, both in row 0, so that row goes
+  and so do columns 0 and 3. Only 4, 5, 3 and 1
+  are left. Zeros in the first row and column
+  are what make this case worth testing.
+```
+
+```text
+Input:  matrix = [[1,0],[1,1]]
+Output: [[0,0],[1,0]]
+
+Explanation:
+  The zero is in row 0, so the whole first row
+  goes, but the first column must not. Code
+  that lets the corner cell stand for both the
+  row and the column wipes everything here.
+```
+
+---
+
+### Constraints
+
+```text
+m == matrix.length
+n == matrix[0].length
+1 <= m, n <= 200
+-2^31 <= matrix[i][j] <= 2^31 - 1
+```
+
+Values span the whole 32-bit range, so there is no spare sentinel value to mark a doomed cell with. That is why the marks have to live in cells that were going to be `0` anyway.
+
+The follow up names three solutions in order: $O(m n)$ space, then $O(m + n)$ space, then constant. The constant one is what is written here.
 
 ---
 
@@ -111,6 +157,16 @@ class Solution:
 ```
 
 Notice that the marking loop starts its inner scan at column `1`. Column `0` is handled by the boolean instead, which is what keeps the corner cell free to speak for the first row.
+
+---
+
+### Common mistakes
+
+**Wiping as you scan.** The zeros you write are indistinguishable from the zeros that were already there, so the walk keeps meeting its own output and wiping more. The damage spreads: on `[[1,1,1],[1,0,1],[1,1,1]]` the result is `[[1,0,0],[0,0,0],[0,0,0]]` instead of `[[1,0,1],[0,0,0],[1,0,1]]`. Decide everything first, then wipe.
+
+**Wiping the first row and column before the inside.** They are the notes, and the inside loop still has to read them. Clear them early and every later lookup sees a `0`, so every remaining cell is wiped. On `[[0,1,2,0],[3,4,5,2],[1,3,1,5]]` the whole matrix comes back as zeros instead of keeping `4`, `5`, `3` and `1`. The notes go last, once nothing needs them.
+
+**Letting the corner cell speak for both the first row and the first column.** `matrix[0][0]` sits in both, so it cannot carry two independent facts, and without a separate flag the two get confused. On `[[1,0],[1,1]]` the zero is in row 0 only, but the single corner marker wipes the first column too and the result is `[[0,0],[0,0]]` where `[[0,0],[1,0]]` was expected. One extra boolean for the first column is still constant memory, and it is what keeps the corner free to mean one thing.
 
 ---
 

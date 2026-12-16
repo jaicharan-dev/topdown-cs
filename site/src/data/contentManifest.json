@@ -1864,7 +1864,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "words": 684,
+      "words": 1057,
       "url": "/docs/dsa/arrays-hashing/1-two-sum",
       "leetcode": {
         "number": 1,
@@ -1879,7 +1879,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "words": 540,
+      "words": 915,
       "url": "/docs/dsa/arrays-hashing/2-contains-duplicate",
       "leetcode": {
         "number": 217,
@@ -1894,7 +1894,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
-      "words": 673,
+      "words": 1065,
       "url": "/docs/dsa/arrays-hashing/3-majority-element",
       "leetcode": {
         "number": 169,
@@ -1909,7 +1909,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "words": 704,
+      "words": 1038,
       "url": "/docs/dsa/arrays-hashing/4-group-anagrams",
       "leetcode": {
         "number": 49,
@@ -1924,7 +1924,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 778,
+      "words": 1183,
       "url": "/docs/dsa/arrays-hashing/5-product-of-array-except-self",
       "leetcode": {
         "number": 238,
@@ -1939,7 +1939,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "words": 756,
+      "words": 1132,
       "url": "/docs/dsa/arrays-hashing/6-subarray-sum-equals-k",
       "leetcode": {
         "number": 560,
@@ -1954,7 +1954,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "words": 781,
+      "words": 1164,
       "url": "/docs/dsa/arrays-hashing/7-next-permutation",
       "leetcode": {
         "number": 31,
@@ -1969,7 +1969,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "words": 798,
+      "words": 1214,
       "url": "/docs/dsa/arrays-hashing/8-longest-consecutive-sequence",
       "leetcode": {
         "number": 128,
@@ -1984,7 +1984,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
-      "words": 654,
+      "words": 1024,
       "url": "/docs/dsa/arrays-hashing/9-rotate-image",
       "leetcode": {
         "number": 48,
@@ -1999,7 +1999,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
-      "words": 745,
+      "words": 1070,
       "url": "/docs/dsa/arrays-hashing/10-spiral-matrix",
       "leetcode": {
         "number": 54,
@@ -2014,7 +2014,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
-      "words": 901,
+      "words": 1282,
       "url": "/docs/dsa/arrays-hashing/11-set-matrix-zeroes",
       "leetcode": {
         "number": 73,
@@ -2029,7 +2029,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 12,
-      "words": 980,
+      "words": 1422,
       "url": "/docs/dsa/arrays-hashing/12-first-missing-positive",
       "leetcode": {
         "number": 41,

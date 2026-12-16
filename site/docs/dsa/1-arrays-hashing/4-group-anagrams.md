@@ -10,12 +10,55 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Arrays & Hashing</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Hash Map</span>
 
-> **Problem Statement:** You are given a list of words `strs`. Put the anagrams together in groups and return those groups in any order. Two words are anagrams when one is a rearrangement of the other, using all the same letters.
+> **Problem Statement:** Group the words in `strs` so that each group holds exactly those words that are rearrangements of one another. Return the groups in any order, and the words inside each group in any order.
+
+---
+
+### Examples
 
 ```text
-Input:  strs = ["eat", "tea", "tan", "ate", "nat", "bat"]
-Output: [["bat"], ["nat", "tan"], ["ate", "eat", "tea"]]
+Input:  strs = ["eat","tea","tan","ate","nat","bat"]
+Output: [["bat"],["nat","tan"],["ate","eat","tea"]]
+
+Explanation:
+  Three groups. A word with no anagram, like
+  bat, still forms a group of its own rather
+  than being left out.
 ```
+
+```text
+Input:  strs = [""]
+Output: [[""]]
+
+Explanation:
+  The empty string is a word like any other and
+  comes back in a group by itself. Its label is
+  the empty string, which is a valid key.
+```
+
+```text
+Input:  strs = ["aab","abb"]
+Output: [["aab"],["abb"]]
+
+Explanation:
+  Same letters, different quantities, so these
+  are not anagrams. A label built from the set
+  of distinct letters would wrongly merge them.
+```
+
+---
+
+### Constraints
+
+```text
+1 <= strs.length <= 10^4
+0 <= strs[i].length <= 100
+strs[i] consists of lowercase English letters.
+```
+
+A word may be empty, which the `0` lower bound allows.
+
+Words are at most 100 characters, so sorting one is cheap and the `k log k` per word never grows large. Lowercase only, which is what makes a 26 slot letter count a workable alternative label.
 
 ---
 
@@ -75,6 +118,16 @@ class Solution:
 
         return list(groups.values())
 ```
+
+---
+
+### Common mistakes
+
+**Using `sorted(word)` directly as the dictionary key.** `sorted` returns a list, and a list cannot be a dictionary key, so this raises `TypeError: unhashable type: 'list'` on the first word. Join it into a string with `"".join(sorted(word))`, or use `tuple(sorted(word))`. The fix is small; the point is that the error arrives before any logic is tested.
+
+**Building the label from the set of distinct letters.** A set discards how many of each letter there are, so it cannot separate `aab` from `abb`. Running `["aab", "abb", "ab"]` through a set-based label puts all three in one group, when the correct answer is three groups of one. Anagrams are about quantities, so the label has to preserve them.
+
+**Adding up the character codes as the label.** It is fast and it collides. `abc` is `97 + 98 + 99 = 294`, and `aad` is `97 + 97 + 100 = 294` as well, so the two are grouped together despite sharing no arrangement. Any label that maps different letter multisets to the same value will do this; sorting the letters or counting them does not.
 
 ---
 

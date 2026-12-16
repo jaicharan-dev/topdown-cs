@@ -84,6 +84,40 @@ A page counts as converted once it has any of 7 to 9, and the checker then
 requires all three. `site/docs/dsa/4-two-pointers/1-valid-palindrome.md` is
 the reference.
 
+## Problem statements
+
+One blockquote, opening `**Problem Statement:**`, before the examples.
+
+**Lead with the task, not with the setup.** "You are given an array `nums`
+and a `target`" spends a clause before any information arrives, and every
+page was starting the same way. Name the thing to do first, and let the
+inputs appear inside it.
+
+| instead of | write |
+| --- | --- |
+| You are given an array `nums` and a number `target`. Find the two numbers that add up to `target` and return their positions. | Exactly one pair of numbers in `nums` adds up to `target`. Return the indices of those two numbers. |
+| You are given a matrix. Read its values in a spiral. | Return every element of an `m x n` matrix in spiral order. |
+
+**Say exactly what comes back.** Not "return their positions" when the
+answer is indices, not "work out how much water" when the answer is a
+single integer. If the order of the answer is free, say so. If the
+indices count from one rather than zero, say so, because that is a wrong
+submission rather than a wrong idea.
+
+**Give the binding requirement its own clause, last.** In place, $O(n)$
+time, constant extra memory, no division. These are what pick the
+solution, so they should not be buried mid-sentence. Where a limit rules
+an approach out, say which: "Run in $O(n)$ time, which rules out
+sorting."
+
+**Name the shape.** `n x n` when the matrix must be square, `m x n` when
+it need not be. That one detail is the difference between a solution that
+handles the real input and one that only handles the examples.
+
+Three sentences is usually enough, and two is often better. Everything
+that is a precise bound rather than a part of the task belongs in
+Constraints, not here.
+
 ## Examples
 
 Input, output and explanation go in **one** block. Split across a block and

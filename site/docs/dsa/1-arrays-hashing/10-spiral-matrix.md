@@ -10,12 +10,55 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Arrays & Hashing</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Simulation</span>
 
-> **Problem Statement:** You are given a matrix. Read its values in a spiral, starting at the top-left corner and going clockwise, and return them in a list.
+> **Problem Statement:** Return every element of an `m x n` matrix in spiral order: rightward along the top row, down the right column, leftward along the bottom, up the left column, then inward and repeat. The matrix need not be square.
+
+---
+
+### Examples
 
 ```text
-Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
-Output: [1, 2, 3, 6, 9, 8, 7, 4, 5]
+Input:  matrix = [[1,2,3],[4,5,6],[7,8,9]]
+Output: [1,2,3,6,9,8,7,4,5]
+
+Explanation:
+  One full lap around the edge, then the single
+  cell left in the middle.
 ```
+
+```text
+Input:  matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]
+Output: [1,2,3,4,8,12,11,10,9,5,6,7]
+
+Explanation:
+  Three rows, four columns. A non-square matrix
+  is where most bugs show, because code that
+  assumes a square reads the wrong cells.
+```
+
+```text
+Input:  matrix = [[1],[2],[3]]
+Output: [1,2,3]
+
+Explanation:
+  A single column. After the first two walks
+  nothing is left, so the upward walk must be
+  skipped or it reads the column again.
+```
+
+---
+
+### Constraints
+
+```text
+m == matrix.length
+n == matrix[i].length
+1 <= m, n <= 10
+-100 <= matrix[i][j] <= 100
+```
+
+`m` and `n` are independent, so a single row and a single column are both legal inputs, and they are the two shapes that break a careless loop.
+
+Tiny limits, so again the difficulty is entirely in the boundary handling.
 
 ---
 
@@ -97,6 +140,16 @@ class Solution:
 
         return out
 ```
+
+---
+
+### Common mistakes
+
+**Walking the bottom row without checking a row is left.** After the top row is read and `top` moves down, a matrix with one row has nothing left, but the bottom walk does not know that and reads the same row backwards. On `matrix = [[1,2,3]]` the output is `[1,2,3,2,1]` instead of `[1,2,3]`. Guard the third walk with `if top <= bottom`.
+
+**Climbing the left column without checking a column is left.** The mirror image of the same bug, and it needs its own guard. On `matrix = [[1],[2],[3]]` the output is `[1,2,3,2]`, with the `2` read a second time on the way back up. Guard the fourth walk with `if left <= right`.
+
+**Taking both dimensions from `len(matrix)`.** The row count and the column count are different numbers here, and using the row count for both silently reads a square region. On the 3 by 4 example it returns nine values, `[1,2,3,7,11,10,9,5,6]`, instead of all twelve. The columns come from `len(matrix[0])`. A square test matrix hides this completely, which is why the 3 by 4 case is above.
 
 ---
 
