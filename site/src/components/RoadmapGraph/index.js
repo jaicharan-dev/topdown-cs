@@ -101,6 +101,32 @@ const MAX_ZOOM = 2.6;
 const HOME_ZOOM = 1 / 1.25;
 
 /**
+ * Below this panel width the graph arrives one press of plus larger.
+ *
+ * The notch of air that 0.8 buys costs almost nothing when the panel is
+ * wide: at 756px the graph still draws at 605. On a 375px phone the panel
+ * is 353 and the graph draws at 282, so the same notch throws away 70px of
+ * the only 353 there are, and the labels were already at the edge of
+ * readable. A phone has no air to spare, so there the graph fits exactly.
+ *
+ * The panel, not the page. The panel runs about 25px narrower than the
+ * page until the column's own maximum caps it around 756, so by 768 it is
+ * already at 735, within 21px of what a 1018px window gives. A rule set at
+ * any of the usual page breakpoints therefore handed a laptop-sized panel
+ * the phone treatment and drew it larger than the desktop beside it.
+ *
+ * At 500 the bump reaches a page of roughly 525, which is above every
+ * phone held upright, the 430px of the largest among them included, and
+ * below any tablet: an iPad mini is 744 and keeps the desktop zoom. A
+ * phone turned on its side has the width to spare and keeps it too.
+ */
+const MOBILE_MAX_PANEL = 500;
+
+/** 1 on a phone, 0.8 elsewhere. Null panel width means not yet measured. */
+const homeZoomFor = (panelWidth) =>
+  panelWidth && panelWidth <= MOBILE_MAX_PANEL ? HOME_ZOOM * 1.25 : HOME_ZOOM;
+
+/**
  * Where that leaves the view.
  *
  * The same arithmetic the minus button does, so arriving and pressing
@@ -112,11 +138,10 @@ const HOME_ZOOM = 1 / 1.25;
  * y stays at 0 because the anchor's own y is 0, so the graph keeps its top
  * where it was and the space the zoom frees up falls below it.
  */
-const homeView = (width) => ({
-  k: HOME_ZOOM,
-  x: (width * (1 - HOME_ZOOM)) / 2,
-  y: 0,
-});
+const homeView = (width, panelWidth) => {
+  const k = homeZoomFor(panelWidth);
+  return { k, x: (width * (1 - k)) / 2, y: 0 };
+};
 
 /** Past this many pixels a press is a drag, and must not open a node. */
 const DRAG_SLOP = 4;
@@ -149,8 +174,8 @@ function limitWith(frame, next, width, height) {
   };
 }
 
-const isHome = (view, width) => {
-  const home = homeView(width);
+const isHome = (view, width, panelWidth) => {
+  const home = homeView(width, panelWidth);
   return view.k === home.k && view.x === home.x && view.y === home.y;
 };
 
@@ -169,7 +194,7 @@ export default function RoadmapGraph({
   const [hoveredNode, setHoveredNode] = useState(null);
   // A function, so the arithmetic runs once rather than on every render.
   // Deterministic from a prop, so the server and the browser agree.
-  const [view, setView] = useState(() => homeView(width));
+  const [view, setView] = useState(() => homeView(width, null));
   // Measured, so null until the first layout. The server and the first client
   // render both see null and draw the plain fitted graph, which is why they
   // agree.
@@ -217,6 +242,8 @@ export default function RoadmapGraph({
       const visW = pageWidth / scale;
       const next = {
         boxW: pageWidth,
+        // The panel's own width, which is what decides the home zoom.
+        panelW: rect.width,
         // Pull the box back to the page's left edge. The wrapper's own
         // position does not depend on this, so measuring it is not circular.
         offsetX: -rect.left,
@@ -228,6 +255,7 @@ export default function RoadmapGraph({
       if (
         prev &&
         prev.boxW === next.boxW &&
+        prev.panelW === next.panelW &&
         prev.offsetX === next.offsetX &&
         prev.scale === next.scale
       ) {
@@ -235,8 +263,15 @@ export default function RoadmapGraph({
       }
       frameRef.current = next;
       setFrame(next);
-      // A graph that has not been moved stays centred when the window changes.
-      if (isHome(viewRef.current, width)) return;
+      // A graph that has not been moved stays at home when the window
+      // changes, but home itself depends on the page width, so crossing the
+      // phone line has to move it. Judged against the width it was last
+      // measured at, since that is the home it would have been sitting on.
+      if (isHome(viewRef.current, width, prev ? prev.panelW : null)) {
+        const home = homeView(width, next.panelW);
+        if (home.k !== viewRef.current.k) setView(home);
+        return;
+      }
       setView((current) => limitWith(next, current, width, height));
     };
     measure();
@@ -686,8 +721,8 @@ export default function RoadmapGraph({
           <button
             type="button"
             className="csf-graph-reset"
-            onClick={() => setView(homeView(width))}
-            disabled={isHome(view, width)}
+            onClick={() => setView(homeView(width, frame ? frame.panelW : null))}
+            disabled={isHome(view, width, frame ? frame.panelW : null)}
             aria-label={`Reset the ${title}`}>
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M8 3.2A4.8 4.8 0 1 1 3.9 5.6" />
