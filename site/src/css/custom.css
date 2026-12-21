@@ -1606,7 +1606,25 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 }
 
 [data-theme='dark'] .homepage::before {
-  opacity: 0.13;
+  /* 0.13 put the dots at 1.36 contrast on the page, fainter than the
+     quietest border on the site (#2e2e36, at 1.42), so the grid read as a
+     suggestion of texture rather than as a canvas. 0.20 brings it to 1.69:
+     the dots are now something you see, while still sitting well under the
+     card borders, which is where a backdrop belongs. */
+  opacity: 0.2;
+}
+
+/* Same dots, two thirds the spacing, so better than twice as many of them
+   in a given patch of screen. At one opacity the phone grid reads heavier
+   than the desktop one, so it comes down to match by eye.
+
+   This has to sit AFTER the rule above, not up with the background-size
+   media query: the selectors are identical, so a media query buys no
+   specificity and the later rule wins at every width. */
+@media screen and (max-width: 996px) {
+  [data-theme='dark'] .homepage::before {
+    opacity: 0.17;
+  }
 }
 
 /* ----- Roadmap graph -----
