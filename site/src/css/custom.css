@@ -128,11 +128,11 @@
   --ifm-color-warning-darker: #6b480c;
   --ifm-color-warning-light: #a87518;
   --ifm-color-warning-lighter: #bc8520;
-  --ifm-color-danger: #a8324a;
-  --ifm-color-danger-dark: #8f2a3e;
-  --ifm-color-danger-darker: #7d2436;
-  --ifm-color-danger-light: #c03d58;
-  --ifm-color-danger-lighter: #d04d68;
+  --ifm-color-danger: #a0010f;
+  --ifm-color-danger-dark: #8a010d;
+  --ifm-color-danger-darker: #74010b;
+  --ifm-color-danger-light: #bd0714;
+  --ifm-color-danger-lighter: #d4202c;
 
   /* Everything that means "finished". One value, three names, because
      three components grew their own and then disagreed. */
@@ -147,7 +147,7 @@
   /* Difficulty, in the house hues: teal, amber, rose. */
   --csf-easy: #0f6b63;
   --csf-medium: #8f6111;
-  --csf-hard: #a8324a;
+  --csf-hard: #a0010f;
 
   /* The eight ranks. Tokens rather than literals for the same reason the
      difficulty bands are: these are drawn as text, and one hex that reads
@@ -166,68 +166,102 @@
 /* ===================================================================
    3. DARK MODE PALETTE - Soft Slate
    =================================================================== */
-[data-theme='dark'] {
-  --ifm-background-color: #18181b;
-  --ifm-background-surface-color: #1e1e22;
-  --ifm-navbar-background-color: #18181b;
-  --ifm-footer-background-color: #111113;
-  --ifm-color-primary: #60a5fa;
-  --ifm-color-primary-dark: #4b94f0;
-  --ifm-color-primary-darker: #3b86e8;
-  --ifm-color-primary-darkest: #2563eb;
-  --ifm-color-primary-light: #7ab8ff;
-  --ifm-color-primary-lighter: #93c5fd;
-  --ifm-color-primary-lightest: #bfdbfe;
+/* html[...] and not [...] alone: Docusaurus declares --ifm-background-color,
+   --ifm-background-surface-color, --ifm-toc-border-color, --ifm-code-background
+   and --ifm-table-stripe-background under html[data-theme="dark"]. An element
+   plus an attribute outranks an attribute on its own, so those five values
+   below were written, shipped, and silently discarded: the page was drawn in
+   Docusaurus's #1b1b1d rather than ours, cards in #242526, and inline code in
+   a 10% white haze. Adding html is the whole fix. */
+html[data-theme='dark'] {
+  --ifm-background-color: #0f0f12;
+  --ifm-background-surface-color: #1c1c21;
+  --ifm-navbar-background-color: #0f0f12;
+  --ifm-footer-background-color: #0a0a0c;
+  /* Pulled off the sRGB ceiling. The old blue was rgb(96,165,250) and the
+     first richer attempt rgb(37,140,255), both with the blue channel pinned
+     at or near 255, which is what made it glow on near-black rather than
+     read as a colour. Nothing here lets a channel reach 252. */
+  --ifm-color-primary: #458fe9;
+  --ifm-color-primary-dark: #3781df;
+  --ifm-color-primary-darker: #2f74cc;
+  --ifm-color-primary-darkest: #255fa8;
+  --ifm-color-primary-light: #5e9fed;
+  --ifm-color-primary-lighter: #7bb1f1;
+  --ifm-color-primary-lightest: #a8ccf6;
   --ifm-font-color-base: #e4e4e7;
   --ifm-font-color-secondary: #a1a1aa;
   --ifm-heading-color: #fafafa;
-  --ifm-hr-border-color: #27272a;
-  --ifm-toc-border-color: #27272a;
-  --ifm-code-background: #27272a;
+  --ifm-hr-border-color: #2e2e36;
+  --ifm-toc-border-color: #2e2e36;
+  --ifm-code-background: #24242a;
   --ifm-table-stripe-background: rgba(255, 255, 255, 0.02);
-  --ifm-table-border-color: #27272a;
+  --ifm-table-border-color: #2e2e36;
   --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.06);
 
-  /* Custom tokens used below */
-  --csf-surface: #1e1e22;
-  --csf-surface-raised: #27272a;
-  --csf-border: #3f3f46;
-  --csf-border-subtle: #27272a;
+  /* The surface ladder. Page, card, raised. Each step is a ratio of about
+     1.13 against the one below, which is small but visible; the old pair
+     sat at 1.12 and the card never separated from the page. */
+  --csf-surface: #1c1c21;
+  --csf-surface-raised: #27272e;
+  --csf-border: #45454e;
+  --csf-border-subtle: #2e2e36;
 
-  --ifm-color-success: #4cb782;
-  --ifm-color-success-dark: #3da271;
-  --ifm-color-success-darker: #359167;
-  --ifm-color-success-light: #63c796;
-  --ifm-color-success-lighter: #7ad3a8;
-  --ifm-color-warning: #d9a441;
-  --ifm-color-warning-dark: #c28f33;
-  --ifm-color-warning-darker: #ad7f2c;
-  --ifm-color-warning-light: #e3b45f;
-  --ifm-color-warning-lighter: #ecc47e;
-  --ifm-color-danger: #dd8192;
-  --ifm-color-danger-dark: #cc6b7d;
-  --ifm-color-danger-darker: #bd5c6e;
-  --ifm-color-danger-light: #e899a7;
-  --ifm-color-danger-lighter: #f0b0bb;
+  /* Richer, and measured rather than guessed. The old set was desaturated
+     against the blue beside it: green sat at 43% saturation where the blue
+     was at 94%, and danger was a 69%-light dusty pink. HSL saturation is a
+     poor handle on this, so these were built in OKLCH, which separates how
+     light a colour is from how colourful, and placed near the sRGB limit
+     for their hue without letting any channel reach the ceiling. */
+  --ifm-color-success: #00a960;
+  --ifm-color-success-dark: #009354;
+  --ifm-color-success-darker: #007f48;
+  --ifm-color-success-light: #1cbb72;
+  --ifm-color-success-lighter: #45c98a;
+  --ifm-color-warning: #cd9200;
+  --ifm-color-warning-dark: #b37f00;
+  --ifm-color-warning-darker: #9a6d00;
+  --ifm-color-warning-light: #e0a315;
+  --ifm-color-warning-lighter: #edb744;
+  --ifm-color-danger: #f0453f;
+  --ifm-color-danger-dark: #dd3530;
+  --ifm-color-danger-darker: #c62b27;
+  --ifm-color-danger-light: #f4635c;
+  --ifm-color-danger-lighter: #f88880;
 
-  --csf-complete-accent: #4cb782;
-  --csf-progress-accent: #4cb782;
-  --csf-checkpoint-accent: #4cb782;
-  --csf-on-accent: #0d2b1f;
+  --csf-complete-accent: #00a960;
+  --csf-progress-accent: #00a960;
+  --csf-checkpoint-accent: #00a960;
+  --csf-on-accent: #04170e;
 
-  /* The bright trio the gauge was drawn in before the palette pass muted
-     it. On a thin 5px arc the calmer versions had nothing left to read,
-     and these are the colours the difficulty labels have always been. */
-  --csf-easy: #2dd4bf;
-  --csf-medium: #fbbf24;
-  --csf-hard: #fb7185;
+  /* One difficulty set now. There used to be three for the same three
+     meanings: this trio, the --ifm-color-* trio above, and a third pair
+     hardcoded into the badge rules, so Easy was a different green
+     depending on where you met it. These match --ifm-color-* exactly.
+
+     They are the lifted stop, not the deep one. A difficulty colour is
+     drawn here as a 5px ring arc, a 4px spine and small text, and a deep
+     red on a near-black page measures about 2:1 against it, which is
+     below even the 3:1 a line needs. The deep stops live in the fills
+     below, where there is enough area for the depth to show. */
+  --csf-easy: #00a960;
+  --csf-medium: #cd9200;
+  --csf-hard: #f0453f;
+
+  /* The deep stops, for filled areas only, with the ink that goes on them. */
+  --csf-easy-fill: #006537;
+  --csf-easy-ink: #b6eec8;
+  --csf-medium-fill: #6e4d00;
+  --csf-medium-ink: #eddcbf;
+  --csf-hard-fill: #a0010f;
+  --csf-hard-ink: #edd9d6;
 
   --csf-rank-beginner: #8c8a85;
   --csf-rank-novice: #6a9ee0;
-  --csf-rank-apprentice: #4cb782;
+  --csf-rank-apprentice: #00a960;
   --csf-rank-practitioner: #9b8ad6;
-  --csf-rank-proficient: #cf9a45;
-  --csf-rank-advanced: #dd8192;
+  --csf-rank-proficient: #cd9200;
+  --csf-rank-advanced: #f0453f;
   --csf-rank-expert: #5aa9d6;
   --csf-rank-master: #ad87d9;
 }
@@ -489,22 +523,37 @@
   display: inline-block;
 }
 
+/* A filled badge is the one place on a dark page with enough area for a
+   deep colour to read as deep rather than as a smudge, so these take the
+   fill stops. The hexes used to be written out here, which is how the
+   site ended up with three different reds for one meaning; they come from
+   the tokens now. */
 [data-theme='dark'] .badge--success {
-  background: #14453a !important;
-  color: #8ed6b4 !important;
-  border-color: #1d5a48 !important;
+  background: var(--csf-easy-fill) !important;
+  color: var(--csf-easy-ink) !important;
+  border-color: var(--csf-easy) !important;
 }
 
 [data-theme='dark'] .badge--warning {
-  background: #78350f !important;
-  color: #fde047 !important;
-  border-color: #92400e !important;
+  background: var(--csf-medium-fill) !important;
+  color: var(--csf-medium-ink) !important;
+  border-color: var(--csf-medium) !important;
 }
 
 [data-theme='dark'] .badge--danger {
-  background: #7f1d1d !important;
-  color: #fca5a5 !important;
-  border-color: #991b1b !important;
+  background: var(--csf-hard-fill) !important;
+  color: var(--csf-hard-ink) !important;
+  border-color: var(--csf-hard) !important;
+}
+
+/* The pattern and section pills. Docusaurus ships badge--secondary as a
+   near-white #ebedf0 with black text and never themes it for dark mode,
+   so on 236 of the 421 pages the brightest thing on the screen was a pill
+   nobody had chosen. It is a quiet chip now. */
+[data-theme='dark'] .badge--secondary {
+  background: var(--csf-surface-raised) !important;
+  color: var(--ifm-font-color-base) !important;
+  border-color: var(--csf-border) !important;
 }
 
 /* ===================================================================
