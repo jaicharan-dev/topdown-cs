@@ -89,6 +89,13 @@
   transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+[data-theme='dark'] .fill {
+  background: var(--csf-glow-green);
+  box-shadow:
+    0 0 3px rgba(var(--csf-halo-green), 0.6),
+    0 0 10px rgba(var(--csf-halo-green), 0.42);
+}
+
 .hint {
   margin: 0.35rem 0 0;
   font-size: 0.7rem;
@@ -316,6 +323,13 @@
     border-radius: 2px;
     background: var(--csf-progress-accent, #126b50);
     transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-theme='dark'] .stripFill {
+    background: var(--csf-glow-green);
+    box-shadow:
+      0 0 3px rgba(var(--csf-halo-green), 0.6),
+      0 0 9px rgba(var(--csf-halo-green), 0.4);
   }
 
   .stripPitch {

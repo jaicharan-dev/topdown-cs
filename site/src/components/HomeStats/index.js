@@ -84,7 +84,10 @@ function StandingStrip({ breakdown, done, total, seconds }) {
       </span>
 
       <span className={styles.stripTrack} aria-hidden="true">
-        <span className={styles.stripFill} style={{ width: `${percent}%` }} />
+        <span
+          className={`${styles.stripFill}${percent > 0 ? ' csf-sheen' : ''}`}
+          style={{ width: `${percent}%` }}
+        />
       </span>
     </Link>
   );

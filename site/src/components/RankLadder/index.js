@@ -13,7 +13,8 @@
  */
 
 import React from 'react';
-import { RANKS, rankProgress } from '@site/src/lib/ranks';
+import { RANKS, RANK_FAMILIES, rankProgress } from '@site/src/lib/ranks';
+import RankInsignia from '@site/src/components/RankInsignia';
 import styles from './styles.module.css';
 
 export default function RankLadder({ points }) {
@@ -31,7 +32,7 @@ export default function RankLadder({ points }) {
   return (
     <div className={styles.wrapper}>
       <div className={styles.head}>
-        <span className={styles.label}>Rank</span>
+        <RankInsignia rank={ladder.rank} size={26} lit />
         <span className={styles.current} style={{ color: ladder.rank.color }}>
           {ladder.rank.name}
         </span>
@@ -44,11 +45,17 @@ export default function RankLadder({ points }) {
 
       <div className={styles.track}>
         <div
-          className={styles.fill}
-          style={{ width: `${filled}%`, background: ladder.rank.color }}
+          className={`${styles.fill}${filled > 0 ? ' csf-sheen' : ''}`}
+          /* color as well as background, so the glow rule can read
+             currentColor and follow the rank's own metal. */
+          style={{
+            width: `${filled}%`,
+            background: ladder.rank.color,
+            color: ladder.rank.color,
+          }}
         />
-        {/* A divider at every rank boundary, so the bar reads as eight steps
-            rather than as one continuous slide. */}
+        {/* A divider at every rank boundary, so the bar reads as fifteen
+            steps rather than as one continuous slide. */}
         {RANKS.slice(1).map((rank, i) => (
           <span
             key={rank.name}
@@ -58,16 +65,38 @@ export default function RankLadder({ points }) {
         ))}
       </div>
 
-      <ol className={styles.names}>
-        {RANKS.map((rank, i) => (
-          <li
-            key={rank.name}
-            className={styles.name}
-            data-state={i < index ? 'past' : i === index ? 'current' : 'future'}
-            style={i === index ? { color: rank.color } : undefined}>
-            {rank.name}
-          </li>
-        ))}
+      {/* A notch per rank but a label per family. Fifteen words will not
+          fit across this bar, and "Practitioner" twice in a row reads as a
+          mistake rather than as two steps. Each label spans the stretch of
+          bar its numbered ranks cover, so the widths stay honest. */}
+      <ol
+        className={styles.names}
+        style={{ gridTemplateColumns: `repeat(${RANKS.length}, 1fr)` }}>
+        {RANK_FAMILIES.reduce(
+          (acc, group) => {
+            const start = acc.at;
+            const end = start + group.span - 1;
+            acc.at = end + 1;
+            acc.out.push(
+              <li
+                key={group.family}
+                className={styles.name}
+                style={{
+                  gridColumn: `span ${group.span}`,
+                  ...(index >= start && index <= end
+                    ? { color: RANKS[index].color }
+                    : {}),
+                }}
+                data-state={
+                  index > end ? 'past' : index >= start ? 'current' : 'future'
+                }>
+                {group.family}
+              </li>
+            );
+            return acc;
+          },
+          { at: 0, out: [] }
+        ).out}
       </ol>
     </div>
   );

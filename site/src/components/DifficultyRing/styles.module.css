@@ -29,6 +29,16 @@
   transition: stroke-dasharray 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* The arc is 5px wide, which is not enough surface for a deep colour to
+   read as deep, so the glow does the work: the halo around it is what the
+   eye picks up, and the stroke underneath can stay a real colour rather
+   than being pushed to the top of the range until it burns. */
+[data-theme='dark'] .fill {
+  filter:
+    drop-shadow(0 0 2.5px currentColor)
+    drop-shadow(0 0 7px currentColor);
+}
+
 /* Hovering redraws the gauge.
  *
  * The keyframe names only a start, so the end is whatever the arc is

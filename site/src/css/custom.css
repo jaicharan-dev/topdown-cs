@@ -144,6 +144,13 @@
      so there it takes dark ink instead. */
   --csf-on-accent: #ffffff;
 
+  /* The gauge draws its arcs from these rather than from --csf-* direct,
+     so the dark theme can hand it the deep glow stops without the badges
+     and the spines following. Light mode has no glow and no need of one. */
+  --csf-gauge-easy: #0f6b63;
+  --csf-gauge-medium: #8f6111;
+  --csf-gauge-hard: #a0010f;
+
   /* Difficulty, in the house hues: teal, amber, rose. */
   --csf-easy: #0f6b63;
   --csf-medium: #8f6111;
@@ -247,6 +254,30 @@ html[data-theme='dark'] {
   --csf-easy: #00a960;
   --csf-medium: #cd9200;
   --csf-hard: #f0453f;
+
+  /* ---- The glow set ----
+     A glow is a halo, not a bright core. The first attempt at this made
+     every accent brighter until the channels pinned at 255, which is how
+     you get neon rather than light: a hot coal is dark red and obviously
+     glowing, a neon tube is bright and flat. So the core stays deep and a
+     brighter version of the same hue spills out around it, two shadows
+     deep, a tight one and a wide one, which is the falloff a real source
+     has. Used on the gauge and the progress bars only, never on text. */
+  --csf-glow-green: #008f51;
+  --csf-glow-gold: #9b6e00;
+  --csf-glow-red: #e00018;
+  --csf-glow-blue: #0075e2;
+  /* The gauge takes the deep stops, not the lifted ones. A 5px arc with a
+     halo around it is the one place a dark colour reads, because the halo
+     carries the visibility and the stroke can stay a real colour. */
+  --csf-gauge-easy: var(--csf-glow-green);
+  --csf-gauge-medium: var(--csf-glow-gold);
+  --csf-gauge-hard: var(--csf-glow-red);
+  /* Halos as bare channels, so a rule can pick its own alpha. */
+  --csf-halo-green: 60, 215, 133;
+  --csf-halo-gold: 232, 172, 52;
+  --csf-halo-red: 249, 110, 95;
+  --csf-halo-blue: 139, 186, 248;
 
   /* The deep stops, for filled areas only, with the ink that goes on them. */
   --csf-easy-fill: #006537;
@@ -1404,6 +1435,13 @@ html[data-theme='dark'] .prism-code .token.punctuation {
   transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+[data-theme='dark'] .csf-tab__fill {
+  background: var(--csf-glow-green);
+  box-shadow:
+    0 0 3px rgba(var(--csf-halo-green), 0.6),
+    0 0 10px rgba(var(--csf-halo-green), 0.42);
+}
+
 [data-theme='dark'] .csf-tab:hover {
   background-color: rgba(255, 255, 255, 0.035);
 }
@@ -1806,6 +1844,143 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 
 @media (prefers-reduced-motion: reduce) {
   .csf-graph-edge__pulse { animation: none; opacity: 0; }
+}
+
+/* ===================================================================
+   THE READING SURFACE
+
+   Body text was #e4e4e7 on the #0f0f12 page, which measures 15.1:1. That
+   is far past any minimum, and being far past it is the problem: very
+   bright text on a very dark ground blooms outward and the eye keeps
+   refocusing. Comfortable long-form dark reading sits nearer 11 or 12.
+
+   Lifting the page alone barely helps, 15.1 to 13.7, because the text
+   brightness is the larger term. So both move, and only here: a doc page
+   is a surface somebody reads for ten minutes, while the home page is a
+   dark canvas for a diagram and keeps the deeper ground.
+   =================================================================== */
+/* docs-doc-page is Docusaurus's own class and it sits on <html>, so this
+   needs no wrapper of ours and cannot miss a page. Element plus two
+   attributes/classes outranks the base html[data-theme] block above. */
+html[data-theme='dark'].docs-doc-page {
+  --ifm-background-color: #17171c;
+  --ifm-font-color-base: #d2d2da;
+  --ifm-heading-color: #f0f0f4;
+  --ifm-navbar-background-color: #0f0f12;
+}
+
+/* The navbar and the sidebar keep the deeper ground: the lift is for the
+   column somebody is reading, not for the furniture around it. */
+html[data-theme='dark'].docs-doc-page .theme-doc-sidebar-container {
+  background-color: #0f0f12;
+}
+
+/* ===================================================================
+   THE PROGRESS FLASH
+   A white band crosses a filled bar, about two and a half seconds of
+   travel then six of rest. That ratio is the whole thing: a continuous
+   shimmer reads as a loading spinner and makes a finished page look like
+   it is still working, while a rare flash reads as polish.
+
+   Global, not per module, because five stylesheets need it and CSS
+   Modules scopes keyframe names so none of them could reach a shared one.
+   Put .csf-sheen on the FILL, not the track: an empty bar should sit
+   still, and a bar that is full of nothing has no surface to catch light.
+   =================================================================== */
+@keyframes csf-sheen-sweep {
+  0% {
+    transform: translateX(-130%);
+  }
+  28% {
+    transform: translateX(260%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.csf-sheen {
+  position: relative;
+  /* The band is wider than the bar at low percentages, so it has to be
+     clipped to the fill or it lights up the empty track beyond it. */
+  overflow: hidden;
+}
+
+.csf-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.75),
+    transparent
+  );
+  animation: csf-sheen-sweep 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* Staggered, so a column of section tabs does not flash in unison like a
+   stadium wave. Prime-ish offsets rather than round ones for the same
+   reason. */
+.csf-sheen--b::after {
+  animation-delay: 1.1s;
+}
+.csf-sheen--c::after {
+  animation-delay: 2.3s;
+}
+.csf-sheen--d::after {
+  animation-delay: 3.4s;
+}
+.csf-sheen--e::after {
+  animation-delay: 4.6s;
+}
+
+/* The glow that sits under a filled bar. Two shadows: a tight one that
+   reads as the edge catching light and a wide one that reads as the spill.
+   One of them alone looks like a mistake. */
+[data-theme='dark'] .csf-glow-progress {
+  box-shadow:
+    0 0 3px rgba(var(--csf-halo-green), 0.6),
+    0 0 11px rgba(var(--csf-halo-green), 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csf-sheen::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* The flash on a flowchart box's progress rail. The rail already existed
+   and is already the box's own accent; this adds nothing but the light
+   crossing it. Travel is in user units because the rail is SVG and lives
+   inside a zoomable transform, so a percentage would mean the wrong thing. */
+@keyframes csf-rail-sheen-sweep {
+  0% {
+    transform: translateX(-30px);
+  }
+  26% {
+    transform: translateX(150px);
+  }
+  100% {
+    transform: translateX(150px);
+  }
+}
+
+.csf-graph-rail-sheen {
+  animation: csf-rail-sheen-sweep 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csf-graph-rail-sheen {
+    animation: none;
+    opacity: 0;
+  }
 }
 
 /* Tree Topic Nodes - Matching TopDown CS Homepage Cards */

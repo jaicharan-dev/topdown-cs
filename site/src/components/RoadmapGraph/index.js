@@ -748,6 +748,14 @@ export default function RoadmapGraph({
           aria-label={label}
           onTouchEnd={clearHover}>
           <defs>
+            {/* The band every rail flash sweeps. One per map rather than
+                one per node: a gradient is referable by id from anywhere in
+                the document, and there can be a hundred nodes. */}
+            <linearGradient id={`${idPrefix}-rail-sheen`} x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#fff" stopOpacity="0" />
+              <stop offset="0.5" stopColor="#fff" stopOpacity="0.85" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
             {edges.map((edge, index) => {
               const p = getPorts(edge);
               if (!p) return null;
@@ -815,6 +823,11 @@ export default function RoadmapGraph({
                 } = progressFor(node.id);
                 const hasProgress = done > 0 && total > 0;
                 const railWidth = node.w - 36;
+                /* A stable number per node, so each box's flash is offset
+                   from its neighbours' and the offsets do not shuffle on
+                   every render. The id is the only thing to hand that is
+                   both stable and different per node. */
+                const railSeed = node.id.charCodeAt(0) + node.id.length;
                 const doneState =
                   total > 0 && done >= total
                     ? 'complete'
@@ -965,16 +978,48 @@ export default function RoadmapGraph({
                         />
 
                         {hasProgress && (
-                          <rect
-                            x={-node.w / 2 + 18}
-                            y={-node.h / 2 - 2}
-                            width={Math.max(4, (railWidth * done) / total)}
-                            height={4}
-                            rx="2"
-                            pointerEvents="none"
-                            className="csf-graph-node-tab-fill"
-                            fill={node.accent}
-                          />
+                          <>
+                            <rect
+                              x={-node.w / 2 + 18}
+                              y={-node.h / 2 - 2}
+                              width={Math.max(4, (railWidth * done) / total)}
+                              height={4}
+                              rx="2"
+                              pointerEvents="none"
+                              className="csf-graph-node-tab-fill"
+                              fill={node.accent}
+                            />
+                            {/* The flash, clipped to the filled part of the
+                                rail. Clipped rather than drawn over it,
+                                because at 20% done an unclipped band would
+                                light up the empty track as well.
+
+                                Nothing else about the box changes: same
+                                accent, same card, same hover. */}
+                            <clipPath id={`${idPrefix}-rail-${node.id}`}>
+                              <rect
+                                x={-node.w / 2 + 18}
+                                y={-node.h / 2 - 2}
+                                width={Math.max(4, (railWidth * done) / total)}
+                                height={4}
+                                rx="2"
+                              />
+                            </clipPath>
+                            <g clipPath={`url(#${idPrefix}-rail-${node.id})`}>
+                              <rect
+                                className="csf-graph-rail-sheen"
+                                x={-node.w / 2 + 18}
+                                y={-node.h / 2 - 2}
+                                width={Math.max(14, railWidth * 0.4)}
+                                height={4}
+                                pointerEvents="none"
+                                fill={`url(#${idPrefix}-rail-sheen)`}
+                                /* Offset per node so a row of boxes does
+                                   not flash in unison. */
+                                style={{ animationDelay: `${(railSeed % 5) * 1.1}s` }}
+                              />
+                            </g>
+                          </>
                         )}
                       </>
                     )}

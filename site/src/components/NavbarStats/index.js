@@ -21,6 +21,7 @@ import manifest from '@site/src/data/contentManifest.json';
 import useProgress from '@site/src/hooks/useProgress';
 import useSession from '@site/src/hooks/useSession';
 import { describeNextLevel, levelFromSeconds } from '@site/src/lib/levels';
+import RankInsignia from '@site/src/components/RankInsignia';
 import { activityStats, summarise } from '@site/src/lib/progressStore';
 import { rankProgress } from '@site/src/lib/ranks';
 import { formatDuration } from '@site/src/lib/timeTracker';
@@ -56,14 +57,26 @@ export default function NavbarStats({ mobile }) {
       <Link to="/progress?at=standing" className={`csf-nav-item ${styles.pill}`}>
         {/* The number sits against its own word. Pushed to the far end it
             read as a separate thing that happened to share a box. */}
+        {/* "Lv" rather than "Level": the rank beside it grew from one word
+            to two ("Practitioner II"), and the row has no spare width. The
+            number carries the same metal as the rank, so the two read as
+            one standing rather than two unrelated figures. */}
         <span className={styles.pair}>
-          <span className={styles.word}>Level</span>
-          <span className={styles.value}>{level.level}</span>
+          <span className={styles.word}>Lv</span>
+          <span
+            className={styles.metalValue}
+            style={{ '--csf-metal': ladder.rank.gradient }}>
+            {level.level}
+          </span>
         </span>
         <span className={styles.divider} aria-hidden="true" />
+        {/* No "Rank" label. The insignia says what this is, and the word was
+            only ever there because there was nothing else to say it. */}
         <span className={styles.pair}>
-          <span className={styles.word}>Rank</span>
-          <span className={styles.value} style={{ color: ladder.rank.color }}>
+          <RankInsignia rank={ladder.rank} size={20} />
+          <span
+            className={`${styles.metalValue} ${styles.rankName}`}
+            style={{ '--csf-metal': ladder.rank.gradient }}>
             {ladder.rank.name}
           </span>
         </span>
@@ -79,7 +92,7 @@ export default function NavbarStats({ mobile }) {
           </div>
           <div className={styles.track}>
             <div
-              className={styles.fill}
+              className={`${styles.fill}${level.percent > 0 ? ' csf-sheen' : ''}`}
               style={{ width: `${level.percent}%` }}
             />
           </div>
@@ -90,8 +103,13 @@ export default function NavbarStats({ mobile }) {
 
         <div className={styles.block}>
           <div className={styles.blockHead}>
-            <span className={styles.blockTitle} style={{ color: ladder.rank.color }}>
-              {ladder.rank.name}
+            <span className={styles.blockTitle}>
+              <RankInsignia rank={ladder.rank} size={18} />
+              <span
+                className={styles.metalValue}
+                style={{ '--csf-metal': ladder.rank.gradient }}>
+                {ladder.rank.name}
+              </span>
             </span>
             <span className={styles.blockMeta}>
               {summary.completedPoints} pt
@@ -99,10 +117,13 @@ export default function NavbarStats({ mobile }) {
           </div>
           <div className={styles.track}>
             <div
-              className={styles.fill}
+              className={`${styles.fill}${
+                ladder.percent > 0 ? ' csf-sheen csf-sheen--c' : ''
+              }`}
               style={{
                 width: `${ladder.percent}%`,
                 background: ladder.rank.color,
+                color: ladder.rank.color,
               }}
             />
           </div>

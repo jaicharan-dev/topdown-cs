@@ -46,6 +46,15 @@
   transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* The colour is the rank's own, set inline, so the glow is drawn from a
+   neutral white rather than from one of the difficulty halos: a copper
+   rank glowing green would be odd. */
+[data-theme='dark'] .fill {
+  box-shadow:
+    0 0 3px rgba(255, 255, 255, 0.3),
+    0 0 12px currentColor;
+}
+
 .notch {
   position: absolute;
   top: 0;
@@ -58,7 +67,9 @@
    the stretch of bar it belongs to. */
 .names {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  /* The column count comes from RANKS.length inline, so adding a rank does
+     not need a number changed here as well. This is the fallback. */
+  grid-template-columns: repeat(15, 1fr);
   margin: 0.45rem 0 0;
   padding: 0;
   list-style: none;

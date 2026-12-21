@@ -22,6 +22,7 @@ import manifest from '@site/src/data/contentManifest.json';
 import useProgress from '@site/src/hooks/useProgress';
 import useSession from '@site/src/hooks/useSession';
 import { levelFromSeconds } from '@site/src/lib/levels';
+import RankInsignia from '@site/src/components/RankInsignia';
 import { activityStats, summarise } from '@site/src/lib/progressStore';
 import { rankProgress } from '@site/src/lib/ranks';
 import styles from './styles.module.css';
@@ -45,12 +46,15 @@ export default function MobileBar() {
       {show && (
         <>
           <Link className={styles.button} to="/progress?at=standing">
-            <span className={styles.word}>Level</span>
+            <span className={styles.word}>Lv</span>
             <span className={styles.value}>{level.level}</span>
           </Link>
 
+          {/* The mark instead of the word, same as the navbar. On a phone
+              the row is tighter still, so the insignia earns its place by
+              replacing a label rather than joining one. */}
           <Link className={styles.button} to="/progress?at=standing">
-            <span className={styles.word}>Rank</span>
+            <RankInsignia rank={ladder.rank} size={17} />
             <span className={styles.value} style={{ color: ladder.rank.color }}>
               {ladder.rank.name}
             </span>

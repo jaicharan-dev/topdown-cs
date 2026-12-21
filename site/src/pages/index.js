@@ -20,6 +20,11 @@ import manifest from '@site/src/data/contentManifest.json';
 import useProgress from '@site/src/hooks/useProgress';
 import { checkpointsFor, summarise } from '@site/src/lib/progressStore';
 
+/* The flash on a section bar is offset per tab, so the column reads as
+   five separate marks rather than one wave running down it. Defined in
+   custom.css beside the animation itself. */
+const SHEEN_STAGGER = ['', 'csf-sheen--b', 'csf-sheen--c', 'csf-sheen--d', 'csf-sheen--e'];
+
 /**
  * The homepage tabs.
  *
@@ -176,7 +181,7 @@ export default function Home() {
             role="tablist"
             aria-label="Content sections"
             aria-orientation="vertical">
-            {TABS.map((tab) => {
+            {TABS.map((tab, i) => {
               const { done, total } = tabProgress(tab);
               const ratio = total > 0 ? Math.min(1, done / total) : 0;
               const selected = tab.id === activeTab;
@@ -213,7 +218,12 @@ export default function Home() {
                        much is left as well as how much is done. */
                     <span className="csf-tab__track" aria-hidden="true">
                       <span
-                        className="csf-tab__fill"
+                        /* The flash only goes on a bar with something in
+                           it, and each tab is offset from the one above so
+                           the column does not pulse in unison. */
+                        className={`csf-tab__fill${
+                          ratio > 0 ? ` csf-sheen ${SHEEN_STAGGER[i % 5]}` : ''
+                        }`}
                         style={{ width: `${ratio * 100}%` }}
                       />
                     </span>

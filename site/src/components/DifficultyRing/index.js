@@ -41,9 +41,9 @@ const GAP = 5;
 /* One token per difficulty rather than a hex here, so the gauge, the
    history rows and the block list's filters cannot drift apart. */
 const BANDS = [
-  { key: 'easy', label: 'Easy', color: 'var(--csf-easy)' },
-  { key: 'medium', label: 'Med.', color: 'var(--csf-medium)' },
-  { key: 'hard', label: 'Hard', color: 'var(--csf-hard)' },
+  { key: 'easy', label: 'Easy', color: 'var(--csf-gauge-easy)' },
+  { key: 'medium', label: 'Med.', color: 'var(--csf-gauge-medium)' },
+  { key: 'hard', label: 'Hard', color: 'var(--csf-gauge-hard)' },
 ];
 
 export default function DifficultyRing({ breakdown, done, total }) {
@@ -109,8 +109,10 @@ export default function DifficultyRing({ breakdown, done, total }) {
                     }`}
                     strokeDashoffset={-arc.start}
                     /* --i staggers the sweep, so the three bands draw in
-                       the order they are read rather than all at once. */
-                    style={{ stroke: arc.color, '--i': i }}
+                       the order they are read rather than all at once.
+                       color as well as stroke, so the glow filter can read
+                       currentColor and halo in the band's own hue. */
+                    style={{ stroke: arc.color, color: arc.color, '--i': i }}
                   />
                 )}
               </React.Fragment>
@@ -128,7 +130,11 @@ export default function DifficultyRing({ breakdown, done, total }) {
       <ul className={styles.legend}>
         {arcs.map((arc) => (
           <li key={arc.key} className={styles.legendRow}>
-            <span className={styles.legendLabel} style={{ color: arc.color }}>
+            <span
+              className={styles.legendLabel}
+              /* The label is 11px text, not a glowing arc, so it takes the
+                 readable stop rather than the deep one the ring uses. */
+              style={{ color: `var(--csf-${arc.key})` }}>
               {arc.label}
             </span>
             <span className={styles.legendCount}>

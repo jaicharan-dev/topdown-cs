@@ -1,0 +1,40 @@
+/* CSS Modules scopes keyframe names, so this cannot reach the one in
+   custom.css: see the MOTION section there. A local copy is the fix. */
+@keyframes csf-mark-sweep {
+  0% {
+    transform: translateX(62px);
+  }
+  30% {
+    transform: translateX(-24px);
+  }
+  100% {
+    transform: translateX(-24px);
+  }
+}
+
+.mark {
+  flex: none;
+  /* Without a frame around it the mark has nothing to sit against, and a
+     metal gradient alone does not give a shape an edge. */
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.7));
+}
+
+/* The rank somebody actually holds. Master alone gets the halo: it is the
+   only mark that should look like it is giving off light rather than
+   catching it. */
+.lit {
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.7));
+}
+
+.sweep {
+  /* Right to left, 2.2s behind the sweep on the rank's name, both on the
+     same 8.5s cycle so the pairing stays put instead of drifting. */
+  animation: csf-mark-sweep 8.5s cubic-bezier(0.45, 0, 0.25, 1) infinite 2.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sweep {
+    animation: none;
+    opacity: 0;
+  }
+}

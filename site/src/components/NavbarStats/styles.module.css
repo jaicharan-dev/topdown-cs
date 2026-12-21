@@ -19,8 +19,15 @@
 
 .pair {
   display: flex;
+  /* Baseline, except the insignia has no baseline to sit on, so the rank
+     pair centres instead and the level pair keeps the old alignment. */
   align-items: baseline;
   gap: 4px;
+}
+
+.pair:has(svg) {
+  align-items: center;
+  gap: 5px;
 }
 
 .word {
@@ -152,4 +159,79 @@
   .placeholder {
     width: 76px;
   }
+}
+
+/* CSS Modules scopes keyframe names, so this cannot be the global one. */
+@keyframes csf-word-shine {
+  0% {
+    background-position: 165% 0, 0 0;
+  }
+  28% {
+    background-position: -65% 0, 0 0;
+  }
+  100% {
+    background-position: -65% 0, 0 0;
+  }
+}
+
+/* A rank or level painted in its own metal.
+
+   Two background layers on one text clip: the sweep on top, the metal
+   underneath. The ramp stays in the upper half of its range on purpose. An
+   honest metal has a genuinely dark band below centre, and at 0.78rem that
+   band swallows the stroke and the word stops being readable, which is the
+   trade a navbar makes.
+
+   -webkit-text-fill-color is what actually hides the solid colour, and the
+   colour under it is the fallback: if background-clip:text ever fails the
+   text appears in plain ink rather than disappearing. */
+.metalValue {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ifm-font-color-base);
+  background-image:
+    linear-gradient(
+      100deg,
+      transparent 42%,
+      rgba(255, 255, 255, 0.92) 50%,
+      transparent 58%
+    ),
+    var(--csf-metal, none);
+  background-size: 250% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Only the rank's name sweeps. The level number sits beside it in the same
+   metal and holding still, so there is one moving thing in the row rather
+   than two competing. */
+.rankName {
+  animation: csf-word-shine 8.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rankName {
+    animation: none;
+    background-position: -65% 0, 0 0;
+  }
+}
+
+/* The hover card's bars take the same glow as the rest. The level bar is
+   the site accent; the rank bar is set inline to the rank's own metal and
+   glows from currentColor so the two never disagree. */
+[data-theme='dark'] .fill {
+  box-shadow:
+    0 0 3px rgba(var(--csf-halo-green), 0.55),
+    0 0 10px rgba(var(--csf-halo-green), 0.4);
+}
+
+/* The insignia sits beside the name, so the heading becomes a row. */
+.blockTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
