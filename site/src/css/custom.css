@@ -1900,7 +1900,20 @@ html[data-theme='dark'].docs-doc-page .theme-doc-sidebar-container {
 }
 
 .csf-sheen {
-  position: relative;
+  /* Deliberately no `position` here.
+
+     It used to say position:relative, to give ::after something to anchor
+     to. Every bar this class goes on is already position:absolute, and
+     both selectors are a single class, so whichever rule a bundler put
+     last won. In custom.css this one is last, so .csf-tab__fill lost its
+     absolute, its top/bottom stopped applying, and the DSA bar collapsed
+     to zero height: a section at 8/169 showed the count but no green.
+     The CSS-module bars happened to be ordered the other way and survived,
+     which is exactly why the bug looked intermittent.
+
+     An absolute box anchors ::after by itself, so the property was never
+     needed. Put this class only on an element that is already positioned. */
+
   /* The band is wider than the bar at low percentages, so it has to be
      clipped to the fill or it lights up the empty track beyond it. */
   overflow: hidden;
