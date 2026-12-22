@@ -23,6 +23,7 @@ import DifficultyRing from '@site/src/components/DifficultyRing';
 import GoogleMark from '@site/src/components/GoogleMark';
 import SignInPrompt from '@site/src/components/SignInPrompt';
 import RankLadder from '@site/src/components/RankLadder';
+import RankRail from '@site/src/components/RankRail';
 import YearHeatmap from '@site/src/components/YearHeatmap';
 import manifest from '@site/src/data/contentManifest.json';
 import useProgress from '@site/src/hooks/useProgress';
@@ -53,10 +54,14 @@ function dayHeading(day, now) {
   yesterday.setDate(yesterday.getDate() - 1);
   if (day === today(yesterday)) return 'Yesterday';
   const [y, m, d] = day.split('-').map(Number);
+  /* Short forms. The heading is uppercased in CSS, and "SUNDAY 20 DECEMBER"
+     set in caps at 0.12em of tracking is a banner across the list rather
+     than a label on it. "SUN 20 DEC" is the same information at a third
+     of the width. */
   return new Date(y, m - 1, d).toLocaleDateString(undefined, {
-    weekday: 'long',
+    weekday: 'short',
     day: 'numeric',
-    month: 'long',
+    month: 'short',
   });
 }
 
@@ -765,6 +770,11 @@ export default function Progress() {
             </div>
           </div>
         </section>
+
+        {/* Third in the DOM so that when the gutter is too narrow to hold
+            it, it stacks straight after the standing card it belongs to.
+            Wide, it is lifted into the second column and spans the page. */}
+        <RankRail points={summary.completedPoints} />
 
         <section id="csf-activity" className={styles.card}>
           <div className={styles.sectionHead}>

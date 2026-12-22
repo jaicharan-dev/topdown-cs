@@ -35,6 +35,35 @@
   gap: 1rem;
 }
 
+/* Once the window can hold the column and the rail side by side, the rail
+   moves out into the gutter the 880px cap was already leaving empty.
+
+   1160 is the whole content box: 880 for the column, 24 of gap, 200 for
+   the rail, plus the page's own 28px of padding each side. Below it there
+   is no gutter to move into, so the rail stays in the flow and goes full
+   width, where it reads as a section of the page rather than a margin
+   note. */
+@media screen and (min-width: 1200px) {
+  .page {
+    max-width: 1160px;
+    grid-template-columns: minmax(0, 880px) 200px;
+    gap: 1rem 1.5rem;
+    align-items: start;
+  }
+
+  .card {
+    grid-column: 1;
+  }
+
+  /* Spanning every row is what gives the sticky rail somewhere to travel:
+     its grid area becomes the height of the page, and it parks at the top
+     of that area. */
+  .page > aside {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+}
+
 /* Dimmed until the store has loaded, then up to full. With a transition
    rather than a snap, because the cards are fading in underneath it and
    two steps in the same half second read as one arrival rather than as a
@@ -64,15 +93,19 @@
   animation: csf-rise var(--csf-dur-slow) var(--csf-ease) backwards;
 }
 
-.card:nth-child(2) {
+/* of-type, not of-child. The rail sits among these as a third child, and
+   with nth-child that would have pushed activity and history each one
+   delay later than they are. Every card is a <section> and the rail is an
+   <aside>, so counting by type ignores it. */
+.card:nth-of-type(2) {
   animation-delay: var(--csf-stagger);
 }
 
-.card:nth-child(3) {
+.card:nth-of-type(3) {
   animation-delay: calc(var(--csf-stagger) * 2);
 }
 
-.card:nth-child(4) {
+.card:nth-of-type(4) {
   animation-delay: calc(var(--csf-stagger) * 3);
 }
 
@@ -566,7 +599,22 @@
      last column soaks up the slack, so the chip has nothing pushing it
      away. minmax(0, ...) on both keeps a long title able to ellipsis
      instead of forcing the row wider. */
-  grid-template-columns: 72px minmax(0, max-content) minmax(0, 1fr);
+  /* Three tracks, and the last one is plain max-content.
+
+     It was minmax(0, 1fr), whose floor of zero let the count, chip and
+     section all be squeezed; on a narrow window they were, until the
+     section vanished. max-content fixes the floor, so those three keep
+     their full width at every size and the title is the only thing that
+     gives. That is the right order: a shortened title still reads, a
+     missing section is simply gone.
+
+     No fr track anywhere, which is the subtle half. An fr track claims
+     the leftover space before a max-content track is allowed to grow
+     into it, so with 1fr here the chips sat in a roomy column while the
+     title was cut short beside a visible gap. With all three intrinsic,
+     the leftover goes to the title up to its natural width and then
+     stops, leaving the slack at the right where it belongs. */
+  grid-template-columns: 72px minmax(0, max-content) max-content;
   align-items: baseline;
   gap: 0.7rem;
   padding: 0.5rem 0.6rem;
@@ -619,38 +667,54 @@
 
 /* Count and subject travel together in the flexible column, so the pair
    sits against the title instead of each needing a column of its own. */
+/* Count, difficulty and section travel together in the flexible column, so
+   the group sits against the title instead of each needing a column.
+
+   align-items centre, not baseline: the difficulty is a fixed height chip
+   and the other two are bare text, and on a baseline they sat half a pixel
+   apart in a way that read as a mistake. */
 .historyMeta {
   display: flex;
-  align-items: baseline;
-  gap: 0.45rem;
-  min-width: 0;
+  align-items: center;
+  gap: 0.6rem;
+  /* Never shrinks. The three readings here are the whole point of the row
+     after the title, and the column they sit in is given a max-content
+     floor to match, so the title is what yields. */
+  white-space: nowrap;
 }
 
-/* Only drawn above one. A row that says 1x on every line is a column of
-   ones, which is noise wearing the shape of information. */
+/* Three boxes in a row is three claims of emphasis, which adds up to none,
+   and they were not even the same box: this one was a 6px rectangle, the
+   difficulty a 999px pill, the subject another pill with no border. A box
+   is emphasis, so only one of the three keeps one.
+
+   The count is a plain reading. Not dimmed, though: it is a fact about the
+   row and the reader should be able to take it in without leaning in. */
 .historyTimes {
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  padding: 0.1rem 0.4rem;
-  border-radius: 6px;
-  border: 1px solid
-    color-mix(in srgb, var(--csf-complete-accent) 32%, transparent);
-  background: color-mix(in srgb, var(--csf-complete-accent) 13%, transparent);
-  color: var(--csf-complete-accent);
+  color: var(--ifm-color-emphasis-700);
 }
 
 /* Named as well as striped: the spine is quick to scan but needs reading
-   once to learn, and the word is what teaches it. */
+   once to learn, and the word is what teaches it.
+
+   The one chip left on the row, and it earns it: difficulty is the only
+   one of the three carrying a scale, so it is the only one where the
+   colour means something a word alone would not. */
 .historyDiff {
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   white-space: nowrap;
-  padding: 0.1rem 0.42rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--band) 34%, transparent);
+  padding: 0 0.5rem;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--band) 35%, transparent);
   background: color-mix(in srgb, var(--band) 12%, transparent);
   color: var(--band);
 }
@@ -663,11 +727,12 @@
   white-space: nowrap;
 }
 
+/* The section a page belongs to, as a plain reading like the count. It was
+   a flat grey pill at 60% opacity, which is the quietest thing on the row
+   wearing the loudest shape. */
 .historyGroup {
-  font-size: 0.7rem;
-  padding: 0.14rem 0.5rem;
-  border-radius: 999px;
-  opacity: 0.6;
+  font-size: 0.72rem;
+  color: var(--ifm-color-emphasis-700);
   white-space: nowrap;
 }
 
@@ -679,8 +744,7 @@
   max-width: 56ch;
 }
 
-[data-theme='dark'] .bar,
-[data-theme='dark'] .historyGroup {
+[data-theme='dark'] .bar {
   background-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -712,14 +776,12 @@
     font-size: 1.2rem;
   }
 
-  /* The subject badge is the least useful of the three on a phone, and the
-     title already implies it. */
-  .historyGroup {
-    display: none;
-  }
-
   .historyRow {
-    grid-template-columns: 66px minmax(0, 1fr) auto;
+    /* Same recipe as the wide row, only a narrower time column. The old
+       rule here put 1fr on the TITLE, which made the title swallow the
+       slack and shoved the readings out to the right edge, breaking the
+       left packing that holds everywhere else. */
+    grid-template-columns: 66px minmax(0, max-content) max-content;
   }
 
   .figures {
@@ -731,6 +793,25 @@
 @media screen and (max-width: 600px) {
   .page {
     padding: 1.75rem 0.85rem 3rem;
+  }
+}
+
+/* The last resort, and only that.
+
+   The count and the difficulty never go: they are two short readings and
+   they cost about 60px together. The section is the one that can, because
+   it is the widest of the three and the only one a title often implies.
+
+   560 is measured, not picked. The widest label on the site is "System
+   Design Questions", which sets about 140px, and with it the three
+   readings come to roughly 228px. Below 560 the title falls under about
+   150px and keeps dropping; by 480 it is down to 71px, which is nine
+   characters and an ellipsis, and at that point the row has stopped
+   saying which page it was. Above 560 the title still has room, so the
+   section stays and the title trims instead. */
+@media screen and (max-width: 560px) {
+  .historyGroup {
+    display: none;
   }
 }
 

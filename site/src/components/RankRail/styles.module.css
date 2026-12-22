@@ -1,0 +1,163 @@
+.rail {
+  /* The spine's unfilled part. #24242b measured 1.20 against the rail's
+     own #131317, which is under the 1.42 of the faintest border on the
+     site, and 1.38 is where #2e2e38 lands. Below that the track simply
+     was not there, and the ranks ahead looked like they had fallen off
+     the line rather than being still to come. */
+  --csf-rail-track: #2e2e38;
+  /* The grid track decides the width: 200px out in the gutter, the full
+     column when it has stacked. So the rail never names a width itself. */
+  width: 100%;
+  align-self: start;
+  padding: 0.75rem 0.6rem;
+  border-radius: 12px;
+  border: 1px solid var(--csf-border-subtle);
+  background: #131317;
+}
+
+/* Sticky only out in the gutter. The rail is about 420px tall and the page
+   runs several screens, so pinned it answers "what rank am I" while the
+   reader is down in their history. Stacked in the flow it is a section of
+   the page like any other, and a full width band that followed the scroll
+   would be in the way rather than to hand. */
+@media screen and (min-width: 1200px) {
+  .rail {
+    position: sticky;
+    top: calc(var(--ifm-navbar-height, 60px) + 1.1rem);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0.15rem 0.55rem 1.65rem;
+}
+
+/* The points column needs a header or the numbers are a mystery. 610 and
+   705 mean nothing on their own; under "pt" they are thresholds. */
+.headLabel {
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.spine {
+  position: absolute;
+  left: 11px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 2px;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2.5px 0.35rem 2.5px 1.65rem;
+}
+
+.node {
+  position: absolute;
+  left: 11.5px;
+  top: 50%;
+  width: 2px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #3c3c45;
+  /* The ring is the page behind the line, not a border: it has to punch a
+     hole in the spine so the node sits on the line rather than beside it. */
+  box-shadow: 0 0 0 2px #131317;
+}
+
+.item[data-state='past'] .node {
+  width: 4px;
+  height: 4px;
+}
+
+.item[data-state='current'] .node {
+  width: 9px;
+  height: 9px;
+  box-shadow:
+    0 0 0 2.5px #131317,
+    0 0 10px currentColor;
+}
+
+.badge {
+  display: flex;
+  flex: none;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* Same metal as the badge beside it, by the same means as the navbar:
+     the gradient is painted into the glyphs. The colour under it is the
+     fallback, so a browser without background-clip:text shows readable
+     text rather than nothing. */
+  color: var(--ifm-font-color-base);
+  background-image: var(--csf-metal, none);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.points {
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ifm-color-emphasis-600);
+}
+
+/* A rank you have not reached keeps its metal rather than falling back to
+   grey: the ladder should look like one set of eight metals throughout.
+   It is the weight that says "not yet", not a change of material. */
+.item[data-state='future'] .badge {
+  opacity: 0.3;
+  filter: grayscale(0.85);
+}
+
+.item[data-state='future'] .name {
+  opacity: 0.42;
+}
+
+.item[data-state='future'] .points {
+  color: var(--ifm-color-emphasis-400);
+}
+
+.item[data-state='current'] {
+  margin: 3px 0;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  border-radius: 7px;
+  /* Fades out to the right rather than filling the row. A full panel makes
+     a second box inside a box; a wash that runs out marks the row without
+     drawing another edge. */
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.07),
+    rgba(255, 255, 255, 0)
+  );
+}
+
+.item[data-state='current'] .name {
+  font-size: 0.84rem;
+  font-weight: 700;
+}

@@ -3,8 +3,16 @@
  *
  * It used to be a list of eight rows under the profile, which spent a column
  * of the page saying what the next seven ranks are called. As a bar it is one
- * line: the names sit along it, the filled part is how far along the reader
- * is, and where they stand is a position rather than a row to find.
+ * line: the filled part is how far along the reader is, and where they stand
+ * is a position rather than a row to find.
+ *
+ * It carried a strip of family names under the bar until the rail arrived.
+ * Fifteen ranks will not fit as fifteen words across this, so the strip had
+ * to group them into eight families, which meant the numbered steps could
+ * not be named at all. RankRail names all fifteen and shows their badges, so
+ * the strip was saying less than the thing beside it and has gone. What is
+ * left here is the one job a bar does better than a list: where you are
+ * between two ranks, as a distance.
  *
  * Segments are equal width rather than proportional to their point costs. The
  * later ranks are worth hundreds of points more than the early ones, so a
@@ -13,7 +21,7 @@
  */
 
 import React from 'react';
-import { RANKS, RANK_FAMILIES, rankProgress } from '@site/src/lib/ranks';
+import { RANKS, rankProgress } from '@site/src/lib/ranks';
 import RankInsignia from '@site/src/components/RankInsignia';
 import styles from './styles.module.css';
 
@@ -64,40 +72,6 @@ export default function RankLadder({ points }) {
           />
         ))}
       </div>
-
-      {/* A notch per rank but a label per family. Fifteen words will not
-          fit across this bar, and "Practitioner" twice in a row reads as a
-          mistake rather than as two steps. Each label spans the stretch of
-          bar its numbered ranks cover, so the widths stay honest. */}
-      <ol
-        className={styles.names}
-        style={{ gridTemplateColumns: `repeat(${RANKS.length}, 1fr)` }}>
-        {RANK_FAMILIES.reduce(
-          (acc, group) => {
-            const start = acc.at;
-            const end = start + group.span - 1;
-            acc.at = end + 1;
-            acc.out.push(
-              <li
-                key={group.family}
-                className={styles.name}
-                style={{
-                  gridColumn: `span ${group.span}`,
-                  ...(index >= start && index <= end
-                    ? { color: RANKS[index].color }
-                    : {}),
-                }}
-                data-state={
-                  index > end ? 'past' : index >= start ? 'current' : 'future'
-                }>
-                {group.family}
-              </li>
-            );
-            return acc;
-          },
-          { at: 0, out: [] }
-        ).out}
-      </ol>
     </div>
   );
 }
