@@ -13,6 +13,12 @@
      column when it has stacked. So the rail never names a width itself. */
   width: 100%;
   align-self: start;
+}
+
+/* The box itself. It is a child of the aside rather than the aside so that
+   out in the gutter the aside can be a bare full height shell and this can
+   stick and travel inside it. */
+.inner {
   padding: 0.75rem 0.6rem;
   border-radius: 12px;
   border: 1px solid var(--csf-border-subtle);
@@ -25,7 +31,7 @@
    the page like any other, and a full width band that followed the scroll
    would be in the way rather than to hand. */
 @media screen and (min-width: 1390px) {
-  .rail {
+  .inner {
     position: sticky;
     top: calc(var(--ifm-navbar-height, 60px) + 1.1rem);
   }
@@ -67,9 +73,12 @@
      look like a ladder. The current row is marked by its wash and a
      bigger badge, neither of which costs height.
 
-     30px rather than the 24 it started at. The spine is the same fourteen
-     steps either way, and spread over more line it stops looking cramped. */
-  min-height: 30px;
+     36px now, from 24 by way of 30. The spine is the same fourteen steps
+     at any pitch, and the more line they are spread over the less the
+     ladder reads as a list and the more it reads as a climb. It costs
+     nothing elsewhere: the rail is out of the page's flow in the gutter,
+     so its height no longer pushes anything about. */
+  min-height: 36px;
 }
 
 /* One step of the spine, drawn by the row above it and reaching down to
@@ -94,8 +103,15 @@
      below, so they cannot drift apart again. */
   left: calc(var(--csf-spine-x) + var(--csf-spine-w) / 2);
   top: 50%;
-  width: 2px;
-  height: 2px;
+  /* Odd widths throughout, which is not fussiness. The spine's centre is
+     at 12.5, half way across a 3px line starting at 11, and the node is
+     centred on that. An even width around a half pixel centre puts both
+     its edges on half pixels and the browser softens them unevenly; an
+     odd one lands on whole pixels both sides. 3, 5 and 9 below, with
+     whole pixel rings, so every marker is as crisp as the line it sits
+     on and none of them can read as leaning. */
+  width: 3px;
+  height: 3px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: #3c3c45;
@@ -105,15 +121,15 @@
 }
 
 .item[data-state='past'] .node {
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
 }
 
 .item[data-state='current'] .node {
   width: 9px;
   height: 9px;
   box-shadow:
-    0 0 0 2.5px #131317,
+    0 0 0 3px #131317,
     0 0 10px currentColor;
 }
 
@@ -168,11 +184,21 @@
   border-radius: 7px;
   /* Fades out to the right rather than filling the row. A full panel makes
      a second box inside a box; a wash that runs out marks the row without
-     drawing another edge. */
+     drawing another edge.
+
+     It starts clear of the spine, and that is the fix for a real
+     complaint. Running the wash from the row's left edge put its brightest
+     end directly under the current node: the background on the dot's left
+     was lifted about sixteen levels above the background on its right, and
+     a disc lit unevenly across reads as sitting off to one side even when
+     it is centred to the pixel, which this one measures as being. Clear of
+     the line, the node sits on the same flat ground as every other. */
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.07),
-    rgba(255, 255, 255, 0)
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0) 18px,
+    rgba(255, 255, 255, 0.075) 34px,
+    rgba(255, 255, 255, 0) 100%
   );
 }
 

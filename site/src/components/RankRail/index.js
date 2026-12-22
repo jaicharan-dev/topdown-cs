@@ -41,68 +41,75 @@ export default function RankRail({ points }) {
 
   return (
     <aside className={styles.rail} aria-label="Rank ladder">
-      <div className={styles.head}>
-        <span className={styles.headLabel}>Rank</span>
-        <span className={styles.headLabel}>pt</span>
-      </div>
+      {/* The visible card is a child, not the aside itself. Out in the
+          gutter the aside is a bare full height shell so the card inside
+          it can be sticky and travel the whole page; the aside carries no
+          box of its own, which is also why it can be taken out of the
+          grid flow without taking the card with it. */}
+      <div className={styles.inner}>
+        <div className={styles.head}>
+          <span className={styles.headLabel}>Rank</span>
+          <span className={styles.headLabel}>pt</span>
+        </div>
 
-      <ol className={styles.list}>
-        {RANKS.map((rank, i) => {
-          const past = i < index;
-          const now = i === index;
-          return (
-            <li
-              key={rank.name}
-              className={styles.item}
-              data-state={now ? 'current' : past ? 'past' : 'future'}
-              aria-current={now ? 'step' : undefined}>
-              {/* The link down to the next rank. Lit once that next rank
-                  is reached, in the metal of this one, so the colour
-                  changes where the rank does. The last row has nothing
-                  below it to join. */}
-              {i < RANKS.length - 1 && (
+        <ol className={styles.list}>
+          {RANKS.map((rank, i) => {
+            const past = i < index;
+            const now = i === index;
+            return (
+              <li
+                key={rank.name}
+                className={styles.item}
+                data-state={now ? 'current' : past ? 'past' : 'future'}
+                aria-current={now ? 'step' : undefined}>
+                {/* The link down to the next rank. Lit once that next rank
+                    is reached, in the metal of this one, so the colour
+                    changes where the rank does. The last row has nothing
+                    below it to join. */}
+                {i < RANKS.length - 1 && (
+                  <span
+                    className={styles.link}
+                    aria-hidden="true"
+                    style={
+                      i < index
+                        ? { background: METALS[rank.metal].stops[1] }
+                        : undefined
+                    }
+                  />
+                )}
+                {/* The node is the marker. A rank you hold gets a disc in its
+                    own metal with a dark ring punching it out of the line; a
+                    rank you passed gets a small dot in its metal; a rank
+                    ahead gets a tick barely there. */}
                 <span
-                  className={styles.link}
+                  className={styles.node}
                   aria-hidden="true"
+                  /* color as well as background: the current node's glow
+                     is drawn from currentColor so it halos in its own
+                     metal rather than in one fixed colour. */
                   style={
-                    i < index
-                      ? { background: METALS[rank.metal].stops[1] }
+                    past || now
+                      ? {
+                          background: METALS[rank.metal].stops[1],
+                          color: METALS[rank.metal].stops[1],
+                        }
                       : undefined
                   }
                 />
-              )}
-              {/* The node is the marker. A rank you hold gets a disc in its
-                  own metal with a dark ring punching it out of the line; a
-                  rank you passed gets a small dot in its metal; a rank
-                  ahead gets a tick barely there. */}
-              <span
-                className={styles.node}
-                aria-hidden="true"
-                /* color as well as background: the current node's glow
-                   is drawn from currentColor so it halos in its own
-                   metal rather than in one fixed colour. */
-                style={
-                  past || now
-                    ? {
-                        background: METALS[rank.metal].stops[1],
-                        color: METALS[rank.metal].stops[1],
-                      }
-                    : undefined
-                }
-              />
-              <span className={styles.badge}>
-                <RankInsignia rank={rank} size={now ? 28 : 19} />
-              </span>
-              <span
-                className={styles.name}
-                style={{ '--csf-metal': rank.gradient }}>
-                {rank.name}
-              </span>
-              <span className={styles.points}>{rank.at}</span>
-            </li>
-          );
-        })}
-      </ol>
+                <span className={styles.badge}>
+                  <RankInsignia rank={rank} size={now ? 28 : 19} />
+                </span>
+                <span
+                  className={styles.name}
+                  style={{ '--csf-metal': rank.gradient }}>
+                  {rank.name}
+                </span>
+                <span className={styles.points}>{rank.at}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     </aside>
   );
 }

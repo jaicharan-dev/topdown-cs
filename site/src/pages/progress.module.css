@@ -66,12 +66,42 @@
     grid-column: 2;
   }
 
-  /* Spanning every row is what gives the sticky rail somewhere to travel:
-     its grid area becomes the height of the page, and it parks at the top
-     of that area. */
+  /* Out of the grid's flow entirely, which is what lets the cards close
+     up behind it.
+
+     It used to be placed in column 3 with grid-row: 1 / -1, and that line
+     does not mean what it reads as. -1 counts back from the end of the
+     EXPLICIT grid, and this grid declares no rows at all, so -1 resolved
+     to line 1 and the rail sat in row one alone. Row one then grew to the
+     rail's height and left 87px of dead space under the profile card,
+     with the rail's sticky travel cut to that one row.
+
+     Absolute fixes both without having to know how many cards there are.
+     The rail contributes nothing to any row, so every card sits directly
+     under the one above it, and the shell spans the full height of the
+     page, which is the distance the card inside it can stick over.
+
+     The offsets mirror the page's own padding so the rail's top lines up
+     with the first card and the last column's width is the 200 the grid
+     reserved for it. */
+  .page {
+    position: relative;
+  }
+
   .page > aside {
-    grid-column: 3;
-    grid-row: 1 / -1;
+    position: absolute;
+    top: 2.5rem;
+    bottom: 4rem;
+    right: 1.75rem;
+    width: 200px;
+    /* Overriding the align-self: start the rail carries for its stacked
+       state, and it is load bearing here. An absolutely positioned box
+       with both top and bottom set still shrinks to its content when its
+       alignment is start, so the shell came out 591px tall instead of the
+       page's height, and the card inside it had no distance to stick
+       over: it simply scrolled away. Stretched, the shell is as tall as
+       the page and the card travels the whole of it. */
+    align-self: stretch;
   }
 }
 
