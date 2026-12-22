@@ -14,35 +14,26 @@
  *
  * The spine is the part worth explaining. A two tone line, lit to here and
  * dark after, says only how far along you are, which the bar already said.
- * So instead it runs a gradient through the real metals of the ranks you
- * have passed: graphite into steel into bronze, copper, silver, gold,
- * sapphire. It stops dead at the rank you hold. You can read your whole
- * history off the line without reading a single word, and the colour is
- * not decoration, it is the same eight metals the badges are cast in.
+ * So it is drawn in the metals instead: you can read your whole history off
+ * the line without reading a word, and the colour is not decoration, it is
+ * the same eight metals the badges are cast in.
+ *
+ * It is cut into fourteen capsules rather than run as one gradient. As a
+ * gradient the eight metals bled into each other and the lit part read as a
+ * smudge with the nodes sitting on it like beads. One capsule per step,
+ * each in the metal of the rank it leaves, puts a gap at every node so the
+ * markers sit clean on the line, and the ladder reads as steps taken rather
+ * than a bar somebody filled in. The flowchart rails segment the same way
+ * when a topic is short enough, so the vocabulary is already on the site.
+ *
+ * Each capsule is drawn by the row above it rather than placed by index.
+ * Index maths would need every row to be the same height forever; a row
+ * drawing its own link to the next one is true whatever the rows do.
  */
 import React from 'react';
 import { METALS, RANKS, rankFor } from '@site/src/lib/ranks';
 import RankInsignia from '@site/src/components/RankInsignia';
 import styles from './styles.module.css';
-
-/**
- * The spine's fill, as a CSS gradient.
- *
- * One stop per rank reached, each at that rank's own position on the line
- * and in that rank's metal, then a hard pair of stops at the current
- * position so the track goes dark with no fade. A fade would read as
- * "nearly there" at every rank, which is a lie at fourteen of them.
- */
-function spineFor(index) {
-  const last = RANKS.length - 1;
-  const stops = RANKS.slice(0, index + 1).map((rank, i) => {
-    const at = ((i / last) * 100).toFixed(2);
-    return `${METALS[rank.metal].stops[1]} ${at}%`;
-  });
-  const here = ((index / last) * 100).toFixed(2);
-  stops.push(`var(--csf-rail-track) ${here}%`, 'var(--csf-rail-track) 100%');
-  return `linear-gradient(180deg, ${stops.join(', ')})`;
-}
 
 export default function RankRail({ points }) {
   const current = rankFor(points);
@@ -56,12 +47,6 @@ export default function RankRail({ points }) {
       </div>
 
       <ol className={styles.list}>
-        <span
-          className={styles.spine}
-          aria-hidden="true"
-          style={{ backgroundImage: spineFor(index) }}
-        />
-
         {RANKS.map((rank, i) => {
           const past = i < index;
           const now = i === index;
@@ -71,6 +56,21 @@ export default function RankRail({ points }) {
               className={styles.item}
               data-state={now ? 'current' : past ? 'past' : 'future'}
               aria-current={now ? 'step' : undefined}>
+              {/* The link down to the next rank. Lit once that next rank
+                  is reached, in the metal of this one, so the colour
+                  changes where the rank does. The last row has nothing
+                  below it to join. */}
+              {i < RANKS.length - 1 && (
+                <span
+                  className={styles.link}
+                  aria-hidden="true"
+                  style={
+                    i < index
+                      ? { background: METALS[rank.metal].stops[1] }
+                      : undefined
+                  }
+                />
+              )}
               {/* The node is the marker. A rank you hold gets a disc in its
                   own metal with a dark ring punching it out of the line; a
                   rank you passed gets a small dot in its metal; a rank

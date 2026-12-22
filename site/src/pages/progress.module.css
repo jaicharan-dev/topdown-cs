@@ -35,31 +35,42 @@
   gap: 1rem;
 }
 
-/* Once the window can hold the column and the rail side by side, the rail
-   moves out into the gutter the 880px cap was already leaving empty.
+/* Once the window can hold it, the rail moves out into the gutter the
+   880px cap was already leaving empty.
 
-   1160 is the whole content box: 880 for the column, 24 of gap, 200 for
-   the rail, plus the page's own 28px of padding each side. Below it there
-   is no gutter to move into, so the rail stays in the flow and goes full
+   Three columns, and the first one is empty on purpose. A two column
+   layout put the rail on the right of the pair and centred the pair, so
+   the reading column itself sat left of the page's centre: the cards had
+   been shoved aside to make room, which is not what spare space means.
+   Mirroring the rail's gutter on the left puts the 880 column back on the
+   centre line, and the rail occupies width that was blank either way.
+
+   That mirror is what sets the threshold. 1384 is the whole box: 200 and
+   200 for the gutters, 24 of gap each side, 880 for the column, and the
+   page's own 28px of padding. Below it there is no symmetric room, so the
+   rail drops back into the flow under the standing card and goes full
    width, where it reads as a section of the page rather than a margin
-   note. */
-@media screen and (min-width: 1200px) {
+   note. The alternative was a narrower rail and a lower threshold, but
+   under about 200px "Practitioner II" no longer fits beside its badge and
+   its point total, and a rail of truncated rank names is worse than a
+   rail that waits for the room. */
+@media screen and (min-width: 1390px) {
   .page {
-    max-width: 1160px;
-    grid-template-columns: minmax(0, 880px) 200px;
+    max-width: 1384px;
+    grid-template-columns: 200px minmax(0, 880px) 200px;
     gap: 1rem 1.5rem;
     align-items: start;
   }
 
   .card {
-    grid-column: 1;
+    grid-column: 2;
   }
 
   /* Spanning every row is what gives the sticky rail somewhere to travel:
      its grid area becomes the height of the page, and it parks at the top
      of that area. */
   .page > aside {
-    grid-column: 2;
+    grid-column: 3;
     grid-row: 1 / -1;
   }
 }

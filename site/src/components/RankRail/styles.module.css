@@ -5,6 +5,10 @@
      was not there, and the ranks ahead looked like they had fallen off
      the line rather than being still to come. */
   --csf-rail-track: #2e2e38;
+  /* Where the spine runs and how thick it is. The links and the nodes
+     both position from these, so the dots stay on the line. */
+  --csf-spine-x: 11px;
+  --csf-spine-w: 3px;
   /* The grid track decides the width: 200px out in the gutter, the full
      column when it has stacked. So the rail never names a width itself. */
   width: 100%;
@@ -20,7 +24,7 @@
    reader is down in their history. Stacked in the flow it is a section of
    the page like any other, and a full width band that followed the scroll
    would be in the way rather than to hand. */
-@media screen and (min-width: 1200px) {
+@media screen and (min-width: 1390px) {
   .rail {
     position: sticky;
     top: calc(var(--ifm-navbar-height, 60px) + 1.1rem);
@@ -51,26 +55,44 @@
   padding: 0;
 }
 
-.spine {
-  position: absolute;
-  left: 11px;
-  top: 10px;
-  bottom: 10px;
-  width: 3px;
-  border-radius: 2px;
-}
-
 .item {
   position: relative;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 2.5px 0.35rem 2.5px 1.65rem;
+  padding: 0 0.35rem 0 1.65rem;
+  /* Every row the same height, the current one included. It buys the two
+     things the rail needs: the link below can be sized in percentages of
+     a row, and the steps are evenly spaced, which is what makes a ladder
+     look like a ladder. The current row is marked by its wash and a
+     bigger badge, neither of which costs height.
+
+     30px rather than the 24 it started at. The spine is the same fourteen
+     steps either way, and spread over more line it stops looking cramped. */
+  min-height: 30px;
+}
+
+/* One step of the spine, drawn by the row above it and reaching down to
+   the next. Inset top and bottom so a gap opens at every node. */
+.link {
+  position: absolute;
+  left: var(--csf-spine-x);
+  top: calc(50% + 7px);
+  height: calc(100% - 14px);
+  width: var(--csf-spine-w);
+  border-radius: 2px;
+  background: var(--csf-rail-track);
 }
 
 .node {
   position: absolute;
-  left: 11.5px;
+  /* 12.5, not 11.5. The link starts at left 11 and is 3 wide, so its
+     centre line is 12.5; the node is translated by -50% of itself, so its
+     left IS its centre. At 11.5 every dot sat a pixel to the left of the
+     spine, which at this size is the difference between a bead on a
+     string and a bead beside one. Both numbers come from the same two
+     below, so they cannot drift apart again. */
+  left: calc(var(--csf-spine-x) + var(--csf-spine-w) / 2);
   top: 50%;
   width: 2px;
   height: 2px;
@@ -143,9 +165,6 @@
 }
 
 .item[data-state='current'] {
-  margin: 3px 0;
-  padding-top: 6px;
-  padding-bottom: 6px;
   border-radius: 7px;
   /* Fades out to the right rather than filling the row. A full panel makes
      a second box inside a box; a wash that runs out marks the row without
