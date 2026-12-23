@@ -10,14 +10,56 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Stacks</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Stack Simulation</span>
 
-> **Problem Statement:** You are given a row of asteroids. The size of each number is the asteroid's size, and its sign is its direction, positive for right and negative for left. They all move at the same speed. When two meet, the smaller explodes, and if they are the same size both explode. Return what survives.
-
-```text
-Input:  asteroids = [5, 10, -5]
-Output: [5, 10]
-```
+> **Problem Statement:** Return the asteroids in `asteroids` that survive. Each number is an asteroid: its size is the magnitude and its direction is the sign, positive for right and negative for left. Two that meet destroy the smaller one, or both if they are the same size, and two moving the same way never meet.
 
 ---
+
+### Examples
+
+```text
+Input:  asteroids = [5,10,-5]
+Output: [5,10]
+
+Explanation:
+  The -5 moves left and meets the 10 moving
+  right. 10 is the larger, so the -5 is
+  destroyed and the 10 survives untouched. The
+  5 was never in the way.
+```
+
+```text
+Input:  asteroids = [8,-8]
+Output: []
+
+Explanation:
+  Equal sizes, so both are destroyed and
+  nothing is left. This is the only outcome
+  where two asteroids are removed at once.
+```
+
+```text
+Input:  asteroids = [10,2,-5]
+Output: [10]
+
+Explanation:
+  The -5 destroys the 2, and that is not the
+  end of it: the -5 survives that fight and
+  must then meet the 10, which destroys it.
+  One arrival can cause several collisions.
+```
+
+The last one is the case that decides whether the fight is written as an `if` or a `while`, and we come back to it below.
+
+---
+
+### Constraints
+
+```text
+2 <= asteroids.length <= 10^4
+-1000 <= asteroids[i] <= 1000
+asteroids[i] is never 0.
+```
+
 
 ### Picture it
 
@@ -86,6 +128,22 @@ class Solution:
 
         return survivors
 ```
+
+---
+
+### Common mistakes
+
+**Resolving only one collision per arrival.** An asteroid that wins a fight is still moving, so it must face whatever is now in front of it.
+
+Trace `asteroids = [10, 2, -5]` with `if` in place of `while`. The `-5` arrives and meets the `2`, which it destroys. That is the end of the `if`, so the `-5` is added to the survivors and the function returns `[10, -5]`. The correct answer is `[10]`: the `-5` should have gone on to meet the `10` and been destroyed by it. The loop has to keep fighting until the arrival either dies or finds nothing left to hit.
+
+**Destroying only the standing asteroid when the sizes are equal.** Equal sizes is the one case where two asteroids are removed, and it is easy to fold it in with the case where only one is.
+
+Trace `asteroids = [5, -5]`. Writing the test as `if survivors[-1] <= -a: survivors.pop()` pops the `5` and then, because nothing marked the arrival as dead, appends the `-5`. The function returns `[-5]`. The correct answer is `[]`. Equal sizes need their own branch that both pops and stops.
+
+**Comparing the sizes without removing the sign.** The arriving asteroid is negative, so its size is `-a`, not `a`.
+
+Trace `asteroids = [2, -5]`. The test `survivors[-1] < a` asks whether `2 < -5`, which is false, so the code concludes the arrival loses and the `-5` is discarded. The function returns `[2]`. The correct answer is `[-5]`, because the arrival has size `5` and the standing asteroid only `2`. Every size comparison in the loop has to be against `-a`.
 
 ---
 

@@ -10,14 +10,54 @@ sidebar_class_name: sidebar-hard
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Stacks</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Monotonic Stack</span>
 
-> **Problem Statement:** You are given the heights of bars standing side by side, each one unit wide. Find the area of the largest rectangle that fits inside them.
-
-```text
-Input:  heights = [2, 1, 5, 6, 2, 3]
-Output: 10
-```
+> **Problem Statement:** The bars in `heights` stand side by side, each one unit wide. Return the area of the largest rectangle that fits entirely inside them.
 
 ---
+
+### Examples
+
+```text
+Input:  heights = [2,1,5,6,2,3]
+Output: 10
+
+Explanation:
+  The 5 and the 6 stand together, so a rectangle
+  two wide and five high fits across them. That
+  is 10, and nothing wider or taller fits.
+```
+
+```text
+Input:  heights = [2,4]
+Output: 4
+
+Explanation:
+  Either one bar of height 4, or two bars of
+  height 2. Both give 4, so the widest and the
+  tallest tie here.
+```
+
+```text
+Input:  heights = [1,2,3]
+Output: 4
+
+Explanation:
+  Heights only ever rise, so nothing is settled
+  while walking left to right. Every bar is
+  still waiting when the array ends, which is
+  what the trailing sentinel exists to handle.
+```
+
+A bar may be zero high, and the heights can rise the whole way across. That last case is the first mistake below.
+
+---
+
+### Constraints
+
+```text
+1 <= heights.length <= 10^5
+0 <= heights[i] <= 10^4
+```
+
 
 ### Picture it
 
@@ -28,7 +68,9 @@ Every possible rectangle has some bar as its limiting height. So instead of hunt
 As wide as the bar can stretch in both directions before it runs into something **shorter** than itself. A taller neighbour is no obstacle, since the rectangle only needs this bar's height. A shorter one is a hard stop, because the rectangle cannot stay at this height across it.
 
 ```text
-area for this bar = its height  x  (distance to the first shorter bar on each side)
+area for this bar = its height
+  x  (distance to the first shorter bar
+      on each side)
 ```
 
 Do that for every bar and keep the largest. The work is finding those two boundaries without scanning outward each time.
@@ -87,6 +129,26 @@ class Solution:
 
         return best
 ```
+
+One thing worth knowing, because it looks like a bug and is not. The test is written `>=`, so a bar of equal height settles the one below it, and you would expect `>` to break that: equal bars would stay on the stack and be measured as if they were narrower than they are.
+
+They are not measured that way. With `>` the equal bars simply stay put, and when the last of the run is finally popped, the bar bounding it on the left is whatever stands before the whole run, so the full width is recovered. Checked over all 1092 arrays of ones, twos and threes up to length six, `>` and `>=` return the same answer every time. Prefer `>=`, because it clears the stack sooner and keeps it smaller, but do not go hunting for a failing case: there is not one.
+
+---
+
+### Common mistakes
+
+**Leaving out the trailing sentinel.** A bar is only measured when something shorter arrives to close it off. If the array ends while bars are still standing, nothing ever closes them.
+
+Trace `heights = [1, 2, 3]`. Each bar is taller than the one before, so the inner loop never runs and nothing is ever measured. The function returns `0`. The correct answer is `4`, from the rectangle two wide and two high. Walking `heights + [0]` puts a bar of height zero at the end, which is shorter than everything and forces every remaining bar to be settled.
+
+**Measuring the width as `i - left` instead of `i - left - 1`.** The rectangle sits strictly between the bar that bounds it on the left and the position that closed it, so both ends are excluded.
+
+Trace `heights = [2, 1, 2]`. The correct answer is `3`, from the full width at height one. Dropping the `- 1` counts one column too many on every measurement and the function returns `4`. It over-reports on all 1092 of the small arrays checked, so it is never right by accident, which at least makes it easy to catch.
+
+**Not falling back to `-1` when the stack empties.** When the bar being measured is the shortest so far, nothing is left to bound it on the left, and the boundary is the position before the array.
+
+Trace `heights = [1]`. The sentinel closes the only bar, the stack becomes empty, and reaching for `stack[-1]` raises `IndexError: list index out of range`. The correct answer is `1`. The `stack[-1] if stack else -1` is what supplies the missing boundary.
 
 ---
 

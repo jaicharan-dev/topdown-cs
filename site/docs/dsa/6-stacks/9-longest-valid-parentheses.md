@@ -10,14 +10,53 @@ sidebar_class_name: sidebar-hard
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Stacks</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Index Stack</span>
 
-> **Problem Statement:** You are given a string of only `(` and `)`. Find the length of the longest stretch of it that is properly balanced.
+> **Problem Statement:** Return the length of the longest unbroken stretch of `s` that is properly balanced. The string holds only `(` and `)`, and may be empty.
+
+---
+
+### Examples
+
+```text
+Input:  s = "(()"
+Output: 2
+
+Explanation:
+  The last two characters form a balanced pair.
+  The opening bracket at the front never closes,
+  so it cannot be part of any answer.
+```
 
 ```text
 Input:  s = ")()())"
 Output: 4
+
+Explanation:
+  The stretch from index 1 to index 4 is "()()",
+  four characters long. The closers at each end
+  have nothing to match them.
 ```
 
+```text
+Input:  s = ""
+Output: 0
+
+Explanation:
+  Nothing to balance, so the answer is 0. The
+  constraints allow an empty string, so the code
+  has to survive it without special handling.
+```
+
+Note that the answer is a length of unbroken text, not a count of matched pairs scattered about. That distinction is the second mistake below.
+
 ---
+
+### Constraints
+
+```text
+0 <= s.length <= 3 * 10^4
+s[i] is either '(' or ')'.
+```
+
 
 ### Picture it
 
@@ -83,6 +122,22 @@ class Solution:
 
         return best
 ```
+
+---
+
+### Common mistakes
+
+**Starting the stack empty instead of with `-1`.** The length of a stretch is measured from the position just before it began, so something has to stand for "just before the string started".
+
+Trace `s = "()"`. With an empty stack, the `(` at index `0` is pushed. The `)` at index `1` pops it, leaving the stack empty, and with nothing to measure from the code falls back to measuring from `0`, giving a length of `1`. The correct answer is `2`. Checked across every string of brackets up to length eight, this gets 232 of the 510 of them wrong. Seeding the stack with `-1` makes the first measurement `1 - (-1)`, which is `2`.
+
+**Counting matched pairs with a single left-to-right scan.** Counting openers and closers and resetting when the closers get ahead is a real technique for this problem, but only when it is run in both directions. One direction alone cannot see a stretch that is held open by an opener that never closes.
+
+Trace `s = "(()"`. Going left to right the counts reach two openers and one closer and never become equal again, so the scan records nothing and returns `0`. The correct answer is `2`. Running the same scan right to left catches it, which is why that solution always comes in pairs.
+
+**Not restarting the base after an unmatched closer.** When a `)` empties the stack it is not part of any valid stretch, and it becomes the new boundary that later stretches are measured from.
+
+Trace `s = ")()"`. The first `)` pops the `-1`, leaving the stack empty. Without pushing the index of that `)` as a new base, the next measurement reaches for `stack[-1]` on an empty stack and raises `IndexError: list index out of range`. The correct answer is `2`.
 
 ---
 

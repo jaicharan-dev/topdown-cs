@@ -3589,7 +3589,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "words": 570,
+      "words": 975,
       "url": "/docs/dsa/stacks/1-valid-parentheses",
       "leetcode": {
         "number": 20,
@@ -3604,7 +3604,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "words": 660,
+      "words": 1103,
       "url": "/docs/dsa/stacks/2-min-stack",
       "leetcode": {
         "number": 155,
@@ -3619,7 +3619,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "words": 656,
+      "words": 1096,
       "url": "/docs/dsa/stacks/3-evaluate-reverse-polish-notation",
       "leetcode": {
         "number": 150,
@@ -3634,7 +3634,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "words": 749,
+      "words": 1132,
       "url": "/docs/dsa/stacks/4-daily-temperatures",
       "leetcode": {
         "number": 739,
@@ -3649,7 +3649,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 688,
+      "words": 1092,
       "url": "/docs/dsa/stacks/5-next-greater-element-ii",
       "leetcode": {
         "number": 503,
@@ -3664,7 +3664,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "words": 693,
+      "words": 1127,
       "url": "/docs/dsa/stacks/6-decode-string",
       "leetcode": {
         "number": 394,
@@ -3679,7 +3679,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "words": 731,
+      "words": 1155,
       "url": "/docs/dsa/stacks/7-asteroid-collision",
       "leetcode": {
         "number": 735,
@@ -3694,7 +3694,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "words": 793,
+      "words": 1281,
       "url": "/docs/dsa/stacks/8-basic-calculator-ii",
       "leetcode": {
         "number": 227,
@@ -3709,7 +3709,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 9,
-      "words": 721,
+      "words": 1165,
       "url": "/docs/dsa/stacks/9-longest-valid-parentheses",
       "leetcode": {
         "number": 32,
@@ -3724,7 +3724,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 10,
-      "words": 868,
+      "words": 1428,
       "url": "/docs/dsa/stacks/10-largest-rectangle-in-histogram",
       "leetcode": {
         "number": 84,

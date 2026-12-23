@@ -1,7 +1,7 @@
 ---
 id: 2-min-stack
 title: "155. Min Stack"
-description: "Store the minimum alongside each value, so popping rewinds it for free"
+description: "Store the minimum alongside each value, so popping rewinds it too"
 sidebar_position: 2
 sidebar_class_name: sidebar-medium
 ---
@@ -10,17 +10,52 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Stacks</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Auxiliary Min Stack</span>
 
-> **Problem Statement:** Build a stack that can push, pop, read its top, and report its smallest value, with every one of those taking constant time.
-
-```text
-push(-2), push(0), push(-3)
-getMin() -> -3
-pop()
-top()    -> 0
-getMin() -> -2
-```
+> **Problem Statement:** Design a stack supporting `push`, `pop`, `top` and `getMin`, where `getMin` returns the smallest value currently in the stack. Every one of the four must run in $O(1)$ time.
 
 ---
+
+### Examples
+
+```text
+Input:
+  push(-2), push(0), push(-3)
+  getMin()  ->  -3
+  pop()
+  top()     ->  0
+  getMin()  ->  -2
+
+Explanation:
+  getMin reports the smallest value still in the
+  stack, not the smallest ever pushed. Removing
+  the -3 puts the minimum back to -2, so the
+  answer has to remember what it used to be.
+```
+
+```text
+Input:
+  push(5), push(5), pop()
+  getMin()  ->  5
+
+Explanation:
+  Two equal values, one removed. A minimum of 5
+  is still correct because one of them is still
+  there. Any scheme that records a new minimum
+  only when it is strictly smaller loses this.
+```
+
+The second one looks trivial and is where most two-stack attempts break, which we come back to below.
+
+---
+
+### Constraints
+
+```text
+-2^31 <= val <= 2^31 - 1
+pop, top and getMin are only ever called on a
+non-empty stack.
+At most 3 * 10^4 calls in total.
+```
+
 
 ### Picture it
 
@@ -87,6 +122,22 @@ class MinStack:
     def getMin(self) -> int:
         return self.stack[-1][1]
 ```
+
+---
+
+### Common mistakes
+
+**Keeping one `min` variable.** A single number can record the smallest value seen, and that is not the question. The question asks for the smallest value still present.
+
+Trace `push(3)`, `push(1)`, `pop()`. The variable is set to `3`, then lowered to `1`. The `pop` removes the `1` from the stack but the variable has no way to know what the minimum was before it arrived, so it stays at `1`. `getMin` returns `1`. The correct answer is `3`. The reason the working solution stores a minimum *with each entry* is exactly this: popping an entry takes its minimum away with it.
+
+**Pushing to a separate minimum stack only on a strictly smaller value.** The usual two-stack version is fine, but the comparison has to be `<=` and not `<`, or equal values are not recorded twice while they are popped twice.
+
+Trace `push(5)`, `push(5)`, `pop()`. The first `5` goes on the minimum stack. The second does not, because it is not strictly smaller. The `pop` removes a `5` from the main stack, sees it equals the top of the minimum stack, and pops that too, leaving the minimum stack empty. `getMin` now raises `IndexError: list index out of range`. The correct answer is `5`, because a `5` is still in the stack. Use `<=` when pushing, so each equal value gets its own record.
+
+**Computing the minimum on demand.** Writing `getMin` as `min(self.stack)` is correct and is the one thing the problem forbids, because it is linear rather than constant.
+
+This passes every small test and fails the real one. Timed over 40,000 pushes followed by 40,000 calls to `getMin`, scanning the stack each time took **11.306 seconds** against **0.016 seconds** for carrying the minimum alongside each entry. That is around 700 times slower, and the gap grows with the stack.
 
 ---
 

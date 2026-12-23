@@ -10,14 +10,57 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Stacks</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Operand Stack</span>
 
-> **Problem Statement:** You are given an arithmetic expression written in postfix form, where each operator comes after the two values it applies to. Work out what it evaluates to. Division should cut toward zero.
-
-```text
-Input:  tokens = ["2", "1", "+", "3", "*"]
-Output: 9
-```
+> **Problem Statement:** Evaluate the arithmetic expression in `tokens`, written in postfix form so that each operator comes after the two values it applies to. Division truncates towards zero, and the answer always fits in a 32-bit integer.
 
 ---
+
+### Examples
+
+```text
+Input:  tokens = ["2","1","+","3","*"]
+Output: 9
+
+Explanation:
+  The + applies to the 2 and the 1 before it,
+  giving 3. The * then applies to that 3 and the
+  3 that follows, giving 9. Written the usual
+  way round this is (2 + 1) * 3.
+```
+
+```text
+Input:  tokens = ["4","13","5","/","+"]
+Output: 6
+
+Explanation:
+  The / applies to 13 and 5, giving 2 once the
+  remainder is thrown away. The + then adds that
+  to the 4, so this is 4 + (13 / 5).
+```
+
+```text
+Input:  tokens = ["-7","2","/"]
+Output: -3
+
+Explanation:
+  -7 divided by 2 is -3.5, and cutting towards
+  zero gives -3. Rounding down would give -4,
+  which is a different answer and the one
+  Python's // operator produces.
+```
+
+The last one is the single most common way to fail this problem, and we come back to it below.
+
+---
+
+### Constraints
+
+```text
+1 <= tokens.length <= 10^4
+Each token is an operator, or an integer in the
+range [-200, 200].
+The expression is always a valid postfix one.
+```
+
 
 ### Picture it
 
@@ -84,6 +127,22 @@ class Solution:
 ```
 
 The check is "is this token **not** an operator" rather than "does it look like a number", because negative values arrive as tokens like `"-4"`, and testing for digits would misread the minus sign.
+
+---
+
+### Common mistakes
+
+**Popping the operands the wrong way round.** The second value popped is the left operand, because it went on the stack first. For `+` and `*` that makes no difference. For `-` and `/` it is the entire answer.
+
+Trace `tokens = ["4", "13", "-"]`. The stack holds `4` and then `13`. Popping once gives `13`, popping again gives `4`, so the left operand is `4` and the answer is `4 - 13`, which is `-9`. Treating the first pop as the left operand computes `13 - 4` and returns `9`. The correct answer is `-9`.
+
+**Using `//` for the division.** Python's `//` rounds towards minus infinity. This problem asks for truncation towards zero. The two agree on every positive pair and part company on negatives, which is why this passes the worked examples and fails the submission.
+
+Trace `tokens = ["-7", "2", "/"]`. With `//` the result is `-7 // 2`, which is `-4`. The correct answer is `-3`. Writing `int(left / right)` cuts towards zero instead, because `int()` on a float discards the fraction rather than rounding it.
+
+**Using `token.isdigit()` to decide whether a token is a number.** A negative number is a legal token here, and `isdigit` says no to it because of the minus sign.
+
+Trace `tokens = ["-11", "2", "+"]`. The first token `"-11"` fails the `isdigit` test, so it is treated as an operator. The code tries to pop two operands from an empty stack and raises `IndexError: pop from empty list`. The correct answer is `-9`. Test against the four operators instead, and treat anything else as a number.
 
 ---
 

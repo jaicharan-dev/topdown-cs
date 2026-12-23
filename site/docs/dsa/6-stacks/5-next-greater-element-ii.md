@@ -10,14 +10,54 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Stacks</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Monotonic Stack (Circular)</span>
 
-> **Problem Statement:** You are given an array that wraps around, so the element after the last one is the first one. For each element, find the next element going forwards that is larger than it. If there is none anywhere in the circle, the answer is `-1`.
-
-```text
-Input:  nums = [1, 2, 1]
-Output: [2, -1, 2]
-```
+> **Problem Statement:** For each element of `nums`, return the first element after it that is strictly greater, searching round the end of the array and back to the start. Where no such element exists anywhere in the circle, the answer is `-1`.
 
 ---
+
+### Examples
+
+```text
+Input:  nums = [1,2,1]
+Output: [2,-1,2]
+
+Explanation:
+  The 2 is the answer for both 1s. The second 1
+  finds it by wrapping past the end and starting
+  again from the front. The 2 itself has nothing
+  larger anywhere, so it is -1.
+```
+
+```text
+Input:  nums = [1,2,3,4,3]
+Output: [2,3,4,-1,4]
+
+Explanation:
+  Each of the first three is answered by its
+  neighbour. The 4 is the largest, so -1. The
+  last 3 wraps around and finds the 4.
+```
+
+```text
+Input:  nums = [2,2]
+Output: [-1,-1]
+
+Explanation:
+  Strictly greater means strictly. Neither 2
+  answers the other, even after wrapping, so
+  both stay at -1.
+```
+
+The last pair decides whether the comparison is `<` or `<=`, and getting it wrong breaks every input rather than some of them. We come back to it below.
+
+---
+
+### Constraints
+
+```text
+1 <= nums.length <= 10^4
+-10^9 <= nums[i] <= 10^9
+```
+
 
 ### Picture it
 
@@ -31,13 +71,13 @@ The only thing to solve is the wrapping. The last element has seen nothing to it
 
 ### How to think about it
 
-The trick is to walk the array **twice** rather than complicate the logic.
+The key idea is to walk the array **twice** rather than complicate the logic.
 
 Run the loop for `2n` steps and read the value at position `i % n`. The first lap behaves exactly like the non-circular version. The second lap sweeps past the same values again, which is the wrap-around, giving the elements still waiting their chance to see the earlier part of the array.
 
 One rule keeps it correct: **only push during the first lap.** The second lap exists to settle leftovers, not to create new waiters. Pushing again would leave duplicate entries in the line that no one ever resolves.
 
-Fill the answers with `-1` up front. Anything still in the line after two full laps has nothing larger anywhere in the circle, and `-1` is already the right answer for it.
+Fill the answers with `-1` before the walk starts. Anything still in the line after two full laps has nothing larger anywhere in the circle, and `-1` is already the right answer for it.
 
 Two laps are enough, and a third would add nothing: if an element has not found something bigger after seeing every other element once, it never will.
 
@@ -85,6 +125,22 @@ class Solution:
 
         return answer
 ```
+
+---
+
+### Common mistakes
+
+**Only walking the array once.** Without the second lap there is no wrap, so anything after the last larger element is left unanswered.
+
+Trace `nums = [1, 2, 1]`. The first `1` is answered by the `2`. The `2` finds nothing larger. The final `1` reaches the end of the array with nothing to settle it, so it stays `-1`. The function returns `[2, -1, -1]`. The correct answer is `[2, -1, 2]`, because that last `1` should wrap around and find the `2` at the front.
+
+**Writing `<=` instead of `<`.** This looks like the same off-by-one as the temperatures problem and it is far more destructive here, because the second lap gives every element a chance to meet itself.
+
+Trace `nums = [1]`. On the second lap the single element comes round again, and `nums[waiting[-1]] <= value` compares `1 <= 1`, which passes, so the element answers itself and the function returns `[1]`. The correct answer is `[-1]`. Checked across every array of ones and twos up to length five, all sixty-two of them come out wrong. Strictly greater has to mean strictly.
+
+**Forgetting `% n` when reading the value on the second lap.** The loop runs to `2n`, but the array is only `n` long.
+
+Trace `nums = [1, 2, 1]` with `value = nums[i]`. The first three passes are fine. On the fourth, `i` is `3` and `nums[3]` raises `IndexError: list index out of range`. The index into the array needs wrapping with `% n`; only the decision about whether to add a new waiter uses the raw `i`.
 
 ---
 

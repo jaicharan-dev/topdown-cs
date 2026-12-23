@@ -10,14 +10,57 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Stacks</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Operator Precedence</span>
 
-> **Problem Statement:** You are given a string holding an arithmetic expression with non-negative numbers, the four operators and some spaces. Work out its value. Division cuts toward zero, and you cannot use a built-in evaluator.
+> **Problem Statement:** Evaluate the arithmetic expression in the string `s`. It holds non-negative integers, the operators `+`, `-`, `*` and `/`, and spaces. Multiplication and division bind tighter than addition and subtraction, division truncates towards zero, and you may not call a built-in expression evaluator.
+
+---
+
+### Examples
 
 ```text
 Input:  s = "3+2*2"
 Output: 7
+
+Explanation:
+  The 2*2 binds tighter and is worked out first,
+  giving 4, and then 3 + 4 is 7. Reading strictly
+  left to right would give 10, which is wrong.
 ```
 
+```text
+Input:  s = " 3/2 "
+Output: 1
+
+Explanation:
+  3 divided by 2 is 1.5, cut to 1. The spaces at
+  both ends belong to nothing and have to be
+  stepped over rather than treated as the end of
+  a number.
+```
+
+```text
+Input:  s = "3+5 / 2"
+Output: 5
+
+Explanation:
+  The spaces sit between the number and the
+  operator, so the 5 and the / are not adjacent.
+  5 / 2 is 2, and 3 + 2 is 5.
+```
+
+Those spaces in the last example are not decoration. They are the second mistake below.
+
 ---
+
+### Constraints
+
+```text
+1 <= s.length <= 3 * 10^5
+s holds integers and the operators '+-*/'
+separated by some number of spaces.
+Every integer is in the range [0, 2^31 - 1].
+The answer fits in a 32-bit integer.
+```
+
 
 ### Picture it
 
@@ -95,6 +138,22 @@ class Solution:
 
         return sum(stack)
 ```
+
+---
+
+### Common mistakes
+
+**Using `//` for the division.** As in the postfix problem, Python's `//` rounds towards minus infinity while this problem truncates towards zero. The difference only shows once a negative number reaches the division, which happens here because a subtracted number is pushed as a negative.
+
+Trace `s = "1-5/2"`. The `-5` is pushed, then the `/` pops it and divides by `2`. With `//` that is `-5 // 2`, which is `-3`, and the total becomes `1 + (-3) = -2`. The correct answer is `-1`, because `-5 / 2` truncated towards zero is `-2`. Write it as `int(stack.pop() / num)`.
+
+**Treating a space as the end of a number.** A space finishes the digits but it is not an operator, so it must not trigger the arithmetic.
+
+Trace `s = "3+5 / 2"` with the `ch != " "` test removed. The space after the `5` flushes the pending `+`, which is harmless, but it also sets the pending operator to `" "` and the pending number to `0`. The `/` then arrives and flushes again, this time with the operator `" "`, which falls through to the division branch and computes `something / 0`. The result is `ZeroDivisionError: division by zero`, not a wrong number. The correct answer is `5`.
+
+**Forgetting the last number.** The arithmetic fires when an operator is met, and there is no operator after the final number.
+
+Trace `s = "1+2"`. The `+` flushes the `1`. The `2` is read into the pending number and then the string simply ends, so nothing ever pushes it. The function returns `1`. The correct answer is `3`. The `i == len(s) - 1` half of the condition is what flushes that final number, which is why the test is an `or` rather than a plain check for an operator.
 
 ---
 
