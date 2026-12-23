@@ -10,12 +10,56 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Math & Number Theory</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Binary Exponentiation</span>
 
-> **Problem Statement:** Write `myPow(x, n)`, which raises `x` to the power `n`. The exponent can be negative.
+> **Problem Statement:** Return `x` raised to the power `n`, where `n` may be negative. Do it in $O(\log n)$ multiplications rather than `n` of them.
+
+---
+
+### Examples
 
 ```text
 Input:  x = 2.00000, n = 10
 Output: 1024.00000
+
+Explanation:
+  Four passes rather than ten multiplications.
+  10 in binary is 1010, so the answer is built
+  from x squared once and x squared three times.
 ```
+
+```text
+Input:  x = 2.10000, n = 3
+Output: 9.26100
+
+Explanation:
+  2.1 * 2.1 * 2.1. The base is a decimal, not an
+  integer, so the halving method has to work on
+  floats and not only on whole numbers.
+```
+
+```text
+Input:  x = 2.00000, n = -2
+Output: 0.25000
+
+Explanation:
+  A negative exponent means the reciprocal: 2 to
+  the minus 2 is 1 over 2 squared, which is 1/4.
+  Invert x and flip the sign of n once at the
+  start, and the loop never sees a negative.
+```
+
+That last one is where most attempts at this either loop for ever or answer `4`, and we come back to it below.
+
+---
+
+### Constraints
+
+```text
+-100.0 < x < 100.0
+-2^31 <= n <= 2^31 - 1
+-10^4 <= x^n <= 10^4
+```
+
+Note the range on `n`. It reaches past two billion, which is what rules out multiplying `x` by itself `n` times and forces the halving. It also means `-n` can overflow in a fixed-width language, since the negative end of the range has no positive twin.
 
 ---
 
@@ -23,7 +67,7 @@ Output: 1024.00000
 
 Multiplying `x` by itself `n` times is the obvious way, and for a large `n` it is a very long afternoon.
 
-The shortcut is that squaring doubles the exponent for free:
+The shortcut is that squaring doubles the exponent with one multiplication:
 
 ```text
 x squared        has exponent 2
@@ -87,6 +131,22 @@ class Solution:
 
         return result
 ```
+
+---
+
+### Common mistakes
+
+**Feeding a negative exponent straight into the loop.** Like reversing a negative integer, this does not return the wrong number. It never returns at all.
+
+Trace `myPow(2, -2)` with the sign handling removed. The loop condition `while n` is true, because `-2` is not zero. Python's `-2 % 2` is `0`, so nothing is banked, and `-2 // 2` is `-1`. Next pass: `-1 % 2` is `1`, so the base is banked, and `-1 // 2` rounds down to `-1` rather than towards zero. From there `n` is `-1` for ever and the loop never ends. Verified: still running after eighty passes.
+
+**Squaring the base before banking it.** The order inside the loop is not interchangeable. The banked copy has to be the base as it stands at the start of this pass, not after this pass has doubled it.
+
+Trace `myPow(2, 10)` with the squaring moved above the odd test. Pass one squares to `4`, banks nothing. Pass two squares to `16` and banks it, giving a result of `16` where it should have banked `4`. The function finishes at `1048576`. The correct answer is `1024`, exactly a thousand times smaller because two separate bankings were each taken one squaring too late.
+
+**Flipping the sign of `n` without inverting `x`.** Half the negative-exponent fix is easy to write and easy to forget the other half of.
+
+Trace `myPow(2, -2)` with `n = -n` but no `x = 1 / x`. The loop now computes two squared and returns `4.0`. The correct answer is `0.25`. The answer is not merely wrong, it is the reciprocal of right, which is a useful shape to recognise when a power function misbehaves.
 
 ---
 

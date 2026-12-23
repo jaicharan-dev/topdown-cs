@@ -10,12 +10,54 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Math & Number Theory</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sieve of Eratosthenes</span>
 
-> **Problem Statement:** You are given a number `n`. Count how many prime numbers are smaller than `n`.
+> **Problem Statement:** Return how many prime numbers are strictly smaller than `n`. Note that `n` itself is never counted, however prime it is.
+
+---
+
+### Examples
 
 ```text
 Input:  n = 10
 Output: 4
+
+Explanation:
+  The primes below ten are 2, 3, 5 and 7. That
+  is four of them. 9 is not prime because 3
+  divides it, and 1 is not prime by definition.
 ```
+
+```text
+Input:  n = 0
+Output: 0
+
+Explanation:
+  There are no numbers below zero to consider,
+  let alone prime ones. n = 1 and n = 2 are 0
+  for the same reason, and all three have to be
+  handled before the sieve array is built.
+```
+
+```text
+Input:  n = 3
+Output: 1
+
+Explanation:
+  Only 2 is below three. The 3 itself does not
+  count, which is the detail that turns a right
+  answer into an off-by-one.
+```
+
+Those small values of `n` are where this problem is usually lost, and we come back to them below.
+
+---
+
+### Constraints
+
+```text
+0 <= n <= 5 * 10^6
+```
+
+Five million flags is a few megabytes, which is fine to hold all at once. It also rules out testing each number for primality one at a time, which is the approach the sieve exists to replace.
 
 ---
 
@@ -39,7 +81,9 @@ The sieve turns the problem inside out. Instead of asking "is this number prime"
 
 Two refinements make it fast, and both are worth being able to explain.
 
-**Start crossing at `p` squared, not at `2p`.** When you get to `5`, the numbers `10`, `15` and `20` have already gone, crossed out by `2` and `3` earlier. In general any multiple of `p` below `p` squared has a smaller factor, so it was already handled. Beginning at `25` skips all that duplicated work.
+**Start crossing at `p` squared, not at `2p`.** When you get to `5`, the numbers `10`, `15` and `20` have already gone, crossed out by `2` and `3` earlier. In general any multiple of `p` below `p` squared has a smaller factor, so it was already handled. Beginning at `25` skips all that repeated crossing.
+
+Be honest about the size of that saving if you are asked. It is real but modest: timed over five million, starting at `2p` instead of `p` squared costs about 15 percent. The reason it is not more is that almost all the crossing out is done by the handful of smallest primes, where `2p` and `p` squared are close together anyway. The better argument for `p` squared is not speed, it is that it says exactly why the work is unnecessary.
 
 **Stop sieving once `p` squared reaches `n`.** Beyond that point there is nothing left to cross out, because the first multiple you would start from is already off the end of the strip. Any composite number below `n` must have a factor at or below the square root of `n`, so by then every composite has been caught.
 
@@ -80,6 +124,22 @@ class Solution:
 
         return sum(is_prime)
 ```
+
+---
+
+### Common mistakes
+
+**Building the array before checking that `n` is large enough.** The two lines that mark `0` and `1` as not prime assume there are at least two slots to mark.
+
+Trace `n = 0`. The array `[True] * 0` is empty, and the very next line assigns to index `0`, which raises `IndexError: list assignment index out of range`. The correct answer is `0`. The same happens for `n = 1`, and `n = 2` survives only by luck of the array having exactly two slots. Answer all three before touching the array.
+
+**Leaving `0` and `1` marked as prime.** The sieve only ever crosses out multiples, and neither `0` nor `1` is a multiple of any prime, so nothing in the loop will ever reach them.
+
+Trace `n = 10`. The crossing out removes `4`, `6`, `8` and `9` exactly as it should. But `0` and `1` were never marked, so the final count adds them to `2`, `3`, `5` and `7` and returns `6`. The correct answer is `4`. They have to be marked by hand, because they are not composite, they are simply not prime.
+
+**Sizing the array `n + 1`.** It is the natural thing to write, because an array of `n + 1` slots has a slot for `n` itself. That is exactly the problem: the question asks for primes strictly below `n`.
+
+Trace `n = 7`. With `n + 1` slots the array covers `0` through `7`, so `7` is sieved, survives, and is counted. The function returns `4`. The correct answer is `3`, the primes `2`, `3` and `5`. It goes wrong for every `n` that is itself prime, which is 302 of the first 2000 values, and is right for all the others, so it is a bug that passes most tests you would write by hand.
 
 ---
 

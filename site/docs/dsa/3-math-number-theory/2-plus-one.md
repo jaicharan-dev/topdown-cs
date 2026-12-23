@@ -10,12 +10,56 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Math & Number Theory</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Carry Propagation</span>
 
-> **Problem Statement:** You are given a number written out as an array of its digits, most significant first. Add one to that number and return the new array of digits.
+> **Problem Statement:** A large number is written out as the array `digits`, most significant digit first. Add one to it and return the resulting array of digits.
+
+---
+
+### Examples
 
 ```text
 Input:  digits = [1, 2, 3]
 Output: [1, 2, 4]
+
+Explanation:
+  123 plus one is 124. The last digit is below
+  nine, so it absorbs the increment and the 1
+  and the 2 are never touched.
 ```
+
+```text
+Input:  digits = [1, 2, 9]
+Output: [1, 3, 0]
+
+Explanation:
+  129 plus one is 130. The nine rolls over to
+  zero and hands a carry left, where the 2 is
+  small enough to take it and stop the walk.
+```
+
+```text
+Input:  digits = [9, 9]
+Output: [1, 0, 0]
+
+Explanation:
+  99 plus one is 100. Both nines roll to zero
+  and the carry runs off the left-hand end, so
+  the answer is one digit longer than the input
+  and a new array has to be built.
+```
+
+That last one is the case interviewers reach for first, and we come back to it below.
+
+---
+
+### Constraints
+
+```text
+1 <= digits.length <= 100
+0 <= digits[i] <= 9
+digits does not contain any leading zeros.
+```
+
+Up to a hundred digits, which is far beyond what a 64-bit integer holds. That is the reason the number arrives as an array at all, and the reason the answer has to be built digit by digit rather than by converting and adding.
 
 ---
 
@@ -75,6 +119,22 @@ class Solution:
         # every digit was a nine, so the number gains a place
         return [1] + digits
 ```
+
+---
+
+### Common mistakes
+
+**Forgetting to return as soon as a digit absorbs the carry.** The early return is not a shortcut, it is what stops the loop from incrementing every other digit as well.
+
+Trace `digits = [1, 2, 3]` with the `return` removed. The rightmost `3` is below nine, so it becomes `4`. The loop continues to the `2`, which is also below nine, so it becomes `3`. Then the `1` becomes `2`. The result is `[2, 3, 4]`, which is `234`. The correct answer is `[1, 2, 4]`. Every digit got its own increment because nothing told the loop the work was finished.
+
+**Dropping the carry that survives the loop.** Writing this as a general carry loop is fine, but the carry still holding a `1` when the digits run out is the whole all-nines case.
+
+Trace `digits = [9, 9]`. The rightmost `9` plus the carry is `10`, so the digit becomes `0` and the carry stays `1`. The same happens again. The loop ends with the array `[0, 0]` and a carry of `1` that nothing ever places, and returning the array gives `[0, 0]`, which reads as zero. The correct answer is `[1, 0, 0]`.
+
+**Stopping the walk before index `0`.** Writing the range as `range(len(digits) - 1, 0, -1)` looks right and never visits the leading digit, because the stop bound is exclusive.
+
+Trace `digits = [9, 9]`. The loop handles index `1`, turning that nine into a zero, and then stops without ever looking at index `0`. Falling out of the loop puts a `1` on the front of what is now `[9, 0]`, so the function returns `[1, 9, 0]`, which is `190`. The correct answer is `[1, 0, 0]`. The stop bound has to be `-1` for the walk to reach index `0`.
 
 ---
 

@@ -10,12 +10,54 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Math & Number Theory</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Digit Extraction</span>
 
-> **Problem Statement:** You are given an integer `x`. Return `true` if it reads the same forwards and backwards. You are not allowed to turn it into a string.
+> **Problem Statement:** Return `true` if the integer `x` reads the same forwards and backwards. Solve it without converting the number to a string.
+
+---
+
+### Examples
 
 ```text
-Input:  x = 1221
+Input:  x = 121
 Output: true
+
+Explanation:
+  Read either way it is 1, 2, 1. Three digits,
+  so the middle one has nothing to be compared
+  against and does not need one.
 ```
+
+```text
+Input:  x = -121
+Output: false
+
+Explanation:
+  Forwards it reads -121 and backwards 121-,
+  which is not the same thing. The minus sign
+  has nothing at the other end to match it.
+```
+
+```text
+Input:  x = 10
+Output: false
+
+Explanation:
+  Backwards this is 01, and no number is written
+  with a leading zero. Any number ending in zero
+  fails for the same reason, which is worth
+  checking before the main loop starts.
+```
+
+That last one is the case that quietly breaks the half-reversal, and we come back to it below.
+
+---
+
+### Constraints
+
+```text
+-2^31 <= x <= 2^31 - 1
+```
+
+At most ten digits, so the loop runs at most five times. The range is also why the problem is set this way: reversing the whole number could leave the 32-bit range in a language that has one.
 
 ---
 
@@ -45,7 +87,9 @@ How do you know when you have reached the middle? When the shrinking front is no
 - **Even number of digits,** like `1221`. The two halves end up equal, so compare them directly.
 - **Odd number of digits,** like `12321`. The middle digit ends up stuck on the tail, so throw it away with one more division before comparing.
 
-Two cases can be rejected before any of that starts. **Negative numbers** are never palindromes, because the minus sign sits at the front and nothing matches it at the back. **Numbers ending in zero** cannot be palindromes either, because they would have to start with a zero, and no number is written that way. The single exception is `0` itself.
+Two cases are worth rejecting before any of that starts. **Negative numbers** are never palindromes, because the minus sign sits at the front and nothing matches it at the back. **Numbers ending in zero** cannot be palindromes either, because they would have to start with a zero, and no number is written that way. The single exception is `0` itself.
+
+Only one of those two checks is actually doing work, which is worth knowing if an interviewer asks you to justify a line. The trailing-zero check is load bearing, and dropping it gives wrong answers. The negative check is not: if `x` is negative then `x > tail` is false on the very first test, the loop never runs, and both comparisons at the end fail anyway. Tested across every negative value down to `-2000`, removing it changes no answer. Keep it, because it says plainly what the code believes, but keep it knowing it is there for the reader rather than for correctness.
 
 ---
 
@@ -88,6 +132,22 @@ class Solution:
 
 ---
 
+### Common mistakes
+
+**Dropping the trailing-zero check.** This is the one that matters, and the failure is quiet rather than loud.
+
+Trace `x = 10` without it. The tail starts at `0`. First pass: `10 > 0`, so the tail takes the last digit and stays `0`, and `x` becomes `1`. Second pass: `1 > 0`, so the tail becomes `1` and `x` becomes `0`. The loop ends. Now `x` is `0` and the tail is `1`, so the first comparison fails, but the second one asks whether `0 == 1 // 10`, which is `0 == 0`, and that is true. The function returns `true`. The correct answer is `false`.
+
+**Comparing only the even case.** Writing `return x == tail` handles a number with an even count of digits and silently fails every odd one.
+
+Trace `x = 12321`. The loop leaves `x` at `12` and the tail at `123`, because the middle digit `3` ended up on the tail. `12 == 123` is false, so the function returns `false`. The correct answer is `true`. The second comparison, `x == tail // 10`, is what throws that middle digit away.
+
+**Looping while `x >= tail` instead of `x > tail`.** The extra pass takes one digit too many across the middle.
+
+Trace `x = 1221`. After two passes `x` and the tail are both `12`, which is the moment to stop. With `>=` the loop runs again: the tail becomes `122` and `x` becomes `1`. Neither `1 == 122` nor `1 == 12` holds, so the function returns `false`. The correct answer is `true`.
+
+---
+
 ### Time and space complexity
 
 #### Time: $O(\log x)$
@@ -104,4 +164,4 @@ Two numbers, `x` and `tail`. Nothing is built that grows with the input, which i
 
 ### Remember this
 
-Use `% 10` to read the last digit and `// 10` to drop it. Build the reversed tail while the front shrinks, and stop when the front is no longer the bigger of the two. Compare them directly for an even number of digits, or drop the tail's last digit first for an odd one. Reject negatives and trailing zeros up front. $O(\log x)$ time, $O(1)$ space.
+Use `% 10` to read the last digit and `// 10` to drop it. Build the reversed tail while the front shrinks, and stop when the front is no longer the bigger of the two. Compare them directly for an even number of digits, or drop the tail's last digit first for an odd one. Reject negatives and trailing zeros first. $O(\log x)$ time, $O(1)$ space.

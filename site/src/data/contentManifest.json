@@ -3259,7 +3259,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "words": 777,
+      "words": 1313,
       "url": "/docs/dsa/math-number-theory/1-palindrome-number",
       "leetcode": {
         "number": 9,
@@ -3274,7 +3274,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "words": 678,
+      "words": 1180,
       "url": "/docs/dsa/math-number-theory/2-plus-one",
       "leetcode": {
         "number": 66,
@@ -3289,7 +3289,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "words": 805,
+      "words": 1363,
       "url": "/docs/dsa/math-number-theory/3-reverse-integer",
       "leetcode": {
         "number": 7,
@@ -3304,7 +3304,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "words": 794,
+      "words": 1372,
       "url": "/docs/dsa/math-number-theory/4-count-primes",
       "leetcode": {
         "number": 204,
@@ -3319,7 +3319,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 748,
+      "words": 1251,
       "url": "/docs/dsa/math-number-theory/5-pow-x-n",
       "leetcode": {
         "number": 50,
