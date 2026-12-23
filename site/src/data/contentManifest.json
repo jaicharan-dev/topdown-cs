@@ -2194,7 +2194,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
-      "words": 652,
+      "words": 965,
       "url": "/docs/dsa/recursion-backtracking/1-subsets",
       "leetcode": {
         "number": 78,
@@ -2209,7 +2209,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "words": 680,
+      "words": 1002,
       "url": "/docs/dsa/recursion-backtracking/2-subsets-ii",
       "leetcode": {
         "number": 90,
@@ -2224,7 +2224,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "words": 745,
+      "words": 1080,
       "url": "/docs/dsa/recursion-backtracking/3-combination-sum",
       "leetcode": {
         "number": 39,
@@ -2239,7 +2239,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "words": 786,
+      "words": 1095,
       "url": "/docs/dsa/recursion-backtracking/4-combination-sum-ii",
       "leetcode": {
         "number": 40,
@@ -2254,7 +2254,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 666,
+      "words": 963,
       "url": "/docs/dsa/recursion-backtracking/5-permutations",
       "leetcode": {
         "number": 46,
@@ -2269,7 +2269,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "words": 766,
+      "words": 1163,
       "url": "/docs/dsa/recursion-backtracking/6-word-search",
       "leetcode": {
         "number": 79,
@@ -2284,7 +2284,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "words": 675,
+      "words": 1023,
       "url": "/docs/dsa/recursion-backtracking/7-palindrome-partitioning",
       "leetcode": {
         "number": 131,
@@ -2299,7 +2299,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "words": 655,
+      "words": 982,
       "url": "/docs/dsa/recursion-backtracking/8-letter-combinations-of-a-phone-number",
       "leetcode": {
         "number": 17,
@@ -2314,7 +2314,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
-      "words": 718,
+      "words": 1070,
       "url": "/docs/dsa/recursion-backtracking/9-generate-parentheses",
       "leetcode": {
         "number": 22,
@@ -2329,7 +2329,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 10,
-      "words": 848,
+      "words": 1244,
       "url": "/docs/dsa/recursion-backtracking/10-n-queens",
       "leetcode": {
         "number": 51,

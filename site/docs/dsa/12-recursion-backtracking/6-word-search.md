@@ -10,14 +10,58 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Recursion & Backtracking</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">2D Grid DFS</span>
 
-> **Problem Statement:** Given a grid of letters and a word, say whether the word can be spelled by stepping between neighbouring cells, up, down, left or right, without reusing a cell within that word.
-
-```text
-Input:  board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCCED"
-Output: true
-```
+> **Problem Statement:** Given a grid of letters and a word, say whether the word can be spelled by stepping between neighbouring cells up, down, left or right. A cell may not be used twice in the same word.
 
 ---
+
+### Examples
+
+```text
+Input:
+  board =
+    A B C E
+    S F C S
+    A D E E
+  word = "ABCCED"
+Output: true
+
+Explanation:
+  Across the top to the second C, then down and
+  back along the middle row.
+```
+
+```text
+Input:  same board, word = "SEE"
+Output: true
+
+Explanation:
+  The S at the end of the middle row, then the
+  two Es below it.
+```
+
+```text
+Input:  same board, word = "ABCB"
+Output: false
+
+Explanation:
+  Returning to the B would use one cell twice,
+  which is not allowed.
+```
+
+The third example is the reason the search has to mark cells as it goes, and the reason it has to unmark them again.
+
+---
+
+### Constraints
+
+```text
+m == board.length, n == board[i].length
+1 <= m, n <= 6
+1 <= word.length <= 15
+The board and the word are English letters,
+upper and lower case.
+```
+
 
 ### Picture it
 
@@ -43,7 +87,7 @@ Inside the search, carry the position in the word:
 
 Step five is the one to get right. Restoring only on success leaves a trail of marked cells behind every failed attempt, which silently blocks later searches and produces wrong `false` answers that are miserable to debug.
 
-Marking can be done in the board itself, by replacing the letter with a character that matches nothing and putting it back afterwards. That avoids a separate visited grid. If mutating the input is unacceptable, a set of visited positions does the same job with the same add-and-remove discipline.
+Marking can be done in the board itself, by replacing the letter with a character that matches nothing and putting it back afterwards. That avoids a separate visited grid. If mutating the input is unacceptable, a set of visited positions works just as well, with the same add-and-remove discipline.
 
 ---
 
@@ -97,6 +141,22 @@ class Solution:
 
         return False
 ```
+
+---
+
+### Common mistakes
+
+**Never restoring the cell.** The marker means "in use on this path", so it has to be lifted when the path backs out.
+
+Trace a 2 by 3 board of `B A B` over `A A B` with `word = "BBAB"`. Without the restore the search returns `false`. The correct answer is `true`: a failed attempt leaves cells blocked that a later attempt needs. Worth knowing that the usual example board hides this, because `"ABCCED"` and `"SEE"` both still come out right; it took a sweep of small boards to find a case that fails.
+
+**Indexing the board before checking the bounds.** Python accepts a negative index, so the two orders fail differently.
+
+Trace the example board with `word = "ABCCED"`. Testing `board[r][c] != word[i]` first raises `IndexError: list index out of range` when a column index reaches the width. A negative index does not raise at all: `board[-1]` is the bottom row, so the search quietly wanders to the far side of the grid and can return the wrong answer instead of crashing. Check the bounds first, every time.
+
+**Taking only the first direction.** All four neighbours have to be tried before a cell is declared a dead end.
+
+Trace the example board with `word = "ABCCED"`. Returning the result of the first direction gives `false`. The correct answer is `true`. The `any(...)` stops at the first direction that succeeds, which is the point, and it keeps going past the ones that fail, which is the other half of the point.
 
 ---
 

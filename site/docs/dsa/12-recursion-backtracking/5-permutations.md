@@ -12,12 +12,43 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given an array of distinct numbers, return every possible ordering of them.
 
+---
+
+### Examples
+
 ```text
-Input:  nums = [1, 2, 3]
-Output: [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]
+Input:  nums = [1,2,3]
+Output:
+  [[1,2,3],[1,3,2],[2,1,3],
+   [2,3,1],[3,1,2],[3,2,1]]
+
+Explanation:
+  Six orderings for three values: three choices
+  for the first slot, two for the second, one
+  for the last.
 ```
 
+```text
+Input:  nums = [0,1]
+Output: [[0,1],[1,0]]
+
+Explanation:
+  Two values, two orderings. Unlike a subset,
+  every permutation uses every value.
+```
+
+Every permutation uses every value, which is why the loop runs over the whole array each time rather than from a start index.
+
 ---
+
+### Constraints
+
+```text
+1 <= nums.length <= 6
+-10 <= nums[i] <= 10
+All the numbers are distinct.
+```
+
 
 ### Picture it
 
@@ -91,6 +122,22 @@ class Solution:
         build()
         return out
 ```
+
+---
+
+### Common mistakes
+
+**Never clearing the `used` mark.** Marking a value as taken and not releasing it means the first branch consumes everything.
+
+Trace `nums = [1, 2, 3]`. Without `used.remove(value)`, the function returns `[[1,2,3]]`, a single permutation. The correct answer has six. Every undo in a backtracking routine has a matching do; here there are two of each, the list and the set, and both have to be reversed.
+
+**Appending `partial` without copying it.** The same list object is stored six times and then emptied.
+
+Trace `nums = [1, 2, 3]`. Writing `out.append(partial)` returns `[[], [], [], [], [], []]`. The correct answer has six orderings. The count is right and the contents are gone, which is the same trap as in the subsets problem.
+
+**Keying `used` on the value when the values might repeat.** Here the constraints promise distinct numbers, and that promise is what makes this code correct.
+
+Trace `nums = [1, 1, 2]`, which this problem does not allow but its follow-up does. The value-based set returns `[]`: the second `1` is seen as already used, so no branch ever fills all three slots. The three distinct orderings are `[1,1,2]`, `[1,2,1]` and `[2,1,1]`. Marking positions rather than values, with a `used` list of booleans indexed by position, fills all three slots and then needs its own duplicate skip, since it produces each ordering twice.
 
 ---
 

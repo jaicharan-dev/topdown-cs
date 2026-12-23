@@ -12,12 +12,42 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given an array of distinct numbers, return every possible subset, including the empty one and the whole array. Any order is fine.
 
+---
+
+### Examples
+
 ```text
-Input:  nums = [1, 2, 3]
-Output: [[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]]
+Input:  nums = [1,2,3]
+Output:
+  [[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]
+
+Explanation:
+  Eight subsets for three elements. Each element
+  is either in or out, so the count doubles with
+  every element.
 ```
 
+```text
+Input:  nums = [0]
+Output: [[],[0]]
+
+Explanation:
+  One element gives two subsets. The empty
+  subset is part of the answer.
+```
+
+There are $2^n$ subsets, so with ten elements at most the answer is never larger than 1024 entries.
+
 ---
+
+### Constraints
+
+```text
+1 <= nums.length <= 10
+-10 <= nums[i] <= 10
+All the numbers are distinct.
+```
+
 
 ### Picture it
 
@@ -95,6 +125,22 @@ class Solution:
         decide(0)
         return out
 ```
+
+---
+
+### Common mistakes
+
+**Appending `partial` without copying it.** The list keeps being changed after it is stored, so every entry ends up pointing at the same object.
+
+Trace `nums = [1, 2, 3]`. Writing `out.append(partial)` returns `[[], [], [], [], [], [], [], []]`: eight entries, all empty, because by the time the function returns `partial` has been emptied again. The correct answer has eight distinct subsets. `partial[:]` takes a snapshot, and so does `list(partial)`.
+
+**Not undoing the choice before the second branch.** The two branches share one list, so the first has to be cleaned up before the second starts.
+
+Trace `nums = [1, 2, 3]`. Without `partial.pop()`, the output begins `[[1,2,3], [1,2,3], [1,2,3,3], [1,2,3,3], [1,2,3,3,2,3], ...]`, with entries longer than the input. The correct answer has eight subsets of three elements or fewer. The pop is what makes the second call mean "this element is out" rather than "this element is in as well".
+
+**Recording at every node instead of only at the bottom.** This recursion is the include-or-exclude shape, where a complete subset exists only once every element has been decided.
+
+Trace `nums = [1, 2, 3]`. Appending at each call gives 15 entries with repeats among them: `[[], [1], [1,2], [1,2,3], [1,2], [1], [1,3], [1], [], [2], ...]`. The correct answer has 8. There is a different and equally valid formulation, a loop over a start index, where appending at every node *is* right. The two must not be mixed.
 
 ---
 

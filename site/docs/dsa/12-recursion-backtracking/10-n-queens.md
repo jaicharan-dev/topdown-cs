@@ -10,14 +10,50 @@ sidebar_class_name: sidebar-hard
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Recursion & Backtracking</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Constraint Satisfaction</span>
 
-> **Problem Statement:** Place `n` queens on an `n` by `n` board so that no two can attack each other, and return every distinct arrangement. Queens attack along rows, columns and both diagonals.
+> **Problem Statement:** Place `n` queens on an `n` by `n` board so that no two can attack each other, and return every distinct arrangement. Queens attack along their row, their column and both diagonals.
+
+---
+
+### Examples
 
 ```text
 Input:  n = 4
-Output: [[".Q..", "...Q", "Q...", "..Q."], ["..Q.", "Q...", "...Q", ".Q.."]]
+Output:
+  [[".Q..","...Q","Q...","..Q."],
+   ["..Q.","Q...","...Q",".Q.."]]
+
+Explanation:
+  Two arrangements, which are mirror images of
+  each other. Each row holds exactly one queen.
 ```
 
+```text
+Input:  n = 1
+Output: [["Q"]]
+
+Explanation:
+  One queen on one square, attacking nothing.
+```
+
+```text
+Input:  n = 2
+Output: []
+
+Explanation:
+  No arrangement exists for 2, and none for 3
+  either. The answer may legitimately be empty.
+```
+
+There are 2 solutions for `n = 4`, none for 2 or 3, and 92 for `n = 8`, which are the numbers to check an implementation against.
+
 ---
+
+### Constraints
+
+```text
+1 <= n <= 9
+```
+
 
 ### Picture it
 
@@ -102,6 +138,22 @@ class Solution:
         place(0)
         return out
 ```
+
+---
+
+### Common mistakes
+
+**Not undoing both diagonal sets.** Every mark made on the way down has to be lifted on the way back up, or later rows see attacks from queens that are no longer there.
+
+Trace `n = 4`. Removing the column but leaving the two diagonal entries behind returns **0** solutions. The correct answer has 2. At `n = 6` it also returns 0 against a correct 4, and at `n = 8` zero against 92. The failure is total rather than partial, which at least makes it obvious: phantom diagonals accumulate until nothing can be placed.
+
+**Tracking only one diagonal direction.** The two diagonals need separate keys, because `row - col` and `row + col` describe different lines.
+
+Trace `n = 4` with only the `row + col` set. Seven placements come back, of which five are invalid, including `[0, 1, 2, 3]`, a straight diagonal line of queens all attacking each other. The correct answer has 2. One set catches the diagonals running one way and is blind to the other, so roughly half the attacks go unnoticed. Note that it does not matter which set gets which expression: swapping them gives identical output for every `n` from 1 to 8, because the two are symmetric.
+
+**Guarding the row rather than the column.** Each call handles one row already, so the row needs no set; it is the column that can collide.
+
+Trace `n = 4`. Tracking `row` in place of `col` gives 24 placements, including `[0, 0, 0, 0]`, four queens in the same column. The correct answer has 2. The counts for `n = 1` to `6` come out as 1, 2, 5, 24, 125 and 796, against a correct 1, 0, 0, 2, 10 and 4: a pattern that grows where the real answer shrinks.
 
 ---
 

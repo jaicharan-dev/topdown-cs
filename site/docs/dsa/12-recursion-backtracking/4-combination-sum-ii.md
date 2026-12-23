@@ -10,14 +10,46 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Recursion & Backtracking</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Duplicate Pruning</span>
 
-> **Problem Statement:** Given a list of numbers that may contain repeats, and a target, find every distinct combination adding to the target. Each position in the list may be used at most once, and the answer must not contain the same combination twice.
-
-```text
-Input:  candidates = [10, 1, 2, 7, 6, 1, 5], target = 8
-Output: [[1, 1, 6], [1, 2, 5], [1, 7], [2, 6]]
-```
+> **Problem Statement:** Given a list of numbers that may contain repeats, and a target, find every distinct combination adding to the target. Each position in the list may be used at most once, and the answer must not list the same combination twice.
 
 ---
+
+### Examples
+
+```text
+Input:
+  candidates = [10,1,2,7,6,1,5]
+  target = 8
+Output: [[1,1,6],[1,2,5],[1,7],[2,6]]
+
+Explanation:
+  [1,1,6] uses both 1s, which is allowed because
+  they are two separate positions. [1,7] is
+  listed once even though either 1 could fill it.
+```
+
+```text
+Input:  candidates = [2,5,2,1,2], target = 5
+Output: [[1,2,2],[5]]
+
+Explanation:
+  Three 2s are available and only two are
+  needed. The three ways of choosing two of
+  them are one combination, not three.
+```
+
+Both rules are at work in the first example: `[1,1,6]` uses a repeated value twice, and `[1,7]` is listed once rather than twice.
+
+---
+
+### Constraints
+
+```text
+1 <= candidates.length <= 100
+1 <= candidates[i] <= 50
+1 <= target <= 30
+```
+
 
 ### Picture it
 
@@ -46,8 +78,11 @@ Both rules depend on the sort, and they do different jobs: the skip prevents dup
 Contrast the two recursion targets across this block, which is the thing worth memorising:
 
 ```text
-same index  i      reuse allowed       (Combination Sum)
-next index  i + 1  each position once  (this problem, Subsets II)
+same index  i      reuse allowed
+                   (Combination Sum)
+
+next index  i + 1  each position once
+                   (this problem, Subsets II)
 ```
 
 ---
@@ -101,6 +136,22 @@ class Solution:
         build(0, target)
         return out
 ```
+
+---
+
+### Common mistakes
+
+**Recursing with `i` instead of `i + 1`.** Each position may be used once, so the next call has to move past it.
+
+Trace `candidates = [2,5,2,1,2]`, `target = 5`. With `build(i, ...)` the answer is `[[1,1,1,1,1],[1,1,1,2],[1,2,2],[5]]`. The correct answer is `[[1,2,2],[5]]`: there is only one `1` in the list, so `[1,1,1,1,1]` reuses it five times. This is the mirror of the previous problem, where staying at `i` was exactly right.
+
+**Leaving out the duplicate check.** Two equal values at the same level produce the same combination twice.
+
+Trace `candidates = [10,1,2,7,6,1,5]`, `target = 8`. Without the skip there are six results, `[[1,1,6],[1,2,5],[1,7],[1,2,5],[1,7],[2,6]]`, with `[1,2,5]` and `[1,7]` each listed twice, once from each `1`. The correct answer has four. Only the first value of a run may begin a branch at a given level.
+
+**Writing `i > 0` where `i > start` belongs.** This skips repeats that are legitimate continuations as well as the ones that are not.
+
+Trace `candidates = [2,5,2,1,2]`, `target = 5`. With `i > 0` the answer is `[[5]]`, having lost `[1,2,2]`, which needs two of the three 2s. The correct answer is `[[1,2,2],[5]]`. On the first example it drops `[1,1,6]` for the same reason. A repeat below its twin is a different position being used, not the same choice made again.
 
 ---
 

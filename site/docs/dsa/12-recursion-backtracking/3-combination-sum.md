@@ -10,14 +10,52 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Recursion & Backtracking</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Unbounded Backtracking</span>
 
-> **Problem Statement:** Given distinct numbers and a target, find every combination that adds up to the target. Each number may be used as many times as you like. Two combinations are the same if they use the same numbers the same number of times, whatever the order.
-
-```text
-Input:  candidates = [2, 3, 6, 7], target = 7
-Output: [[2, 2, 3], [7]]
-```
+> **Problem Statement:** Given distinct numbers and a target, find every combination that adds up to the target. Each number may be used as many times as you like. Two combinations differ only if they use some number a different number of times.
 
 ---
+
+### Examples
+
+```text
+Input:  candidates = [2,3,6,7], target = 7
+Output: [[2,2,3],[7]]
+
+Explanation:
+  2 + 2 + 3 is 7, reusing the 2. The 7 on its
+  own also works. [3,2,2] is the same
+  combination as [2,2,3], so it is not listed.
+```
+
+```text
+Input:  candidates = [2,3,5], target = 8
+Output: [[2,2,2,2],[2,3,3],[3,5]]
+
+Explanation:
+  A number may be repeated as often as needed.
+  2 is used four times in the first one.
+```
+
+```text
+Input:  candidates = [2], target = 1
+Output: []
+
+Explanation:
+  Nothing adds to 1, so the answer is empty.
+```
+
+Order does not matter, so the loop never looks back: that is what stops the same combination appearing in several arrangements.
+
+---
+
+### Constraints
+
+```text
+1 <= candidates.length <= 30
+2 <= candidates[i] <= 40
+All the candidates are distinct.
+1 <= target <= 40
+```
+
 
 ### Picture it
 
@@ -93,6 +131,22 @@ class Solution:
         build(0, target)
         return out
 ```
+
+---
+
+### Common mistakes
+
+**Recursing with `i + 1` instead of `i`.** Moving past the current candidate means it cannot be used again.
+
+Trace `candidates = [2,3,6,7]`, `target = 7`. With `build(i + 1, ...)` the answer is `[[7]]`. The correct answer is `[[2,2,3],[7]]`. Staying at `i` is what allows the repeat, and it is the single line that separates this problem from the next one.
+
+**Restarting the loop from index 0 each time.** The same values then get picked in every order.
+
+Trace `candidates = [2,3,6,7]`, `target = 7`. Looping from `0` gives `[[2,2,3],[2,3,2],[3,2,2],[7]]`. The correct answer is `[[2,2,3],[7]]`: the middle two are the same combination rearranged. Starting the loop at `start` means a candidate is only ever followed by itself or something later, which fixes one arrangement per combination.
+
+**Using `break` without sorting first.** The early exit relies on everything after the current candidate being at least as large.
+
+Trace `candidates = [7,2,3,6]`, `target = 5`. The first candidate is `7`, which exceeds the remainder, so the `break` ends the loop at once and the answer is `[]`. The correct answer is `[[2,3]]`. The sort and the `break` are one mechanism: with the sort, `break` is right and prunes a great deal; without it, `break` throws away valid answers and `continue` would be needed instead.
 
 ---
 

@@ -10,14 +10,52 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Recursion & Backtracking</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">State Space Tree</span>
 
-> **Problem Statement:** Given a string of digits from `2` to `9`, return every letter combination the number could spell on an old telephone keypad.
+> **Problem Statement:** Given a string of digits from `2` to `9`, return every letter combination the number could spell on an old telephone keypad. Any order is fine.
+
+---
+
+### Examples
 
 ```text
 Input:  digits = "23"
-Output: ["ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf"]
+Output:
+  ["ad","ae","af","bd","be",
+   "bf","cd","ce","cf"]
+
+Explanation:
+  2 offers a, b, c and 3 offers d, e, f, so
+  there are nine pairs.
 ```
 
+```text
+Input:  digits = ""
+Output: []
+
+Explanation:
+  An empty list, not a list holding one empty
+  string. This is the case the guard at the top
+  of the function is for.
+```
+
+```text
+Input:  digits = "2"
+Output: ["a","b","c"]
+
+Explanation:
+  One digit, three letters.
+```
+
+Note that the length may be zero, which is the second example and the first mistake below.
+
 ---
+
+### Constraints
+
+```text
+0 <= digits.length <= 4
+digits[i] is a digit in the range ['2', '9'].
+```
+
 
 ### Picture it
 
@@ -101,6 +139,22 @@ class Solution:
         build(0)
         return out
 ```
+
+---
+
+### Common mistakes
+
+**Leaving out the guard for the empty string.** With no digits the recursion reaches its base case immediately and records one result.
+
+Trace `digits = ""`. Without the early return the answer is `[""]`, a list of length one holding the empty string. The correct answer is `[]`, a list of length zero. Both look empty when printed carelessly, and the judge treats them as different. The guard is the shortest line in the function and the one most often missing.
+
+**Recording the partial string at every step.** A combination is only complete once every digit has contributed a letter.
+
+Trace `digits = "23"`. Appending inside the loop as well as at the base case gives 21 entries, beginning `["a", "ad", "ad", "ae", "ae", "af", "af", "b", ...]`, mixing one-letter prefixes in with the pairs and listing each pair twice. The correct answer has nine. There is nothing to record until `i` reaches the end of the digits.
+
+**Appending the list rather than joining it there.** Storing `partial` itself keeps a reference to a list that is about to be emptied.
+
+Trace `digits = "23"`. Writing `out.append(partial)` and joining afterwards returns nine empty strings. The correct answer has nine two-letter strings. The count is right, which is what makes this one easy to miss: `"".join(partial)` has to happen while the letters are still in there.
 
 ---
 

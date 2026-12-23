@@ -12,12 +12,49 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given a string, return every way of cutting it into pieces such that each piece reads the same forwards and backwards.
 
+---
+
+### Examples
+
 ```text
 Input:  s = "aab"
-Output: [["a", "a", "b"], ["aa", "b"]]
+Output: [["a","a","b"],["aa","b"]]
+
+Explanation:
+  Two ways. "aab" cannot be a single piece
+  because it is not a palindrome, and the b has
+  to stand alone either way.
 ```
 
+```text
+Input:  s = "a"
+Output: [["a"]]
+
+Explanation:
+  One letter, one cut. Every single letter is a
+  palindrome.
+```
+
+```text
+Input:  s = "aba"
+Output: [["a","b","a"],["aba"]]
+
+Explanation:
+  The whole string is a palindrome, so keeping
+  it in one piece is one of the answers.
+```
+
+Every single character is a palindrome, so cutting between every pair of letters is always one valid answer.
+
 ---
+
+### Constraints
+
+```text
+1 <= s.length <= 16
+s consists of lowercase English letters.
+```
+
 
 ### Picture it
 
@@ -101,6 +138,22 @@ class Solution:
         cut(0)
         return out
 ```
+
+---
+
+### Common mistakes
+
+**Slicing `s[start:end]` instead of `s[start:end + 1]`.** Python slices exclude the upper bound, and `end` here is the index of the last character in the piece.
+
+Trace `s = "aab"`. The result is `[["", "", ""], ["a", ""]]`: every piece is one character short, so the first is empty. The correct answer is `[["a","a","b"], ["aa","b"]]`. The palindrome test uses `end` as an inclusive index, so the slice has to add one to match it.
+
+**Recursing with `cut(end)` instead of `cut(end + 1)`.** The next piece starts after the one just taken.
+
+Trace `s = "aab"`. Calling `cut(end)` re-examines the character already used, so when `end` equals `start` nothing advances and the recursion never terminates: a run with a depth counter was still going 40 levels down on a three-character string. The correct answer has two partitions. The `+ 1` is what guarantees progress.
+
+**Dropping the palindrome test.** Without it the routine enumerates every way of cutting the string, palindrome or not.
+
+Trace `s = "aab"`. All four partitions come out, `[["a","a","b"], ["a","ab"], ["aa","b"], ["aab"]]`, including `"ab"` and `"aab"`, neither of which reads the same both ways. The correct answer has two. The cost grows with it: on 16 distinct letters, where the only valid partition is into single characters, the untested version produced 32,768 results in **0.037 seconds** against one result in well under a millisecond, about 680 times the work. Testing before recursing is what turns a full enumeration into a search.
 
 ---
 
