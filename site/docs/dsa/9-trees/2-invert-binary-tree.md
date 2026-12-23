@@ -10,14 +10,51 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Trees</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">DFS / Postorder</span>
 
-> **Problem Statement:** Given the root of a binary tree, mirror it left to right and return the root.
-
-```text
-Input:  root = [4, 2, 7, 1, 3, 6, 9]
-Output: [4, 7, 2, 9, 6, 3, 1]
-```
+> **Problem Statement:** Invert a binary tree so that every node has its two children swapped, and return the root.
 
 ---
+
+### Examples
+
+```text
+Input:  root = [4,2,7,1,3,6,9]
+Output: [4,7,2,9,6,3,1]
+
+Explanation:
+  Every node has its children swapped, not just
+  the root. The whole tree is reflected
+  left to right.
+```
+
+```text
+Input:  root = [2,1,3]
+Output: [2,3,1]
+
+Explanation:
+  The smallest tree where anything visible
+  happens. Only the root has children to swap.
+```
+
+```text
+Input:  root = []
+Output: []
+
+Explanation:
+  Nothing to invert. The function returns None
+  without touching anything.
+```
+
+The work is the same at every node, which makes this the plainest recursion in the section.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is in the range [0, 100].
+-100 <= Node.val <= 100
+```
+
 
 ### Picture it
 
@@ -73,6 +110,22 @@ class Solution:
 
         return root
 ```
+
+---
+
+### Common mistakes
+
+**Forgetting to return the root.** The swap mutates the tree in place, so the tree really is inverted, and the function still hands back `None`.
+
+Trace `root = [4, 2, 7, 1, 3, 6, 9]`. The tree afterwards is `[4, 7, 2, 9, 6, 3, 1]`, exactly right, but the function falls off the end and returns nothing. The caller sees an empty tree. This is a frustrating one, because printing the tree inside the function shows the correct answer.
+
+**Swapping only at the root.** Dropping the recursive calls looks almost right on a small tree.
+
+Trace `root = [4, 2, 7, 1, 3, 6, 9]`. Swapping just the root's two children gives `[4, 7, 2, 6, 9, 1, 3]`, where the top level is correct and the grandchildren are not. The correct answer is `[4, 7, 2, 9, 6, 3, 1]`. Compare carefully: the two differ only below the first level, which is exactly where a quick glance stops looking.
+
+**Assigning the two children one after the other.** Writing `root.left = invertTree(root.right)` and then `root.right = invertTree(root.left)` reads the left pointer *after* it has already been overwritten.
+
+Trace `root = [2, 1, 3]`. The first line sets `left` to the inverted right subtree. The second line then inverts the *new* left, which is that same subtree again, and assigns it to `right`. The result is `[2, 3, 3]`, with the left subtree duplicated and the original left lost. The correct answer is `[2, 3, 1]`. Python's `a, b = b, a` evaluates the right-hand side first, which is why the one-line swap has no such problem.
 
 ---
 

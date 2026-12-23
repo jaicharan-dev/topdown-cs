@@ -10,18 +10,58 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Trees</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Design / Iterator</span>
 
-> **Problem Statement:** Build an iterator over a binary search tree that hands back its values in increasing order. `next` returns the next smallest value and `hasNext` says whether any remain. Use memory proportional to the tree's height, not its size, and keep `next` constant time on average.
-
-```text
-tree [7, 3, 15, null, null, 9, 20]
-next -> 3, next -> 7, hasNext -> true, next -> 9, next -> 15, next -> 20
-```
+> **Problem Statement:** Implement an iterator over a binary search tree. `next()` returns the next smallest value and `hasNext()` says whether one remains. Use $O(h)$ memory, where `h` is the height of the tree, and make `next()` and `hasNext()` run in $O(1)$ average time.
 
 ---
 
+### Examples
+
+```text
+Input:
+  BSTIterator([7,3,15,null,null,9,20])
+  next()     ->  3
+  next()     ->  7
+  hasNext()  ->  true
+  next()     ->  9
+  hasNext()  ->  true
+  next()     ->  15
+  next()     ->  20
+  hasNext()  ->  false
+
+Explanation:
+  The values come out in sorted order. Note that
+  9 follows 7 even though it is deeper and on
+  the other side of the tree.
+```
+
+```text
+Input:
+  BSTIterator([1])
+  next()     ->  1
+  hasNext()  ->  false
+
+Explanation:
+  One node. The constructor parks it, next pops
+  it, and nothing is left.
+```
+
+The memory limit is the constraint that shapes the whole design: $O(h)$, not $O(n)$.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is in the range [1, 10^5].
+0 <= Node.val <= 10^6
+At most 10^5 calls to next and hasNext, and
+next is only called when a value remains.
+```
+
+
 ### Picture it
 
-Collecting every value into a list up front would make both operations trivial, and it is exactly what the memory limit forbids. A tree of a million nodes would need a list of a million values before the first one could be handed out.
+Collecting every value into a list at the start would make both operations trivial, and it is exactly what the memory limit forbids. A tree of a million nodes would need a list of a million values before the first one could be handed out.
 
 So the walk has to be **paused** instead. An inorder traversal normally runs to completion with the call stack remembering where to come back to. An iterator needs that same remembering, but under your control rather than the language's, so that it can stop between any two values and resume later.
 
@@ -86,6 +126,22 @@ class BSTIterator:
     def hasNext(self) -> bool:
         return len(self.stack) > 0
 ```
+
+---
+
+### Common mistakes
+
+**Not pushing the right subtree after a pop.** Everything in a node's right subtree comes before any of its ancestors, so popping a node has to schedule that subtree next.
+
+Trace the tree `[7, 3, 15, null, null, 9, 20]`. Without the push, the iterator hands out `3` and `7` and then reports that nothing remains. The correct sequence is `3, 7, 9, 15, 20`. The constructor parks only the left spine; the right subtrees are parked lazily, one pop at a time, which is what keeps the stack to the height of the tree.
+
+**Collecting every value in the constructor.** This makes both operations trivially correct and trivially constant time, and it is the one thing the memory limit forbids.
+
+On a *balanced* tree of 2000 nodes the constructor would hold all 2000 values where the stack holds only 11. Worth noting honestly: on a right spine of 2000 the height is 2000 too, so the two use comparable memory there and the limit is not violated by the stack. It is the balanced case, which is the normal one, where the difference is a factor of 180, and with 100,000 nodes allowed that is the difference the problem is testing for.
+
+**Pushing every node in the constructor rather than the left spine.** Filling a stack with the whole tree and popping from it is not an inorder walk.
+
+Trace the same tree. A preorder fill and plain pops produce `20, 9, 15, 3, 7`. The correct sequence is `3, 7, 9, 15, 20`. The order comes from *which* nodes go on the stack and when: only the left spine goes on at first, so the top of the stack is always the smallest value not yet handed out.
 
 ---
 

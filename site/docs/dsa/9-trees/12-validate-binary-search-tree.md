@@ -10,14 +10,52 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Trees</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">BST Properties</span>
 
-> **Problem Statement:** Decide whether a binary tree is a valid binary search tree: every value in a node's left subtree must be smaller than it, every value in its right subtree larger, and the same must hold for every node.
-
-```text
-Input:  root = [5, 1, 6, null, null, 4, 7]
-Output: false
-```
+> **Problem Statement:** Return `true` if a binary tree is a valid binary search tree. Every value in a left subtree must be strictly smaller than the node above it, every value in a right subtree strictly larger, and both subtrees must themselves be valid.
 
 ---
+
+### Examples
+
+```text
+Input:  root = [2,1,3]
+Output: true
+
+Explanation:
+  1 < 2 < 3. The smallest tree where the
+  property means anything.
+```
+
+```text
+Input:  root = [5,1,4,null,null,3,6]
+Output: false
+
+Explanation:
+  The 4 is to the right of the 5, which already
+  breaks the rule, even though the 4 is
+  correctly placed relative to its own children
+  3 and 6.
+```
+
+```text
+Input:  root = [2,2,2]
+Output: false
+
+Explanation:
+  Equal values are not allowed. Both comparisons
+  are strict, so a duplicate anywhere fails.
+```
+
+Note the value range: a node may hold exactly the smallest 32-bit integer, which is the third mistake below.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is in the range [1, 10^4].
+-2^31 <= Node.val <= 2^31 - 1
+```
+
 
 ### Picture it
 
@@ -81,6 +119,22 @@ class Solution:
 
         return valid(root, float("-inf"), float("inf"))
 ```
+
+---
+
+### Common mistakes
+
+**Checking only against the immediate children.** The property is about whole subtrees, not parent and child pairs.
+
+Trace `root = [5, 4, 6, null, null, 3, 7]`. Every node is correctly ordered against its own children, so a local check reports `true`. The correct answer is `false`: the `3` sits in the right subtree of the `5` and is smaller than it. Each node needs a range inherited from its ancestors, not just a glance downward.
+
+**Allowing equal values.** Both comparisons are strict, so `<=` admits duplicates.
+
+Trace `root = [2, 2, 2]`. With `low <= node.val <= high`, every node passes and this reports `true`. The correct answer is `false`. The problem says strictly smaller and strictly larger, and a single character decides it.
+
+**Starting the bounds at the 32-bit limits.** The values go right up to those limits, so using them as the outermost bounds rejects legal trees.
+
+Trace `root = [-2147483648]`, a single node holding exactly the smallest allowed value. With `low` set to `-2**31`, the test `low < node.val` compares `-2147483648 < -2147483648`, which is false, and the function returns `false`. The correct answer is `true`. Use `float("-inf")` and `float("inf")`, which no integer can equal, or pass `None` and skip the comparison on that side.
 
 ---
 

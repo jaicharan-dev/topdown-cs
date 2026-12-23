@@ -4099,7 +4099,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "words": 740,
+      "words": 1116,
       "url": "/docs/dsa/trees/1-tree-traversals-inorder-preorder-postorder"
     },
     {
@@ -4110,7 +4110,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "words": 560,
+      "words": 920,
       "url": "/docs/dsa/trees/2-invert-binary-tree",
       "leetcode": {
         "number": 226,
@@ -4125,7 +4125,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
-      "words": 616,
+      "words": 965,
       "url": "/docs/dsa/trees/3-maximum-depth-of-binary-tree",
       "leetcode": {
         "number": 104,
@@ -4140,7 +4140,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
-      "words": 670,
+      "words": 1055,
       "url": "/docs/dsa/trees/4-diameter-of-binary-tree",
       "leetcode": {
         "number": 543,
@@ -4155,7 +4155,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 5,
-      "words": 687,
+      "words": 1084,
       "url": "/docs/dsa/trees/5-balanced-binary-tree",
       "leetcode": {
         "number": 110,
@@ -4170,7 +4170,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 6,
-      "words": 574,
+      "words": 918,
       "url": "/docs/dsa/trees/6-same-tree",
       "leetcode": {
         "number": 100,
@@ -4185,7 +4185,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 7,
-      "words": 586,
+      "words": 968,
       "url": "/docs/dsa/trees/7-symmetric-tree",
       "leetcode": {
         "number": 101,
@@ -4200,7 +4200,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 8,
-      "words": 653,
+      "words": 1010,
       "url": "/docs/dsa/trees/8-path-sum",
       "leetcode": {
         "number": 112,
@@ -4215,7 +4215,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
-      "words": 689,
+      "words": 1021,
       "url": "/docs/dsa/trees/9-binary-tree-level-order-traversal",
       "leetcode": {
         "number": 102,
@@ -4230,7 +4230,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
-      "words": 612,
+      "words": 984,
       "url": "/docs/dsa/trees/10-binary-tree-zigzag-level-order-traversal",
       "leetcode": {
         "number": 103,
@@ -4245,7 +4245,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
-      "words": 637,
+      "words": 977,
       "url": "/docs/dsa/trees/11-binary-tree-right-side-view",
       "leetcode": {
         "number": 199,
@@ -4260,7 +4260,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 12,
-      "words": 694,
+      "words": 1023,
       "url": "/docs/dsa/trees/12-validate-binary-search-tree",
       "leetcode": {
         "number": 98,
@@ -4275,7 +4275,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 13,
-      "words": 653,
+      "words": 1019,
       "url": "/docs/dsa/trees/13-kth-smallest-element-in-a-bst",
       "leetcode": {
         "number": 230,
@@ -4290,7 +4290,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 14,
-      "words": 739,
+      "words": 1128,
       "url": "/docs/dsa/trees/14-construct-binary-tree-from-preorder-and-inorder",
       "leetcode": {
         "number": 105,
@@ -4305,7 +4305,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 15,
-      "words": 721,
+      "words": 1173,
       "url": "/docs/dsa/trees/15-lowest-common-ancestor-of-a-bst",
       "leetcode": {
         "number": 235,
@@ -4320,7 +4320,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 16,
-      "words": 753,
+      "words": 1171,
       "url": "/docs/dsa/trees/16-lowest-common-ancestor-of-a-binary-tree",
       "leetcode": {
         "number": 236,
@@ -4335,7 +4335,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 17,
-      "words": 743,
+      "words": 1100,
       "url": "/docs/dsa/trees/17-flatten-binary-tree-to-linked-list",
       "leetcode": {
         "number": 114,
@@ -4350,7 +4350,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 18,
-      "words": 821,
+      "words": 1215,
       "url": "/docs/dsa/trees/18-bst-iterator",
       "leetcode": {
         "number": 173,
@@ -4365,7 +4365,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 19,
-      "words": 700,
+      "words": 1096,
       "url": "/docs/dsa/trees/19-binary-tree-maximum-path-sum",
       "leetcode": {
         "number": 124,
@@ -4380,7 +4380,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 20,
-      "words": 781,
+      "words": 1140,
       "url": "/docs/dsa/trees/20-serialize-and-deserialize-binary-tree",
       "leetcode": {
         "number": 297,

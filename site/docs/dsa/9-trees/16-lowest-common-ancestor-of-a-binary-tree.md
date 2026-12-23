@@ -10,14 +10,53 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Trees</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Depth-First Search</span>
 
-> **Problem Statement:** Given any binary tree and two of its nodes, find the deepest node that has both of them below it. A node counts as being below itself.
-
-```text
-Input:  root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p = 5, q = 1
-Output: 3
-```
+> **Problem Statement:** Return the lowest node of a binary tree that has both `p` and `q` somewhere beneath it. A node counts as its own descendant. The tree is not ordered, so the values give no clue about position.
 
 ---
+
+### Examples
+
+```text
+Input:
+  root = [3,5,1,6,2,0,8,null,null,7,4]
+  p = 5, q = 1
+Output: 3
+
+Explanation:
+  The two targets are in different halves, so
+  the root is the lowest node holding both.
+```
+
+```text
+Input:  same tree, p = 5, q = 4
+Output: 5
+
+Explanation:
+  4 is beneath 5, so the answer is 5 itself.
+```
+
+```text
+Input:  same tree, p = 6, q = 4
+Output: 5
+
+Explanation:
+  Both are under the 5, in different subtrees of
+  it. The 5 is where the two searches meet.
+```
+
+The constraints promise unique values, and the first mistake below is what happens when you lean on that promise in the wrong way.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is in the range [2, 10^5].
+-10^9 <= Node.val <= 10^9
+All values are unique, and p and q are both
+present and different.
+```
+
 
 ### Picture it
 
@@ -82,6 +121,22 @@ class Solution:
         # otherwise pass up whatever was found, if anything
         return left or right
 ```
+
+---
+
+### Common mistakes
+
+**Matching on value instead of identity.** The constraints say the values are unique, and relying on it means the code breaks the moment the tree has a repeat, which is the usual follow-up.
+
+Trace a tree whose root holds `1` and whose left subtree also contains a `1`, with the targets being that deeper `1` and its sibling `3`. Comparing `root.val == p.val` matches at the root and returns `1`. The correct answer is the node `2` above the two targets. The function receives node references, not values, so `is` is both safer and cheaper.
+
+**Returning the current node when *either* side found something.** The current node is the answer only when both targets are below it, one on each side.
+
+Trace `root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4]` with `p = 6`, `q = 4`. With `if left or right: return root`, the first node that hears from either side claims to be the ancestor, and the root is returned. The correct answer is `5`. The test is `if left and right`.
+
+**Not passing a single find upward.** When only one side reports something, that something has to keep travelling up so an ancestor further above can pair it with the other.
+
+Trace the same tree with `p = 6`, `q = 4`. Returning `None` whenever both sides did not report means the `6` and the `4` are each found and then discarded, and the function returns `None`. The correct answer is `5`. The final `return left or right` is what carries a lone find up the tree, and it is also what makes the answer correct when one target is an ancestor of the other.
 
 ---
 

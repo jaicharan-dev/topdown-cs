@@ -10,14 +10,49 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Trees</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Breadth-First Search</span>
 
-> **Problem Statement:** Standing to the right of a binary tree, return the values you can see from top to bottom.
-
-```text
-Input:  root = [1, 2, 3, null, 5, null, 4]
-Output: [1, 3, 4]
-```
+> **Problem Statement:** Standing to the right of a binary tree, return the values you can see from top to bottom: the rightmost node of each level.
 
 ---
+
+### Examples
+
+```text
+Input:  root = [1,2,3,null,5,null,4]
+Output: [1,3,4]
+
+Explanation:
+  One node per level, the rightmost each time.
+  The 5 is hidden behind the 4.
+```
+
+```text
+Input:  root = [1,null,3]
+Output: [1,3]
+
+Explanation:
+  A chain leaning right. Every node is visible
+  because nothing is to its right.
+```
+
+```text
+Input:  root = []
+Output: []
+
+Explanation:
+  Nothing to see.
+```
+
+A visible node need not be a right child, which is the second mistake below.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is in the range [0, 100].
+-100 <= Node.val <= 100
+```
+
 
 ### Picture it
 
@@ -33,7 +68,7 @@ The trap in the wording is thinking this means "keep going right from the root".
 
 Level order traversal already walks each level left to right, so the answer is the last node of each sweep.
 
-Take the level-order code and, instead of collecting the whole level, keep only the final value. The cleanest way is to notice when you are on the last node of the level: with the level size captured up front, that is the iteration where the counter reaches the end.
+Take the level-order code and, instead of collecting the whole level, keep only the final value. The cleanest way is to notice when you are on the last node of the level: with the level size captured before the loop, that is the iteration where the counter reaches the end.
 
 An empty tree gives an empty answer, which the usual root check handles.
 
@@ -85,6 +120,22 @@ class Solution:
 
         return out
 ```
+
+---
+
+### Common mistakes
+
+**Taking the first node of each level instead of the last.** That is the left side view, this problem's mirror image.
+
+Trace `root = [1, 2, 3, null, 5, null, 4]`. Appending when the index is `0` gives `[1, 2, 5]`. The correct answer is `[1, 3, 4]`. Both are plausible-looking lists of the right length, so the index has to be checked against the end of the level, not the start.
+
+**Walking the right spine only.** Following `root.right` repeatedly works whenever every level has a right child, and stops short as soon as one does not.
+
+Trace `root = [1, 2, 3, 4]`, where the `3` has no children and the visible node on level 2 is the `4`, a left child. Walking the right spine gives `[1, 3]`. The correct answer is `[1, 3, 4]`. What is visible from the right is the rightmost node *of the level*, whichever side of its parent it hangs from.
+
+**Comparing the index against a queue length that keeps changing.** `len(queue)` has to be read once, before the level is drained, because the loop pushes children into the same queue.
+
+Trace `root = [1, 2, 3, null, 5, null, 4]`. Testing `i == len(queue) - 1` inside the loop compares against a length that grows as children arrive, so the wrong nodes are picked and the function returns `[2, 5]`. The correct answer is `[1, 3, 4]`. Capture the size into a variable first, the same as in the level-order problem.
 
 ---
 

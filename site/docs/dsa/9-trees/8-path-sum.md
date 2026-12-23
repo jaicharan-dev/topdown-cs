@@ -10,14 +10,55 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Trees</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">DFS / Preorder</span>
 
-> **Problem Statement:** Given a binary tree and a target number, say whether some path from the root down to a leaf has values adding up to that target. A leaf is a node with no children.
-
-```text
-Input:  root = [5, 4, 8, 11, null, 13, 4, 7, 2, null, null, null, 1], targetSum = 22
-Output: true
-```
+> **Problem Statement:** Return `true` if the tree has a path from the root down to a leaf whose values add up to `targetSum`. A leaf is a node with no children.
 
 ---
+
+### Examples
+
+```text
+Input:
+  root = [5,4,8,11,null,13,4,7,2,null,null,null,1]
+  targetSum = 22
+Output: true
+
+Explanation:
+  5 + 4 + 11 + 2 is 22, and the 2 is a leaf.
+  Several other paths come close without
+  reaching a leaf at the right total.
+```
+
+```text
+Input:  root = [1,2,3], targetSum = 5
+Output: false
+
+Explanation:
+  The two root-to-leaf paths total 3 and 4.
+  Neither is 5, and no partial path counts.
+```
+
+```text
+Input:  root = [], targetSum = 0
+Output: false
+
+Explanation:
+  An empty tree has no paths at all, so even a
+  target of 0 fails. This is the case that
+  decides what an empty node returns.
+```
+
+That last case matters: an empty node must report failure, not success, which is the third mistake below.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is in the range [0, 5000].
+-1000 <= Node.val <= 1000
+-1000 <= targetSum <= 1000
+```
+
 
 ### Picture it
 
@@ -26,7 +67,9 @@ Walk down from the root carrying a budget, and spend each node's value as you pa
 The question then becomes very simple at the bottom: **did the budget land on exactly zero at a leaf?**
 
 ```text
-arrive at a node with budget B, spend its value v, carry B - v downward
+arrive at a node with budget B,
+spend its value v,
+carry B - v downward
 ```
 
 That is the other half of the recursion pattern in this block. Depth and diameter build answers **up** from the children. This one pushes information **down** from the parent, and the check happens at the bottom.
@@ -80,6 +123,22 @@ class Solution:
         return (self.hasPathSum(root.left, remaining)
                 or self.hasPathSum(root.right, remaining))
 ```
+
+---
+
+### Common mistakes
+
+**Not requiring the path to end at a leaf.** Checking whether the remainder has reached zero at any empty slot accepts paths that stop halfway down.
+
+Trace `root = [1, 2]`, `targetSum = 1`. The root alone totals `1`, and its missing right child is an empty slot where the remainder is `0`, so this reports `true`. The correct answer is `false`, because the root is not a leaf: the only root-to-leaf path is `1, 2`, which totals `3`. The target is only tested where both children are absent.
+
+**Using `and` between the two branches.** One qualifying path is enough, so the two results are combined with `or`.
+
+Trace the first example, `targetSum = 22`. The path through the `11` works and the path through the right `4` does not, so `and` reports `false`. The correct answer is `true`. The question asks whether such a path exists, not whether every path qualifies.
+
+**Returning `true` from an empty node.** An empty slot is not a path ending, so it has to report failure.
+
+Trace `root = [1, 2]`, `targetSum = 5`. The root's missing right child returns `true`, the `or` picks it up, and the function reports `true` for a total nothing adds to. The correct answer is `false`. Returning `false` at an empty node is also what makes the empty tree come out right, with no special case for it.
 
 ---
 

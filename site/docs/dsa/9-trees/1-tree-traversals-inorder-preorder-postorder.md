@@ -10,14 +10,60 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Trees</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">DFS / Traversal</span>
 
-> **Problem Statement:** Given the root of a binary tree, produce its three depth-first traversals: preorder, inorder and postorder. Understand what separates them.
-
-```text
-Input:  root = [1, null, 2, 3]
-Output: preorder [1, 2, 3], inorder [1, 3, 2], postorder [3, 2, 1]
-```
+> **Problem Statement:** Return the values of a binary tree in preorder, inorder and postorder. The three differ only in when a node is recorded relative to its two children.
 
 ---
+
+### Examples
+
+```text
+Input:  root = [1,null,2,3]
+Output:
+  preorder   [1,2,3]
+  inorder    [1,3,2]
+  postorder  [3,2,1]
+
+Explanation:
+  The tree is 1 with a right child 2, which has
+  a left child 3. Preorder records 1 first;
+  inorder records 1 first too, because it has no
+  left child at all.
+```
+
+```text
+Input:  root = [1,2,3,4,5]
+Output:
+  preorder   [1,2,4,5,3]
+  inorder    [4,2,5,1,3]
+  postorder  [4,5,2,3,1]
+
+Explanation:
+  A full tree, where the three orders are
+  genuinely different. Inorder puts the root in
+  the middle; postorder puts it last.
+```
+
+```text
+Input:  root = []
+Output: [] for all three
+
+Explanation:
+  Nothing to record. The base case returns
+  without appending, which is what makes every
+  empty subtree harmless.
+```
+
+Note the first example: with no left child, preorder and inorder begin the same way, which is why a single test tells you less than you think.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is in the range [0, 100].
+-100 <= Node.val <= 100
+```
+
 
 ### Picture it
 
@@ -28,8 +74,12 @@ During it, you pass each node **three times**: once arriving, once coming back f
 The three traversals are not three different walks. They are the same walk, with the value written down at a different one of those three moments:
 
 ```text
-preorder   write on arrival,              then left, then right
-inorder    left first, write in the middle, then right
+preorder   write on arrival,
+           then left, then right
+
+inorder    left first, write in the middle,
+           then right
+
 postorder  left, then right, write last
 ```
 
@@ -107,6 +157,22 @@ class Solution:
         walk(root)
         return out
 ```
+
+---
+
+### Common mistakes
+
+**Recording the node at the wrong moment.** The three walks share one shape and differ by a single line's position, so it is easy to write one and believe it is another.
+
+Trace `root = [1, null, 2, 3]` with the append placed on arrival, which is preorder, while intending inorder. The result is `[1, 2, 3]`. The correct inorder is `[1, 3, 2]`. The node `1` comes first in both, because it has no left child, so the two orders agree on the first value and part company afterwards. Always check against a tree where a node has both children.
+
+**Leaving out the base case.** Every leaf has two empty children, and the recursion reaches both.
+
+Trace `root = [1]`. Without `if not node: return`, the first recursive call receives `None` and reading `node.left` raises `AttributeError: 'NoneType' object has no attribute 'left'`. Returning early on an empty node is what lets every other line assume the node exists.
+
+**Visiting the right child before the left.** The walks are defined left-first, and swapping the two recursive calls silently produces a mirrored order.
+
+Trace `root = [2, 1, 3]`. An inorder walk that recurses right first returns `[3, 2, 1]`. The correct answer is `[1, 2, 3]`. Nothing crashes and nothing looks obviously wrong, which is why a reversed result on a symmetric-looking tree is worth a second look.
 
 ---
 

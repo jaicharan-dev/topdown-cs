@@ -10,14 +10,54 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Trees</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Inorder Traversal</span>
 
-> **Problem Statement:** Given a binary search tree and a number `k`, return the `k`-th smallest value in it, counting from one.
-
-```text
-Input:  root = [5, 3, 6, 2, 4, null, null, 1], k = 3
-Output: 3
-```
+> **Problem Statement:** Return the `k`th smallest value in a binary search tree, counting from one.
 
 ---
+
+### Examples
+
+```text
+Input:  root = [3,1,4,null,2], k = 1
+Output: 1
+
+Explanation:
+  In order the values are 1, 2, 3, 4. The
+  smallest is the 1, which is the leftmost node
+  rather than the root.
+```
+
+```text
+Input:
+  root = [5,3,6,2,4,null,null,1]
+  k = 3
+Output: 3
+
+Explanation:
+  In order the values are 1, 2, 3, 4, 5, 6. The
+  third is the root itself, reached only after
+  its whole left subtree.
+```
+
+```text
+Input:  root = [1], k = 1
+Output: 1
+
+Explanation:
+  A single node. The walk pops it, the counter
+  reaches zero, and it is returned.
+```
+
+An inorder walk of a search tree produces the values in sorted order, which is the fact the whole solution rests on.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is n, with 1 <= k <= n <= 10^4.
+0 <= Node.val <= 10^4
+```
+
 
 ### Picture it
 
@@ -80,6 +120,22 @@ class Solution:
 
         return -1
 ```
+
+---
+
+### Common mistakes
+
+**Walking in preorder instead of inorder.** Preorder visits a node before its left subtree, so it does not produce sorted values.
+
+Trace `root = [3, 1, 4, null, 2]`, `k = 1`. Preorder gives `[3, 1, 2, 4]`, so the first value is `3`. The correct answer is `1`. Only inorder turns a search tree into a sorted sequence, and that ordering is the one thing this problem needs.
+
+**Checking `k` before decrementing.** The node just popped is the next value in order, so it has to be counted before the test.
+
+Trace `root = [3, 1, 4, null, 2]`, `k = 1`. Testing `if k == 0` first means the `1` is skipped and the function returns `2`. The correct answer is `1`. On the larger tree with `k = 3` it returns `4` where the answer is `3`: always one position late.
+
+**Not moving into the right subtree after popping.** Once a node is taken, everything in its right subtree comes before any of its ancestors.
+
+Trace `root = [5, 3, 6, 2, 4, null, null, 1]`, `k = 4`. Setting `node = None` instead of `node.right` skips the `4` entirely, so the fourth value reported is `5`. The correct answer is `4`. For `k = 5` and `k = 6` it runs out of nodes and returns `-1`. The `node = node.right` line is what makes the walk inorder rather than a march up the left spine.
 
 ---
 

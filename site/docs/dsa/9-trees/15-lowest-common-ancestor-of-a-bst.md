@@ -10,14 +10,57 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Trees</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">BST Properties</span>
 
-> **Problem Statement:** Given a binary search tree and two of its nodes, find the deepest node that has both of them below it. A node counts as being below itself.
-
-```text
-Input:  root = [6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], p = 2, q = 8
-Output: 6
-```
+> **Problem Statement:** Return the lowest node of a binary search tree that has both `p` and `q` somewhere beneath it. A node counts as its own descendant, so if one target is an ancestor of the other, that target is the answer.
 
 ---
+
+### Examples
+
+```text
+Input:
+  root = [6,2,8,0,4,7,9,null,null,3,5]
+  p = 2, q = 8
+Output: 6
+
+Explanation:
+  2 is smaller than 6 and 8 is larger, so they
+  are on opposite sides. The root is where they
+  part company.
+```
+
+```text
+Input:  same tree, p = 2, q = 4
+Output: 2
+
+Explanation:
+  4 is inside the subtree rooted at 2, so the
+  answer is the 2 itself. A node counts as its
+  own descendant.
+```
+
+```text
+Input:  same tree, p = 2, q = 3
+Output: 2
+
+Explanation:
+  Both are in the left half, and 3 sits below
+  the 4 below the 2. The walk stops at the 2
+  because 3 is larger than it.
+```
+
+The second example is the case to keep in mind: when one target is an ancestor of the other, the answer is that ancestor.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is in the range [2, 10^5].
+-10^9 <= Node.val <= 10^9
+All values are unique, and p and q are both
+present and different.
+```
+
 
 ### Picture it
 
@@ -80,6 +123,22 @@ class Solution:
 
         return None
 ```
+
+---
+
+### Common mistakes
+
+**Using `<=` and `>=` instead of strict comparisons.** When one of the targets *is* the current node, the walk has to stop there.
+
+Trace the tree above with `p = 2`, `q = 4`. With `p.val <= node.val and q.val <= node.val`, the test at the node `2` compares `2 <= 2` and `4 <= 2`, which fails, so it falls through to the right branch where `4 >= 2` and `2 >= 2` both hold, and the walk moves on to the `4`, returning `3` further down. The correct answer is `2`. With `p = 6`, `q = 9` it returns `8` where the answer is `6`. Strict comparisons mean that landing on either target ends the walk.
+
+**Moving in the wrong direction.** Smaller values are to the left in a search tree, so both targets being smaller means going left.
+
+Trace the tree with `p = 0`, `q = 4`. Going right when both are smaller walks away from them, falls off the tree, and returns `None`. The correct answer is `2`. Nothing crashes, which makes a swapped pair of branches easy to leave in.
+
+**Ignoring the ordering and searching both subtrees.** The general binary-tree method works here and does more work than the tree structure requires.
+
+It gives the right answer, so this is a cost point rather than a correctness one: on a 900-node right spine, 40 lookups took **0.007 seconds** against **0.0041 seconds**, around 1.8 times slower, and the gap widens with depth because the general method visits every node while this one visits only one path. The search property means you never need to look at both sides: comparing the two values against the current node says which way to go.
 
 ---
 

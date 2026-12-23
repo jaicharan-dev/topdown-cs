@@ -10,14 +10,54 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Trees</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">DFS / Mirror Cross-Recursion</span>
 
-> **Problem Statement:** Given the root of a binary tree, say whether it is a mirror image of itself across its centre.
-
-```text
-Input:  root = [1, 2, 2, 3, 4, 4, 3]
-Output: true
-```
+> **Problem Statement:** Return `true` if a binary tree is a mirror image of itself about its root.
 
 ---
+
+### Examples
+
+```text
+Input:  root = [1,2,2,3,4,4,3]
+Output: true
+
+Explanation:
+  Fold the tree down the middle and the two
+  halves land on each other. Note the order of
+  the bottom row: 3,4 on the left against 4,3 on
+  the right.
+```
+
+```text
+Input:  root = [1,2,2,null,3,null,3]
+Output: false
+
+Explanation:
+  Both 2s have a right child and no left. A
+  mirror would need one to have a left child.
+  The values alone look symmetric, which is what
+  makes this case useful.
+```
+
+```text
+Input:  root = [1]
+Output: true
+
+Explanation:
+  A single node mirrors itself, and so does an
+  empty tree.
+```
+
+The second example has a symmetric set of values and an asymmetric shape, which catches most shortcuts.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is in the range [1, 1000].
+-100 <= Node.val <= 100
+```
+
 
 ### Picture it
 
@@ -86,6 +126,22 @@ class Solution:
 
         return mirrors(root.left, root.right)
 ```
+
+---
+
+### Common mistakes
+
+**Comparing left with left instead of crossing over.** A mirror pairs the outer nodes with each other and the inner nodes with each other, so the two recursive calls have to cross.
+
+Trace `root = [1, 2, 2, 3, 4, 4, 3]`. Comparing `a.left` with `b.left` pairs the `3` against the `4` and reports `false`. The correct answer is `true`. The pairs are `a.left` with `b.right`, and `a.right` with `b.left`. That crossing is the entire difference between this problem and problem 100.
+
+**Comparing each level against its own reverse.** Reading the tree level by level and asking whether each level is a palindrome looks convincing.
+
+Trace `root = [1, 2, 2, null, 3, null, 3]`. The levels are `[1]`, `[2, 2]` and `[3, 3]`, every one a palindrome, so this reports `true`. The correct answer is `false`. The empty positions are never recorded, so two children on the same side read the same as one on each. Doing it level by level can be made to work, but only by putting a placeholder in for every missing child.
+
+**Treating one empty side as a match.** Writing the base case as `if not a or not b: return True` collapses two different situations into one.
+
+Trace `root = [1, 2, 2, null, 3, null, 3]` again. When the `3` on one side is paired with the empty slot on the other, this says they match, and the function reports `true`. The correct answer is `false`. Both empty is a match; one empty is a mismatch. They need separate lines.
 
 ---
 

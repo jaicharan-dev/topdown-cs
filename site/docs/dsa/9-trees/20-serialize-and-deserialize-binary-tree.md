@@ -10,14 +10,53 @@ sidebar_class_name: sidebar-hard
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Trees</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Design / Serialization</span>
 
-> **Problem Statement:** Turn a binary tree into a string, and turn that string back into the identical tree. Any format is allowed as long as nothing is lost.
-
-```text
-Input:  root = [1, 2, 3, null, null, 4, 5]
-Output: the same tree, after a round trip through a string
-```
+> **Problem Statement:** Write a binary tree to a string and read it back into the same tree. Any format is allowed as long as the pair round-trips exactly. Values may be negative and the tree may be empty.
 
 ---
+
+### Examples
+
+```text
+Input:  root = [1,2,3,null,null,4,5]
+Output: the same tree after a round trip
+
+Explanation:
+  One possible string is "1,2,#,#,3,4,#,#,5,#,#",
+  a preorder walk where # stands for an empty
+  spot. The markers are what let the reader
+  rebuild the shape.
+```
+
+```text
+Input:  root = []
+Output: []
+
+Explanation:
+  The empty tree serialises to a single marker,
+  "#", and reads back as nothing.
+```
+
+```text
+Input:  root = [1,2] vs root = [1,null,2]
+Output: two different strings
+
+Explanation:
+  Without markers both would write as "1,2".
+  With them they differ, as "1,2,#,#,#" and
+  "1,#,2,#,#".
+```
+
+That last pair is the reason the format needs markers at all, and it is the first mistake below.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is in the range [0, 10^4].
+-1000 <= Node.val <= 1000
+```
+
 
 ### Picture it
 
@@ -109,6 +148,22 @@ class Codec:
 ```
 
 Using an iterator over the tokens keeps the shared position implicit, so no index variable has to be threaded through the recursion.
+
+---
+
+### Common mistakes
+
+**Leaving out the markers for empty spots.** A traversal of values alone does not determine a tree.
+
+Trace `root = [1, 2]` and `root = [1, null, 2]`. Both serialise to `"1,2"`, so no reader can tell which one to rebuild. With markers they become `"1,2,#,#,#"` and `"1,#,2,#,#"`, which are different strings. The markers are what make the format reversible, and they are why a single preorder walk is enough here when it is not enough for problem 105.
+
+**Reading the children in a different order than they were written.** The reader has to mirror the writer exactly.
+
+Trace `root = [1, 2, 3, null, null, 4, 5]`. Writing left then right but reading right then left rebuilds `[1, 3, 2, 5, 4]`, a mirror image of the original. Nothing crashes and the node count is right, which makes this a quiet failure. Whatever order the writer uses, the reader uses the same one.
+
+**Creating a fresh iterator on every recursive call.** The reading position has to be shared across the whole rebuild.
+
+Trace the same tree. Calling `iter(data.split(","))` inside the recursive function means every call starts again at the first token, so the reader reads `1` for ever and never bottoms out: the test gave up after 120 levels. Build the iterator once outside the function, or pass an index by reference, so each call consumes the next token rather than the first.
 
 ---
 

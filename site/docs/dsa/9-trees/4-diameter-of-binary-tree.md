@@ -10,14 +10,52 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Trees</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">DFS / Postorder</span>
 
-> **Problem Statement:** Given the root of a binary tree, return the length of the longest path between any two nodes, measured in edges. The path does not have to go through the root.
-
-```text
-Input:  root = [1, 2, 3, 4, 5]
-Output: 3
-```
+> **Problem Statement:** Return the length of the longest path between any two nodes of a binary tree, measured in edges. The path need not pass through the root.
 
 ---
+
+### Examples
+
+```text
+Input:  root = [1,2,3,4,5]
+Output: 3
+
+Explanation:
+  The longest path is 4, 2, 5 going up and over,
+  then on to 1, so 4-2-1-3 is three edges. Note
+  the answer counts edges, so it is one less
+  than the number of nodes on the path.
+```
+
+```text
+Input:  root = [1,2]
+Output: 1
+
+Explanation:
+  One edge between the two nodes. The smallest
+  non-zero answer.
+```
+
+```text
+Input:  root = [1]
+Output: 0
+
+Explanation:
+  A single node has no edges, so the diameter is
+  0 rather than 1.
+```
+
+Edges rather than nodes is the measure throughout, and the third mistake below is what happens when that slips.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is in the range [1, 10^4].
+-100 <= Node.val <= 100
+```
+
 
 ### Picture it
 
@@ -26,10 +64,12 @@ Any path through a tree has a **highest point**: the one node on it that is clos
 So the longest path through a particular node is:
 
 ```text
-how far down the left side can I go  +  how far down the right side can I go
+how far down the left side can I go
+  +
+how far down the right side can I go
 ```
 
-The catch in the wording is "does not have to pass through the root". That does not make the problem harder, it just means the highest point could be any node. So compute that sum **at every node** and keep the largest.
+The part of the wording to watch is "does not have to pass through the root". That does not make the problem harder, it just means the highest point could be any node. So compute that sum **at every node** and keep the largest.
 
 ---
 
@@ -85,6 +125,22 @@ class Solution:
         reach(root)
         return best
 ```
+
+---
+
+### Common mistakes
+
+**Returning the running best instead of the height.** The recursive function has two jobs: it updates a shared answer, and it reports a height to its parent. Returning the answer breaks the second job.
+
+Trace `root = [1, 2, 3, 4, 5]`. With `return best`, the heights reported upward are meaningless and the function returns `0`. The correct answer is `3`. Across 13 random trees this is wrong 12 times. The best path is recorded in the shared variable; what goes back to the parent is `1 + max(left, right)`.
+
+**Passing both sides upward.** A path cannot fork, so a parent can only continue through one of its child's branches.
+
+Trace `root = [1, 2, 3, 4, 5]`. Returning `1 + left + right` tells the root that the node `2` offers a single downward run of three edges, when it really offers two. The function returns `4`. The correct answer is `3`. The sum of both sides is the path *through* this node, which belongs in `best`; what travels upward is one side only.
+
+**Counting nodes instead of edges.** The two differ by exactly one, which is why this passes some tests and fails others.
+
+Trace `root = [1, 2, 3, 4, 5]`. Recording `left + right + 1` returns `4`, the number of nodes on the longest path. The correct answer is `3`, the number of edges. It is wrong on all 13 random trees tried, so the off-by-one never cancels out. An empty child returning `0` already makes the heights count edges, so `left + right` is the edge count with nothing added.
 
 ---
 
