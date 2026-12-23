@@ -10,14 +10,52 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Greedy</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Kadane's Algorithm</span>
 
-> **Problem Statement:** Given an array of numbers, find the stretch of neighbouring elements with the largest total, and return that total. The stretch must hold at least one number.
-
-```text
-Input:  nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
-Output: 6
-```
+> **Problem Statement:** Given an array of numbers, find the stretch of neighbouring elements with the largest total, and return that total. The stretch must hold at least one element.
 
 ---
+
+### Examples
+
+```text
+Input:
+  nums = [-2,1,-3,4,-1,2,1,-5,4]
+Output: 6
+
+Explanation:
+  [4,-1,2,1] totals 6. The -1 is worth including
+  because what follows more than makes up for it.
+```
+
+```text
+Input:  nums = [1]
+Output: 1
+
+Explanation:
+  One element, so that is the answer whatever
+  its sign.
+```
+
+```text
+Input:  nums = [-1]
+Output: -1
+
+Explanation:
+  The stretch must hold at least one element, so
+  an all-negative array has a negative answer.
+  An empty stretch is not allowed.
+```
+
+That last example is what fixes the starting value, and getting it wrong is the first mistake below.
+
+---
+
+### Constraints
+
+```text
+1 <= nums.length <= 10^5
+-10^4 <= nums[i] <= 10^4
+```
+
 
 ### Picture it
 
@@ -85,6 +123,22 @@ class Solution:
 
         return best
 ```
+
+---
+
+### Common mistakes
+
+**Starting both totals at zero.** An empty stretch is not allowed, so an all-negative array has a negative answer.
+
+Trace `nums = [-1]`. With `running = 0` and `best = 0` the function returns `0`. The correct answer is `-1`. On `[-2,-1]` it also returns `0` where the answer is `-1`. Starting both at `nums[0]` and looping from the second element means the first element is always in some stretch.
+
+**Never abandoning a bad prefix.** The whole method rests on being willing to throw away everything so far and start again at the current element.
+
+Trace `nums = [-2,1,-3,4,-1,2,1,-5,4]`. Writing `running = running + value` with no `max` returns `2`, which is simply the total of the whole array. The correct answer is `6`. The comparison `max(value, running + value)` asks whether the stretch so far is helping; when its total is negative, dropping it and starting here is better.
+
+**Recording the best before updating the running total.** The order of the two lines decides whether the current element is counted.
+
+Trace `nums = [5,4,-1,7,8]`. Taking `best = max(best, running)` before `running` is updated returns `15`, one element short. The correct answer is `23`, the whole array. On `[-2,-1]` it returns `-2` against a correct `-1`. Extend first, then record.
 
 ---
 

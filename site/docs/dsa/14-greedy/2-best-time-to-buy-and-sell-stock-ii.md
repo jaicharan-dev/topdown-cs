@@ -12,12 +12,49 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** You are given daily prices for a stock. You may buy and sell as often as you like, holding at most one share at a time, including buying and selling on the same day. Return the most profit you can make.
 
+---
+
+### Examples
+
 ```text
-Input:  prices = [7, 1, 5, 3, 6, 4]
+Input:  prices = [7,1,5,3,6,4]
 Output: 7
+
+Explanation:
+  Buy at 1 sell at 5 for 4, then buy at 3 sell
+  at 6 for 3. Total 7. Holding from 1 to 6 would
+  make only 5.
 ```
 
+```text
+Input:  prices = [1,2,3,4,5]
+Output: 4
+
+Explanation:
+  Four rises of 1 each, which is the same as
+  buying at 1 and selling at 5. Collecting every
+  rise never does worse.
+```
+
+```text
+Input:  prices = [7,6,4,3,1]
+Output: 0
+
+Explanation:
+  Nothing rises, so nothing is bought.
+```
+
+Because trades are unlimited, every rise can be collected on its own and no fall ever has to be held through.
+
 ---
+
+### Constraints
+
+```text
+1 <= prices.length <= 3 * 10^4
+0 <= prices[i] <= 10^4
+```
+
 
 ### Picture it
 
@@ -79,6 +116,22 @@ class Solution:
 
         return total
 ```
+
+---
+
+### Common mistakes
+
+**Starting the loop at index 0.** Python's negative index does not raise, so `prices[-1]` is the *last* day.
+
+Trace `prices = [7,1,5,3,6,4]`. With `range(0, len(prices))` the first comparison is `prices[0] > prices[-1]`, that is `7 > 4`, which holds, and adds `3` to the total: the answer comes out as `10`. The correct answer is `7`. On `[7,6,4,3,1]` it returns `6` against a correct `0`. Nothing crashes, which is what makes this one survive a quick test.
+
+**Adding every difference instead of only the rises.** The falls then cancel out the gains.
+
+Trace `prices = [7,1,5,3,6,4]`. Summing all the differences gives `-3`, which is just `prices[-1] - prices[0]`. The correct answer is `7`. On `[7,6,4,3,1]` it gives `-6` against a correct `0`. The point of unlimited trades is that a fall can simply be sat out, so only the positive differences count.
+
+**Solving it as the single-transaction version.** One buy and one sell is a legal answer here and not usually the best one.
+
+Trace `prices = [7,1,5,3,6,4]`. The best single transaction is buying at `1` and selling at `6`, worth `5`. The correct answer is `7`, which needs two transactions: `1` to `5` and `3` to `6`. The dip at `3` is why the two beat the one, and spotting that the problem allows more than one trade is the whole difference between the two pages.
 
 ---
 

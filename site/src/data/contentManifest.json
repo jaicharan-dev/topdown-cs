@@ -2434,7 +2434,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "words": 615,
+      "words": 919,
       "url": "/docs/dsa/greedy/1-best-time-to-buy-and-sell-stock",
       "leetcode": {
         "number": 121,
@@ -2449,7 +2449,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "words": 619,
+      "words": 961,
       "url": "/docs/dsa/greedy/2-best-time-to-buy-and-sell-stock-ii",
       "leetcode": {
         "number": 122,
@@ -2464,7 +2464,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "words": 663,
+      "words": 972,
       "url": "/docs/dsa/greedy/3-maximum-subarray",
       "leetcode": {
         "number": 53,
@@ -2479,7 +2479,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "words": 632,
+      "words": 981,
       "url": "/docs/dsa/greedy/4-jump-game",
       "leetcode": {
         "number": 55,
@@ -2494,7 +2494,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 729,
+      "words": 1063,
       "url": "/docs/dsa/greedy/5-jump-game-ii",
       "leetcode": {
         "number": 45,
@@ -2509,7 +2509,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "words": 754,
+      "words": 1097,
       "url": "/docs/dsa/greedy/6-gas-station",
       "leetcode": {
         "number": 134,
@@ -2524,7 +2524,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "words": 733,
+      "words": 1063,
       "url": "/docs/dsa/greedy/7-partition-labels",
       "leetcode": {
         "number": 763,
@@ -2539,7 +2539,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 8,
-      "words": 783,
+      "words": 1159,
       "url": "/docs/dsa/greedy/8-candy",
       "leetcode": {
         "number": 135,

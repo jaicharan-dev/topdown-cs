@@ -10,14 +10,50 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Greedy</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Prefix Deficit / Reset</span>
 
-> **Problem Statement:** Gas stations sit around a circular route. Station `i` offers `gas[i]` fuel, and driving from it to the next costs `cost[i]`. Starting with an empty tank, return a station you could start from and complete the loop, or `-1` if none exists. Any solution is unique.
-
-```text
-Input:  gas = [1, 2, 3, 4, 5], cost = [3, 4, 5, 1, 2]
-Output: 3
-```
+> **Problem Statement:** Gas stations sit around a circular route. Station `i` offers `gas[i]` fuel, and driving from it to the next costs `cost[i]`. Starting with an empty tank, return the index of the station you can begin at and complete the full circle, or `-1` if there is none. The answer is unique when it exists.
 
 ---
+
+### Examples
+
+```text
+Input:
+  gas  = [1,2,3,4,5]
+  cost = [3,4,5,1,2]
+Output: 3
+
+Explanation:
+  Start at station 3 with 4 fuel, spend 1 to
+  reach 4, collect 5 and spend 2, and so on
+  round to station 2. Starting anywhere earlier
+  runs dry.
+```
+
+```text
+Input:
+  gas  = [2,3,4]
+  cost = [3,4,3]
+Output: -1
+
+Explanation:
+  Total gas is 9 and total cost is 10, so no
+  start works. This is the case the total check
+  is for.
+```
+
+Two separate facts are at work: whether an answer exists at all, which the total decides, and where it is, which the running tank finds.
+
+---
+
+### Constraints
+
+```text
+n == gas.length == cost.length
+1 <= n <= 10^5
+0 <= gas[i], cost[i] <= 10^4
+The answer is unique when it exists.
+```
+
 
 ### Picture it
 
@@ -90,6 +126,22 @@ class Solution:
 
         return start if total >= 0 else -1
 ```
+
+---
+
+### Common mistakes
+
+**Never checking the total.** The running scan always produces a candidate index, even when the route is impossible.
+
+Trace `gas = [2,3,4]`, `cost = [3,4,3]`. Without the total check the function returns `2`. The correct answer is `-1`: total gas is 9 against a total cost of 10, so no start can finish. The two parts of the code answer different questions, and dropping either one leaves the other unable to tell.
+
+**Not resetting the tank after a failure.** The tank measures fuel since the *current* candidate start, so it begins again from empty.
+
+Trace `gas = [1,1,2,6,3,3]`, `cost = [0,5,0,1,4,1]`. Moving the start without setting `tank = 0` returns `3`. The correct answer is `2`. The old deficit is carried forward into the new attempt, so later stations are judged against a debt that no longer applies.
+
+**Setting the start to `i` rather than `i + 1`.** Station `i` is where the tank went negative, so it cannot be the start either.
+
+Trace `gas = [1,2,3,4,5]`, `cost = [3,4,5,1,2]`. With `start = i` the answer comes out as `2`. The correct answer is `3`. The reasoning is that if the tank runs dry arriving at station `i`, then no station from the old candidate up to and including `i` can work, so the next candidate is `i + 1`.
 
 ---
 

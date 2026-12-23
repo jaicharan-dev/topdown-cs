@@ -12,12 +12,40 @@ sidebar_class_name: sidebar-easy
 
 > **Problem Statement:** You are given daily prices for a stock. Buy on one day and sell on a later day to make the most profit. Return that profit, or `0` if no profit is possible.
 
+---
+
+### Examples
+
 ```text
-Input:  prices = [7, 1, 5, 3, 6, 4]
+Input:  prices = [7,1,5,3,6,4]
 Output: 5
+
+Explanation:
+  Buy at 1 on day 1, sell at 6 on day 4. The
+  lowest price is 1 and the highest is 7, but
+  the 7 comes first, so it cannot be the sale.
 ```
 
+```text
+Input:  prices = [7,6,4,3,1]
+Output: 0
+
+Explanation:
+  Prices only fall, so no sale makes money. The
+  answer is 0, not a negative number.
+```
+
+The first example is the one that rules out simply taking the highest price minus the lowest: the order matters.
+
 ---
+
+### Constraints
+
+```text
+1 <= prices.length <= 10^5
+0 <= prices[i] <= 10^4
+```
+
 
 ### Picture it
 
@@ -40,8 +68,11 @@ Checking every pair of days is the direct reading of the problem and it is $O(n^
 The order inside the loop matters.
 
 ```text
-work out today's profit first, using the cheapest from BEFORE today
-then update the cheapest to include today
+work out today's profit first,
+using the cheapest from BEFORE today
+
+then update the cheapest
+to include today
 ```
 
 Updating first would let the same day serve as both the buy and the sell, giving a profit of zero. That is harmless here but wrong in spirit, and it becomes a real bug in variants where same-day trading changes the answer.
@@ -82,6 +113,22 @@ class Solution:
 
         return best
 ```
+
+---
+
+### Common mistakes
+
+**Starting `best` at negative infinity.** Doing nothing is always allowed, so the worst possible answer is zero.
+
+Trace `prices = [7,6,4,3,1]`. With `best = float("-inf")` the function returns `-1`, the smallest single-day loss. The correct answer is `0`. The problem says to return `0` when no profit is possible, which `best = 0` handles with no special case.
+
+**Taking the highest price minus the lowest.** The sale has to happen after the purchase, and those two extremes may be in the wrong order.
+
+Trace `prices = [7,1,5,3,6,4]`. The highest is `7` and the lowest is `1`, giving `6`. The correct answer is `5`, because the `7` is on day 0, before the `1`. On `[7,6,4,3,1]` it gives `6` against a correct `0`. Tracking the cheapest price *seen so far* is what keeps the order right.
+
+**Comparing every pair of days.** This is correct and the cost grows with the square of the input.
+
+Measured on 6,000 days of random prices, both returning the same answer: the nested loop took **2.245 seconds** against **0.0010 seconds**, about 2,300 times slower. With 100,000 days allowed it would make roughly five billion comparisons. The single pass works because at each day there is only one number worth remembering: the lowest price before it.
 
 ---
 

@@ -10,14 +10,51 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Greedy</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Implicit BFS / Window Expansion</span>
 
-> **Problem Statement:** Each number says how far you may jump forward from that position. Starting at the first position, return the fewest jumps needed to reach the last one. Assume it is always possible.
-
-```text
-Input:  nums = [2, 3, 1, 1, 4]
-Output: 2
-```
+> **Problem Statement:** Each number says how far you may jump forward from that position. Starting at the first position, return the fewest jumps needed to reach the last one. The last position is always reachable.
 
 ---
+
+### Examples
+
+```text
+Input:  nums = [2,3,1,1,4]
+Output: 2
+
+Explanation:
+  Jump 1 to position 1, then 3 to the end. Going
+  2 to position 2 first would take three jumps.
+```
+
+```text
+Input:  nums = [2,3,0,1,4]
+Output: 2
+
+Explanation:
+  Same two jumps. The 0 at position 2 is simply
+  never landed on.
+```
+
+```text
+Input:  nums = [1]
+Output: 0
+
+Explanation:
+  Already at the last position, so no jumps are
+  needed. This is the case the loop bound is for.
+```
+
+That last example is the reason the loop stops one short of the end, which is the first mistake below.
+
+---
+
+### Constraints
+
+```text
+1 <= nums.length <= 10^4
+0 <= nums[i] <= 1000
+The last position is always reachable.
+```
+
 
 ### Picture it
 
@@ -27,8 +64,13 @@ With zero jumps you can be at position `0` only. With one jump you can be anywhe
 
 ```text
 0 jumps:  [0]
-1 jump:   [1 .. 2]        whatever position 0 reaches
-2 jumps:  [3 .. 4]        the furthest anything in the previous band reaches
+
+1 jump:   [1 .. 2]
+  whatever position 0 reaches
+
+2 jumps:  [3 .. 4]
+  the furthest anything in the
+  previous band reaches
 ```
 
 The answer is the number of the band containing the last position. So walk forward, and each time you step past the end of the current band, that is one more jump spent, and the new band runs to the furthest point anything in the old band could reach.
@@ -86,6 +128,22 @@ class Solution:
 
         return jumps
 ```
+
+---
+
+### Common mistakes
+
+**Looping over the whole array.** Arriving at the last position needs no jump out of it.
+
+Trace `nums = [1]`. With `range(len(nums))` the single position is also the end of the first band, so a jump is counted and the function returns `1`. The correct answer is `0`. On `[2,3,1,1,4]` it returns `3` against a correct `2`. Stopping at `len(nums) - 1` is what keeps the final arrival from being charged for.
+
+**Counting a jump at every index.** A jump is spent only when the current band of reachable positions runs out.
+
+Trace `nums = [2,3,1,1,4]`. Incrementing on every step returns `4`, which is just the number of positions walked. The correct answer is `2`. The positions between band boundaries are all reachable with the jumps already counted, so they cost nothing extra.
+
+**Setting the band end from `i + nums[i]` rather than `furthest`.** The next band reaches as far as *any* position in the current band can reach, not just the last one.
+
+Trace `nums = [2,3,1,1,4]`. Using `band_end = i + nums[i]` returns `3`. The correct answer is `2`. On `[1,2,3,1,4,2]` it returns `4` against a correct `3`. The running `furthest` is what the band is built on: it collects the best reach seen anywhere in the band, which is what the next jump gets to use.
 
 ---
 

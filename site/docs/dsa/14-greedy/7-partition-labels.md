@@ -12,12 +12,42 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Cut a string into as many parts as possible so that no letter appears in more than one part. Return the sizes of the parts in order.
 
+---
+
+### Examples
+
 ```text
 Input:  s = "ababcbacadefegdehijhklij"
-Output: [9, 7, 8]
+Output: [9,7,8]
+
+Explanation:
+  The first part is "ababcbaca", which has to
+  run to index 8 because the last a is there.
+  Three parts in all, and more would split some
+  letter across two of them.
 ```
 
+```text
+Input:  s = "eccbbbbdec"
+Output: [10]
+
+Explanation:
+  The last e is at index 8 and the last c at
+  index 9, so the first part has to swallow the
+  whole string.
+```
+
+The answer is the sizes, not the parts themselves, and they must add up to the length of the string.
+
 ---
+
+### Constraints
+
+```text
+1 <= s.length <= 500
+s consists of lowercase English letters.
+```
+
 
 ### Picture it
 
@@ -27,8 +57,12 @@ So walk forward with a part open, and keep a deadline: the furthest last-appeara
 
 ```text
 "ababcbaca..."
- a last appears at 8, so meeting an 'a' pushes the deadline to 8
- b last appears at 5, which is already inside, so nothing changes
+
+ a last appears at 8, so meeting
+   an 'a' pushes the deadline to 8
+
+ b last appears at 5, which is
+   already inside, so nothing changes
 ```
 
 Every new letter can push the deadline further out. When you finally arrive **at** the deadline, every letter in this part has finished, so the part can close.
@@ -45,7 +79,7 @@ Two passes.
 
 The greedy claim is that closing **as soon as the deadline is met** is right. Closing earlier would split some letter across two parts, which is not allowed. Closing later would merge two valid parts into one, giving fewer parts when the problem asks for as many as possible. So the first legal moment is always the correct one.
 
-Note the resemblance to the interval problems: each letter is really an interval from first to last appearance, and a part is a group of overlapping ones merged together. The difference is that the intervals arrive in order of their starts for free, so no sorting is needed.
+Note the resemblance to the interval problems: each letter is really an interval from first to last appearance, and a part is a group of overlapping ones merged together. The difference is that the intervals already arrive in order of their starts, so no sorting is needed.
 
 ---
 
@@ -88,6 +122,22 @@ class Solution:
 ```
 
 Building the `last` dictionary by simple assignment works because later positions overwrite earlier ones, leaving each letter mapped to its final appearance.
+
+---
+
+### Common mistakes
+
+**Recording each letter's first appearance instead of its last.** The deadline for a part is set by where a letter is seen for the last time.
+
+Trace `s = "ababcbacadefegdehijhklij"`. Using the first index gives `[1,1,3,5,1,1,2,3,1,1,2,1]`, twelve tiny parts. The correct answer is `[9,7,8]`. A part can be closed only once every letter inside it has run out, which is a question about last appearances.
+
+**Taking the current letter's last index without the running maximum.** A part's deadline is the furthest of all the deadlines seen so far inside it.
+
+Trace `s = "eccbbbbdec"`. Writing `deadline = last[ch]` rather than taking the max gives `[7,1,1,1]`. The correct answer is `[10]`. At index 7 the letter is `d`, whose last appearance is index 7, so the part closes there even though the `e` from index 0 still has an appearance at index 8 ahead. The `max` is what carries the earlier letters' deadlines forward.
+
+**Appending `i - start` instead of `i - start + 1`.** Both ends of the part are inclusive.
+
+Trace `s = "abc"`. The answer comes out as `[0,0,0]`: three parts of length zero. The correct answer is `[1,1,1]`. On the first example it gives `[8,6,7]`, which looks almost right and sums to 21 rather than 24. Checking that the sizes add up to the length of the string catches this at once.
 
 ---
 
