@@ -12,12 +12,50 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given a list of points on a plane and a number `k`, return the `k` points nearest the origin, in any order.
 
+---
+
+### Examples
+
 ```text
-Input:  points = [[1, 3], [-2, 2]], k = 1
-Output: [[-2, 2]]
+Input:  points = [[1,3],[-2,2]], k = 1
+Output: [[-2,2]]
+
+Explanation:
+  Squared distances are 10 and 8, so [-2,2] is
+  the nearer of the two.
 ```
 
+```text
+Input:
+  points = [[3,3],[5,-1],[-2,4]]
+  k = 2
+Output: [[3,3],[-2,4]]
+
+Explanation:
+  Squared distances are 18, 26 and 20. The two
+  smallest are 18 and 20. Any order is accepted.
+```
+
+```text
+Input:  points = [[0,1],[1,0]], k = 2
+Output: [[0,1],[1,0]]
+
+Explanation:
+  A tie at distance 1, and k covers both, so
+  both come back.
+```
+
+Comparing squared distances gives the same ordering as comparing real distances, so the square root is never needed.
+
 ---
+
+### Constraints
+
+```text
+1 <= k <= points.length <= 10^4
+-10^4 <= x, y <= 10^4
+```
+
 
 ### Picture it
 
@@ -25,7 +63,7 @@ Imagine keeping a shortlist of the `k` closest points found so far. Each new poi
 
 For that to be quick, the shortlist has to answer one question instantly: which of my entries is furthest away? That is a heap, arranged so the largest distance sits on top.
 
-The shortlist never grows beyond `k`, which is the whole point. Sorting all the points would arrange millions of them to answer a question about ten.
+The shortlist never grows beyond `k`, which is what keeps the work small. Sorting all the points would arrange millions of them to answer a question about ten.
 
 ---
 
@@ -78,6 +116,22 @@ class Solution:
 
         return [[x, y] for _, x, y in heap]
 ```
+
+---
+
+### Common mistakes
+
+**Not negating the distance.** Python's heap keeps the *smallest* value on top, so a plain push makes the pops discard the nearest points rather than the furthest.
+
+Trace `points = [[1,3],[-2,2],[2,-2],[5,8],[0,1]]`, `k = 2`, whose squared distances are 10, 8, 8, 89 and 1. Pushing the distance unnegated returns `[[1,3],[5,8]]`, distances 10 and 89. The correct answer is `[[0,1],[2,-2]]`, distances 1 and 8. Negating turns the min-heap into a max-heap, so the value popped is the worst candidate held.
+
+**Checking the size before the push instead of after.** The heap has to be allowed to go one over and then trimmed.
+
+Trace the same five points with `k = 2`. Popping before pushing means the size test sees `k` at most, never more, and the heap ends up holding three points: `[[-2,2],[0,1],[2,-2]]`. The correct answer has exactly two. Push first, then pop if the size now exceeds `k`.
+
+**Reading the wrong slots when unpacking.** The tuples hold the negated distance first, so the coordinates are the second and third entries.
+
+Trace the same five points with `k = 2`. Writing `[[d, x] for d, x, y in heap]` returns `[[-8,2],[-1,0]]`, a list of negated distances paired with x coordinates. The correct answer is `[[0,1],[2,-2]]`. The values look like coordinates, and the negative signs are the only hint that something is wrong.
 
 ---
 

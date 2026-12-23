@@ -12,14 +12,50 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Build a structure that stores words and supports three operations: insert a word, check whether an exact word was inserted, and check whether any inserted word starts with a given prefix.
 
+---
+
+### Examples
+
 ```text
-insert("apple")
-search("apple")   -> true
-search("app")     -> false
-startsWith("app") -> true
+Input:
+  insert("apple")
+  search("apple")      ->  true
+  search("app")        ->  false
+  startsWith("app")    ->  true
+  insert("app")
+  search("app")        ->  true
+
+Explanation:
+  Before "app" is inserted it is a prefix of
+  "apple" but not a word in its own right, so
+  search says no and startsWith says yes. After
+  the second insert both say yes.
 ```
 
+```text
+Input:
+  insert("a")
+  search("a")          ->  true
+  startsWith("ab")     ->  false
+
+Explanation:
+  The walk for "ab" runs out of letters, so
+  there is nothing to report.
+```
+
+The gap between `search("app")` and `startsWith("app")` before the second insert is what the whole design has to capture.
+
 ---
+
+### Constraints
+
+```text
+1 <= word.length, prefix.length <= 2000
+word and prefix consist of lowercase English
+letters only.
+At most 3 * 10^4 calls in total.
+```
+
 
 ### Picture it
 
@@ -106,6 +142,22 @@ class Trie:
     def startsWith(self, prefix: str) -> bool:
         return self._walk(prefix) is not None
 ```
+
+---
+
+### Common mistakes
+
+**Letting `search` return true for any prefix.** Reaching the end of the letters only proves the path exists, not that a word ends there.
+
+Trace `insert("apple")` then `search("app")`. Without the `is_word` check, the walk reaches the second `p` and reports `true`. The correct answer is `false`. The `startsWith("app")` call correctly returns `true` at the same moment, and the two must differ: that difference is the only thing the `is_word` flag records.
+
+**Making `startsWith` demand a complete word.** The prefix test asks whether the path exists, nothing more.
+
+Trace `insert("apple")` then `startsWith("app")`. Checking `is_word` on the node reached gives `false`. The correct answer is `true`. The two operations share the same walk and then diverge, so the natural shape is one private helper that walks and returns the node, with each public method deciding what to do with it.
+
+**Never setting the flag on insert.** The nodes get created and nothing marks where a word ends.
+
+Trace `insert("apple")` then `search("apple")`. Without `node.is_word = True` after the loop, the search walks to the end and finds the flag still false, so it reports `false`. The correct answer is `true`. `startsWith` keeps working, which makes the structure look half correct: every prefix test passes and every word test fails.
 
 ---
 

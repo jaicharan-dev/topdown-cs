@@ -2044,7 +2044,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
-      "words": 714,
+      "words": 1036,
       "url": "/docs/dsa/tries/1-implement-trie-prefix-tree",
       "leetcode": {
         "number": 208,
@@ -2059,7 +2059,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "words": 748,
+      "words": 1088,
       "url": "/docs/dsa/tries/2-design-add-and-search-words-data-structure",
       "leetcode": {
         "number": 211,
@@ -2074,7 +2074,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 3,
-      "words": 945,
+      "words": 1345,
       "url": "/docs/dsa/tries/3-word-search-ii",
       "leetcode": {
         "number": 212,
@@ -2089,7 +2089,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
-      "words": 682,
+      "words": 1062,
       "url": "/docs/dsa/heaps-priority-queues/1-top-k-frequent-elements",
       "leetcode": {
         "number": 347,
@@ -2104,7 +2104,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "words": 714,
+      "words": 1045,
       "url": "/docs/dsa/heaps-priority-queues/2-k-closest-points-to-origin",
       "leetcode": {
         "number": 973,
@@ -2119,7 +2119,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "words": 674,
+      "words": 1027,
       "url": "/docs/dsa/heaps-priority-queues/3-kth-largest-element-in-an-array",
       "leetcode": {
         "number": 215,
@@ -2134,7 +2134,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "words": 811,
+      "words": 1247,
       "url": "/docs/dsa/heaps-priority-queues/4-kth-smallest-element-in-a-sorted-matrix",
       "leetcode": {
         "number": 378,
@@ -2149,7 +2149,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 869,
+      "words": 1258,
       "url": "/docs/dsa/heaps-priority-queues/5-task-scheduler",
       "leetcode": {
         "number": 621,
@@ -2164,7 +2164,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "words": 767,
+      "words": 1155,
       "url": "/docs/dsa/heaps-priority-queues/6-reorganize-string",
       "leetcode": {
         "number": 767,
@@ -2179,7 +2179,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 7,
-      "words": 770,
+      "words": 1114,
       "url": "/docs/dsa/heaps-priority-queues/7-find-median-from-data-stream",
       "leetcode": {
         "number": 295,

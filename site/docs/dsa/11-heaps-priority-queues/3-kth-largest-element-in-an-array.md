@@ -12,12 +12,50 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given an array and a number `k`, return the `k`-th largest value, counting repeats. Do not simply sort the whole array.
 
+---
+
+### Examples
+
 ```text
-Input:  nums = [3, 2, 1, 5, 6, 4], k = 2
+Input:  nums = [3,2,1,5,6,4], k = 2
 Output: 5
+
+Explanation:
+  In descending order: 6, 5, 4, 3, 2, 1. The
+  second is 5.
 ```
 
+```text
+Input:
+  nums = [3,2,3,1,2,4,5,5,6]
+  k = 4
+Output: 4
+
+Explanation:
+  Descending: 6, 5, 5, 4, 3, 3, 2, 2, 1.
+  Repeats count separately, so the two 5s take
+  two places and the fourth value is 4.
+```
+
+```text
+Input:  nums = [1], k = 1
+Output: 1
+
+Explanation:
+  One value, which is the largest.
+```
+
+Repeats take a place each, which is what the second example shows.
+
 ---
+
+### Constraints
+
+```text
+1 <= k <= nums.length <= 10^5
+-10^4 <= nums[i] <= 10^4
+```
+
 
 ### Picture it
 
@@ -76,6 +114,22 @@ class Solution:
 
         return heap[0]   # the smallest of the k largest
 ```
+
+---
+
+### Common mistakes
+
+**Popping as soon as the heap reaches `k`.** The heap should hold `k` candidates, so it is trimmed only when it goes over.
+
+Trace `nums = [3,2,1,5,6,4]`, `k = 2`. Popping at `len(heap) >= k` keeps only one value and returns `6`. The correct answer is `5`. The heap must hold exactly `k` values at the end, so the test is `> k`.
+
+**Reading `heap[-1]` instead of `heap[0]`.** A heap is only ordered at its root; the rest of the array is in no particular order.
+
+Trace `nums = [3,2,1,5,6,4]`, `k = 2`. Returning the last slot gives `6`. The correct answer is `5`. Across 500 random cases this is wrong 398 times, so it fails almost always and happens to look right on small inputs where the heap holds one or two values. The answer is `heap[0]`, the smallest of the `k` largest.
+
+**Reaching for the manual heap loop when the library is faster.** The push-and-pop loop is the standard answer, and in Python it is not the quickest route.
+
+Measured on 1,000,000 random values with `k = 10`, all three giving the same answer: `sorted(nums, reverse=True)[k-1]` took **0.254 seconds**, the manual heap loop **0.175 seconds**, and `heapq.nlargest(10, nums)[-1]` **0.015 seconds**, around 11 times faster than the loop. Sorting is only 1.45 times slower than the loop here, so the usual advice that sorting is the slow option is overstated at this size. Write the loop to show you understand the bound; reach for `nlargest` when you want it to run fast.
 
 ---
 

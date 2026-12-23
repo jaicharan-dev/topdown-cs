@@ -12,14 +12,50 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Store words and search them, where a search string may contain dots and each dot matches any single letter.
 
+---
+
+### Examples
+
 ```text
-addWord("bad"), addWord("dad"), addWord("mad")
-search("pad") -> false
-search(".ad") -> true
-search("b..") -> true
+Input:
+  addWord("bad")
+  addWord("dad")
+  addWord("mad")
+  search("pad")        ->  false
+  search("bad")        ->  true
+  search(".ad")        ->  true
+  search("b..")        ->  true
+
+Explanation:
+  ".ad" matches all three stored words. "b.."
+  matches only "bad", which is enough.
 ```
 
+```text
+Input:
+  addWord("a")
+  search("a.")         ->  false
+
+Explanation:
+  The dot needs a letter to match, and there is
+  no second letter. A dot matches one letter,
+  never an absent one.
+```
+
+A dot has to match a real letter, not the end of the word, which is the second example and the first mistake below.
+
 ---
+
+### Constraints
+
+```text
+1 <= word.length <= 25
+Added words are lowercase letters only.
+A searched word may also contain dots, at most
+two of them.
+At most 10^4 calls in total.
+```
+
 
 ### Picture it
 
@@ -112,6 +148,22 @@ class WordDictionary:
 
         return match(self.root, 0)
 ```
+
+---
+
+### Common mistakes
+
+**Treating the end of the search string as a match.** Running out of letters means the path exists, not that a word ends there.
+
+Trace `addWord("bad")` then `search("ba")`. Returning `True` when the index reaches the length gives `true`. The correct answer is `false`. The base case is `return node.is_word`, the same distinction as in the plain trie.
+
+**Letting a dot follow only the first child.** A dot has to try every branch, because one of the later ones may be the match.
+
+Trace `addWord("ab")`, `addWord("cd")`, then `search(".d")`. Returning the result of the first child means only the subtree under `a` is examined, which holds no `d`, so this reports `false`. The correct answer is `true`, through `cd`. Note how easily this hides: with `bad`, `dad` and `mad` stored, `search(".ad")` still returns `true`, because the first branch happens to work. The loop must keep going when a child fails and only report failure once every one has been tried.
+
+**Letting a dot consume nothing.** Checking that the node merely has children skips the letter instead of matching it.
+
+Trace `addWord("bad")` then `search("b.")`. Testing `len(node.children) > 0` at the dot finds the `d` hanging below and reports `true`. The correct answer is `false`, since `b.` is two letters and `bad` is three. A dot has to descend one level and then carry on with the rest of the search string.
 
 ---
 

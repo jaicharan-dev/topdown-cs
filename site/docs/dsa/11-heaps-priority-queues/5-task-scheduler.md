@@ -10,21 +10,66 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Heaps & Priority Queues</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Greedy / Max-Heap Simulation</span>
 
-> **Problem Statement:** You are given a list of tasks and a cooldown `n`. Two runs of the same task must be at least `n` time units apart, and the processor can idle. Return the shortest total time to run them all.
-
-```text
-Input:  tasks = ["A", "A", "A", "B", "B", "B"], n = 2
-Output: 8
-```
+> **Problem Statement:** You are given a list of tasks and a cooldown `n`. Two runs of the same task must be at least `n` time units apart. Each unit either runs one task or idles. Return the fewest units needed to run them all.
 
 ---
+
+### Examples
+
+```text
+Input:  tasks = ["A","A","A","B","B","B"], n = 2
+Output: 8
+
+Explanation:
+  A B idle A B idle A B is 8 units. Each A is
+  three apart, which satisfies a cooldown of 2.
+```
+
+```text
+Input:  tasks = ["A","A","A","B","B","B"], n = 0
+Output: 6
+
+Explanation:
+  No cooldown, so nothing idles and the answer
+  is just the number of tasks.
+```
+
+```text
+Input:
+  tasks =
+    ["A","A","A","A","A","A",
+     "B","C","D","E","F","G"]
+  n = 2
+Output: 16
+
+Explanation:
+  Five gaps of 3 after the first five As, plus
+  the last A: 5 * 3 + 1 = 16. There are only 12
+  tasks, so idling is unavoidable here.
+```
+
+The first two examples hold the same tasks and differ only in the cooldown, which is what shows the formula has two halves to it.
+
+---
+
+### Constraints
+
+```text
+1 <= tasks.length <= 10^4
+tasks[i] is an uppercase English letter.
+0 <= n <= 100
+```
+
 
 ### Picture it
 
 The task that appears most often is the bottleneck, because it is the one most constrained by the cooldown. Lay that task out first and it builds a skeleton:
 
 ```text
-A _ _ A _ _ A        with cooldown 2, the As need two gaps between them
+A _ _ A _ _ A
+
+with cooldown 2, the As need
+two gaps between them
 ```
 
 With the most common task appearing `m` times, there are `m - 1` gaps, each `n` slots wide. Everything else then drops into those gaps, and only if the gaps run out does the schedule need to grow.
@@ -92,6 +137,22 @@ class Solution:
         # if there is enough other work, the gaps fill and nothing idles
         return max(skeleton, len(tasks))
 ```
+
+---
+
+### Common mistakes
+
+**Leaving out the floor at `len(tasks)`.** When there is plenty of other work, the gaps fill up and the schedule is simply as long as the task list.
+
+Trace `tasks` with three As, three Bs, three Cs, two Ds and one E, twelve in total, with `n = 2`. The skeleton gives `(3-1) * 3 + 3 = 9`, so the formula alone returns `9`. The correct answer is `12`: twelve tasks cannot run in nine units however they are arranged. The `max(skeleton, len(tasks))` is what handles the case where the gaps are more than full.
+
+**Counting only one busiest task.** Several tasks can be tied at the top count, and each of them needs a slot in the final block.
+
+Trace `["A","A","A","B","B","B"]`, `n = 2`. Adding `1` instead of the number tied gives `(3-1) * 3 + 1 = 7`. The correct answer is `8`. Both A and B run three times, so the last block holds two tasks, not one. Counting how many share the maximum is the `tied` term.
+
+**Using `busiest` where `busiest - 1` belongs.** The gaps sit between the runs of the busiest task, so there is one fewer gap than there are runs.
+
+Trace `["A","A","A","B","B","B"]`, `n = 2`. Writing `busiest * (n + 1) + tied` gives `3 * 3 + 2 = 11`. The correct answer is `8`. Three runs of A have two gaps after them, not three: the last run needs no cooldown after it because nothing follows.
 
 ---
 

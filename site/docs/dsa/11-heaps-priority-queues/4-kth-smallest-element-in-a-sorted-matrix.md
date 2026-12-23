@@ -10,14 +10,61 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Heaps & Priority Queues</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Binary Search / Min-Heap</span>
 
-> **Problem Statement:** Given a square matrix whose rows and columns are each sorted, return the `k`-th smallest value overall, counting repeats.
-
-```text
-Input:  matrix = [[1, 5, 9], [10, 11, 13], [12, 13, 15]], k = 8
-Output: 13
-```
+> **Problem Statement:** Given a square matrix whose rows and columns are each sorted in ascending order, return the `k`-th smallest value overall, counting repeats.
 
 ---
+
+### Examples
+
+```text
+Input:
+  matrix =
+     1   5   9
+    10  11  13
+    12  13  15
+  k = 8
+Output: 13
+
+Explanation:
+  Sorted, the values are
+  1, 5, 9, 10, 11, 12, 13, 13, 15.
+  The eighth is 13, the second of the two.
+```
+
+```text
+Input:  matrix = [[-5]], k = 1
+Output: -5
+
+Explanation:
+  A single cell. Values may be negative.
+```
+
+```text
+Input:  same 3 by 3 matrix, k = 6
+Output: 12
+
+Explanation:
+  The sixth value is 12, which sits in the
+  bottom row. Reading the cells row by row
+  would give 13 here, because the rows are not
+  sorted against each other.
+```
+
+That third case is the one that rules out the simplest wrong approach, as the third mistake below shows.
+
+---
+
+### Constraints
+
+```text
+n == matrix.length == matrix[i].length
+1 <= n <= 300
+-10^9 <= matrix[i][j] <= 10^9
+Every row and every column is sorted in
+ascending order.
+1 <= k <= n^2
+```
+
 
 ### Picture it
 
@@ -100,6 +147,22 @@ class Solution:
 
         return low
 ```
+
+---
+
+### Common mistakes
+
+**Testing `count > k` instead of `count >= k`.** The answer is the smallest value with at least `k` values at or below it, so the test has to admit equality.
+
+Trace the 3 by 3 matrix with `k = 1`. With `>` the search never accepts a guess that has exactly one value beneath it, and returns `5`. The correct answer is `1`. Across the nine values of `k` this is wrong seven times. The guess that ties is the candidate, which is why `high = mid` rather than `high = mid - 1`.
+
+**Counting from the wrong corner.** The bottom-left corner is the one where each step rules out a whole row or a whole column.
+
+Trace the same matrix with `k = 4`. Counting from the top-left, where moving right and moving down both have to be considered, gives `15`. The correct answer is `10`, and it is wrong on five of the nine values of `k`. From the bottom-left, a cell at or below the guess means its whole column up to that row qualifies, so the column index moves on; otherwise the row index comes up. Each step is final, which is what keeps the count linear in `n`.
+
+**Reading the cells row by row.** The rows are sorted and the columns are sorted, and that does not make the rows sorted against each other.
+
+Trace the same matrix with `k = 6`. Flattening row by row and taking index `5` gives `13`. The correct answer is `12`, because the `12` in the bottom row is smaller than the `13` in the middle one. It is right for seven of the nine values of `k`, which is exactly what makes it dangerous.
 
 ---
 

@@ -12,12 +12,50 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Rearrange a string so that no two neighbouring characters are the same. Return any valid arrangement, or an empty string if none exists.
 
+---
+
+### Examples
+
 ```text
 Input:  s = "aab"
 Output: "aba"
+
+Explanation:
+  The two as sit at positions 0 and 2 with the b
+  between them. "baa" would not do.
 ```
 
+```text
+Input:  s = "aaab"
+Output: ""
+
+Explanation:
+  Three as in a string of four cannot be kept
+  apart: the most frequent letter needs more
+  room than there is.
+```
+
+```text
+Input:  s = "vvvlo"
+Output: "vlvov"
+
+Explanation:
+  Three vs in a string of five is the exact
+  limit, and it works: they take all three even
+  positions.
+```
+
+The last two examples are the boundary: three in four fails and three in five works, which fixes the test in the first mistake below.
+
 ---
+
+### Constraints
+
+```text
+1 <= s.length <= 500
+s consists of lowercase English letters.
+```
+
 
 ### Picture it
 
@@ -26,7 +64,10 @@ First work out when it is impossible, because that bound also shows how to build
 The most common letter has to be spread out with something between each pair of its copies. In a string of length `n` there are only so many positions that can hold it before two are forced to touch:
 
 ```text
-a _ a _ a       three copies need the string to be at least five long
+a _ a _ a
+
+three copies need the string
+to be at least five long
 ```
 
 So the most frequent letter can appear at most `(n + 1) / 2` times, rounded down. Any more and no arrangement works.
@@ -96,6 +137,22 @@ class Solution:
 
         return "".join(out)
 ```
+
+---
+
+### Common mistakes
+
+**Using `n // 2` as the limit instead of `(n + 1) // 2`.** In a string of odd length the even positions number one more than half.
+
+Trace `s = "aab"`, where `n` is 3 and the letter `a` appears twice. With the test `max_count > n // 2`, that is `2 > 1`, the function gives up and returns `""`. The correct answer is a real arrangement such as `"aba"`. The even positions of a string of length 3 are 0 and 2, which is room for two, so `(n + 1) // 2` is the right ceiling.
+
+**Filling the positions in alphabetical order.** The most frequent letter has to be placed first, or it can end up needing both parities.
+
+Trace `s = "abbbcc"`. Filling in alphabetical order gives `"abbcbc"`, which has `bb` in it. A valid answer is `"bcbcba"`. Across six test strings this produces an invalid arrangement twice. Placing the most frequent letter first means it takes the even positions it needs before anything else competes for them.
+
+**Restarting at index 0 rather than 1.** Once the even positions are full the filling has to move to the odd ones.
+
+Trace `s = "aab"`. With `i = 0` instead of `i = 1` when the index runs past the end, the second pass overwrites position 0 and the result is `"ba"`, a string of the wrong length with a letter lost. A valid answer is `"aba"`. This produces an invalid result on all six test strings, so it fails immediately, which is the one good thing about it.
 
 ---
 
