@@ -12,12 +12,56 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given a string and a dictionary, say whether the string can be cut into a sequence of dictionary words. Words may be reused.
 
+---
+
+### Examples
+
 ```text
-Input:  s = "leetcode", wordDict = ["leet", "code"]
+Input:
+  s = "leetcode"
+  wordDict = ["leet","code"]
 Output: true
+
+Explanation:
+  "leet" then "code".
 ```
 
+```text
+Input:
+  s = "applepenapple"
+  wordDict = ["apple","pen"]
+Output: true
+
+Explanation:
+  apple, pen, apple. A word may be used more than
+  once.
+```
+
+```text
+Input:
+  s = "catsandog"
+  wordDict =
+    ["cats","dog","sand","and","cat"]
+Output: false
+
+Explanation:
+  "cats" then "and" leaves "og", and "cat" then
+  "sand" leaves "og" too.
+```
+
+The question is whether a *sequence* of cuts reaches the end, not whether any single word matches.
+
 ---
+
+### Constraints
+
+```text
+1 <= s.length <= 300
+1 <= wordDict.length <= 1000
+1 <= wordDict[i].length <= 20
+All the dictionary words are distinct.
+```
+
 
 ### Picture it
 
@@ -85,6 +129,22 @@ class Solution:
 
         return reachable[len(s)]
 ```
+
+---
+
+### Common mistakes
+
+**Not seeding `reachable[0]`.** The empty prefix is the starting point, and without it nothing can be reached.
+
+Trace `s = "leetcode"` with `["leet","code"]`. Leaving `reachable[0]` as `False` returns `false`. The correct answer is `true`. Every position is reached from an earlier reachable one, so if the start is not marked, the chain never begins and the whole array stays false.
+
+**Greedily taking the longest word that matches.** A longer word now can block the only valid split later.
+
+Trace `s = "cars"` with `["car","ca","rs"]`. Taking the longest match at position 0 picks `"car"`, leaving `"s"`, which is not a word, so this returns `false`. The correct answer is `true`, from `"ca"` then `"rs"`. On the usual `"catsandog"` example greedy happens to agree, so this needs a dictionary where a short word is the right choice.
+
+**Not checking that the cut point is reachable.** Finding a word ending at some position means nothing unless the text before it also splits.
+
+Trace `s = "xcode"` with `["code"]`. Marking `reachable[end]` whenever `s[start:end]` is a word returns `true`, because `"code"` is found at positions 1 to 5. The correct answer is `false`: nothing covers the leading `x`. On `"catsandog"` it also returns `true` against a correct `false`. The `reachable[start] and` is what links each word to a valid split of everything before it.
 
 ---
 

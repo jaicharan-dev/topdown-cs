@@ -10,14 +10,49 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">1D Dynamic Programming</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Unbounded Knapsack</span>
 
-> **Problem Statement:** Given coin denominations and a target amount, return the fewest coins that add up to it, or `-1` if it cannot be made. Each denomination is available in unlimited supply.
-
-```text
-Input:  coins = [1, 2, 5], amount = 11
-Output: 3
-```
+> **Problem Statement:** Given coin denominations and a target amount, return the fewest coins that add up to it, or `-1` if it cannot be made. Each denomination is available without limit.
 
 ---
+
+### Examples
+
+```text
+Input:  coins = [1,2,5], amount = 11
+Output: 3
+
+Explanation:
+  5 + 5 + 1.
+```
+
+```text
+Input:  coins = [2], amount = 3
+Output: -1
+
+Explanation:
+  An odd amount cannot be made from 2s.
+```
+
+```text
+Input:  coins = [1,3,4], amount = 6
+Output: 2
+
+Explanation:
+  3 + 3. Taking the 4 first leaves 2, which needs
+  two 1s, for three coins in all.
+```
+
+The third example is the one that rules out taking the largest coin first.
+
+---
+
+### Constraints
+
+```text
+1 <= coins.length <= 12
+1 <= coins[i] <= 2^31 - 1
+0 <= amount <= 10^4
+```
+
 
 ### Picture it
 
@@ -26,7 +61,9 @@ The tempting approach is to take the largest coin that fits, repeatedly. It is f
 So consider every possibility instead. To make an amount, some coin has to be the last one laid down. If it is a `5`, the rest of the pile makes `amount - 5`, and you want that rest to be as small as possible, which is a smaller version of the same question.
 
 ```text
-best(amount) = 1 + the smallest best(amount - coin) over every coin that fits
+best(amount) = 1 + the smallest
+               best(amount - coin) over
+               every coin that fits
 ```
 
 Compute the small amounts first and each larger one is a quick scan over the coins.
@@ -80,6 +117,22 @@ class Solution:
 
         return best[amount] if best[amount] != UNREACHABLE else -1
 ```
+
+---
+
+### Common mistakes
+
+**Not setting `best[0]` to zero.** Zero is the base of every chain, and leaving it at the sentinel poisons the whole table.
+
+Trace `coins = [1,2,5]`, `amount = 11`. With `best[0]` left at `UNREACHABLE` the answer is `-1`. The correct answer is `3`. Every value builds on a smaller one and the chain always bottoms out at zero, so if zero is unreachable then nothing is. Making nothing takes no coins, which is the one value known without computing it.
+
+**Returning the sentinel instead of `-1`.** The sentinel is a stand-in for "impossible", not a real count.
+
+Trace `coins = [2]`, `amount = 3`. Returning `best[amount]` directly gives `4`, which is `amount + 1`. The correct answer is `-1`. Four coins of value 2 would make 8, not 3, so the number is meaningless; it is only there so that `min` prefers any genuine answer over it.
+
+**Taking the largest coin that fits, repeatedly.** Greedy works for ordinary currency and not for arbitrary denominations.
+
+Trace `coins = [1,3,4]`, `amount = 6`. Taking the 4 first leaves 2, which needs two 1s, so the answer is `3`. The correct answer is `2`, which is `3 + 3`. The usual `[1,2,5]` example gives `3` either way, which is exactly why a greedy attempt survives a quick test.
 
 ---
 

@@ -12,12 +12,45 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given a number `n`, return the fewest perfect squares that add up to it.
 
+---
+
+### Examples
+
 ```text
 Input:  n = 12
 Output: 3
+
+Explanation:
+  4 + 4 + 4. Taking 9 first leaves 3, which needs
+  three 1s, for four squares in all.
 ```
 
+```text
+Input:  n = 13
+Output: 2
+
+Explanation:
+  4 + 9.
+```
+
+```text
+Input:  n = 1
+Output: 1
+
+Explanation:
+  1 is itself a perfect square.
+```
+
+The first example rules out taking the largest square first.
+
 ---
+
+### Constraints
+
+```text
+1 <= n <= 10^4
+```
+
 
 ### Picture it
 
@@ -26,7 +59,9 @@ This is **Coin Change** with the denominations handed to you by arithmetic rathe
 So the same reasoning applies. To build `n`, one square has to be the last one added. If it is `9`, the rest makes `n - 9`, and you want that rest to use as few squares as possible, which is the same question on a smaller number.
 
 ```text
-best(n) = 1 + the smallest best(n - square) over every square that fits
+best(n) = 1 + the smallest
+          best(n - square) over
+          every square that fits
 ```
 
 Recognising the restatement is most of the work here. Once it is Coin Change, the implementation is already known.
@@ -87,6 +122,22 @@ class Solution:
 ```
 
 Seeding `fewest` with `value` itself is a tidy touch: it is the count of using nothing but `1`s, which is always achievable, so no unreachable marker is needed.
+
+---
+
+### Common mistakes
+
+**Taking the largest square that fits, repeatedly.** Greedy is wrong here, and the first example shows it.
+
+Trace `n = 12`. Taking 9 leaves 3, which needs `1 + 1 + 1`, so the answer is `4`. The correct answer is `3`, which is `4 + 4 + 4`. On `n = 43` greedy gives `5` against a correct `3`, and on `n = 48` also `5` against `3`. Note that `n = 13` gives `2` either way, so one example is not enough to reject it.
+
+**Starting `fewest` at zero rather than at `value`.** `min` can only go down from where it starts.
+
+Trace `n = 12`. With `fewest = 0` the answer is `0`, and every other `n` gives `0` as well. The correct answers are `3` and so on. The starting value has to be a real upper bound, and `value` is one: any number can be written as that many 1s.
+
+**Testing `i * i < value` instead of `<=`.** A perfect square can then never be itself.
+
+Trace `n = 4`. With the strict test the loop never considers `2 * 2`, so the answer is `4`, meaning four 1s. The correct answer is `1`. On `n = 9` it gives `3`, on `n = 16` it gives `5`, and on `n = 12` it gives `4` against a correct `3`. Every perfect square is wrong, and so is every number whose best decomposition uses one of them.
 
 ---
 

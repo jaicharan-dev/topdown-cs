@@ -12,12 +12,51 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given an array of numbers, find the stretch of neighbouring elements with the largest product and return that product.
 
+---
+
+### Examples
+
 ```text
-Input:  nums = [2, 3, -2, 4]
+Input:  nums = [2,3,-2,4]
 Output: 6
+
+Explanation:
+  2 * 3. Including the -2 turns the product
+  negative.
 ```
 
+```text
+Input:  nums = [-2,0,-1]
+Output: 0
+
+Explanation:
+  The 0 by itself. No stretch gives a positive
+  product.
+```
+
+```text
+Input:  nums = [-2,3,-4]
+Output: 24
+
+Explanation:
+  All three. Two negatives make a positive, which
+  is why the smallest product has to be tracked
+  as well.
+```
+
+A very negative product is one more negative number away from being the largest, which is why both ends are tracked.
+
 ---
+
+### Constraints
+
+```text
+1 <= nums.length <= 2 * 10^4
+-10 <= nums[i] <= 10
+The product of any prefix or suffix fits in a
+32-bit integer.
+```
+
 
 ### Picture it
 
@@ -27,7 +66,8 @@ Products do not behave. Multiplying by a negative **reverses** the order, so the
 
 ```text
 running products:  2   and  -8
-multiply by -1:   -2   and   8     the worst one has become the best
+multiply by -1:   -2   and   8
+   the worst one has become the best
 ```
 
 So carrying only the best is not enough. A large negative product is a prize waiting for the next negative number, and throwing it away loses answers like `[-2, 3, -4]`, whose product is `24`.
@@ -81,6 +121,22 @@ class Solution:
 
         return best
 ```
+
+---
+
+### Common mistakes
+
+**Updating `largest` before computing `smallest`.** The second line then multiplies by a value from this step rather than the last one.
+
+Trace `[2,-5,-2,-4,3]`. Assigning `largest` first and using it in the `smallest` line gives `480`. The correct answer is `24`. The product has been applied twice over, so the number is far too large. Computing all three candidates into a tuple first, then assigning both names together, keeps them reading the same old pair.
+
+**Not tracking the smallest product at all.** A large negative becomes a large positive as soon as another negative arrives.
+
+Trace `[-2,3,-4]`. Keeping only the largest gives `3`. The correct answer is `24`. After the `3`, the running minimum is `-6`, and multiplying that by `-4` gives the answer; with no minimum kept there is nothing for the final `-4` to turn around.
+
+**Starting `best` at zero.** Every answer is then at least zero, and the array may have no non-negative stretch.
+
+Trace `[-2]`. With `best = 0` the answer is `0`. The correct answer is `-2`. On `[-3,-1]` it gives `3`, which happens to be right, so the failure needs an array whose answer is negative. Seeding all three variables from `nums[0]` handles it, since a one-element array's answer is that element.
 
 ---
 

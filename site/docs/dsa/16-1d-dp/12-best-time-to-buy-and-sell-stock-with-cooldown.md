@@ -10,14 +10,48 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">1D Dynamic Programming</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">State Machine DP</span>
 
-> **Problem Statement:** You are given daily stock prices and may trade as often as you like, holding at most one share, except that the day after a sale you may not buy. Return the most profit you can make.
-
-```text
-Input:  prices = [1, 2, 3, 0, 2]
-Output: 3
-```
+> **Problem Statement:** You are given daily stock prices and may trade as often as you like, holding at most one share, except that the day after a sale you may not buy. Return the largest profit.
 
 ---
+
+### Examples
+
+```text
+Input:  prices = [1,2,3,0,2]
+Output: 3
+
+Explanation:
+  Buy at 1, sell at 2, rest, buy at 0, sell at 2.
+  The rest day after the sale is compulsory.
+```
+
+```text
+Input:  prices = [1]
+Output: 0
+
+Explanation:
+  Nothing to sell into, so no profit.
+```
+
+```text
+Input:  prices = [6,1,3,2,4,7]
+Output: 6
+
+Explanation:
+  Buy at 1, sell at 3, rest, buy at 2, sell at 7.
+```
+
+Three states suffice: holding a share, having just sold, and free to buy.
+
+---
+
+### Constraints
+
+```text
+1 <= prices.length <= 5000
+0 <= prices[i] <= 1000
+```
+
 
 ### Picture it
 
@@ -89,6 +123,22 @@ class Solution:
 
         return max(resting, free)
 ```
+
+---
+
+### Common mistakes
+
+**Reading the live values instead of the previous round.** Each day's three states depend on yesterday's three, so they have to be read before any is written.
+
+Trace `prices = [1,2,3,0,2]`. Without the `prev_` copies the answer is `4`. The correct answer is `3`. On `[6,1,3,2,4,7]` it gives `7` against a correct `6`. A buy and a sell end up happening on the same day, which the cooldown is supposed to prevent, and the extra profit is the clue.
+
+**Returning `free` alone.** The best final position may be having sold on the last day.
+
+Trace `prices = [1,2,3,0,2]`. Returning `free` gives `2`. The correct answer is `3`. On `[1,5]` it gives `0` where the answer is `4`, which is the plainest case: the only profitable move is to sell on the final day, and that leaves the state as `resting`, not `free`. Both end states have to be compared.
+
+**Starting `holding` at zero.** That claims a share was owned for nothing before trading began.
+
+Trace `prices = [1]`. With `holding = 0` the answer is `1`, a profit from a single day with nothing bought. The correct answer is `0`. On `[2,1]` it gives `2`, and on `[6,1,3,2,4,7]` it gives `11` against a correct `6`. Negative infinity is what marks the state as impossible on day zero, so the first real value of `holding` can only come from an actual purchase.
 
 ---
 

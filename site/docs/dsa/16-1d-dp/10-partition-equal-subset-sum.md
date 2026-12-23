@@ -12,12 +12,47 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given an array of positive numbers, say whether it can be split into two groups with equal totals.
 
+---
+
+### Examples
+
 ```text
-Input:  nums = [1, 5, 11, 5]
+Input:  nums = [1,5,11,5]
 Output: true
+
+Explanation:
+  [1,5,5] and [11], both totalling 11.
 ```
 
+```text
+Input:  nums = [1,2,3,5]
+Output: false
+
+Explanation:
+  The total is 11, which is odd, so no equal
+  split exists.
+```
+
+```text
+Input:  nums = [2,2,3,5]
+Output: false
+
+Explanation:
+  The total is 12 and the target 6, but no group
+  adds up to 6. An even total is not enough.
+```
+
+Each number may be used at most once, which is what decides the direction of the inner loop.
+
 ---
+
+### Constraints
+
+```text
+1 <= nums.length <= 200
+1 <= nums[i] <= 100
+```
+
 
 ### Picture it
 
@@ -89,6 +124,22 @@ class Solution:
 
         return reachable[target]
 ```
+
+---
+
+### Common mistakes
+
+**Looping upward over the values.** Going up lets one number be counted more than once in the same pass.
+
+Trace `[2,2,3,5]`, target 6. Running the inner loop from `number` up to `target` gives `true`. The correct answer is `false`: it reaches 6 as `2 + 2 + 2`, using the first 2 three times. Going downward means every value read has not yet been touched in this pass, so each number is used at most once.
+
+**No check for an odd total.** Integer division then quietly halves it wrongly.
+
+Trace `[1,2,3,5]`, total 11. Without the check the target becomes `11 // 2`, which is 5, and 5 is reachable, so the answer is `true`. The correct answer is `false`. The two groups would have to total 5 and 6, which are not equal. On `[1,2]`, total 3, it also returns `true`.
+
+**Not seeding `reachable[0]`.** Picking nothing makes zero, and that is what every other total builds on.
+
+Trace `[1,5,11,5]`. With `reachable[0]` left as `False` the answer is `false`. The correct answer is `true`. Each pass marks `value` only when `value - number` is already reachable, so with nothing reachable to begin with, nothing ever becomes reachable and the array stays entirely false.
 
 ---
 

@@ -12,12 +12,48 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** The same robbery, except the houses now stand in a circle, so the first and last are neighbours. Return the most money you can take.
 
+---
+
+### Examples
+
 ```text
-Input:  nums = [2, 3, 2]
+Input:  nums = [2,3,2]
 Output: 3
+
+Explanation:
+  House 1 alone. Houses 0 and 2 would give 4, but
+  in a circle they are neighbours.
 ```
 
+```text
+Input:  nums = [1,2,3,1]
+Output: 4
+
+Explanation:
+  Houses 0 and 2, giving 1 + 3, the same as the
+  row version since those two are not adjacent.
+```
+
+```text
+Input:  nums = [5]
+Output: 5
+
+Explanation:
+  A lone house is not its own neighbour, so it
+  can be robbed.
+```
+
+Dropping either end breaks the circle into a row, and the two slices between them cover every valid choice.
+
 ---
+
+### Constraints
+
+```text
+1 <= nums.length <= 100
+0 <= nums[i] <= 1000
+```
+
 
 ### Picture it
 
@@ -80,6 +116,22 @@ class Solution:
         # neither slice contains both the first and the last house
         return max(rob_line(nums[1:]), rob_line(nums[:-1]))
 ```
+
+---
+
+### Common mistakes
+
+**No guard for a single house.** Both slices of a one-element list are empty.
+
+Trace `nums = [5]`. Without the guard, `nums[1:]` and `nums[:-1]` are both `[]`, so both calls return `0` and the answer is `0`. The correct answer is `5`. A lone house has no neighbour, so nothing stops it being robbed.
+
+**Taking only one of the two slices.** Each slice forbids one end, and the best haul may need the other.
+
+Trace `nums = [1,2,3]`. Returning `rob_line(nums[:-1])`, which drops the last house, gives `2`. The correct answer is `3`, which takes the last house. Dropping the first house instead would be wrong on a different input, which is why both slices are needed and the larger of the two is the answer.
+
+**Ignoring the circle and solving it as a row.** The first and last house are now neighbours, and the row version does not know that.
+
+Trace `nums = [2,3,2]`. Running `rob_line` on the whole list gives `4`, taking the houses at both ends. The correct answer is `3`. On `[2,7,9,3,1]` it gives `12` against a correct `11`. Note that `[1,2,3,1]` gives the right answer either way, because its best haul does not use both ends, so a single example proves nothing here.
 
 ---
 

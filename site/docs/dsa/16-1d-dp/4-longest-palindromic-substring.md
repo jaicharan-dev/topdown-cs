@@ -12,12 +12,48 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given a string, return its longest stretch that reads the same forwards and backwards.
 
+---
+
+### Examples
+
 ```text
 Input:  s = "babad"
-Output: "bab", or "aba", either is accepted
+Output: "bab"
+
+Explanation:
+  "aba" is also 3 long and would be accepted.
 ```
 
+```text
+Input:  s = "cbbd"
+Output: "bb"
+
+Explanation:
+  An even-length palindrome, centred on the gap
+  between the two b characters rather than on a
+  letter.
+```
+
+```text
+Input:  s = "ac"
+Output: "a"
+
+Explanation:
+  No palindrome longer than one letter, so a
+  single letter is the answer.
+```
+
+A palindrome can be centred on a letter or on the gap between two letters, so both kinds of centre have to be tried.
+
 ---
+
+### Constraints
+
+```text
+1 <= s.length <= 1000
+s consists of digits and English letters.
+```
+
 
 ### Picture it
 
@@ -29,7 +65,8 @@ There is one wrinkle. A palindrome of odd length has a single letter at its cent
 
 ```text
 "babad"
- centres: b, ba, a, ab, b, ba, a, ad, d     single letters and gaps
+ centres: b, ba, a, ab, b, ba, a, ad, d
+   single letters and gaps
 ```
 
 ---
@@ -87,6 +124,22 @@ class Solution:
 ```
 
 The `- 1` in the length, and the `+ 1` in the start, correct for the final step that failed the match.
+
+---
+
+### Common mistakes
+
+**Computing the length as `right - left` without subtracting one.** The loop exits one step past each end.
+
+Trace `s = "babad"`. With `right - left` the function reports a length of 4 and returns `"baba"`, which is not a palindrome. The correct answer is `"bab"`. On `"cbbd"` it returns `"bbd"`. When the loop stops, `left` and `right` each sit one outside the palindrome, so the span between them is two too wide, and `right - left - 1` corrects it.
+
+**Expanding only from single-letter centres.** An even-length palindrome has no middle letter.
+
+Trace `s = "cbbd"`. Calling only `expand(i, i)` returns `"c"`. The correct answer is `"bb"`. On `"abba"` it returns `"a"` where the whole string is a palindrome. The second call, `expand(i, i + 1)`, starts from the gap between two letters and is what finds these.
+
+**Recording the start as `left` rather than `left + 1`.** The same off-by-one as the length, on the other variable.
+
+Trace `s = "babad"`. With `best_start = left` the function returns `""`, because the first match sets `best_start` to `-1` and slicing from `-1` with a length of 1 produces nothing. On `"cbbd"` it returns `"cb"`. The correct answers are `"bab"` and `"bb"`. Both the start and the length need the same correction, and fixing only one of them produces a wrong answer that still looks like a substring.
 
 ---
 

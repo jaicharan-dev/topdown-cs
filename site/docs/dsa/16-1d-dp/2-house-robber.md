@@ -12,12 +12,48 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Houses stand in a row, each holding some money. Robbing two neighbouring houses sets off the alarm. Return the most money you can take.
 
+---
+
+### Examples
+
 ```text
-Input:  nums = [2, 7, 9, 3, 1]
-Output: 12
+Input:  nums = [1,2,3,1]
+Output: 4
+
+Explanation:
+  Houses 0 and 2, giving 1 + 3. Taking house 1
+  and house 3 gives only 3.
 ```
 
+```text
+Input:  nums = [2,7,9,3,1]
+Output: 12
+
+Explanation:
+  Houses 0, 2 and 4, giving 2 + 9 + 1. Taking
+  7 + 3 gives 10.
+```
+
+```text
+Input:  nums = [2,1,1,2]
+Output: 4
+
+Explanation:
+  The two 2s at the ends. Skipping two houses in
+  a row is allowed, which is what this shows.
+```
+
+Skipping two houses in a row is allowed, so the answer is not simply the better of the odd and even positions.
+
 ---
+
+### Constraints
+
+```text
+1 <= nums.length <= 100
+0 <= nums[i] <= 400
+```
+
 
 ### Picture it
 
@@ -81,6 +117,22 @@ class Solution:
 
         return one_back
 ```
+
+---
+
+### Common mistakes
+
+**Adding `one_back` instead of `two_back`.** Taking this house rules out the one before it, so the money to add comes from two places back.
+
+Trace `[1,2,3,1]`. With `max(money + one_back, one_back)` the answer is `7`. The correct answer is `4`. On `[2,7,9,3,1]` it gives `22` against a correct `12`. The result is just the total of the array, which is what robbing every house would give, so the alarm constraint has disappeared entirely.
+
+**Returning `two_back` after the loop.** The two names shift on every pass, and the final answer is the later of the pair.
+
+Trace `[2,7,9,3,1]`. Returning `two_back` gives `11`. The correct answer is `12`. On `[2,1,1,2]` it gives `3` against a correct `4`. The value returned is the answer for the array with its last house removed, which is often close enough to look right.
+
+**Taking every other house.** The best haul does not have to be a strict alternation.
+
+Trace `[2,1,1,2]`. The better of the two alternations, `2 + 1` and `1 + 2`, is `3`. The correct answer is `4`, which takes the houses at both ends and skips two in the middle. The usual examples happen to alternate, so this needs an array whose ends are large and whose middle is small.
 
 ---
 

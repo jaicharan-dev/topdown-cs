@@ -12,12 +12,46 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given an array, return the length of the longest strictly increasing subsequence. The chosen numbers keep their original order but need not be neighbours.
 
+---
+
+### Examples
+
 ```text
-Input:  nums = [10, 9, 2, 5, 3, 7, 101, 18]
+Input:  nums = [10,9,2,5,3,7,101,18]
 Output: 4
+
+Explanation:
+  2, 3, 7, 18 or 2, 3, 7, 101. Either is 4 long.
 ```
 
+```text
+Input:  nums = [0,1,0,3,2,3]
+Output: 4
+
+Explanation:
+  0, 1, 2, 3.
+```
+
+```text
+Input:  nums = [7,7,7,7,7]
+Output: 1
+
+Explanation:
+  Strictly increasing, so equal values cannot
+  follow each other.
+```
+
+The `tails` list is not itself a subsequence of the input; only its length means anything.
+
 ---
+
+### Constraints
+
+```text
+1 <= nums.length <= 2500
+-10^4 <= nums[i] <= 10^4
+```
+
 
 ### Picture it
 
@@ -95,6 +129,22 @@ class Solution:
 ```
 
 `bisect_left` finds the first entry not smaller than the value, which is exactly the strict-increase rule. Using `bisect_right` instead gives the non-strict version.
+
+---
+
+### Common mistakes
+
+**Using `bisect_right` instead of `bisect_left`.** The right-hand variant skips past equal values, which allows a run that is not strictly increasing.
+
+Trace `[7,7,7,7,7]`. With `bisect_right` every 7 lands past the existing 7 and is appended, so the answer is `5`. The correct answer is `1`. On the other two examples both variants give `4`, so the distinction only shows up when the array repeats a value. `bisect_left` makes the second 7 overwrite the first.
+
+**Appending every value rather than replacing.** The list would then just be the input.
+
+Trace `[10,9,2,5,3,7,101,18]`. Calling `append` unconditionally gives `8`, the length of the array. The correct answer is `4`. The replacement branch is the whole mechanism: a value that fits inside the list lowers an existing tail without making the list any longer.
+
+**Returning the largest tail instead of the count.** The answer is a length, and the list holds values.
+
+Trace `[10,9,2,5,3,7,101,18]`. Returning `max(tails)` gives `18`. The correct answer is `4`. On `[0,1,0,3,2,3]` it gives `3` against a correct `4`, which is close enough to pass unnoticed. For the first example the list does end as `[2,3,7,18]`, which happens to be a real increasing run, but that is a coincidence of this input: in general the list is not a subsequence of the array at all, and only `len(tails)` is meaningful.
 
 ---
 
