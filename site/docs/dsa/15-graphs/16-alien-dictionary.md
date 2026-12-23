@@ -10,14 +10,52 @@ sidebar_class_name: sidebar-hard
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Graphs</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Topological Sort</span>
 
-> **Problem Statement:** A list of words is sorted according to an unknown alphabet. Work out an ordering of the letters consistent with it, or return an empty string if the list contradicts itself.
-
-```text
-Input:  words = ["wrt", "wrf", "er", "ett", "rftt"]
-Output: "wertf"
-```
+> **Problem Statement:** A list of words is sorted according to an unknown alphabet. Work out an ordering of the letters consistent with it, or return an empty string if the list contradicts itself. If several orderings fit, any one is accepted.
 
 ---
+
+### Examples
+
+```text
+Input:
+  words = ["wrt","wrf","er","ett","rftt"]
+Output: "wertf"
+
+Explanation:
+  wrt before wrf gives t before f. wrf before er
+  gives w before e. Comparing ett with rftt
+  gives e before r.
+```
+
+```text
+Input:  words = ["z","x","z"]
+Output: ""
+
+Explanation:
+  z before x and x before z cannot both hold.
+```
+
+```text
+Input:  words = ["abc","ab"]
+Output: ""
+
+Explanation:
+  A word followed by its own prefix can never be
+  sorted. No letter comparison reveals this.
+```
+
+The last example is a contradiction that no pair of letters shows, so it needs a check of its own.
+
+---
+
+### Constraints
+
+```text
+1 <= words.length <= 100
+1 <= words[i].length <= 100
+words[i] consists of lowercase English letters.
+```
+
 
 ### Picture it
 
@@ -28,7 +66,9 @@ Two questions have to be answered before any algorithm appears: what are the nod
 **The edges come from comparing neighbouring words**, and the insight is that a pair of words tells you exactly **one** thing. Compare them position by position; at the first position where they differ, the letter in the earlier word comes first in the alphabet. Everything after that point is unconstrained, because the comparison already ended there.
 
 ```text
-"wrt" and "wrf"   agree on w, agree on r, differ at t and f
+"wrt" and "wrf"
+  agree on w, agree on r,
+  differ at t and f
                   so t comes before f, and nothing more
 ```
 
@@ -106,6 +146,22 @@ class Solution:
 ```
 
 Checking `if b not in unlocks[a]` before counting stops a repeated rule inflating the count, which would leave a letter permanently stuck.
+
+---
+
+### Common mistakes
+
+**No check for a word followed by its own prefix.** That ordering is impossible and the letter comparisons never notice it.
+
+Trace `words = ["abc", "ab"]`. Zipping the two words finds no differing pair, so no rule is recorded and the sort succeeds, returning `"abc"`. The correct answer is `""`. A shorter word always sorts before a longer one that starts with it, so the reverse is a contradiction, and it has to be tested for explicitly.
+
+**Not stopping at the first difference.** Only the first differing pair carries information; everything after it is unconstrained.
+
+Trace `words = ["ab", "ba"]`. Without the `break` both pairs are recorded, giving `a` before `b` and `b` before `a`, and the function returns `""`. The correct answer is `"ab"`: the words say only that `a` comes before `b`, and the second position says nothing once the first has already decided the order. Across 40,000 random word lists this fails repeatedly, both by inventing cycles and by producing the wrong order.
+
+**Counting only the letters that appear in some rule.** Every letter in the input has to appear in the answer, rule or no rule.
+
+Trace `words = ["ab", "ac"]`. The only rule is `b` before `c`, so a map built from the rules alone holds just those two and the answer is `"bc"`. The correct answer is a permutation of all three, such as `"abc"`. The letter `a` never differs between any pair, so it is entirely unconstrained, and it still belongs in the alphabet. Seeding the count from every character of every word is what catches it.
 
 ---
 

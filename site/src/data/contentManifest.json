@@ -2554,7 +2554,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
-      "words": 734,
+      "words": 1093,
       "url": "/docs/dsa/graphs/1-number-of-islands",
       "leetcode": {
         "number": 200,
@@ -2569,7 +2569,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "words": 644,
+      "words": 999,
       "url": "/docs/dsa/graphs/2-max-area-of-island",
       "leetcode": {
         "number": 695,
@@ -2584,7 +2584,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "words": 691,
+      "words": 1061,
       "url": "/docs/dsa/graphs/3-clone-graph",
       "leetcode": {
         "number": 133,
@@ -2599,7 +2599,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "words": 751,
+      "words": 1107,
       "url": "/docs/dsa/graphs/4-rotting-oranges",
       "leetcode": {
         "number": 994,
@@ -2614,7 +2614,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 734,
+      "words": 1052,
       "url": "/docs/dsa/graphs/5-number-of-provinces",
       "leetcode": {
         "number": 547,
@@ -2629,7 +2629,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "words": 674,
+      "words": 1008,
       "url": "/docs/dsa/graphs/6-is-graph-bipartite",
       "leetcode": {
         "number": 785,
@@ -2644,7 +2644,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "words": 765,
+      "words": 1127,
       "url": "/docs/dsa/graphs/7-course-schedule",
       "leetcode": {
         "number": 207,
@@ -2659,7 +2659,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "words": 715,
+      "words": 1058,
       "url": "/docs/dsa/graphs/8-course-schedule-ii",
       "leetcode": {
         "number": 210,
@@ -2674,7 +2674,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
-      "words": 695,
+      "words": 1043,
       "url": "/docs/dsa/graphs/9-number-of-connected-components-in-an-undirected-graph",
       "leetcode": {
         "number": 323,
@@ -2689,7 +2689,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
-      "words": 667,
+      "words": 1003,
       "url": "/docs/dsa/graphs/10-redundant-connection",
       "leetcode": {
         "number": 684,
@@ -2704,7 +2704,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
-      "words": 752,
+      "words": 1037,
       "url": "/docs/dsa/graphs/11-accounts-merge",
       "leetcode": {
         "number": 721,
@@ -2719,7 +2719,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 12,
-      "words": 724,
+      "words": 1073,
       "url": "/docs/dsa/graphs/12-network-delay-time",
       "leetcode": {
         "number": 743,
@@ -2734,7 +2734,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 13,
-      "words": 742,
+      "words": 1170,
       "url": "/docs/dsa/graphs/13-cheapest-flights-within-k-stops",
       "leetcode": {
         "number": 787,
@@ -2749,7 +2749,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 14,
-      "words": 746,
+      "words": 1096,
       "url": "/docs/dsa/graphs/14-min-cost-to-connect-all-points",
       "leetcode": {
         "number": 1584,
@@ -2764,7 +2764,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 15,
-      "words": 731,
+      "words": 1062,
       "url": "/docs/dsa/graphs/15-word-ladder",
       "leetcode": {
         "number": 127,
@@ -2779,7 +2779,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 16,
-      "words": 810,
+      "words": 1192,
       "url": "/docs/dsa/graphs/16-alien-dictionary",
       "leetcode": {
         "number": 269,

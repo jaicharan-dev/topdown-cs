@@ -10,14 +10,60 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Graphs</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Topological Sort / Kahn's</span>
 
-> **Problem Statement:** You have a number of courses and a list of prerequisite pairs, where `[a, b]` means `b` must be taken before `a`. Return an order in which all the courses can be taken, or an empty list if that is impossible.
-
-```text
-Input:  numCourses = 4, prerequisites = [[1, 0], [2, 0], [3, 1], [3, 2]]
-Output: [0, 1, 2, 3]
-```
+> **Problem Statement:** You have a number of courses and a list of prerequisite pairs, where `[a, b]` means `b` must be taken before `a`. Return an order in which all the courses can be taken, or an empty list if there is none. Any valid order is accepted.
 
 ---
+
+### Examples
+
+```text
+Input:
+  numCourses = 2
+  prerequisites = [[1,0]]
+Output: [0,1]
+
+Explanation:
+  Course 0 has no prerequisite, so it comes
+  first.
+```
+
+```text
+Input:
+  numCourses = 4
+  prerequisites = [[1,0],[2,0],[3,1],[3,2]]
+Output: [0,1,2,3]
+
+Explanation:
+  [0,2,1,3] is also accepted. Only the ordering
+  constraints matter.
+```
+
+```text
+Input:
+  numCourses = 2
+  prerequisites = [[1,0],[0,1]]
+Output: []
+
+Explanation:
+  A cycle, so no order exists. An empty list,
+  not a partial one.
+```
+
+This is the previous problem with the order kept rather than just counted, and with a different thing to return when it fails.
+
+---
+
+### Constraints
+
+```text
+1 <= numCourses <= 2000
+0 <= prerequisites.length
+       <= numCourses * (numCourses - 1)
+prerequisites[i].length == 2
+0 <= a, b < numCourses
+All the prerequisite pairs are distinct.
+```
+
 
 ### Picture it
 
@@ -85,6 +131,22 @@ class Solution:
         # a short order means a cycle, and a partial answer is not allowed
         return order if len(order) == numCourses else []
 ```
+
+---
+
+### Common mistakes
+
+**Returning the order however short it is.** A partial order is not an answer; the problem asks for an empty list.
+
+Trace `numCourses = 3`, `prerequisites = [[1,0],[0,1]]`. Returning `order` unconditionally gives `[2]`, the one course not caught in the cycle. The correct answer is `[]`. Note that on `numCourses = 2` with the same cycle the order happens to be empty anyway, so the bug is invisible there; it needs a course outside the cycle to show up.
+
+**Reversing the finished order.** The courses come out of the queue in a valid order already.
+
+Trace `numCourses = 2`, `prerequisites = [[1,0]]`. Reversing gives `[1,0]`, which puts course 1 before its prerequisite. The correct answer is `[0,1]`. On the four-course example it gives `[3,2,1,0]`, exactly backwards. The reversal belongs to the *depth-first* version of a topological sort, where nodes finish in reverse order; this version does not need it.
+
+**Queueing every course at the start.** Only the courses with no outstanding prerequisites belong in the initial queue.
+
+Trace `numCourses = 2`, `prerequisites = [[1,0]]`. Seeding the queue with every course gives `[]`, because course 1 is taken immediately and then queued again when its count reaches zero, so the order grows longer than the course count and the final length check rejects it. The correct answer is `[0,1]`. The code reports a cycle in a graph that has none.
 
 ---
 

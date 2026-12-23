@@ -12,12 +12,54 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given an undirected graph, say whether its nodes can be split into two groups such that every edge joins a node in one group to a node in the other.
 
+---
+
+### Examples
+
 ```text
-Input:  graph = [[1,2,3],[0,2],[0,1,3],[0,2]]
+Input:
+  graph = [[1,2,3],[0,2],[0,1,3],[0,2]]
 Output: false
+
+Explanation:
+  Nodes 0, 1 and 2 form a triangle. Any two of
+  them must be in opposite groups, which leaves
+  nowhere for the third.
 ```
 
+```text
+Input:  graph = [[1,3],[0,2],[1,3],[0,2]]
+Output: true
+
+Explanation:
+  A four-node ring. Nodes 0 and 2 go in one
+  group, 1 and 3 in the other.
+```
+
+```text
+Input:  graph = [[1],[0],[3,4],[2,4],[2,3]]
+Output: false
+
+Explanation:
+  Two separate pieces: an edge and a triangle.
+  Starting from node 0 alone never reaches the
+  triangle.
+```
+
+A graph is bipartite exactly when it has no odd-length cycle, which is what the colouring is really testing for.
+
 ---
+
+### Constraints
+
+```text
+graph.length == n
+1 <= n <= 100
+0 <= graph[u].length < n
+There are no self-loops and no repeated edges.
+The graph may be disconnected.
+```
+
 
 ### Picture it
 
@@ -93,6 +135,22 @@ class Solution:
 ```
 
 Writing the opposite colour as `1 - colour[node]` keeps the two states flipping without any branching.
+
+---
+
+### Common mistakes
+
+**Starting the search at node 0 only.** The graph may be in several pieces, and a clash can be hiding in any of them.
+
+Trace `graph = [[1],[0],[3,4],[2,4],[2,3]]`. Colouring only the piece reachable from node 0 gives `true`. The correct answer is `false`: the triangle on nodes 2, 3 and 4 is never examined. The outer loop over every node, skipping the ones already coloured, is what covers the whole graph.
+
+**Giving a neighbour the same colour.** An edge must join the two groups, so a neighbour takes the opposite colour.
+
+Trace `graph = [[1,3],[0,2],[1,3],[0,2]]`. With `colour[neighbour] = colour[node]` every node ends up the same colour and the first edge examined twice reports a clash, so the function returns `false`. The correct answer is `true`. The expression `1 - colour[node]` flips between `0` and `1`.
+
+**Never testing for a clash.** Assigning colours is only half the job; the conflict has to be noticed.
+
+Trace `graph = [[1,2,3],[0,2],[0,1,3],[0,2]]`. Without the `elif` the function colours everything and returns `true`. The correct answer is `false`. A node already coloured is skipped silently, so the triangle's contradiction, where nodes 1 and 2 are both coloured `1` and joined to each other, is never looked at.
 
 ---
 

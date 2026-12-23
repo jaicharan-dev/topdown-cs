@@ -10,14 +10,52 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Graphs</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Minimum Spanning Tree</span>
 
-> **Problem Statement:** Given points on a plane, connect them all as cheaply as possible, where joining two points costs the Manhattan distance between them.
-
-```text
-Input:  points = [[0,0], [2,2], [3,10], [5,2], [7,0]]
-Output: 20
-```
+> **Problem Statement:** Given points on a plane, connect them all as cheaply as possible, where joining two points costs the Manhattan distance between them. Return that cost.
 
 ---
+
+### Examples
+
+```text
+Input:
+  points = [[0,0],[2,2],[3,10],[5,2],[7,0]]
+Output: 20
+
+Explanation:
+  Four edges join five points: 0-0 to 2-2 costs
+  4, 2-2 to 5-2 costs 3, 5-2 to 7-0 costs 4, and
+  2-2 to 3-10 costs 9.
+```
+
+```text
+Input:  points = [[3,12],[-2,5],[-4,1]]
+Output: 18
+
+Explanation:
+  Three points need two edges. Coordinates may
+  be negative, which the absolute values handle.
+```
+
+```text
+Input:  points = [[0,0]]
+Output: 0
+
+Explanation:
+  One point needs no edges at all.
+```
+
+Manhattan distance is the sum of the horizontal and vertical gaps, so no square roots appear anywhere.
+
+---
+
+### Constraints
+
+```text
+1 <= points.length <= 1000
+-10^6 <= xi, yi <= 10^6
+All the points are distinct.
+```
+
 
 ### Picture it
 
@@ -48,7 +86,9 @@ When the blob holds every point, the total is the answer.
 The resemblance to Dijkstra is close enough to be worth separating clearly:
 
 ```text
-Dijkstra:  the heap holds distance from the START    (a running total)
+Dijkstra:  the heap holds distance
+           from the START
+           (a running total)
 Prim:      the heap holds distance from the BLOB     (a single edge)
 ```
 
@@ -104,6 +144,22 @@ class Solution:
 
         return total
 ```
+
+---
+
+### Common mistakes
+
+**Not skipping a point already inside.** The heap holds one entry per offer, and a point can be offered many times before it is taken.
+
+Trace `points = [[0,0],[2,2],[3,10],[5,2],[7,0]]`. Without the `if i in inside: continue` the stale entries are popped and their costs added again, so the total comes to `41`. The correct answer is `20`. A spanning tree of five points has exactly four edges, so any answer built from more than four costs is wrong by construction.
+
+**Using straight-line distance instead of Manhattan.** The problem defines the cost, and it is not the usual one.
+
+Trace the same five points. With $\\sqrt{(x_i-x_j)^2 + (y_i-y_j)^2}$ the total is about `16.719`. The correct answer is `20`. The tree chosen may even be a different one, because the two measures rank edges differently. Manhattan distance is `abs(dx) + abs(dy)`, with no square root and no squaring.
+
+**Adding the cost so far to each new edge.** This is Prim's algorithm, not Dijkstra's: what goes on the heap is the cost of one edge, not a running total.
+
+Trace the same five points. Pushing `cost + distance` gives `31`. The correct answer is `20`. On six points in a row one unit apart it gives `15` against a correct `5`. Dijkstra asks how far a node is from the start; a spanning tree asks only how cheaply each node can be attached to the tree built so far, and those distances never accumulate.
 
 ---
 

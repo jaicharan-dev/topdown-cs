@@ -10,17 +10,53 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Graphs</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Connected Components</span>
 
-> **Problem Statement:** Each account has a name and some emails. Two accounts belong to the same person if they share any email, and different people may share a name. Merge them, returning each person's name followed by their emails in sorted order.
-
-```text
-Input:  accounts = [["John","johnsmith@mail.com","john_newyork@mail.com"],
-                    ["John","johnsmith@mail.com","john00@mail.com"],
-                    ["Mary","mary@mail.com"],
-                    ["John","johnnybravo@mail.com"]]
-Output: John with the three joined emails, Mary alone, and the other John alone
-```
+> **Problem Statement:** Each account has a name and some emails. Two accounts belong to the same person if they share any email, and different people may share a name. Merge the accounts, returning each as its name followed by its emails in sorted order.
 
 ---
+
+### Examples
+
+```text
+Input:
+  accounts = [
+   ["John","johnsmith@m.com","john_ny@m.com"],
+   ["John","johnsmith@m.com","john00@m.com"],
+   ["Mary","mary@m.com"],
+   ["John","johnnybravo@m.com"]]
+Output: [
+   ["John","john00@m.com",
+    "john_ny@m.com","johnsmith@m.com"],
+   ["John","johnnybravo@m.com"],
+   ["Mary","mary@m.com"]]
+
+Explanation:
+  The first two Johns share johnsmith@m.com and
+  merge. The third John shares nothing and stays
+  separate, despite the same name.
+```
+
+```text
+Input:  accounts = [["A","a@m.com"]]
+Output: [["A","a@m.com"]]
+
+Explanation:
+  One account, nothing to merge.
+```
+
+The emails are the nodes of the graph; the names are just labels carried along, never merged on.
+
+---
+
+### Constraints
+
+```text
+1 <= accounts.length <= 1000
+2 <= accounts[i].length <= 10
+1 <= accounts[i][j].length <= 30
+Emails consist of lowercase letters and exactly
+one '@'. Names consist of English letters.
+```
+
 
 ### Picture it
 
@@ -34,10 +70,11 @@ Then an account is a set of edges: every email it lists belongs to the same pers
 account 1 joins  johnsmith -- john_newyork
 account 2 joins  johnsmith -- john00
 
-so all three end up in one group, through the shared johnsmith
+so all three end up in one group,
+through the shared johnsmith
 ```
 
-The merging that looks transitive, two accounts linked through a third, happens for free, because that is simply what connected groups are.
+The merging that looks transitive, two accounts linked through a third, needs no extra work, because that is simply what connected groups are.
 
 ---
 
@@ -108,6 +145,22 @@ class Solution:
         # 3. name first, then the emails sorted
         return [[owner[rep]] + sorted(emails) for rep, emails in groups.items()]
 ```
+
+---
+
+### Common mistakes
+
+**Merging on the name.** Two people can share a name, and the problem says so explicitly.
+
+Trace the first example. Grouping by name alone puts all three John accounts together, so `johnnybravo@m.com` ends up in the same list as `johnsmith@m.com`. The correct answer keeps it separate. The name tells you nothing about identity here; only a shared email does.
+
+**Not sorting the emails.** The output format requires them in order.
+
+Trace the first example. Collecting them in the order they were encountered gives `["John", "johnsmith@m.com", "john_ny@m.com", "john00@m.com"]`. The correct entry is `["John", "john00@m.com", "john_ny@m.com", "johnsmith@m.com"]`. The contents are right and the order is not, so the group looks correct until it is compared character by character.
+
+**Never joining an account's own emails to each other.** Registering the emails as nodes is not the same as linking them.
+
+Trace the first example. Without the `union(emails[0], email)` loop every email stays in its own group, so the answer is five separate single-email accounts, four of them named John. The correct answer has three entries. The merging that looks transitive, two accounts linked through a third, then happens on its own, because that is simply what connected groups are.
 
 ---
 

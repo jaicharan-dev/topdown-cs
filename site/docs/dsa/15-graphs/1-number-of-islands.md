@@ -12,12 +12,51 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** You are given a grid of land and water cells. An island is a group of land cells joined up, down, left or right. Count the islands.
 
+---
+
+### Examples
+
 ```text
-Input:  grid = [["1","1","0"], ["1","0","0"], ["0","0","1"]]
-Output: 2
+Input:
+  grid =
+    1 1 1 1 0
+    1 1 0 1 0
+    1 1 0 0 0
+    0 0 0 0 0
+Output: 1
+
+Explanation:
+  Every land cell connects to the rest through
+  neighbours, so it is one island.
 ```
 
+```text
+Input:
+  grid =
+    1 1 0 0 0
+    1 1 0 0 0
+    0 0 1 0 0
+    0 0 0 1 1
+Output: 3
+
+Explanation:
+  The 2 by 2 block, the single cell, and the
+  pair at the bottom. Touching only at a corner
+  does not join two cells.
+```
+
+Diagonal neighbours do not count, which is why the second example has three islands rather than two.
+
 ---
+
+### Constraints
+
+```text
+m == grid.length, n == grid[i].length
+1 <= m, n <= 300
+grid[i][j] is '0' or '1'.
+```
+
 
 ### Picture it
 
@@ -90,6 +129,22 @@ class Solution:
 
         return count
 ```
+
+---
+
+### Common mistakes
+
+**Never marking a visited cell.** Two neighbouring land cells send the search back and forth between them for ever.
+
+Trace the first grid. Without `grid[r][c] = "0"` the search does not terminate: a run with a depth counter was still 120 levels down on a grid of 20 cells. Marking the cell is what makes the search finite, and because a sunk cell never needs to be land again, it is never restored.
+
+**Forgetting one of the four directions.** A missing direction splits an island that bends back on itself.
+
+Trace `[["1","0","1"],["1","1","1"],["1","0","1"]]`, a C shape lying on its side. Leaving out the upward step gives `2`. The correct answer is `1`: the search reaches the bottom-right cell and cannot climb back up to the top-right one, so it is counted as a second island. The usual example grid is unaffected, which is what lets this through a quick test.
+
+**Counting inside the flood fill rather than outside it.** The count goes up once per island, not once per cell.
+
+Trace the first grid. Incrementing inside `sink` gives `9`, which is the number of land cells. The correct answer is `1`. On the second grid it gives `7` against a correct `3`. The outer double loop finds one unvisited land cell per island, so that is where the counting belongs; the fill's job is only to erase the rest of it.
 
 ---
 

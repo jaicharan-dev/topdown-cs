@@ -12,12 +12,53 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** A signal starts at one node of a directed network and travels along edges that each take some time. Return how long until every node has received it, or `-1` if some node never does.
 
+---
+
+### Examples
+
 ```text
-Input:  times = [[2, 1, 1], [2, 3, 1], [3, 4, 1]], n = 4, k = 2
+Input:
+  times = [[2,1,1],[2,3,1],[3,4,1]]
+  n = 4, k = 2
 Output: 2
+
+Explanation:
+  Node 1 and node 3 receive it after 1, node 4
+  after 2. The answer is the longest of the
+  shortest times, not their total.
 ```
 
+```text
+Input:  times = [[1,2,1]], n = 2, k = 1
+Output: 1
+
+Explanation:
+  One edge, one node to reach.
+```
+
+```text
+Input:  times = [[1,2,1]], n = 2, k = 2
+Output: -1
+
+Explanation:
+  Starting at node 2 there is no edge out, so
+  node 1 never hears the signal.
+```
+
+The edges are one-way, so the third example is not symmetric with the second.
+
 ---
+
+### Constraints
+
+```text
+1 <= k <= n <= 100
+1 <= times.length <= 6000
+times[i] = [u, v, w] with u != v
+0 <= w <= 100
+All the pairs (u, v) are unique.
+```
+
 
 ### Picture it
 
@@ -91,6 +132,22 @@ class Solution:
 
         return max(settled.values())
 ```
+
+---
+
+### Common mistakes
+
+**Not skipping a node already settled.** A heap can hold several entries for the same node, and only the first one popped is its true distance.
+
+Trace `times = [[1,2,1],[1,3,5],[2,3,1]]`, `n = 3`, `k = 1`. The true distances are 0, 1 and 2. Without the `if node in settled: continue` the stale entry for node 3 at cost 5 is popped later and overwrites the 2, so the function returns `5`. The correct answer is `2`. Entries are never removed from a heap when a better route is found; they are simply ignored when they come out.
+
+**Returning how many nodes were reached.** The answer is a time, not a count.
+
+Trace `times = [[2,1,1],[2,3,1],[3,4,1]]`, `n = 4`, `k = 2`. Returning `len(settled)` gives `4`. The correct answer is `2`. Both are small positive numbers of the right shape, so this survives an eyeball test; the answer is `max(settled.values())`.
+
+**Never checking that every node was reached.** An unreachable node has to be reported, not quietly left out.
+
+Trace `times = [[1,2,1]]`, `n = 2`, `k = 2`. Node 2 has no outgoing edge, so only node 2 itself is settled, at distance 0, and without the check the function returns `0`. The correct answer is `-1`. Comparing `len(settled)` against `n` is what tells a finished network from a broken one.
 
 ---
 

@@ -10,15 +10,60 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Graphs</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Bellman-Ford</span>
 
-> **Problem Statement:** Cities are joined by one-way flights with prices. Given a start, a destination and a limit of `k` stops in between, return the cheapest fare, or `-1` if no route qualifies.
-
-```text
-Input:  n = 4, flights = [[0,1,100],[1,2,100],[2,0,100],[1,3,600],[2,3,200]],
-        src = 0, dst = 3, k = 1
-Output: 700
-```
+> **Problem Statement:** Cities are joined by one-way flights with prices. Given a start, a destination and a limit of `k` stops in between, return the cheapest fare, or `-1` if the destination cannot be reached within that limit.
 
 ---
+
+### Examples
+
+```text
+Input:
+  n = 3, src = 0, dst = 2, k = 1
+  flights = [[0,1,100],[1,2,100],[0,2,500]]
+Output: 200
+
+Explanation:
+  0 to 1 to 2 costs 200 and uses one stop, which
+  the limit allows. The direct flight costs 500.
+```
+
+```text
+Input:
+  n = 3, src = 0, dst = 2, k = 0
+  flights = [[0,1,100],[1,2,100],[0,2,500]]
+Output: 500
+
+Explanation:
+  Same network, no stops allowed, so only the
+  direct flight qualifies. The cheap route is
+  now illegal.
+```
+
+```text
+Input:
+  n = 4, src = 0, dst = 3, k = 1
+  flights = [[0,1,100],[1,2,100],[2,0,100],
+             [1,3,600],[2,3,200]]
+Output: 700
+
+Explanation:
+  0 to 1 to 3 costs 700. Going 0, 1, 2, 3 costs
+  only 400 and uses two stops, one too many.
+```
+
+The two forms of the second example differ only in `k`, which is what makes this more than a shortest-path problem.
+
+---
+
+### Constraints
+
+```text
+1 <= n <= 100
+0 <= flights.length <= n * (n - 1) / 2
+1 <= price <= 10^4
+0 <= src, dst, k < n, with src != dst
+```
+
 
 ### Picture it
 
@@ -43,7 +88,7 @@ Hold an array of the best known cost to reach each city, starting at infinity ex
 
 **The copy is the crux.** Without it, a flight improved earlier in the same round could be used again later in that same round, letting one round cover two hops and allowing routes with more stops than the limit. Reading from a frozen snapshot and writing to the live array keeps every round worth exactly one flight.
 
-That subtlety is the whole reason this problem is interesting, and it is where almost every wrong answer comes from.
+That subtlety is what makes this problem interesting, and it is where almost every wrong answer comes from.
 
 At the end, return the destination's cost, or `-1` if it is still infinity.
 
@@ -88,6 +133,22 @@ class Solution:
 
         return cost[dst] if cost[dst] != INF else -1
 ```
+
+---
+
+### Common mistakes
+
+**Not freezing the previous round.** Reading the live array lets one round of relaxation use a result from the same round, which means more than one flight.
+
+Trace `n = 3`, `flights = [[0,1,100],[1,2,100],[0,2,500]]`, `k = 0`. Without the copy, the first round sets city 1 to 100 and then immediately uses it to set city 2 to 200, so the answer is `200`. The correct answer is `500`: with no stops allowed only one flight is legal. The frozen snapshot is what makes each round worth exactly one flight.
+
+**Running `k` rounds instead of `k + 1`.** A journey with `k` stops in between uses `k + 1` flights.
+
+Trace the same network with `k = 1`. Running one round returns `500`. The correct answer is `200`, which needs two flights. With `k = 0` it returns `-1` where the answer is `500`, having run no rounds at all. Counting flights rather than stops is the whole of this adjustment.
+
+**Reaching for Dijkstra and ignoring the stop limit.** The cheapest route and the cheapest route within `k` stops are different questions.
+
+Trace the third example, `k = 1`. Plain Dijkstra finds 0, 1, 2, 3 at a cost of `400`. The correct answer is `700`, because that route uses two stops. On the second example with `k = 0` it returns `200` against a correct `500`. Dijkstra settles a city once and for all at its cheapest price, and here a city may be worth revisiting at a higher price if that reaches it in fewer flights.
 
 ---
 

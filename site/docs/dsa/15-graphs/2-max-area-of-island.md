@@ -12,12 +12,56 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** You are given a grid of land and water cells, where an island is a group of land cells joined up, down, left or right. Return the number of cells in the largest island, or `0` if there is none.
 
+---
+
+### Examples
+
 ```text
-Input:  grid = [[0,0,1,0], [0,1,1,0], [0,0,0,1]]
+Input:
+  grid =
+    0 0 1 0 0
+    0 0 0 0 0
+    0 1 1 0 1
+    0 1 0 0 1
 Output: 3
+
+Explanation:
+  The three joined cells in the lower left. The
+  pair on the right is 2 and the lone cell at
+  the top is 1.
 ```
 
+```text
+Input:  grid = [[0,0,0,0,0,0,0,0]]
+Output: 0
+
+Explanation:
+  No land at all, so the answer is 0 rather than
+  anything else.
+```
+
+```text
+Input:  grid = [[1,1],[1,1]]
+Output: 4
+
+Explanation:
+  All four cells joined. Useful because every
+  cell has two land neighbours, which is what
+  catches the first mistake below.
+```
+
+This is the islands problem with the flood fill returning a size instead of nothing.
+
 ---
+
+### Constraints
+
+```text
+m == grid.length, n == grid[i].length
+1 <= m, n <= 50
+grid[i][j] is 0 or 1.
+```
+
 
 ### Picture it
 
@@ -29,7 +73,9 @@ So the only change is what the search returns: instead of nothing, it returns a 
 
 ```text
 Number of Islands:  found land -> count += 1
-Max Area:           found land -> best = max(best, size of this island)
+Max Area:
+  found land -> best = max(best,
+                size of this island)
 ```
 
 ---
@@ -94,6 +140,22 @@ class Solution:
 
         return best
 ```
+
+---
+
+### Common mistakes
+
+**Marking the cell after recursing instead of before.** The mark has to be in place before any neighbour looks back at this cell.
+
+Trace `grid = [[1,1],[1,1]]`. Computing the total first and setting `grid[r][c] = 0` afterwards does not terminate: a depth-counted run was still 120 levels down on a grid of four cells. Each cell keeps sending the search to its neighbour and back. Mark first, then recurse.
+
+**Returning `1` instead of the sum of the four branches.** The recursive calls do the counting, and their results have to be added up.
+
+Trace the first grid. Calling the four neighbours and then returning a bare `1` gives `1`. The correct answer is `3`. The cells are all visited and marked, so nothing loops, and every island reports a size of one: the answer looks like a plausible small number rather than an obvious failure.
+
+**Returning `1` for a water or out-of-bounds cell.** The base case has to contribute nothing.
+
+Trace `grid = [[1,1],[1,1]]`. With `return 1` in the base case the answer is `17`, far more than the four cells on the grid. On the first grid it gives `25`. The correct answers are `4` and `3`. Every blocked direction adds a phantom cell, and each land cell has four directions, so the error compounds with every step.
 
 ---
 

@@ -12,12 +12,51 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** You are given a matrix where entry `i, j` says whether city `i` and city `j` are directly joined. A province is a group of cities all reachable from each other. Count the provinces.
 
+---
+
+### Examples
+
 ```text
-Input:  isConnected = [[1,1,0], [1,1,0], [0,0,1]]
+Input:
+  isConnected =
+    1 1 0
+    1 1 0
+    0 0 1
 Output: 2
+
+Explanation:
+  Cities 0 and 1 are joined, and city 2 stands
+  alone. Note the 1s down the diagonal: every
+  city is joined to itself.
 ```
 
+```text
+Input:
+  isConnected =
+    1 0 0
+    0 1 0
+    0 0 1
+Output: 3
+
+Explanation:
+  No city is joined to any other, so each is its
+  own province.
+```
+
+Every diagonal entry is a 1, so each city is listed as joined to itself, which matters for the first mistake below.
+
 ---
+
+### Constraints
+
+```text
+1 <= n <= 200
+n == isConnected.length == isConnected[i].length
+isConnected[i][j] is 1 or 0.
+isConnected[i][i] == 1
+isConnected[i][j] == isConnected[j][i]
+```
+
 
 ### Picture it
 
@@ -81,6 +120,22 @@ class Solution:
 
         return count
 ```
+
+---
+
+### Common mistakes
+
+**Never marking a city as seen.** The diagonal `1` sends a city straight back to itself.
+
+Trace the first matrix. Without `seen.add(city)` and the `other not in seen` test, the search does not terminate: a depth-counted run was still 120 levels down on a 3 by 3 matrix. City 0 is joined to city 0, so the very first step recurses into the city it came from. The marking is not an optimisation here; without it nothing finishes.
+
+**Counting inside the visit rather than outside it.** One province is one walk, however many cities that walk covers.
+
+Trace the first matrix. Incrementing inside `visit` gives `3`, the number of cities. The correct answer is `2`. The outer loop starts a walk once per province, so that is where the count belongs.
+
+**Walking from city 0 only.** One walk covers one province, and the rest need their own starts.
+
+Trace the first matrix. Visiting from city 0 and returning `1` gives `1`. The correct answer is `2`. On the second matrix it also gives `1` against a correct `3`. The graph may be in any number of pieces, so the outer loop over every city, skipping the ones already seen, is what finds them all.
 
 ---
 

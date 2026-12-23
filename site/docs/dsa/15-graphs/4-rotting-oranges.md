@@ -10,14 +10,60 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Graphs</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Multi-Source BFS</span>
 
-> **Problem Statement:** A grid holds empty cells, fresh oranges and rotten ones. Each minute, every fresh orange touching a rotten one, up, down, left or right, turns rotten. Return the minutes until none are fresh, or `-1` if some never rot.
-
-```text
-Input:  grid = [[2,1,1], [1,1,0], [0,1,1]]
-Output: 4
-```
+> **Problem Statement:** A grid holds empty cells, fresh oranges and rotten ones. Each minute, every fresh orange touching a rotten one, up, down, left or right, turns rotten. Return the number of minutes until no fresh orange is left, or `-1` if that never happens.
 
 ---
+
+### Examples
+
+```text
+Input:
+  grid =
+    2 1 1
+    1 1 0
+    0 1 1
+Output: 4
+
+Explanation:
+  The rot spreads outward from the top-left
+  corner, one ring per minute, and the last
+  orange to go is the bottom-right one.
+```
+
+```text
+Input:
+  grid =
+    2 1 1
+    0 1 1
+    1 0 1
+Output: -1
+
+Explanation:
+  The orange in the bottom-left corner has no
+  path to any rotten one, so it never rots.
+```
+
+```text
+Input:  grid = [[0,2]]
+Output: 0
+
+Explanation:
+  No fresh oranges to begin with, so no time
+  passes. This is the case the loop guard is for.
+```
+
+Every rotten orange spreads at once, so all of them start on level zero of one breadth-first search.
+
+---
+
+### Constraints
+
+```text
+m == grid.length, n == grid[i].length
+1 <= m, n <= 10
+grid[i][j] is 0, 1 or 2.
+```
+
 
 ### Picture it
 
@@ -112,6 +158,22 @@ class Solution:
 ```
 
 The `and fresh` in the loop condition is what stops a final empty minute being counted.
+
+---
+
+### Common mistakes
+
+**Not draining one level at a time.** A minute is one whole level of the search, not one cell.
+
+Trace the first grid. Popping a single cell per iteration and adding a minute each time gives `6`. The correct answer is `4`, which is the number of levels. Reading `len(queue)` into the inner loop's range before draining is what marks the boundary between one minute and the next.
+
+**Looping while the queue is non-empty, without checking that fresh oranges remain.** The last level spreads to nothing and still costs a minute.
+
+Trace the first grid. With a plain `while queue` the answer is `5`. The correct answer is `4`. On `[[0,2]]` it gives `1` against a correct `0`, and on `[[2]]` the same. The `and fresh` is what stops the clock once there is nothing left to rot.
+
+**Not counting the fresh oranges at all.** Without that count there is no way to tell a finished grid from a stranded orange.
+
+Trace the second grid. Spreading until the queue empties and reporting the number of levels gives `4`. The correct answer is `-1`: the bottom-left orange is sealed off and never rots. The count serves two purposes at once, deciding when to stop and deciding whether the answer is a time or a failure.
 
 ---
 
