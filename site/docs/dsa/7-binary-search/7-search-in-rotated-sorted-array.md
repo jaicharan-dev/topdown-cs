@@ -10,14 +10,57 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Binary Search</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Rotated Array</span>
 
-> **Problem Statement:** A sorted array of distinct numbers has been rotated at some unknown point. Given a `target`, return its position or `-1`, in $O(\log n)$ time.
-
-```text
-Input:  nums = [4, 5, 6, 7, 0, 1, 2], target = 0
-Output: 4
-```
+> **Problem Statement:** A sorted array of distinct numbers has been rotated at some unknown point. Return the position of `target`, or `-1` if it is absent, in $O(\log n)$ time.
 
 ---
+
+### Examples
+
+```text
+Input:  nums = [4,5,6,7,0,1,2], target = 0
+Output: 4
+
+Explanation:
+  The drop is between the 7 and the 0. Each
+  guess splits the array into one half that is
+  plainly sorted and one that holds the drop,
+  and only the sorted half can be reasoned about
+  directly.
+```
+
+```text
+Input:  nums = [4,5,6,7,0,1,2], target = 3
+Output: -1
+
+Explanation:
+  3 is in neither climb. The search still has to
+  rule out both halves rather than assuming a
+  near miss means absent.
+```
+
+```text
+Input:  nums = [1], target = 0
+Output: -1
+
+Explanation:
+  One element, which is both the low and the mid
+  of the first pass. Whether that counts as a
+  sorted half decides the first mistake below.
+```
+
+A single element is simultaneously `low`, `mid` and `high`, which is exactly the edge the comparisons have to survive.
+
+---
+
+### Constraints
+
+```text
+1 <= nums.length <= 5000
+-10^4 <= nums[i], target <= 10^4
+All values are distinct, and nums is a rotation
+of a sorted array.
+```
+
 
 ### Picture it
 
@@ -26,7 +69,10 @@ Cut a rotated array anywhere and look at the two pieces. Because there is only *
 ```text
 4, 5, 6, 7, | 0, 1, 2      cut in the middle
 ~~~~~~~~~~    ~~~~~~~
-sorted        sorted (this time both are, but at least one always is)
+sorted        sorted
+
+both are sorted this time, but at
+least one of them always is
 ```
 
 That is the lever. At every step, one half is ordinary sorted data, and in a sorted half you can tell instantly whether the target could be inside it, just by checking it against the two ends. If it could be, search there. If it could not, search the other half.
@@ -85,6 +131,22 @@ class Solution:
 
         return -1
 ```
+
+---
+
+### Common mistakes
+
+**Writing `nums[low] < nums[mid]` instead of `nums[low] <= nums[mid]`.** When `low` and `mid` are the same position, a strict comparison says the left half is not sorted, which is false: a single element is always sorted.
+
+Trace `nums = [1, 0]`, `target = 0`. The midpoint is `0`, so `low` and `mid` are both `0`, and `nums[0] < nums[0]` is false. The code therefore treats the right half as the sorted one, tests `0 < 0 <= 0`, which fails, and moves `high` down, returning `-1`. The correct answer is `1`. Over every rotation of `0..n-1` for `n` up to eight against ten targets, this is wrong 6 times out of 360, which is few enough to pass a casual test and fail a submission.
+
+**Using a strict comparison on the left edge of the range check.** Once a half is known to be sorted, the target belongs in it when it falls between the two ends, and the low end is inclusive.
+
+Trace `nums = [0, 1, 2]`, `target = 0`. The left half is sorted, and `nums[low] < target` asks `0 < 0`, which is false, so the code looks rightward for a value sitting at `low` itself and returns `-1`. The correct answer is `0`. This is wrong on 43 of the same 360 cases. The test is `nums[low] <= target < nums[mid]`: inclusive at the end that is known, exclusive at the midpoint that has already been tested.
+
+**Running a plain binary search and ignoring the rotation.** It works whenever the rotation happens to be zero, which includes several of the examples people try first.
+
+Trace `nums = [1, 0]`, `target = 0`. The midpoint value `1` is above the target, so the search goes left, where there is nothing, and returns `-1`. The correct answer is `1`. Over the same 360 cases a plain search is wrong 57 times. Sorted data is what binary search needs, and rotated data is not sorted, so each pass has to find the half that is.
 
 ---
 

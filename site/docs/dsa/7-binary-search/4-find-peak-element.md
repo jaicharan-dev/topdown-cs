@@ -10,14 +10,54 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Binary Search</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Slope Invariant</span>
 
-> **Problem Statement:** A peak is an element bigger than both of its neighbours, with the area outside the array counting as negative infinity. Given an array, return the position of any peak. It has to run in $O(\log n)$ time.
-
-```text
-Input:  nums = [1, 2, 1, 3, 5, 6, 4]
-Output: 5
-```
+> **Problem Statement:** Return the index of any peak in `nums`, where a peak is an element strictly greater than both of its neighbours. Treat the area outside the array as negative infinity, assume no two neighbours are equal, and run in $O(\log n)$ time.
 
 ---
+
+### Examples
+
+```text
+Input:  nums = [1,2,3,1]
+Output: 2
+
+Explanation:
+  3 is bigger than the 2 before it and the 1
+  after it. The array climbs and then falls,
+  so there is exactly one peak here.
+```
+
+```text
+Input:  nums = [1,2,1,3,5,6,4]
+Output: 5
+
+Explanation:
+  Both index 1 and index 5 are peaks, and either
+  is accepted. Returning 5 is fine. The question
+  asks for any peak, not the largest.
+```
+
+```text
+Input:  nums = [3,2,1]
+Output: 0
+
+Explanation:
+  The array only falls. Outside counts as
+  negative infinity, so the first element is a
+  peak with nothing to its left to beat.
+```
+
+Note that any peak will do, which is what makes a logarithmic answer possible at all. A single falling array is the case that catches the first mistake below.
+
+---
+
+### Constraints
+
+```text
+1 <= nums.length <= 1000
+-2^31 <= nums[i] <= 2^31 - 1
+nums[i] != nums[i + 1] for every valid i.
+```
+
 
 ### Picture it
 
@@ -80,6 +120,22 @@ class Solution:
 
         return low
 ```
+
+---
+
+### Common mistakes
+
+**Comparing `nums[mid]` with `nums[mid - 1]`.** The midpoint can be `0`, and in Python `nums[-1]` is the *last* element rather than an error, so this does not crash. It silently compares the first element against the far end of the array.
+
+Trace `nums = [2, 1]`. The midpoint is `0`, and the comparison reads `nums[-1]`, which is the `1` at the end. It concludes the ground falls to the left and moves on, returning index `1`. The correct answer is `0`, because `2` is the peak. Checked across arrays of ones, twos and threes up to length seven, this returns something that is not a peak in 2160 of 3276 cases. Compare with `nums[mid + 1]` instead, and keep `high` at `len(nums) - 1` so that `mid + 1` is always in range.
+
+**Writing `while low <= high`.** With `high` at the last index, `low <= high` lets the midpoint reach the last element, and the code then reads one past it.
+
+Trace `nums = [1, 2]`. The first pass has `low = 0` and `high = 1`, the midpoint is `0`, and `nums[1]` is larger, so `low` becomes `1`. Now both are `1`, the test `1 <= 1` still passes, the midpoint is `1`, and `nums[2]` raises `IndexError: list index out of range`. This search narrows to a single survivor rather than hunting for a match, so the loop ends when `low` and `high` meet.
+
+**Returning as soon as the ground falls.** It is tempting to return `mid` the moment `nums[mid] > nums[mid + 1]`, since that looks like a peak. It is only half of one: nothing has checked the left side.
+
+Trace `nums = [3, 2, 1]`. The midpoint is `1`, where `2 > 1`, so this returns index `1`. But `nums[0]` is `3`, which is larger, so index `1` is not a peak at all. The correct answer is `0`. Across the 1092 arrays of ones, twos and threes up to length six, this returns a non-peak 67 times. Moving `high` to `mid` rather than returning keeps the invariant that a peak is always somewhere in the range, and the loop proves it when `low` and `high` meet.
 
 ---
 

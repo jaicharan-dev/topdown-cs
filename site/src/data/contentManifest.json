@@ -3739,7 +3739,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "words": 681,
+      "words": 1162,
       "url": "/docs/dsa/binary-search/1-binary-search",
       "leetcode": {
         "number": 704,
@@ -3754,7 +3754,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "words": 648,
+      "words": 1071,
       "url": "/docs/dsa/binary-search/2-search-insert-position",
       "leetcode": {
         "number": 35,
@@ -3769,7 +3769,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "words": 772,
+      "words": 1164,
       "url": "/docs/dsa/binary-search/3-find-first-and-last-position-of-element-in-sorted-array",
       "leetcode": {
         "number": 34,
@@ -3784,7 +3784,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "words": 698,
+      "words": 1212,
       "url": "/docs/dsa/binary-search/4-find-peak-element",
       "leetcode": {
         "number": 162,
@@ -3799,7 +3799,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 731,
+      "words": 1146,
       "url": "/docs/dsa/binary-search/5-search-a-2d-matrix",
       "leetcode": {
         "number": 74,
@@ -3814,7 +3814,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "words": 642,
+      "words": 1077,
       "url": "/docs/dsa/binary-search/6-find-minimum-in-rotated-sorted-array",
       "leetcode": {
         "number": 153,
@@ -3829,7 +3829,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "words": 742,
+      "words": 1243,
       "url": "/docs/dsa/binary-search/7-search-in-rotated-sorted-array",
       "leetcode": {
         "number": 33,
@@ -3844,7 +3844,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "words": 831,
+      "words": 1300,
       "url": "/docs/dsa/binary-search/8-koko-eating-bananas",
       "leetcode": {
         "number": 875,
@@ -3859,7 +3859,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
-      "words": 824,
+      "words": 1269,
       "url": "/docs/dsa/binary-search/9-capacity-to-ship-packages-within-d-days",
       "leetcode": {
         "number": 1011,
@@ -3874,7 +3874,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 10,
-      "words": 891,
+      "words": 1310,
       "url": "/docs/dsa/binary-search/10-split-array-largest-sum",
       "leetcode": {
         "number": 410,
@@ -3889,7 +3889,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 11,
-      "words": 1030,
+      "words": 1507,
       "url": "/docs/dsa/binary-search/11-median-of-two-sorted-arrays",
       "leetcode": {
         "number": 4,

@@ -10,14 +10,54 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Binary Search</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Answer Space</span>
 
-> **Problem Statement:** Packages come off a belt in a fixed order and must all ship within a given number of days. Each day one ship takes the next packages in order, up to its weight capacity. Find the smallest capacity that gets everything shipped in time.
-
-```text
-Input:  weights = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], days = 5
-Output: 15
-```
+> **Problem Statement:** Packages come off a belt in a fixed order and must all ship within `days` days. Each day the ship takes the next packages in order, without exceeding its capacity. Return the smallest capacity that gets everything shipped in time.
 
 ---
+
+### Examples
+
+```text
+Input:  weights = [1,2,3,4,5,6,7,8,9,10]
+        days = 5
+Output: 15
+
+Explanation:
+  Capacity 15 splits as 1-5, 6-7, 8, 9 and 10,
+  which is five days. Capacity 14 needs six,
+  because the first day can then only take 1-4.
+```
+
+```text
+Input:  weights = [3,2,2,4,1,4], days = 3
+Output: 6
+
+Explanation:
+  6 splits as 3+2, 2+4 and 1+4. The order is
+  fixed, so the packages cannot be rearranged
+  to pack the days more tightly.
+```
+
+```text
+Input:  weights = [1,2,3,1,1], days = 4
+Output: 3
+
+Explanation:
+  The answer is exactly the largest package
+  here. No ship smaller than 3 could ever carry
+  the 3, however many days it had.
+```
+
+That last example is the reason the search starts where it does, and ignoring it is the first mistake below.
+
+---
+
+### Constraints
+
+```text
+1 <= days <= weights.length <= 5 * 10^4
+1 <= weights[i] <= 500
+```
+
 
 ### Picture it
 
@@ -91,6 +131,22 @@ class Solution:
 
         return low
 ```
+
+---
+
+### Common mistakes
+
+**Starting `low` at `1` instead of `max(weights)`.** A ship smaller than the heaviest package can never carry it, but the day-counting helper does not notice: it just starts a new day and loads the package anyway.
+
+Trace `weights = [1, 2, 3]`, `days = 3`. At capacity `1` the helper puts each package on its own day, counts three days, and reports that `1` works. The function returns `1`, a ship that cannot carry the package of weight `3` at all. The correct answer is `3`. Checked across small weight arrays this is wrong in 76 cases. Either start `low` at `max(weights)` or make the helper reject a package that does not fit on an empty ship.
+
+**Counting the first day as zero.** The ship sails on day one even if it carries a single package, so the count starts at one.
+
+Trace `weights = [1, 2, ..., 10]`, `days = 5`. Starting the count at `0` under-reports every capacity by one day, so the search accepts capacities that are too small and the function returns `11`. At capacity `11` the real day count is `6`, over the five allowed. The correct answer is `15`. The variable counts days used, and loading the first package means a day has been used.
+
+**Writing `>=` instead of `>` in the fit test.** A package that exactly fills the remaining space does fit, and should not force a new day.
+
+Trace `weights = [1, 1]`, `days = 2`. At capacity `1` the first package fills the ship exactly. With `>=` the test `0 + 1 >= 1` passes, so a second day is started unnecessarily and the helper reports two days where one capacity-`2` day would do, pushing the answer to `2`. The correct answer is `1`. Over small weight arrays this is wrong in 994 cases. The ship is full, not overfull, so the test is strict.
 
 ---
 

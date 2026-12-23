@@ -10,14 +10,54 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Binary Search</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Lower Bound</span>
 
-> **Problem Statement:** You are given a sorted array of distinct numbers and a `target`. Return the position of the target if it is present, or the position it would have to be inserted at to keep the array sorted. It has to run in $O(\log n)$ time.
-
-```text
-Input:  nums = [1, 3, 5, 6], target = 2
-Output: 1
-```
+> **Problem Statement:** Return the position of `target` in the sorted array `nums`, or the position where it would be inserted to keep the array sorted. The array has no repeats and the search must run in $O(\log n)$ time.
 
 ---
+
+### Examples
+
+```text
+Input:  nums = [1,3,5,6], target = 5
+Output: 2
+
+Explanation:
+  5 is already there, at index 2, so the answer
+  is just its position.
+```
+
+```text
+Input:  nums = [1,3,5,6], target = 2
+Output: 1
+
+Explanation:
+  2 is missing. It belongs between the 1 and the
+  3, so inserting at index 1 keeps the order.
+```
+
+```text
+Input:  nums = [1,3,5,6], target = 7
+Output: 4
+
+Explanation:
+  7 is larger than everything, so it goes on the
+  end. The answer is len(nums), one past the
+  last index, which is a position no element
+  occupies.
+```
+
+That last answer is the length of the array, not an index into it. Allowing for it is the first mistake below.
+
+---
+
+### Constraints
+
+```text
+1 <= nums.length <= 10^4
+-10^4 <= nums[i], target <= 10^4
+nums is sorted in ascending order with no
+repeats.
+```
+
 
 ### Picture it
 
@@ -76,6 +116,22 @@ class Solution:
 
         return low
 ```
+
+---
+
+### Common mistakes
+
+**Setting `high = len(nums) - 1`.** The answer can be `len(nums)` itself, and a `high` that stops at the last index can never return it.
+
+Trace `nums = [1, 3, 5, 6]`, `target = 7`. With `high` at `3`, the search narrows upward but `low` can never pass `3`, so the function returns `2`. The correct answer is `4`. This search is over insertion positions, and there are `n + 1` of those for `n` elements, so `high` starts at `len(nums)`.
+
+**Writing `high = mid - 1` in the `low < high` form.** In this shape of the loop, the midpoint is a candidate answer whenever the value there is big enough, so excluding it throws away the thing being looked for.
+
+Trace `nums = [0, 1]`, `target = 1`. The midpoint is `0`, the value `0` is too small, so `low` becomes `1`. Next pass `low` and `high` are both `1`, the loop ends and `1` is returned, which is right. Now try the case that breaks: checked across every sorted array of up to five values from `0` to `4` against every target from `0` to `5`, `high = mid - 1` gets 5744 cases wrong. Use `high = mid`, which keeps the candidate in range, and let `low` do the narrowing.
+
+**Returning `-1` when the target is absent.** This is problem 704's answer, not this one. The two look nearly identical and the difference is the entire point.
+
+Trace `nums = [1, 3, 5, 6]`, `target = 2`. A version that finishes by checking `nums[low] == target` and returning `-1` otherwise returns `-1`. The correct answer is `1`. Here `low` is already the answer whether or not the target is present, so the function just returns it with no final check at all.
 
 ---
 

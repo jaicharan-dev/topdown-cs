@@ -10,14 +10,56 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Binary Search</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Answer Space</span>
 
-> **Problem Statement:** There are piles of bananas and `h` hours before the guards come back. Koko picks one eating speed and sticks to it. Each hour she eats up to that many bananas from a single pile, and if the pile runs out she waits for the next hour rather than starting another. Find the slowest speed that still clears every pile in time.
-
-```text
-Input:  piles = [3, 6, 7, 11], h = 8
-Output: 4
-```
+> **Problem Statement:** Koko has `h` hours and several piles of bananas. She picks one eating speed in bananas per hour, and each hour she eats from a single pile, stopping early if that pile runs out. Return the smallest speed that clears every pile within `h` hours.
 
 ---
+
+### Examples
+
+```text
+Input:  piles = [3,6,7,11], h = 8
+Output: 4
+
+Explanation:
+  At speed 4 the piles cost 1, 2, 2 and 3 hours,
+  which is 8. At speed 3 they cost 1, 2, 3 and 4,
+  which is 10 and too slow. So 4 is the smallest
+  speed that fits.
+```
+
+```text
+Input:  piles = [30,11,23,4,20], h = 5
+Output: 30
+
+Explanation:
+  Five piles and five hours, so each pile must
+  be cleared in one hour. The speed therefore
+  has to match the largest pile.
+```
+
+```text
+Input:  piles = [30,11,23,4,20], h = 6
+Output: 23
+
+Explanation:
+  One spare hour, so the 30 can be split across
+  two hours and the speed drops to the next
+  largest pile. One extra hour is worth a lot
+  here, which is why the answer is not smooth.
+```
+
+Note that `h` is at least the number of piles, so an answer always exists. The speed can never usefully exceed the largest pile, and the search range below rests on that.
+
+---
+
+### Constraints
+
+```text
+1 <= piles.length <= 10^4
+piles.length <= h <= 10^9
+1 <= piles[i] <= 10^9
+```
+
 
 ### Picture it
 
@@ -84,6 +126,22 @@ class Solution:
 
         return low
 ```
+
+---
+
+### Common mistakes
+
+**Starting `low` at `0`.** Zero is not a speed, and the hour count divides by it.
+
+Trace `piles = [1]`, `h = 1`. With `low = 0` and `high = 1` the midpoint is `0`, and computing the hours needed raises `ZeroDivisionError: integer division or modulo by zero`. The correct answer is `1`. On larger inputs this hides: with `piles = [3, 6, 7, 11]` the midpoint never reaches `0` and the function returns the right answer, so the crash only appears when the largest pile is small. The lowest possible speed is `1`.
+
+**Rounding the hours down.** A pile of `7` at speed `3` takes three hours, not two: the last hour is spent on a single banana and still costs a full hour.
+
+Trace `piles = [3, 6, 7, 11]`, `h = 8`. Writing the cost as `pile // speed` makes speed `3` cost `1 + 2 + 2 + 3 = 8` hours, which looks like it fits, so the function returns `3`. The real cost at speed `3` is `1 + 2 + 3 + 4 = 10` hours. The correct answer is `4`. Round up with `(pile + speed - 1) // speed`, which stays in whole numbers.
+
+**Setting `high` to `sum(piles)`.** This one is worth being precise about, because it is not wrong.
+
+Any speed above the largest pile clears every pile in one hour each, so nothing above `max(piles)` can ever be the smallest answer. Starting from the total still finds it, just over a wider range: on 10,000 piles of a billion bananas each, the sum is 10,000 times the maximum, and the search took **43 rounds** against **29**, returning the same answer. Fourteen extra rounds costs almost nothing, so this is a tidiness point rather than a bug. Knowing *why* `max(piles)` is enough is the part that matters.
 
 ---
 

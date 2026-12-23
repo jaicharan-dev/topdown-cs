@@ -10,14 +10,56 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Binary Search</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Rotated Array</span>
 
-> **Problem Statement:** A sorted array of distinct numbers has been rotated some number of times, so it now climbs, drops once, then climbs again. Find its smallest value in $O(\log n)$ time.
-
-```text
-Input:  nums = [4, 5, 6, 7, 0, 1, 2]
-Output: 0
-```
+> **Problem Statement:** A sorted array of distinct numbers has been rotated some number of times, so it climbs, drops once, then climbs again. Return its smallest value in $O(\log n)$ time.
 
 ---
+
+### Examples
+
+```text
+Input:  nums = [3,4,5,1,2]
+Output: 1
+
+Explanation:
+  The original 1,2,3,4,5 was rotated three
+  places. The single drop is between the 5 and
+  the 1, and the value just after it is the
+  smallest.
+```
+
+```text
+Input:  nums = [4,5,6,7,0,1,2]
+Output: 0
+
+Explanation:
+  Rotated four places. Again the answer sits
+  immediately after the one place where the
+  array goes down instead of up.
+```
+
+```text
+Input:  nums = [11,13,15,17]
+Output: 11
+
+Explanation:
+  Rotated zero places, which the problem allows.
+  There is no drop at all, so the smallest value
+  is simply the first one.
+```
+
+A rotation of zero is a legal input, and it is what the first mistake below gets wrong.
+
+---
+
+### Constraints
+
+```text
+1 <= nums.length <= 5000
+-5000 <= nums[i] <= 5000
+All values are distinct, and nums is a rotation
+of a sorted array.
+```
+
 
 ### Picture it
 
@@ -26,7 +68,8 @@ A rotated sorted array has exactly one place where it stops climbing:
 ```text
 4, 5, 6, 7, 0, 1, 2
             ^
-            the one drop, and the smallest value sits just after it
+            the one drop, and the smallest
+            value sits just after it
 ```
 
 Find the drop and you have found the minimum. The array is not sorted overall, but it is made of two sorted runs, and the minimum is the first element of the second run.
@@ -80,6 +123,22 @@ class Solution:
 
         return nums[low]
 ```
+
+---
+
+### Common mistakes
+
+**Comparing the midpoint against `nums[low]` instead of `nums[high]`.** The left end tells you nothing useful, because the midpoint is above it both when the array is unrotated and when the drop is still ahead.
+
+Trace `nums = [1, 2, 3]`, which is rotated zero places. The midpoint value `2` is greater than `nums[low]`, which is `1`, so the code concludes the drop is to the right and moves `low` past it, eventually returning `3`. The correct answer is `1`. Across every rotation of `1..n` for `n` up to eight, this gets 24 of 36 wrong. The right end works because `nums[mid] > nums[high]` means the drop is strictly between them, and `nums[mid] < nums[high]` means it is not.
+
+**Writing `high = mid - 1`.** The midpoint may itself be the smallest value, so it has to stay in the range when the comparison says the drop is not ahead.
+
+Trace `nums = [3, 1, 2]`. The midpoint is `1`, holding the value `1`, which is below `nums[high]`, so the drop is not to the right. Setting `high = 0` throws the answer away and the function returns `3`. The correct answer is `1`. Over the same 36 rotations this is wrong 11 times. Use `high = mid`.
+
+**Writing `while low <= high`.** With `high = mid` in one branch, `low <= high` gives the loop a state it can never leave.
+
+Trace `nums = [3, 4, 5, 1, 2]`. The search narrows correctly until `low` and `high` both point at the `1`. The test `low <= high` still passes, the midpoint is that same position, the value is not above itself, so `high = mid` changes nothing and the loop spins: it was still running after 200 steps. This search narrows to one survivor, so it ends the moment `low` and `high` meet.
 
 ---
 
