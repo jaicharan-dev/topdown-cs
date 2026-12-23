@@ -12,12 +12,45 @@ sidebar_class_name: sidebar-easy
 
 > **Problem Statement:** Given a positive integer, count the `1`s in its binary form.
 
+---
+
+### Examples
+
 ```text
 Input:  n = 11
 Output: 3
+
+Explanation:
+  11 is 1011 in binary, which holds three 1s.
 ```
 
+```text
+Input:  n = 128
+Output: 1
+
+Explanation:
+  10000000. One 1 and seven 0s, so the loop runs
+  once rather than eight times.
+```
+
+```text
+Input:  n = 2147483645
+Output: 30
+
+Explanation:
+  Thirty-one bits with a single 0 among them.
+```
+
+Subtracting one flips the lowest `1` to `0` and every `0` below it to `1`, so the AND clears exactly that bit.
+
 ---
+
+### Constraints
+
+```text
+1 <= n <= 2^31 - 1
+```
+
 
 ### Picture it
 
@@ -81,6 +114,22 @@ class Solution:
 
         return count
 ```
+
+---
+
+### Common mistakes
+
+**Writing `n &= n + 1` instead of `n - 1`.** Adding one carries upward and the loop can stop making progress.
+
+Trace `n = 11`, which is `1011`. The first step gives `1011 & 1100`, which is `1000`, or 8. The next gives `1000 & 1001`, which is `1000` again, and the value never changes, so the loop does not terminate: a counted run gave up after 200 rounds. On `n = 128` the same thing happens immediately. Subtracting is what borrows downward and clears a bit.
+
+**Testing `while n > 1`.** The last remaining bit then goes uncounted.
+
+Trace `n = 1`. The loop body never runs and the answer is `0`. The correct answer is `1`. Larger inputs are unaffected, because clearing the lowest `1` of a number with one bit left jumps straight to `0` and never passes through `1`, so only an input of exactly `1` fails. A single quiet edge case is harder to notice than a wrong answer everywhere.
+
+**Shifting right and counting every step.** That counts how many bits the number occupies, not how many are set.
+
+Trace `n = 128`, which is `10000000`. The answer is `8`. The correct answer is `1`. On `n = 11` it gives `4` against a correct `3`, and on `n = 2147483645` it gives `31` against `30`. A right-shift loop can be made to work by adding `n & 1` each round instead of a flat `1`, but then it always runs once per bit, where clearing the lowest `1` runs once per `1`.
 
 ---
 

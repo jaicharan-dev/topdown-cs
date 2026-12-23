@@ -12,12 +12,47 @@ sidebar_class_name: sidebar-easy
 
 > **Problem Statement:** Given an integer, say whether it is a power of two.
 
+---
+
+### Examples
+
+```text
+Input:  n = 1
+Output: true
+
+Explanation:
+  2 to the power 0.
+```
+
 ```text
 Input:  n = 16
 Output: true
+
+Explanation:
+  10000 in binary. A power of two has exactly one
+  1 bit.
 ```
 
+```text
+Input:  n = 0
+Output: false
+
+Explanation:
+  Zero has no 1 bits, so it passes the bitwise
+  test and still is not a power of two. This is
+  what the positive guard is for.
+```
+
+Zero passes the bitwise test, which is why the guard comes first.
+
 ---
+
+### Constraints
+
+```text
+-2^31 <= n <= 2^31 - 1
+```
+
 
 ### Picture it
 
@@ -38,8 +73,10 @@ So the question becomes: does this number have exactly one `1` bit?
 And the identity from Number of 1 Bits answers it in one step. Since `n & (n - 1)` erases the lowest set bit, a number with exactly one set bit becomes **zero**, while a number with more than one keeps something.
 
 ```text
-16 & 15  =  10000 & 01111  =  0        one bit, so nothing remains
-12 & 11  =  1100  & 1011   =  1000     two bits, so something remains
+16 & 15  =  10000 & 01111  =  0
+   one bit, so nothing remains
+12 & 11  =  1100 & 1011  =  1000
+   two bits, so something remains
 ```
 
 ---
@@ -80,6 +117,22 @@ class Solution:
         # the guard matters: zero passes the bitwise test but is not a power
         return n > 0 and (n & (n - 1)) == 0
 ```
+
+---
+
+### Common mistakes
+
+**Leaving out the `n > 0` guard.** Zero has no bits set, so `0 & -1` is `0` and the test passes.
+
+Trace `n = 0`. Without the guard the answer is `true`. The correct answer is `false`. Every other input is fine, including the negatives, since `-16 & -17` is not zero. One input out of four billion is wrong, which is exactly the kind of case a quick test misses.
+
+**Writing `n >= 0` instead of `n > 0`.** That admits the one value the guard exists to exclude.
+
+Trace `n = 0`. The answer is `true`. The correct answer is `false`. Negatives are still rejected and every positive power of two is still accepted, so the only difference from the correct code is the single case it was written to handle.
+
+**Testing whether the number is even.** Every power of two above one is even, and most even numbers are not powers of two.
+
+Trace `n = 6`. Testing `n % 2 == 0` gives `true`. The correct answer is `false`. On `n = 12` it also gives `true`, and on `n = 1` it gives `false` where the answer is `true`, since 1 is odd and is still `2` to the power `0`. Being even means the lowest bit is `0`; being a power of two means exactly one bit is `1` anywhere in the number.
 
 ---
 

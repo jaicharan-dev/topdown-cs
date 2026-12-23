@@ -12,12 +12,47 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Add two integers without using `+` or `-`.
 
+---
+
+### Examples
+
+```text
+Input:  a = 1, b = 2
+Output: 3
+
+Explanation:
+  01 and 10 share no column, so the XOR alone
+  gives the answer and no carry is generated.
+```
+
 ```text
 Input:  a = 2, b = 3
 Output: 5
+
+Explanation:
+  10 and 11. The XOR gives 01 and the carry gives
+  100, which loops round to 101.
 ```
 
+```text
+Input:  a = -2, b = -3
+Output: -5
+
+Explanation:
+  Negatives are handled by working in 32 bits and
+  reading the result back as signed.
+```
+
+XOR adds each column and ignores the carry; AND finds the carries, and shifting moves them one place left.
+
 ---
+
+### Constraints
+
+```text
+-1000 <= a, b <= 1000
+```
+
 
 ### Picture it
 
@@ -86,6 +121,22 @@ class Solution:
         # read the result back as a signed 32-bit number
         return a if a <= LIMIT else ~(a ^ MASK)
 ```
+
+---
+
+### Common mistakes
+
+**No 32-bit mask.** Python integers have no fixed width, so a negative value carries upward for ever.
+
+Trace `a = -1`, `b = 1`. Without masking, the loop does not terminate: a counted run gave up after 300 rounds. In Python a negative number behaves like an infinite run of leading `1`s, so the carry keeps finding another place to go. Masking with `0xFFFFFFFF` after each step is what gives the arithmetic a fixed width to wrap in. Note that `-2 + -3` happens to work unmasked, so this needs one negative and one positive to show up.
+
+**Not shifting the carry left.** A carry belongs in the next column, not the one it came from.
+
+Trace `a = 2`, `b = 3`. With `carry = a & b` and no `<< 1` the answer is `3`. The correct answer is `5`. On `a = 5`, `b = 7` it gives `7` against a correct `12`. The AND finds the columns where both bits are `1`, and that is precisely where a carry is generated into the column above.
+
+**Not converting the result back to a signed value.** After masking, a negative answer sits in the array as a large positive number.
+
+Trace `a = -2`, `b = -3`. Returning `a` directly gives `4294967291`. The correct answer is `-5`. Positive results such as `1 + 2` are unaffected, and so is `5 + -3`, because the answer is positive. The last line checks whether the top bit is set and, if it is, maps the value back down through `~(a ^ MASK)`.
 
 ---
 

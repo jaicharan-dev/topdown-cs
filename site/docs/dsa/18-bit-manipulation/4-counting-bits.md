@@ -12,12 +12,45 @@ sidebar_class_name: sidebar-easy
 
 > **Problem Statement:** Given a number `n`, return a list where entry `i` is the count of `1`s in the binary form of `i`, for every `i` from `0` to `n`.
 
+---
+
+### Examples
+
 ```text
-Input:  n = 5
-Output: [0, 1, 1, 2, 1, 2]
+Input:  n = 2
+Output: [0,1,1]
+
+Explanation:
+  0 is 0, 1 is 1, 2 is 10.
 ```
 
+```text
+Input:  n = 5
+Output: [0,1,1,2,1,2]
+
+Explanation:
+  0, 1, 10, 11, 100, 101.
+```
+
+```text
+Input:  n = 0
+Output: [0]
+
+Explanation:
+  The list includes n itself, so its length is
+  n + 1.
+```
+
+Clearing the lowest `1` of `i` always lands on a smaller number, whose answer is already in the list.
+
 ---
+
+### Constraints
+
+```text
+0 <= n <= 10^5
+```
+
 
 ### Picture it
 
@@ -77,6 +110,22 @@ class Solution:
 
         return bits
 ```
+
+---
+
+### Common mistakes
+
+**Starting the loop at zero.** Zero has no lowest `1` to clear, and `0 & -1` is `0`, so the entry reads itself.
+
+Trace `n = 2`. Running from `0` gives `[1,2,2]`. The correct answer is `[0,1,1]`. On `n = 5` it gives `[1,2,2,3,2,3]` against `[0,1,1,2,1,2]`. Every entry is one too large, because `bits[0]` becomes `1` and every other entry is built on it. Zero holds no `1`s, which is the one answer the list starts with.
+
+**Using `bits[i - 1]` instead of `bits[i & (i - 1)]`.** The previous number is not the number with the lowest `1` removed.
+
+Trace `n = 5`. This gives `[0,1,2,3,4,5]`, which is just the index. The correct answer is `[0,1,1,2,1,2]`. The two expressions agree only when `i` is `1`, so the error appears from `i = 2` onwards. Removing the lowest `1` always jumps to a smaller number, but not usually the one directly below.
+
+**Using `bits[i >> 1]` without adding the lowest bit.** Shifting right drops a bit, and whether that bit was a `1` has to be put back.
+
+Trace `n = 5`. With `bits[i] = bits[i >> 1]` the answer is `[0,0,0,0,0,0]`. The correct answer is `[0,1,1,2,1,2]`. The shift form works written as `bits[i >> 1] + (i & 1)`, since it drops exactly one bit and `i & 1` says what that bit was. Here nothing is ever added, so every entry inherits zero.
 
 ---
 

@@ -3094,7 +3094,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "words": 554,
+      "words": 842,
       "url": "/docs/dsa/bit-manipulation/1-single-number",
       "leetcode": {
         "number": 136,
@@ -3109,7 +3109,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "words": 585,
+      "words": 910,
       "url": "/docs/dsa/bit-manipulation/2-missing-number",
       "leetcode": {
         "number": 268,
@@ -3124,7 +3124,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
-      "words": 567,
+      "words": 917,
       "url": "/docs/dsa/bit-manipulation/3-number-of-1-bits",
       "leetcode": {
         "number": 191,
@@ -3139,7 +3139,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
-      "words": 654,
+      "words": 965,
       "url": "/docs/dsa/bit-manipulation/4-counting-bits",
       "leetcode": {
         "number": 338,
@@ -3154,7 +3154,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 5,
-      "words": 607,
+      "words": 930,
       "url": "/docs/dsa/bit-manipulation/5-power-of-two",
       "leetcode": {
         "number": 231,
@@ -3169,7 +3169,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "words": 687,
+      "words": 1060,
       "url": "/docs/dsa/bit-manipulation/6-sum-of-two-integers",
       "leetcode": {
         "number": 371,

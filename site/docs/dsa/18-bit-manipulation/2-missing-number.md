@@ -12,12 +12,49 @@ sidebar_class_name: sidebar-easy
 
 > **Problem Statement:** An array holds `n` distinct numbers taken from the range `0` to `n`. Return the one missing from it.
 
+---
+
+### Examples
+
 ```text
-Input:  nums = [3, 0, 1]
+Input:  nums = [3,0,1]
 Output: 2
+
+Explanation:
+  Three numbers from the range 0 to 3, so 2 is
+  the one left out.
 ```
 
+```text
+Input:  nums = [0,1]
+Output: 2
+
+Explanation:
+  The missing number can be n itself, which is
+  past the last index.
+```
+
+```text
+Input:  nums = [1]
+Output: 0
+
+Explanation:
+  It can also be 0.
+```
+
+The indices run from `0` to `n - 1` and the numbers from `0` to `n`, so `n` itself has to be supplied by hand.
+
 ---
+
+### Constraints
+
+```text
+n == nums.length
+1 <= n <= 10^4
+0 <= nums[i] <= n
+All the numbers in nums are distinct.
+```
+
 
 ### Picture it
 
@@ -74,6 +111,22 @@ class Solution:
 
         return total
 ```
+
+---
+
+### Common mistakes
+
+**Starting `total` at zero.** `n` never appears as an index, so nothing else introduces it.
+
+Trace `[0,1]`. With `total = 0` the answer is `0`. The correct answer is `2`. On `[3,0,1]` it gives `1` against a correct `2`, and on `[1]` it gives `1` where the answer is `0`. Seeding with `len(nums)` is what puts `n` into the XOR alongside the indices `0` to `n - 1`.
+
+**XORing only the values and not the indices.** Without the indices there is nothing for the present values to cancel against.
+
+Trace `[3,0,1]`. With `total ^= value` the answer is `1`. The correct answer is `2`. On `[0,1]` it gives `3` against `2`, and on the nine-element example it gives `0` against `8`. Every number from `0` to `n` appears exactly once across the indices and the values put together, except the missing one, which appears only as an index, and that is why it survives.
+
+**Seeding with `len(nums) - 1`.** The largest index is `n - 1`, and that one already comes from `enumerate`.
+
+Trace `[3,0,1]`. The answer is `3`. The correct answer is `2`. On `[0,1]` it gives `1` against `2`, and on the nine-element example `9` against `8`. The value supplied by hand is `n`, the number past the end of the index range, not the last index.
 
 ---
 

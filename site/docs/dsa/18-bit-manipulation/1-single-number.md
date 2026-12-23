@@ -12,12 +12,49 @@ sidebar_class_name: sidebar-easy
 
 > **Problem Statement:** Every value in the array appears twice except one. Find it, in linear time and constant extra memory.
 
+---
+
+### Examples
+
 ```text
-Input:  nums = [4, 1, 2, 1, 2]
-Output: 4
+Input:  nums = [2,2,1]
+Output: 1
+
+Explanation:
+  The two 2s cancel each other, leaving 1.
 ```
 
+```text
+Input:  nums = [4,1,2,1,2]
+Output: 4
+
+Explanation:
+  The pairs are scattered rather than adjacent,
+  which does not matter: XOR cancels them in any
+  order.
+```
+
+```text
+Input:  nums = [1]
+Output: 1
+
+Explanation:
+  A single element, with no pair to cancel.
+```
+
+XOR cancels equal values and ignores order, which is exactly what the constraints ask for.
+
 ---
+
+### Constraints
+
+```text
+1 <= nums.length <= 3 * 10^4
+-3 * 10^4 <= nums[i] <= 3 * 10^4
+Every element appears twice except one, which
+appears once.
+```
+
 
 ### Picture it
 
@@ -76,6 +113,22 @@ class Solution:
 
         return total
 ```
+
+---
+
+### Common mistakes
+
+**Using `|` instead of `^`.** OR accumulates bits and never clears them.
+
+Trace `[2,2,1]`. With `total |= value` the answer is `3`, which is `2 | 1`. The correct answer is `1`. On `[4,1,2,1,2]` it gives `7`. OR only ever sets bits, so the result is the union of every value in the array and the duplicates never cancel.
+
+**Seeding `total` with `nums[0]` and still looping over the whole array.** The first element is then counted twice and cancels itself.
+
+Trace `[4,1,2,1,2]`. The answer is `0`. The correct answer is `4`. On `[1]` it also gives `0` where the answer is `1`, and on `[2,2,1]` it gives `3`. Starting at `0` is right because `0 ^ x` is `x`; seeding with an element means that element has to be skipped.
+
+**Using `&` instead of `^`.** AND keeps only the bits every value shares.
+
+Trace `[2,2,1]`. The answer is `0`, because `2 & 1` is `0`. The correct answer is `1`. On `[4,1,2,1,2]` it also gives `0`. AND narrows towards zero with each step, so on almost any array it returns `0`, which is at least an obviously suspicious answer.
 
 ---
 
