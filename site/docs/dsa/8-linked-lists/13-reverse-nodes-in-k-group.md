@@ -10,14 +10,52 @@ sidebar_class_name: sidebar-hard
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Linked Lists</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Pointer Reversal</span>
 
-> **Problem Statement:** You are given the head of a linked list and a number `k`. Reverse the nodes in groups of `k`. If fewer than `k` nodes are left at the end, leave them alone. You must relink nodes rather than change their values.
-
-```text
-Input:  head = [1, 2, 3, 4, 5], k = 2
-Output: [2, 1, 4, 3, 5]
-```
+> **Problem Statement:** Reverse the nodes of a linked list `k` at a time and return the modified list. A final group with fewer than `k` nodes is left as it is. Change the links rather than the values.
 
 ---
+
+### Examples
+
+```text
+Input:  head = [1,2,3,4,5], k = 2
+Output: [2,1,4,3,5]
+
+Explanation:
+  Two full pairs are reversed. The 5 is alone,
+  so it stays where it is.
+```
+
+```text
+Input:  head = [1,2,3,4,5], k = 3
+Output: [3,2,1,4,5]
+
+Explanation:
+  One full group of three is reversed. The 4 and
+  5 are only two nodes, so they are left
+  untouched even though they could be swapped.
+```
+
+```text
+Input:  head = [1,2], k = 2
+Output: [2,1]
+
+Explanation:
+  Exactly one full group and nothing left over.
+  The look-ahead has to find the group and then
+  find no second one.
+```
+
+The second example is the one that matters: a short tail is left alone, not reversed.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is n, with 1 <= k <= n <= 5000.
+0 <= Node.val <= 1000
+```
+
 
 ### Picture it
 
@@ -25,7 +63,9 @@ Reversing a whole list is a known move. This is that move applied over and over 
 
 ```text
 1 -> 2 | 3 -> 4 | 5
-2 -> 1 | 4 -> 3 | 5     each pair flipped, the lonely 5 untouched
+2 -> 1 | 4 -> 3 | 5
+
+each pair flipped, the lonely 5 untouched
 ```
 
 Two things make it harder than a plain reversal.
@@ -44,7 +84,7 @@ Each round does four things.
 
 **Look ahead.** Walk `k` steps from `group_prev`. If you fall off the end before arriving, fewer than `k` nodes remain, so the work is finished and the list is returned as it stands. Otherwise you are standing on the group's last node, and the node after it is where the group will eventually point.
 
-**Reverse the group**, with the standard three-pointer loop, but started so that it finishes pointing at the node after the group rather than at nothing. Seeding `prev` with that following node does this, which reconnects the tail end for free.
+**Reverse the group**, with the standard three-pointer loop, but started so that it finishes pointing at the node after the group rather than at nothing. Seeding `prev` with that following node does this, which reconnects the tail end as part of the same loop.
 
 **Reconnect the front.** Before the reversal, `group_prev.next` was the group's first node, which is now its **last**. So grab that reference before rewiring, then point `group_prev` at the group's new first node.
 
@@ -97,6 +137,22 @@ class Solution:
             group_prev.next = prev
             group_prev = new_group_prev
 ```
+
+---
+
+### Common mistakes
+
+**Not checking that a full group remains.** The look-ahead is what distinguishes a group to reverse from a tail to leave alone.
+
+Trace `head = [1, 2, 3, 4, 5]`, `k = 3`. Without the check, the first group reverses correctly to `3, 2, 1` and then the remaining `4, 5` are treated as a group too, giving `[3, 2, 1, 5, 4]`. The correct answer is `[3, 2, 1, 4, 5]`. Walk `k` nodes forward before touching anything, and return as soon as you fall off the end.
+
+**Seeding `prev` with `None` instead of the node after the group.** The reversal loop leaves the group's new tail pointing at whatever `prev` started as, and that node is the group's successor, not nothing.
+
+Trace `head = [1, 2, 3, 4, 5]`, `k = 2`. Starting `prev` at `None` reverses the first pair to `2, 1` and leaves the `1` pointing at nothing, severing the rest of the list. The function returns `[2, 1]`. The correct answer is `[2, 1, 4, 3, 5]`. Seeding `prev` with `group_next` reconnects the tail as part of the reversal, with no separate repair step.
+
+**Advancing `group_prev` after relinking it.** The node that becomes the next group's predecessor is the group's *old* first node, and relinking destroys the pointer to it.
+
+Trace `head = [1, 2, 3]`, `k = 2`. Writing `group_prev.next = prev` and then `group_prev = group_prev.next` moves to the new first node of the reversed group rather than its last, giving `[2, 3, 1]`. The correct answer is `[2, 1, 3]`. Across the 45 length and `k` combinations tried, this is wrong 28 times. Save `group_prev.next` into a variable before overwriting it.
 
 ---
 

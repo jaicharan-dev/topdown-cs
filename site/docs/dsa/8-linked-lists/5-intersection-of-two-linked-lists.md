@@ -10,15 +10,59 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Linked Lists</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Two Pointers</span>
 
-> **Problem Statement:** You are given the heads of two linked lists that may join and share a tail. Return the node where they join, or nothing if they never do.
-
-```text
-listA = [4, 1, 8, 4, 5]
-listB = [5, 6, 1, 8, 4, 5]
-Output: the node holding 8
-```
+> **Problem Statement:** Two linked lists may join at some node and share every node after it. Return that first shared node, or `null` if they never join. Use $O(1)$ extra space and do not modify either list.
 
 ---
+
+### Examples
+
+```text
+Input:
+  listA = [4,1] + [8,4,5]
+  listB = [5,6,1] + [8,4,5]
+Output: the node holding 8
+
+Explanation:
+  They join at the 8 and share the rest. Note
+  that a 4 and a 1 appear on both sides before
+  the junction, so equal values prove nothing.
+```
+
+```text
+Input:
+  listA = [1,9,1] + [2,4]
+  listB = [3] + [2,4]
+Output: the node holding 2
+
+Explanation:
+  The run-ups are 3 and 1 nodes long. Lengths
+  differing is the normal case, and is what the
+  two walks have to cancel out.
+```
+
+```text
+Input:  listA = [2,6,4], listB = [1,5]
+Output: null
+
+Explanation:
+  No shared node at all. Both walks have to end
+  together on nothing, which is how the loop
+  terminates.
+```
+
+The last example is the one that decides whether the loop ever stops, and it is the second mistake below.
+
+---
+
+### Constraints
+
+```text
+1 <= m, n <= 3 * 10^4
+1 <= Node.val <= 10^5
+The lists either share a suffix or share
+nothing at all.
+```
+
 
 ### Picture it
 
@@ -77,6 +121,22 @@ class Solution:
 
         return a   # the junction, or None if the lists never join
 ```
+
+---
+
+### Common mistakes
+
+**Matching on value rather than identity.** The question asks for a shared *node*, and the same number can easily appear in both run-ups.
+
+Trace `listA = [4,1] + [8,4,5]` and `listB = [5,6,1] + [8,4,5]`. Comparing values finds the `4` at the front of list A against the `4` in the shared tail and reports that as the junction. The correct answer is the `8`. Two nodes are the same node only when `is` says so.
+
+**Switching lists on `a.next` instead of `a`.** The `None` at the end of each list is a step that both walks must take, because it is what makes the two paths the same total length.
+
+Trace `listA = [1]` and `listB = [2]`, which never join. Switching one node early means pointer `a` covers `1` then `2` then `1` for ever, and `b` covers `2` then `1` then `2`, and they are never equal at the same moment. The loop does not terminate: it was still running after 2000 steps. The correct answer is `null`. Written as `a = a.next if a else headB`, both walks pass through `None`, and if the lists never join they arrive there together and the loop ends with `a` as `None`.
+
+**Walking both lists in step without switching.** This works only when the two run-ups happen to be the same length.
+
+Trace the first example again, where list A is five nodes and list B is six. Walking in lockstep, the pointers reach the junction one step apart and are never on it together, so the function returns `null`. The correct answer is the `8`. Switching to the other list after finishing your own is what makes both pointers travel `m + n` nodes, so they arrive in step.
 
 ---
 

@@ -3904,7 +3904,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "words": 634,
+      "words": 969,
       "url": "/docs/dsa/linked-lists/1-reverse-linked-list",
       "leetcode": {
         "number": 206,
@@ -3919,7 +3919,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "words": 715,
+      "words": 1102,
       "url": "/docs/dsa/linked-lists/2-merge-two-sorted-lists",
       "leetcode": {
         "number": 21,
@@ -3934,7 +3934,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
-      "words": 647,
+      "words": 1033,
       "url": "/docs/dsa/linked-lists/3-linked-list-cycle",
       "leetcode": {
         "number": 141,
@@ -3949,7 +3949,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 4,
-      "words": 600,
+      "words": 976,
       "url": "/docs/dsa/linked-lists/4-middle-of-the-linked-list",
       "leetcode": {
         "number": 876,
@@ -3964,7 +3964,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 5,
-      "words": 699,
+      "words": 1151,
       "url": "/docs/dsa/linked-lists/5-intersection-of-two-linked-lists",
       "leetcode": {
         "number": 160,
@@ -3979,7 +3979,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 6,
-      "words": 693,
+      "words": 1088,
       "url": "/docs/dsa/linked-lists/6-palindrome-linked-list",
       "leetcode": {
         "number": 234,
@@ -3994,7 +3994,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "words": 814,
+      "words": 1233,
       "url": "/docs/dsa/linked-lists/7-linked-list-cycle-ii",
       "leetcode": {
         "number": 142,
@@ -4009,7 +4009,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 8,
-      "words": 712,
+      "words": 1120,
       "url": "/docs/dsa/linked-lists/8-remove-nth-node-from-end-of-list",
       "leetcode": {
         "number": 19,
@@ -4024,7 +4024,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 9,
-      "words": 694,
+      "words": 1108,
       "url": "/docs/dsa/linked-lists/9-add-two-numbers",
       "leetcode": {
         "number": 2,
@@ -4039,7 +4039,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 10,
-      "words": 737,
+      "words": 1124,
       "url": "/docs/dsa/linked-lists/10-sort-list",
       "leetcode": {
         "number": 148,
@@ -4054,7 +4054,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 11,
-      "words": 873,
+      "words": 1301,
       "url": "/docs/dsa/linked-lists/11-lru-cache",
       "leetcode": {
         "number": 146,
@@ -4069,7 +4069,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 12,
-      "words": 786,
+      "words": 1173,
       "url": "/docs/dsa/linked-lists/12-merge-k-sorted-lists",
       "leetcode": {
         "number": 23,
@@ -4084,7 +4084,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 13,
-      "words": 808,
+      "words": 1210,
       "url": "/docs/dsa/linked-lists/13-reverse-nodes-in-k-group",
       "leetcode": {
         "number": 25,

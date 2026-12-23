@@ -10,14 +10,55 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Linked Lists</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Fast & Slow Pointers</span>
 
-> **Problem Statement:** You are given the head of a linked list. Decide whether following the links forever gets you back somewhere you have already been.
-
-```text
-Input:  head = [3, 2, 0, -4], with the last node linking back to the second
-Output: true
-```
+> **Problem Statement:** Return `true` if the linked list contains a cycle. A cycle exists when some node can be reached again by following `next` pointers. Solve it in $O(1)$ extra space.
 
 ---
+
+### Examples
+
+```text
+Input:  head = [3,2,0,-4], tail joins index 1
+Output: true
+
+Explanation:
+  The last node points back at the 2, so walking
+  forward never ends. The input notation gives
+  the join position, but the function only ever
+  receives the head.
+```
+
+```text
+Input:  head = [1,2], tail joins index 0
+Output: true
+
+Explanation:
+  The two nodes point at each other. The fast
+  pointer laps the slow one almost immediately.
+```
+
+```text
+Input:  head = [1], no cycle
+Output: false
+
+Explanation:
+  One node pointing at nothing. The loop body
+  never runs, because fast has nowhere to take
+  its second step.
+```
+
+Values may repeat anywhere in the list, which is what the second mistake below turns on.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is in the range [0, 10^4].
+-10^5 <= Node.val <= 10^5
+pos is -1 or a valid index, and is not passed to
+the function.
+```
+
 
 ### Picture it
 
@@ -39,7 +80,7 @@ The loop condition is where the care goes. The fast pointer needs two nodes ahea
 
 Compare the **nodes themselves**, not their values. Two different nodes can easily hold the same number, and that is not a cycle. This is the one place in these problems where identity rather than equality is the point.
 
-The obvious alternative is to record every node you visit in a set and watch for a repeat. It works and it is easy to explain, but it costs $O(n)$ memory. Two pointers do the same job with none, which is why this technique is worth knowing by name.
+The obvious alternative is to record every node you visit in a set and watch for a repeat. It works and it is easy to explain, but it costs $O(n)$ memory. Two pointers reach the same answer with none, which is why this technique is worth knowing by name.
 
 ---
 
@@ -75,6 +116,22 @@ class Solution:
 
         return False
 ```
+
+---
+
+### Common mistakes
+
+**Checking only `fast` in the loop condition.** The fast pointer takes two steps, so it needs two nodes ahead of it, not one.
+
+Trace `head = [1, 2, 3]` with no cycle. After one pass `fast` is on node 3. The condition `while fast` passes, and the body then evaluates `fast.next.next`, where `fast.next` is `None`, raising `AttributeError: 'NoneType' object has no attribute 'next'`. On even-length lists this happens to miss the crash, because `fast` lands exactly on `None`, so the bug looks intermittent. Test `fast and fast.next`.
+
+**Comparing values instead of identity.** Two nodes holding the same number are not the same node, and nothing stops a list from repeating a value.
+
+Trace `head = [1, 1, 1, 1]` with no cycle. On the first pass `slow` is on node 2 and `fast` is on node 3, and both hold `1`, so `slow.val == fast.val` reports a cycle that does not exist. The correct answer is `false`. Use `is`, which asks whether the two names refer to one object.
+
+**Checking before the pointers have moved.** At the start both pointers are on the head, so they are trivially equal.
+
+Trace `head = [1, 2]` with no cycle. The loop opens with `slow is fast` while both are still on node 1, returns `true` immediately, and never looks at the list at all. The correct answer is `false`. Move first, then compare: a meeting only means something once the two are travelling at different speeds.
 
 ---
 

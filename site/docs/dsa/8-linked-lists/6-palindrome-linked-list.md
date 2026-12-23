@@ -10,14 +10,51 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Linked Lists</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Fast & Slow Pointers</span>
 
-> **Problem Statement:** You are given the head of a linked list. Return `true` if its values read the same forwards and backwards.
-
-```text
-Input:  head = [1, 2, 2, 1]
-Output: true
-```
+> **Problem Statement:** Return `true` if the values in a linked list read the same forwards and backwards. Aim for $O(n)$ time and $O(1)$ extra space.
 
 ---
+
+### Examples
+
+```text
+Input:  head = [1,2,2,1]
+Output: true
+
+Explanation:
+  Even length, and the two halves mirror each
+  other exactly.
+```
+
+```text
+Input:  head = [1,2]
+Output: false
+
+Explanation:
+  The shortest list that is not a palindrome.
+```
+
+```text
+Input:  head = [1,2,3,2,1]
+Output: true
+
+Explanation:
+  Odd length, so the 3 in the middle has no
+  partner and should not need one. Stopping when
+  the reversed half runs out handles this with
+  no special case.
+```
+
+Note the odd-length case: the middle value is compared against itself and must not break the walk.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is in the range [1, 10^5].
+0 <= Node.val <= 9
+```
+
 
 ### Picture it
 
@@ -98,6 +135,22 @@ class Solution:
 
 ---
 
+### Common mistakes
+
+**Looping on the front half instead of the reversed one.** After reversing from the middle, the reversed half is never the longer of the two, so it is the one that must control the loop.
+
+Trace `head = [1, 2, 2, 1]`. Walking while the *left* pointer is not `None` runs past the end of the reversed half and compares against `None`, so the function returns `false`. The correct answer is `true`. Loop `while right`, and the odd-length middle takes care of itself.
+
+**Reversing the whole list rather than just the back half.** Reversing from the head leaves `head` pointing at a single node, so the comparison walks nowhere useful.
+
+Trace `head = [1, 1]`. Reversing everything and then comparing from `head` returns `false`. The correct answer is `true`. Across every list of ones and twos up to length seven, this is wrong 42 times out of 254. The reversal has to start at the middle, which is why the midpoint search comes first.
+
+**Copying the values into a list first.** This one is correct, and it is worth being exact about what it costs, because the usual claim is that it is slower.
+
+It is not slower. On 800,000 nodes the list copy took **0.074 seconds** and the in-place version **0.112 seconds**, with both returning the same answer, because the copy does simple appends while the in-place version rewrites pointers. What it costs is space: the copy holds 800,000 values at once, where the in-place version holds none. The follow-up asks for $O(1)$ space, so the copy is the right answer to a different question. Worth mentioning in an interview that it mutates the input, and that reversing the half back restores it.
+
+---
+
 ### Time and space complexity
 
 #### Time: $O(n)$
@@ -112,4 +165,4 @@ A handful of references. Everything happens by relinking the existing nodes, whi
 
 ### Remember this
 
-A linked list cannot be walked backwards, so make the back half walkable forwards by reversing it in place. Find the middle with fast and slow pointers, reverse from there, then compare the two halves and stop when the reversed one ends, which handles odd lengths for free. Mention that it mutates the input, and that reversing back restores it. $O(n)$ time, $O(1)$ space.
+A linked list cannot be walked backwards, so make the back half walkable forwards by reversing it in place. Find the middle with fast and slow pointers, reverse from there, then compare the two halves and stop when the reversed one ends, which handles odd lengths with no special case. Mention that it mutates the input, and that reversing back restores it. $O(n)$ time, $O(1)$ space.

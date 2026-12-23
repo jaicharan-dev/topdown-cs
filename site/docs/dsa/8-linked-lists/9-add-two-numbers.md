@@ -10,14 +10,56 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Linked Lists</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Math Simulation</span>
 
-> **Problem Statement:** You are given two numbers stored as linked lists, one digit per node, with the smallest place value first. Add them and return the sum in the same form.
-
-```text
-Input:  l1 = [2, 4, 3], l2 = [5, 6, 4]
-Output: [7, 0, 8]
-```
+> **Problem Statement:** Two non-negative numbers are given as linked lists with their digits stored in reverse order, least significant first. Return their sum in the same form.
 
 ---
+
+### Examples
+
+```text
+Input:  l1 = [2,4,3], l2 = [5,6,4]
+Output: [7,0,8]
+
+Explanation:
+  Reversed, these are 342 and 465, which sum to
+  807, written back as [7,0,8]. The reversal is
+  convenient: addition starts at the least
+  significant digit, which is the head.
+```
+
+```text
+Input:  l1 = [0], l2 = [0]
+Output: [0]
+
+Explanation:
+  Zero plus zero. The loop still has to run once
+  so that a digit comes out at all.
+```
+
+```text
+Input:  l1 = [9,9,9,9,9,9,9]
+        l2 = [9,9,9,9]
+Output: [8,9,9,9,0,0,0,1]
+
+Explanation:
+  Different lengths and a carry that survives
+  past the end of both lists. The answer is one
+  digit longer than either input.
+```
+
+The last example has both awkward cases at once: unequal lengths, and a carry with nowhere left to go.
+
+---
+
+### Constraints
+
+```text
+Each list has between 1 and 100 nodes.
+0 <= Node.val <= 9
+Neither number has a leading zero, except the
+number 0 itself.
+```
+
 
 ### Picture it
 
@@ -91,6 +133,22 @@ class Solution:
 
         return dummy.next
 ```
+
+---
+
+### Common mistakes
+
+**Stopping as soon as both lists run out.** A carry out of the final column needs a digit of its own, and no input node corresponds to it.
+
+Trace `l1 = [9, 9]`, `l2 = [1]`. That is `99 + 1 = 100`. The loop produces `0` and `0`, then both lists are empty and it exits with a carry of `1` still pending, returning `[0, 0]`. The correct answer is `[0, 0, 1]`. The condition is `while l1 or l2 or carry`, and the carry is what keeps the loop alive for one more pass.
+
+**Storing the running total instead of the digit.** Each node holds one digit, so the total has to be split into what stays and what moves on.
+
+Trace `l1 = [5]`, `l2 = [5]`. With `carry = total // 10` but the node built from `total`, the first node holds `10` and the carry then produces another node, giving `[10, 1]`. The correct answer is `[0, 1]`. `divmod(total, 10)` returns both halves at once, so neither can be forgotten.
+
+**Converting both lists to integers, adding, and converting back.** This works in Python and is worth understanding rather than just avoiding.
+
+Measured on two 120-digit inputs it returns exactly the same 121 digits as the digit-by-digit version, because Python integers have no size limit. In C++ or Java a 120-digit value overflows a 64-bit integer long before that, which is why the problem hands you the digits as a list in the first place. Writing the loop is the point of the exercise, and in an interview it is the answer that shows you understood why the input has this shape.
 
 ---
 

@@ -10,14 +10,55 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Linked Lists</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Two Pointers</span>
 
-> **Problem Statement:** You are given the head of a linked list and a number `n`. Remove the node that is `n` places from the end, and return the head of what remains.
-
-```text
-Input:  head = [1, 2, 3, 4, 5], n = 2
-Output: [1, 2, 3, 5]
-```
+> **Problem Statement:** Remove the `n`th node counting from the end of a linked list and return the head. Do it in a single pass.
 
 ---
+
+### Examples
+
+```text
+Input:  head = [1,2,3,4,5], n = 2
+Output: [1,2,3,5]
+
+Explanation:
+  Counting back from the end, the 4 is second,
+  so it goes. Nothing says how long the list is,
+  which is why a gap between two pointers is
+  used instead of a count.
+```
+
+```text
+Input:  head = [1], n = 1
+Output: []
+
+Explanation:
+  The only node is also the last one. Removing
+  the head is the case a placeholder node exists
+  to handle.
+```
+
+```text
+Input:  head = [1,2], n = 1
+Output: [1]
+
+Explanation:
+  The tail goes. The pointer in front has to
+  stop on the last node so that the one behind
+  lands just before the target.
+```
+
+Note that `n` can equal the length, so the node being removed may be the head. That is the first mistake below.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is sz, with 1 <= sz <= 30.
+0 <= Node.val <= 100
+1 <= n <= sz
+```
+
 
 ### Picture it
 
@@ -83,6 +124,22 @@ class Solution:
 
         return dummy.next
 ```
+
+---
+
+### Common mistakes
+
+**Working without a placeholder before the head.** Removing a node means changing the pointer of the node in front of it, and the head has nothing in front of it.
+
+Trace `head = [1, 2]`, `n = 2`, which removes the head. Starting both pointers at `head` and opening a gap of two puts `lead` at `None`, and the loop condition `lead.next` then raises `AttributeError: 'NoneType' object has no attribute 'next'`. The correct answer is `[2]`. A `dummy` node in front of the head gives the head a predecessor like every other node, and returning `dummy.next` handles the case where the head itself was removed.
+
+**Writing `while lead` instead of `while lead.next`.** Where the front pointer stops decides which node the back pointer is in front of.
+
+Trace `head = [1, 2, 3, 4, 5]`, `n = 2`. Running until `lead` is `None` takes one step too many, so `lag` ends up on the target instead of in front of it, and the function removes the `5` rather than the `4`, returning `[1, 2, 3, 4]`. The correct answer is `[1, 2, 3, 5]`. Stop with `lead` on the last node, not past it.
+
+**Opening a gap of `n + 1`.** The gap is what aims the back pointer, and one extra step aims it one node too early.
+
+Trace `head = [1, 2, 3, 4, 5]`, `n = 2`. With a gap of three, `lag` stops in front of the `3` and the function returns `[1, 2, 4, 5]`. The correct answer is `[1, 2, 3, 5]`. Advance `lead` exactly `n` times from the placeholder.
 
 ---
 

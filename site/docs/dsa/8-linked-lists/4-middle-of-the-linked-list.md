@@ -10,14 +10,52 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Linked Lists</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Fast & Slow Pointers</span>
 
-> **Problem Statement:** You are given the head of a linked list. Return its middle node. If the list has two middle nodes, return the second one.
-
-```text
-Input:  head = [1, 2, 3, 4, 5]
-Output: the node holding 3
-```
+> **Problem Statement:** Return the middle node of a linked list. Where the list has an even number of nodes, return the second of the two middle ones.
 
 ---
+
+### Examples
+
+```text
+Input:  head = [1,2,3,4,5]
+Output: [3,4,5]
+
+Explanation:
+  Five nodes, so the middle is the third. The
+  answer is the node itself, so everything from
+  it onward comes back with it.
+```
+
+```text
+Input:  head = [1,2,3,4,5,6]
+Output: [4,5,6]
+
+Explanation:
+  Six nodes, so both the 3 and the 4 are middle
+  ones. The question asks for the second, which
+  is the 4.
+```
+
+```text
+Input:  head = [1]
+Output: [1]
+
+Explanation:
+  A single node is its own middle. The loop never
+  runs, and slow is still on the head.
+```
+
+The even case asking for the *second* middle is what fixes where the two pointers start, and the first mistake below gets that wrong.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is in the range [1, 100].
+1 <= Node.val <= 100
+```
+
 
 ### Picture it
 
@@ -73,6 +111,22 @@ class Solution:
 
         return slow
 ```
+
+---
+
+### Common mistakes
+
+**Starting `fast` one node ahead.** Where the two pointers begin decides which of the two middles you land on, and the difference only shows on even-length lists.
+
+Trace `head = [1, 2, 3, 4, 5, 6]`. With `fast` starting on node 2, `slow` finishes on node 3 and the function returns `[3, 4, 5, 6]`. The correct answer is `[4, 5, 6]`. Starting both on the head gives the second middle, which is what this problem wants. The sort-list problem wants the first middle instead, and starts `fast` one ahead on purpose, so the two look almost identical and are not interchangeable.
+
+**Advancing `fast` only one node per pass.** Then both pointers move at the same speed and `slow` never falls behind.
+
+Trace `head = [1, 2, 3, 4, 5]`. Both pointers walk together to the end and the function returns `[5]`. The correct answer is `[3, 4, 5]`. The whole mechanism is one pointer covering two nodes for every one of the other's, so that when the fast one reaches the end the slow one is at the halfway mark.
+
+**Guarding on `fast.next` instead of `fast`.** The two look similar and stop in different places.
+
+Trace `head = [1, 2, 3, 4]`. With `while fast.next and fast.next.next`, the loop stops one pass early and returns `[2, 3, 4]`. The correct answer is `[3, 4]`. The same condition also raises `AttributeError: 'NoneType' object has no attribute 'next'` on an empty list, where `while fast and fast.next` simply does not run.
 
 ---
 

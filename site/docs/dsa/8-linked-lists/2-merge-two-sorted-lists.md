@@ -10,14 +10,54 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Linked Lists</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Sentinel Node</span>
 
-> **Problem Statement:** You are given the heads of two sorted linked lists. Weave them into one sorted list by relinking the existing nodes, and return its head.
-
-```text
-Input:  list1 = [1, 2, 4], list2 = [1, 3, 4]
-Output: [1, 1, 2, 3, 4, 4]
-```
+> **Problem Statement:** Merge two sorted linked lists into one sorted list and return its head. Build the result by relinking the existing nodes rather than creating new ones.
 
 ---
+
+### Examples
+
+```text
+Input:  list1 = [1,2,4], list2 = [1,3,4]
+Output: [1,1,2,3,4,4]
+
+Explanation:
+  Six nodes out for six nodes in. Both lists end
+  on a 4, so one of them runs out first and the
+  rest of the other has to be attached.
+```
+
+```text
+Input:  list1 = [], list2 = []
+Output: []
+
+Explanation:
+  Nothing to merge. The loop never runs, and the
+  placeholder's next is still None.
+```
+
+```text
+Input:  list1 = [], list2 = [0]
+Output: [0]
+
+Explanation:
+  One side is empty from the start, so the whole
+  answer is the leftover tail. Nothing is ever
+  compared.
+```
+
+The last example is the leftover case in its purest form: the loop body never executes and the answer still has to come out right.
+
+---
+
+### Constraints
+
+```text
+The number of nodes in each list is in the
+range [0, 50].
+-100 <= Node.val <= 100
+Both lists are sorted in non-decreasing order.
+```
+
 
 ### Picture it
 
@@ -77,6 +117,22 @@ class Solution:
 
         return dummy.next
 ```
+
+---
+
+### Common mistakes
+
+**Not attaching the leftover tail.** The loop stops as soon as *either* list runs out, and the other one still has nodes in it.
+
+Trace `list1 = [1, 2, 4]`, `list2 = [1, 3, 4]`. The loop places `1, 1, 2, 3, 4` and then `list1` is empty, so it exits with one `4` still sitting in `list2`. Without the final attach the function returns `[1, 1, 2, 3, 4]`. The correct answer is `[1, 1, 2, 3, 4, 4]`. The leftover is already sorted and already linked, so `tail.next = list1 or list2` finishes the job in one line.
+
+**Returning the placeholder instead of what follows it.** The placeholder node exists so that `tail` always has somewhere to write, and it is not part of the answer.
+
+Trace `list1 = [1, 2]`, `list2 = [3]`. Returning `dummy` gives `[0, 1, 2, 3]`, with a value nobody asked for on the front. The correct answer is `[1, 2, 3]`. Return `dummy.next`.
+
+**Not advancing `tail`.** Every iteration writes to `tail.next`, so if `tail` never moves, each write overwrites the last one.
+
+Trace `list1 = [1, 2, 4]`, `list2 = [1, 3, 4]`. Each comparison points the placeholder at a new node and discards the previous link, so when the loop ends only the final node is attached and the function returns `[4]`. The correct answer is `[1, 1, 2, 3, 4, 4]`. `tail = tail.next` at the end of each pass is what makes the result grow.
 
 ---
 

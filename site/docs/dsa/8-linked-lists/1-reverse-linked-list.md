@@ -10,14 +10,53 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Linked Lists</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Pointer Reversal</span>
 
-> **Problem Statement:** You are given the head of a singly linked list. Reverse it and return the new head.
-
-```text
-Input:  head = [1, 2, 3, 4, 5]
-Output: [5, 4, 3, 2, 1]
-```
+> **Problem Statement:** Reverse a singly linked list and return the new head. The list may be empty.
 
 ---
+
+### Examples
+
+```text
+Input:  head = [1,2,3,4,5]
+Output: [5,4,3,2,1]
+
+Explanation:
+  Every arrow is turned round. No node moves and
+  no node is rebuilt: only the next pointers
+  change.
+```
+
+```text
+Input:  head = [1,2]
+Output: [2,1]
+
+Explanation:
+  The shortest list where anything happens. The
+  old head becomes the tail, which is why the
+  function cannot return head.
+```
+
+```text
+Input:  head = []
+Output: []
+
+Explanation:
+  An empty list reverses to an empty list. The
+  loop never runs and prev is still None, which
+  is exactly the right answer.
+```
+
+The empty list is allowed, and the loop handles it without a special case.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is in the range [0, 5000].
+-5000 <= Node.val <= 5000
+```
+
 
 ### Picture it
 
@@ -80,6 +119,22 @@ class Solution:
 
         return prev   # curr is None by now, prev is the new head
 ```
+
+---
+
+### Common mistakes
+
+**Overwriting `curr.next` before saving it.** The pointer being changed is the only route to the rest of the list, so once it is gone the rest is unreachable.
+
+Trace `head = [1, 2, 3]`. Writing `curr.next = prev` first sets node 1's pointer to `None`. The next line, `curr = curr.next`, then reads that same freshly written `None` and the loop ends after one pass, returning `[1]`. The correct answer is `[3, 2, 1]`. Save the successor into a variable before touching the pointer.
+
+**Returning `head`.** After the reversal, `head` points at the node that is now the *last* one, and its `next` is `None`.
+
+Trace `head = [1, 2, 3]`. The reversal is done correctly, but node 1 ends up at the back with nothing after it, so returning `head` gives `[1]`. The correct answer is `[3, 2, 1]`. The new head is the old tail, which is what `prev` holds when the loop ends.
+
+**Returning `curr`.** The loop ends precisely because `curr` has run off the end.
+
+Trace `head = [1, 2, 3]`. The loop condition is `while curr`, so by the time it exits `curr` is `None` and the function returns an empty list. The correct answer is `[3, 2, 1]`. `curr` is one step past the end and `prev` is on the last node it visited, which is the new head.
 
 ---
 

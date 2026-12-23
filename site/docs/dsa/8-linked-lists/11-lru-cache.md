@@ -10,14 +10,54 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Linked Lists</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Doubly Linked List + Map</span>
 
-> **Problem Statement:** Build a cache with a fixed capacity. Reading a key or writing one counts as using it. When the cache is full and a new key arrives, throw out whichever key was used least recently. Both operations must take constant time.
-
-```text
-capacity 2
-put(1, 1), put(2, 2), get(1) -> 1, put(3, 3) evicts key 2
-```
+> **Problem Statement:** Design a cache holding at most `capacity` entries. `get(key)` returns the stored value or `-1`, and `put(key, value)` stores an entry, evicting the least recently used one when the cache is full. Both reading and writing count as using an entry, and both operations must run in $O(1)$ time.
 
 ---
+
+### Examples
+
+```text
+Input:
+  LRUCache(2)
+  put(1,1), put(2,2)
+  get(1)     ->  1
+  put(3,3)              evicts key 2
+  get(2)     ->  -1
+  put(4,4)              evicts key 1
+  get(1)     ->  -1
+  get(3)     ->  3
+  get(4)     ->  4
+
+Explanation:
+  get(1) counts as using key 1, so when key 3
+  arrives it is key 2 that goes, not key 1.
+```
+
+```text
+Input:
+  LRUCache(2)
+  put(1,1), put(1,10)
+  get(1)     ->  10
+
+Explanation:
+  Writing an existing key updates it rather than
+  adding a second entry. The cache still holds
+  one item.
+```
+
+Both operations must be constant time, which rules out searching the row to find anything.
+
+---
+
+### Constraints
+
+```text
+1 <= capacity <= 3000
+0 <= key <= 10^4
+0 <= value <= 10^5
+At most 2 * 10^5 calls to get and put.
+```
+
 
 ### Picture it
 
@@ -117,6 +157,22 @@ class LRUCache:
             self._unlink(oldest)
             del self.index[oldest.key]
 ```
+
+---
+
+### Common mistakes
+
+**Not storing the key inside the node.** Eviction starts from the row of nodes and has to remove the matching dictionary entry, so the node must know its own key.
+
+Trace `put(1,1)`, `put(2,2)`, `put(3,3)` at capacity 2. The third put finds the cache full, takes the node at the stale end, and then needs to delete it from the dictionary. With no key on the node there is nothing to delete by, and the attempt raises `AttributeError: 'Node' object has no attribute 'key'`. Searching the dictionary for the matching node would fix it and would be linear, which breaks the $O(1)$ requirement. Storing the key costs nothing.
+
+**Not refreshing on `get`.** Reading an entry counts as using it. This is the whole difference between a least-recently-used cache and a first-in-first-out one.
+
+Trace `put(1,1)`, `put(2,2)`, `get(1)`, `put(3,3)` at capacity 2. If the `get` does not move key 1 to the fresh end, key 1 is still the stale one and gets evicted, so afterwards `get(1)` returns `-1` and `get(2)` returns `2`. The correct behaviour is the other way round: `get(1)` is `1` and `get(2)` is `-1`. The `get` has to unlink the node and push it back to the front.
+
+**Not unlinking the old node when overwriting a key.** A second `put` on the same key must replace the entry, not leave a stale node in the row.
+
+Trace `put(1,1)`, `put(1,10)`, `put(2,2)`, `get(1)`, `put(3,3)` at capacity 2, then read all three keys. Leaving the stale node in place gives `10, -1, 2, 3`, where the correct answers are `10, 10, -1, 3`: the eviction picks the abandoned node and deletes key 1 from the dictionary even though its live node is still in the row. Over random operation sequences this also raises `KeyError`, when the same key is deleted twice. Unlink the existing node before inserting the replacement.
 
 ---
 

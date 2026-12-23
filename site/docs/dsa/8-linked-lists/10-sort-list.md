@@ -10,14 +10,53 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Linked Lists</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Merge Sort</span>
 
-> **Problem Statement:** You are given the head of a linked list. Sort it into ascending order and return the new head.
-
-```text
-Input:  head = [4, 2, 1, 3]
-Output: [1, 2, 3, 4]
-```
+> **Problem Statement:** Sort a linked list in ascending order and return its head. Aim for $O(n \log n)$ time and $O(1)$ extra space beyond the recursion.
 
 ---
+
+### Examples
+
+```text
+Input:  head = [4,2,1,3]
+Output: [1,2,3,4]
+
+Explanation:
+  Merge sort on a list: split in half, sort each
+  half, then merge. Splitting a list is cheap
+  because only one pointer has to be cleared.
+```
+
+```text
+Input:  head = [-1,5,3,4,0]
+Output: [-1,0,3,4,5]
+
+Explanation:
+  Odd length and negative values. The split puts
+  two nodes on one side and three on the other,
+  which is fine.
+```
+
+```text
+Input:  head = []
+Output: []
+
+Explanation:
+  Empty input. The base case has to accept both
+  zero and one node, or the recursion has
+  nothing to stop it.
+```
+
+All three mistakes below end the same way, with recursion that never bottoms out, and each has a different cause.
+
+---
+
+### Constraints
+
+```text
+The number of nodes is in the range [0, 5 * 10^4].
+-10^5 <= Node.val <= 10^5
+```
+
 
 ### Picture it
 
@@ -92,6 +131,22 @@ class Solution:
         tail.next = a or b   # the rest is already sorted
         return dummy.next
 ```
+
+---
+
+### Common mistakes
+
+**Forgetting to cut the list.** Splitting a list means severing it. Without `slow.next = None`, both halves are still joined and the left half is the whole list again.
+
+Trace `head = [4, 2, 1, 3]`. The midpoint is found, `second` is taken, but nothing breaks the link, so the recursive call on the left half receives the entire list and the function calls itself on the same input for ever. The test gave up after 60 levels of recursion. The cut is the only thing that makes the subproblem smaller.
+
+**Starting `fast` level with `slow`.** This is the opposite of the middle-of-the-list problem: here you need the node *before* the middle, so that the cut leaves a non-empty left half.
+
+Trace `head = [2, 1]`. With both starting on the head, `slow` ends on the second node, `second` is `None`, and the left half is still both nodes, so the recursion repeats on an unchanged list and never bottoms out. Starting `fast` on `head.next` leaves `slow` on the first node, so a two-node list splits cleanly into one and one.
+
+**Leaving out the base case.** Recursion needs somewhere to stop, and a list of zero or one node is already sorted.
+
+Trace `head = [2, 1]`. Without the `if not head or not head.next` guard, the split and the recursive calls run regardless, and the one-node halves keep splitting into themselves. Again the recursion never bottoms out. The guard is one line and it is the terminating condition for the whole algorithm.
 
 ---
 
