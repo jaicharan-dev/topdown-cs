@@ -12,12 +12,50 @@ sidebar_class_name: sidebar-hard
 
 > **Problem Statement:** Given two words, return the fewest single-character edits needed to turn the first into the second. An edit inserts, deletes or replaces one character.
 
+---
+
+### Examples
+
 ```text
 Input:  word1 = "horse", word2 = "ros"
 Output: 3
+
+Explanation:
+  horse to rorse (replace h with r), to rose
+  (delete r), to ros (delete e).
 ```
 
+```text
+Input:
+  word1 = "intention"
+  word2 = "execution"
+Output: 5
+
+Explanation:
+  Replace t with x, replace n with c, replace i
+  with u, and the shared ending needs no edits.
+```
+
+```text
+Input:  word1 = "", word2 = "abc"
+Output: 3
+
+Explanation:
+  Three inserts. One word may be empty, which is
+  what the first row and column are for.
+```
+
+The three cells the minimum looks at correspond exactly to replace, delete and insert.
+
 ---
+
+### Constraints
+
+```text
+0 <= word1.length, word2.length <= 500
+Both words consist of lowercase English letters.
+```
+
 
 ### Picture it
 
@@ -28,7 +66,8 @@ Same table as Longest Common Subsequence, with each cell asking a cost rather th
 Now the three neighbours each correspond to one of the three permitted edits:
 
 ```text
-diagonal  replace a character   (or free, if they already match)
+diagonal  replace a character
+            (or nothing, if they match)
 above     delete a character from the first word
 left      insert a character into the first word
 ```
@@ -107,6 +146,22 @@ class Solution:
 
         return table[m][n]
 ```
+
+---
+
+### Common mistakes
+
+**Not seeding the first row and column.** Turning a prefix into nothing costs one delete per character, and that is not zero.
+
+Trace `word1 = "horse"`, `word2 = "ros"`. With the first row and column left at zero the answer is `2`. The correct answer is `3`. On `word1 = ""`, `word2 = "abc"` it gives `0` where the answer is `3`, which is the clearest case: three characters have to be inserted and the table claims no work at all. The seeded values are the costs of the two trivial conversions.
+
+**Leaving replace out of the minimum.** Without it, a substitution has to be done as a delete followed by an insert, at twice the cost.
+
+Trace `word1 = "ab"`, `word2 = "cd"`. Taking `min` of only the delete and insert cells gives `4`. The correct answer is `2`, two replacements. On `"horse"` to `"ros"` it gives `4` against a correct `3`, and on `"intention"` to `"execution"` it gives `8` against `5`. The answer is always valid and never minimal.
+
+**Adding 1 when the characters already match.** A matching pair needs no edit.
+
+Trace `word1 = "abc"`, `word2 = "abc"`. With `1 + table[i-1][j-1]` on a match the answer is `3`. The correct answer is `0`: the words are identical. On `"horse"` to `"ros"` it gives `5` against a correct `3`. The match branch exists precisely to carry the cost forward unchanged.
 
 ---
 

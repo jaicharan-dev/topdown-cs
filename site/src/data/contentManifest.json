@@ -2974,7 +2974,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 1,
-      "words": 703,
+      "words": 1064,
       "url": "/docs/dsa/17-2d-dp/1-unique-paths",
       "leetcode": {
         "number": 62,
@@ -2989,7 +2989,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "words": 749,
+      "words": 1088,
       "url": "/docs/dsa/17-2d-dp/2-minimum-path-sum",
       "leetcode": {
         "number": 64,
@@ -3004,7 +3004,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "words": 733,
+      "words": 1074,
       "url": "/docs/dsa/17-2d-dp/3-maximal-square",
       "leetcode": {
         "number": 221,
@@ -3019,7 +3019,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "words": 702,
+      "words": 1065,
       "url": "/docs/dsa/17-2d-dp/4-coin-change-ii",
       "leetcode": {
         "number": 518,
@@ -3034,7 +3034,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 746,
+      "words": 1084,
       "url": "/docs/dsa/17-2d-dp/5-longest-common-subsequence",
       "leetcode": {
         "number": 1143,
@@ -3049,7 +3049,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 6,
-      "words": 755,
+      "words": 1101,
       "url": "/docs/dsa/17-2d-dp/6-edit-distance",
       "leetcode": {
         "number": 72,
@@ -3064,7 +3064,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 7,
-      "words": 767,
+      "words": 1073,
       "url": "/docs/dsa/17-2d-dp/7-longest-palindromic-subsequence",
       "leetcode": {
         "number": 516,
@@ -3079,7 +3079,7 @@
       "difficulty": "hard",
       "points": 3,
       "position": 8,
-      "words": 821,
+      "words": 1137,
       "url": "/docs/dsa/17-2d-dp/8-longest-increasing-path-in-a-matrix",
       "leetcode": {
         "number": 329,

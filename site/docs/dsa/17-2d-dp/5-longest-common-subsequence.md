@@ -12,12 +12,46 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given two strings, return the length of the longest sequence of characters appearing in both, in the same order but not necessarily together.
 
+---
+
+### Examples
+
 ```text
 Input:  text1 = "abcde", text2 = "ace"
 Output: 3
+
+Explanation:
+  "ace" appears in both, with gaps in the first.
 ```
 
+```text
+Input:  text1 = "abc", text2 = "abc"
+Output: 3
+
+Explanation:
+  The whole string.
+```
+
+```text
+Input:  text1 = "abc", text2 = "def"
+Output: 0
+
+Explanation:
+  Nothing in common.
+```
+
+The extra row and column stand for an empty string, which is what makes the first comparison legal.
+
 ---
+
+### Constraints
+
+```text
+1 <= text1.length, text2.length <= 1000
+Both strings consist of lowercase English
+characters.
+```
+
 
 ### Picture it
 
@@ -96,6 +130,22 @@ class Solution:
 
         return table[m][n]
 ```
+
+---
+
+### Common mistakes
+
+**Adding to `table[i][j-1]` instead of the diagonal.** When a pair matches, both strings shorten, so the cell to come from is back one in each.
+
+Trace `text1 = "ac"`, `text2 = "aa"`. With `1 + table[i][j-1]` the answer is `2`. The correct answer is `1`: only one character can be matched. Many inputs give the right answer anyway, including `"abcde"` against `"ace"`, so this needs a repeated character to show up. Coming from `table[i][j-1]` leaves `text1` unshortened, which lets one of its characters be matched twice.
+
+**Returning `table[m-1][n-1]`.** The table has an extra row and column, so the answer sits at `[m][n]`.
+
+Trace `text1 = "abc"`, `text2 = "abc"`. Returning `table[m-1][n-1]` gives `2`. The correct answer is `3`. On `"abcde"` against `"ace"` it gives `2` against a correct `3`, and on `"ab"` against `"ba"` it gives `0` against `1`. The answer is always that of the two strings with their last characters removed, so it is never larger than the truth and often only one short.
+
+**Building the table without the padding row and column.** The first comparison then reads `table[-1][-1]`, which wraps to the opposite corner.
+
+Trace `text1 = "cc"`, `text2 = "cb"`. An `n` by `m` table indexed from zero gives `2`. The correct answer is `1`. The wrapped reads pick up values from the last row and column, which are filled last, so on short strings they are often still zero and the answer looks right. The padding exists so that "one of the strings is empty" is a real cell holding `0`.
 
 ---
 

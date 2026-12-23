@@ -12,12 +12,46 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given a string, return the length of its longest subsequence that reads the same forwards and backwards. The characters keep their order but need not be neighbours.
 
+---
+
+### Examples
+
 ```text
 Input:  s = "bbbab"
 Output: 4
+
+Explanation:
+  "bbbb", dropping the a.
 ```
 
+```text
+Input:  s = "cbbd"
+Output: 2
+
+Explanation:
+  "bb".
+```
+
+```text
+Input:  s = "a"
+Output: 1
+
+Explanation:
+  A single character is a palindrome, which is
+  where the diagonal of the table starts.
+```
+
+Every cell depends on shorter stretches, so the left index has to run backwards.
+
 ---
+
+### Constraints
+
+```text
+1 <= s.length <= 1000
+s consists only of lowercase English letters.
+```
+
 
 ### Picture it
 
@@ -32,7 +66,9 @@ Two routes lead to the answer, and both are worth knowing.
 
 ```text
 ends match:     2 + inside
-ends differ:    max(drop the left end, drop the right end)
+ends differ:
+   max(drop the left end,
+       drop the right end)
 ```
 
 ---
@@ -91,6 +127,22 @@ class Solution:
 ```
 
 When the ends match on a stretch of length two, the inside is an empty range whose table entry is `0`, so the result is `2` without any special case.
+
+---
+
+### Common mistakes
+
+**Running the left index forwards.** Each cell reads `table[left + 1][...]`, which is a row that has not been filled yet.
+
+Trace `s = "bbbab"`. With `for left in range(n)` the answer is `2`. The correct answer is `4`. On `"cbbd"` it gives `1` against a correct `2`, and on `"agbdba"` it gives `2` against `5`. The cells read are still zero, so the answers come out far too small while still looking like plausible palindrome lengths. Running `left` downward guarantees that every row it depends on is already complete.
+
+**Adding 1 instead of 2 on a match.** A matching pair contributes two characters, one at each end.
+
+Trace `s = "bbbab"`. With `1 + table[left+1][right-1]` the answer is `2`. The correct answer is `4`. On `"agbdba"` it gives `3` against a correct `5`. Both ends of the palindrome are being added, which is why the step is two.
+
+**Not seeding the diagonal.** A one-character stretch is a palindrome of length 1, and nothing else establishes that.
+
+Trace `s = "a"`. Without `table[left][left] = 1` the answer is `0`. The correct answer is `1`. On `"agbdba"` it gives `4` against a correct `5`. Odd-length palindromes build outward from a single middle character, so with the diagonal left at zero every one of them is counted one short. Even-length answers such as `"cbbd"` are unaffected, which is why this slips through.
 
 ---
 

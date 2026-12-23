@@ -12,19 +12,57 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given a grid of non-negative numbers, walk from the top-left to the bottom-right moving only right or down, and return the smallest total of the numbers along the way.
 
+---
+
+### Examples
+
 ```text
-Input:  grid = [[1, 3, 1], [1, 5, 1], [4, 2, 1]]
+Input:
+  grid =
+    1 3 1
+    1 5 1
+    4 2 1
 Output: 7
+
+Explanation:
+  1, 3, 1, 1, 1 down the top row and the right
+  column. Going down the left column instead
+  costs 1 + 1 + 4 + 2 + 1, which is 9.
 ```
 
+```text
+Input:
+  grid =
+    1 2 3
+    4 5 6
+Output: 12
+
+Explanation:
+  1, 2, 3, 6. Every route includes the start and
+  the finish.
+```
+
+The top row and left column have only one way in, so they are running totals rather than choices.
+
 ---
+
+### Constraints
+
+```text
+m == grid.length, n == grid[i].length
+1 <= m, n <= 200
+0 <= grid[i][j] <= 200
+```
+
 
 ### Picture it
 
 Unique Paths asked how many ways there were into a cell and added the two counts. This asks what the cheapest way in costs, so it takes the **better** of the two instead:
 
 ```text
-cheapest(cell) = value of the cell + the smaller of cheapest(above), cheapest(left)
+cheapest(cell) = value of the cell
+   + the smaller of
+     cheapest(above), cheapest(left)
 ```
 
 The structure is identical, and only the combining operation changes. That is the pattern across this whole block: the grid walk stays, and the problem decides whether you add, take a maximum, or take a minimum.
@@ -96,6 +134,22 @@ class Solution:
 
         return grid[rows - 1][cols - 1]
 ```
+
+---
+
+### Common mistakes
+
+**Not skipping the start cell.** With no `continue`, the start falls into the top-row branch and reads the cell to its left.
+
+Trace the first grid. Without the `r == 0 and c == 0` guard, `grid[0][0] += grid[0][-1]`, which adds the rightmost value of the top row, and the answer becomes `8`. The correct answer is `7`. On the second grid it gives `15` against a correct `12`. The start has no predecessor; its own value is already the cost of reaching it.
+
+**Taking the larger of the two predecessors.** The question asks for the smallest total.
+
+Trace the first grid. With `max` the answer is `12`, which is the most expensive route. The correct answer is `7`. On the second grid it gives `16` against a correct `12`. Both are plausible totals for a route through the grid, so nothing about the number itself gives the error away.
+
+**Handling the top row and left column like any other cell.** Neither has both predecessors, and a negative index wraps to the far edge.
+
+Trace the first grid. Applying `min(grid[r-1][c], grid[r][c-1])` everywhere gives `4`, which is less than the correct `7`. The wrapped reads pull in values from the opposite side of the grid, producing a total that no actual route achieves. On the second grid it happens to give `12`, which is right, so the error is not visible on every input.
 
 ---
 

@@ -12,12 +12,47 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** A robot starts at the top-left corner of a grid and can only move right or down. Count the distinct routes to the bottom-right corner.
 
+---
+
+### Examples
+
 ```text
 Input:  m = 3, n = 7
 Output: 28
+
+Explanation:
+  A route is a fixed number of rights and downs
+  in some order, so the count grows quickly.
 ```
 
+```text
+Input:  m = 3, n = 2
+Output: 3
+
+Explanation:
+  Down, down, right. Down, right, down. Right,
+  down, down.
+```
+
+```text
+Input:  m = 1, n = 1
+Output: 1
+
+Explanation:
+  Already there, which still counts as one route.
+```
+
+Every cell on the top row and the left column has exactly one route to it, which is where the row of 1s comes from.
+
 ---
+
+### Constraints
+
+```text
+1 <= m, n <= 100
+The answer is at most 2 * 10^9.
+```
+
 
 ### Picture it
 
@@ -79,6 +114,22 @@ class Solution:
 
         return row[n - 1]
 ```
+
+---
+
+### Common mistakes
+
+**Seeding the row with zeros.** The top row of the grid has one route to each of its cells, not none.
+
+Trace `m = 3`, `n = 7`. With `row = [0] * n` the answer is `0`, and so is every other answer. The correct answer is `28`. Each value is a sum of earlier values, so if they all start at zero, they all stay at zero.
+
+**Starting the inner loop at column 0.** Column 0 has no cell to its left, and Python reads `row[-1]` as the far right of the row instead.
+
+Trace `m = 3`, `n = 2`. Running `for c in range(0, n)` gives `8`. The correct answer is `3`. On `m = 3`, `n = 7` it gives `43` against a correct `28`. The negative index does not raise; it silently wraps to the opposite edge, which is why the answer is merely too large rather than an error.
+
+**Starting the outer loop at 0.** The row already holds the answers for the first grid row, so the loop covers the rows below it.
+
+Trace `m = 3`, `n = 2`. Running `for _ in range(0, m)` gives `4`. The correct answer is `3`. On `m = 3`, `n = 7` it gives `84` against a correct `28`. One extra pass is one extra grid row, so the answer is that of a taller grid. On `m = 1`, `n = 1` it still gives `1`, so the smallest case does not catch it.
 
 ---
 

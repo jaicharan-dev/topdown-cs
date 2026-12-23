@@ -10,14 +10,52 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">2D Dynamic Programming</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Unbounded Knapsack</span>
 
-> **Problem Statement:** Given coin denominations and an amount, count the combinations that make it. Coins are unlimited, and two combinations differ only by which coins they use, not the order.
-
-```text
-Input:  amount = 5, coins = [1, 2, 5]
-Output: 4
-```
+> **Problem Statement:** Given coin denominations and an amount, count the combinations that make it. Coins are unlimited, and two combinations differ only by which coins they use, not by the order.
 
 ---
+
+### Examples
+
+```text
+Input:  amount = 5, coins = [1,2,5]
+Output: 4
+
+Explanation:
+  5; 2 + 2 + 1; 2 + 1 + 1 + 1; 1 + 1 + 1 + 1 + 1.
+  Order does not matter, so 1 + 2 + 2 is not a
+  fifth.
+```
+
+```text
+Input:  amount = 3, coins = [2]
+Output: 0
+
+Explanation:
+  An odd amount cannot be made from 2s.
+```
+
+```text
+Input:  amount = 0, coins = [7]
+Output: 1
+
+Explanation:
+  Taking no coins makes zero, which counts as one
+  combination.
+```
+
+The order of the two loops is what decides whether orderings are counted separately.
+
+---
+
+### Constraints
+
+```text
+1 <= coins.length <= 300
+1 <= coins[i] <= 5000
+All the coin values are distinct.
+0 <= amount <= 5000
+```
+
 
 ### Picture it
 
@@ -52,8 +90,12 @@ Two loop details, and between them they define the problem:
 Those two choices, which loop is outer and which direction the inner one runs, cover all four variants of the knapsack family:
 
 ```text
-coins outer, amounts up    combinations, unlimited coins   (this problem)
-coins outer, amounts down  combinations, one of each       (subset sum)
+coins outer, amounts up
+   combinations, unlimited coins
+   (this problem)
+coins outer, amounts down
+   combinations, one of each
+   (subset sum)
 amounts outer, coins inner permutations, unlimited coins
 ```
 
@@ -89,6 +131,22 @@ class Solution:
 
         return ways[amount]
 ```
+
+---
+
+### Common mistakes
+
+**Putting the amount on the outside and the coins on the inside.** That counts ordered sequences, not combinations.
+
+Trace `amount = 5`, `coins = [1,2,5]`. With the loops swapped the answer is `9`. The correct answer is `4`. The extra five are reorderings: `1 + 2 + 2`, `2 + 1 + 2` and `2 + 2 + 1` are counted as three instead of one. On `amount = 4`, `coins = [1,2]` it gives `5` against a correct `3`. With the coins on the outside, every combination is built in one fixed order, so each is counted once.
+
+**Not seeding `ways[0]`.** Making nothing is one combination, the empty one, and everything else builds on it.
+
+Trace `amount = 5`, `coins = [1,2,5]`. With `ways[0]` left at `0` the answer is `0`, and so is every answer. The correct answer is `4`. Each value is a sum of earlier values, so with no `1` at the base nothing is ever counted.
+
+**Running the inner loop downward.** Downward is the form that uses each coin at most once.
+
+Trace `amount = 5`, `coins = [1,2,5]`. Going from `amount` down to `coin` gives `1`, counting only the single `5`. The correct answer is `4`. On `amount = 4`, `coins = [1,2]` it gives `0` against a correct `3`. Going upward means `ways[value - coin]` has already been updated with this same coin, which is what allows a coin to be reused.
 
 ---
 

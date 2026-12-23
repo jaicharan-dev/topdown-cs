@@ -12,13 +12,54 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given a matrix of `0`s and `1`s, find the largest square made entirely of `1`s and return its area.
 
+---
+
+### Examples
+
 ```text
-Input:  matrix = [["1","0","1","0","0"],["1","0","1","1","1"],
-                  ["1","1","1","1","1"],["1","0","0","1","0"]]
+Input:
+  matrix =
+    1 0 1 0 0
+    1 0 1 1 1
+    1 1 1 1 1
+    1 0 0 1 0
 Output: 4
+
+Explanation:
+  A 2 by 2 square of 1s sits at rows 1 and 2,
+  columns 2 and 3. The answer is its area, not
+  its side.
 ```
 
+```text
+Input:  matrix = [["0","1"],["1","0"]]
+Output: 1
+
+Explanation:
+  No two 1s are adjacent, so the largest square
+  is a single cell.
+```
+
+```text
+Input:  matrix = [["0"]]
+Output: 0
+
+Explanation:
+  No 1 anywhere, so there is no square at all.
+```
+
+Each cell records the side of the largest square whose bottom-right corner it is.
+
 ---
+
+### Constraints
+
+```text
+m == matrix.length, n == matrix[i].length
+1 <= m, n <= 300
+matrix[i][j] is '0' or '1'.
+```
+
 
 ### Picture it
 
@@ -107,6 +148,22 @@ class Solution:
 
         return best * best   # the question asks for the area
 ```
+
+---
+
+### Common mistakes
+
+**Returning the side instead of the area.** The question asks for the area.
+
+Trace the first matrix. Returning `best` gives `2`, which is the side of the square. The correct answer is `4`. The number is small and correct-looking, and on a 1 by 1 square it is even right, since `1 * 1` is `1`. The last line squares it.
+
+**Taking the largest of the three neighbours instead of the smallest.** Every neighbour is a limit, so the tightest one decides.
+
+Trace the first matrix. With `max` the answer is `25`, a 5 by 5 square on a matrix that has none. The correct answer is `4`. The three cells to the left, above and diagonally back each cap how far this corner can extend, and a square needs all three to be large, not just one.
+
+**Dropping the diagonal from the comparison.** The cell above and the cell to the left are not enough.
+
+Trace `[["0","1","1"],["1","1","1"],["1","1","1"]]`. Taking `min` of only the two straight neighbours gives `9`, a full 3 by 3 square, when the top-left cell is a `0`. The correct answer is `4`. The usual example matrix gives `4` either way, so this needs a matrix with exactly one hole in a corner. The diagonal neighbour is what notices that hole.
 
 ---
 
