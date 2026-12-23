@@ -10,14 +10,57 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Intervals</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Three-Phase Linear Sweep</span>
 
-> **Problem Statement:** You are given a sorted list of non-overlapping intervals and one new interval. Insert it, merging where necessary, and return the list still sorted and non-overlapping.
-
-```text
-Input:  intervals = [[1, 3], [6, 9]], newInterval = [2, 5]
-Output: [[1, 5], [6, 9]]
-```
+> **Problem Statement:** You are given a sorted list of non-overlapping intervals and one new interval. Insert it, merging where necessary, and return the list still sorted and still non-overlapping.
 
 ---
+
+### Examples
+
+```text
+Input:
+  intervals = [[1,3],[6,9]]
+  newInterval = [2,5]
+Output: [[1,5],[6,9]]
+
+Explanation:
+  [2,5] overlaps [1,3], so they become [1,5].
+  [6,9] starts after 5 and is left alone.
+```
+
+```text
+Input:
+  intervals =
+    [[1,2],[3,5],[6,7],[8,10],[12,16]]
+  newInterval = [4,8]
+Output: [[1,2],[3,10],[12,16]]
+
+Explanation:
+  [4,8] reaches across three intervals, so all
+  four become one.
+```
+
+```text
+Input:  intervals = [], newInterval = [5,7]
+Output: [[5,7]]
+
+Explanation:
+  An empty list, so the newcomer is the whole
+  answer. The three loops all run zero times.
+```
+
+The input is already sorted, so this can be done in one pass with no sorting at all.
+
+---
+
+### Constraints
+
+```text
+0 <= intervals.length <= 10^4
+intervals is sorted by start and has no
+overlaps.
+0 <= start <= end <= 10^5
+```
+
 
 ### Picture it
 
@@ -26,7 +69,9 @@ The input is **already** sorted and already clean, which is the gift here. Addin
 Since everything is in order, the existing intervals fall into three runs:
 
 ```text
-[ entirely before ][ touching the newcomer ][ entirely after ]
+[ entirely before ]
+[ touching the newcomer ]
+[ entirely after ]
 ```
 
 The first run passes through untouched. The middle run collapses with the newcomer into a single interval. The third run passes through untouched as well.
@@ -94,6 +139,22 @@ class Solution:
 
         return out
 ```
+
+---
+
+### Common mistakes
+
+**Using `<` in the absorbing loop.** An interval that begins exactly where the newcomer ends still touches it.
+
+Trace `intervals = [[1,3],[5,7]]` with `newInterval = [2,5]`. With `intervals[i][0] < end` the test at `[5,7]` is `5 < 5`, which fails, so the result is `[[1,5],[5,7]]`. The correct answer is `[[1,7]]`. On `[[3,5],[8,10]]` with `[1,8]` it gives `[[1,8],[8,10]]` against a correct `[[1,10]]`.
+
+**Using `<=` in the first loop.** That loop is for intervals that finish strictly *before* the newcomer starts, so an interval ending exactly at the start belongs in the merge instead.
+
+Trace `intervals = [[1,5]]` with `newInterval = [5,7]`. With `intervals[i][1] <= start` the test is `5 <= 5`, so `[1,5]` is copied straight through and never considered for merging, giving `[[1,5],[5,7]]`. The correct answer is `[[1,7]]`. The two loops have to disagree on the boundary: strictly before in the first, at or before in the second.
+
+**Forgetting to append the merged interval.** The newcomer, possibly widened, has to be added between the two halves.
+
+Trace `intervals = [[1,3],[6,9]]` with `newInterval = [2,5]`. Without `out.append([start, end])` the result is `[[6,9]]`: the `[1,3]` was consumed by the absorbing loop and nothing was put in its place. The correct answer is `[[1,5],[6,9]]`. The merged interval is built up in the local variables and exists nowhere else until it is appended.
 
 ---
 

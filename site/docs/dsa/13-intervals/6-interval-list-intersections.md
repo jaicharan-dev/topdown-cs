@@ -10,15 +10,48 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Intervals</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Two Pointers Sweep</span>
 
-> **Problem Statement:** You are given two lists of intervals, each sorted and internally non-overlapping. Return every stretch of time that appears in both.
-
-```text
-firstList  = [[0, 2], [5, 10], [13, 23], [24, 25]]
-secondList = [[1, 5], [8, 12], [15, 24], [25, 26]]
-Output: [[1, 2], [5, 5], [8, 10], [15, 23], [24, 24], [25, 25]]
-```
+> **Problem Statement:** You are given two lists of intervals, each sorted and internally non-overlapping. Return every stretch of time that appears in both. The intervals are closed, so a single shared point counts.
 
 ---
+
+### Examples
+
+```text
+Input:
+  firstList  = [[0,2],[5,10],[13,23],[24,25]]
+  secondList = [[1,5],[8,12],[15,24],[25,26]]
+Output:
+  [[1,2],[5,5],[8,10],[15,23],[24,24],[25,25]]
+
+Explanation:
+  Three of the six are single points: [5,5],
+  [24,24] and [25,25]. The intervals are
+  closed, so these count.
+```
+
+```text
+Input:  firstList = [[1,3],[5,9]], secondList = []
+Output: []
+
+Explanation:
+  One list is empty, so nothing is shared and
+  the loop never runs.
+```
+
+Half the answers in the first example are single points, which is what makes the comparison in the first mistake below matter so much.
+
+---
+
+### Constraints
+
+```text
+0 <= firstList.length, secondList.length <= 1000
+firstList.length + secondList.length >= 1
+0 <= start < end <= 10^9
+Each list is sorted and has no overlaps within
+itself.
+```
+
 
 ### Picture it
 
@@ -92,6 +125,22 @@ class Solution:
 
         return out
 ```
+
+---
+
+### Common mistakes
+
+**Using `<` so single shared points are dropped.** The intervals are closed, so an overlap of one instant is a real intersection.
+
+Trace the first example. With `if start < end` the result is `[[1,2],[8,10],[15,23]]`, having lost `[5,5]`, `[24,24]` and `[25,25]`. The correct answer has six entries. Half of them are single points here, which makes this an unusually easy mistake to spot once a real test is run and an unusually easy one to write.
+
+**Advancing the list that ends later.** The interval that finishes sooner is the one that cannot reach anything further on.
+
+Trace the first example. Swapping the two branches gives `[[1,2]]`, because the pointer that should move stays put and the walk runs out almost immediately. The correct answer has six entries. Whichever interval ends first is finished with: nothing later in the other list can reach back to it.
+
+**Advancing both pointers every time.** That walks the two lists in step, which only works if their intervals happen to line up.
+
+Trace the first example. Moving both gives `[[1,2],[8,10],[15,23],[25,25]]`, missing `[5,5]` and `[24,24]`. The correct answer has six entries. One interval in one list can intersect several in the other, so only the one that has been exhausted should move on.
 
 ---
 

@@ -2344,7 +2344,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "words": 559,
+      "words": 860,
       "url": "/docs/dsa/intervals/1-meeting-rooms",
       "leetcode": {
         "number": 252,
@@ -2359,7 +2359,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 2,
-      "words": 645,
+      "words": 947,
       "url": "/docs/dsa/intervals/2-merge-intervals",
       "leetcode": {
         "number": 56,
@@ -2374,7 +2374,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 3,
-      "words": 673,
+      "words": 1005,
       "url": "/docs/dsa/intervals/3-insert-interval",
       "leetcode": {
         "number": 57,
@@ -2389,7 +2389,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "words": 683,
+      "words": 1017,
       "url": "/docs/dsa/intervals/4-non-overlapping-intervals",
       "leetcode": {
         "number": 435,
@@ -2404,7 +2404,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 711,
+      "words": 1058,
       "url": "/docs/dsa/intervals/5-meeting-rooms-ii",
       "leetcode": {
         "number": 253,
@@ -2419,7 +2419,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 6,
-      "words": 757,
+      "words": 1057,
       "url": "/docs/dsa/intervals/6-interval-list-intersections",
       "leetcode": {
         "number": 986,

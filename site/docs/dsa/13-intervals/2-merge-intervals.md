@@ -12,12 +12,50 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given a list of intervals, combine every group that overlaps and return the resulting non-overlapping list.
 
+---
+
+### Examples
+
 ```text
-Input:  intervals = [[1, 3], [2, 6], [8, 10], [15, 18]]
-Output: [[1, 6], [8, 10], [15, 18]]
+Input:
+  intervals = [[1,3],[2,6],[8,10],[15,18]]
+Output: [[1,6],[8,10],[15,18]]
+
+Explanation:
+  [1,3] and [2,6] overlap and become [1,6]. The
+  other two touch nothing.
 ```
 
+```text
+Input:  intervals = [[1,4],[4,5]]
+Output: [[1,5]]
+
+Explanation:
+  Touching at a single point counts as
+  overlapping here, so these merge.
+```
+
+```text
+Input:  intervals = [[1,4],[2,3]]
+Output: [[1,4]]
+
+Explanation:
+  The second sits entirely inside the first, so
+  the merged end must stay at 4, not drop to 3.
+```
+
+The last two examples each pin down one line of the solution: the comparison and the `max`.
+
 ---
+
+### Constraints
+
+```text
+1 <= intervals.length <= 10^4
+intervals[i].length == 2
+0 <= start <= end <= 10^4
+```
+
 
 ### Picture it
 
@@ -79,6 +117,22 @@ class Solution:
 
         return out
 ```
+
+---
+
+### Common mistakes
+
+**Using `<` so that touching intervals stay apart.** Here two intervals that meet at a point are treated as overlapping.
+
+Trace `intervals = [[1,4],[4,5]]`. With `start < out[-1][1]` the test is `4 < 4`, which fails, so the result is `[[1,4],[4,5]]`. The correct answer is `[[1,5]]`. Note that this is the opposite convention from the meeting-rooms problem, where touching is explicitly allowed; the problem statement decides it each time.
+
+**Overwriting the end instead of taking the maximum.** A short interval can sit entirely inside the one already collected.
+
+Trace `intervals = [[1,4],[2,3]]`. Writing `out[-1][1] = end` sets the end back to `3`, giving `[[1,3]]`. The correct answer is `[[1,4]]`. The merged interval can only ever grow, so the assignment is `max(out[-1][1], end)`.
+
+**Not sorting first.** Without the sort an interval can be dropped altogether, not merely left unmerged.
+
+Trace `intervals = [[1,4],[0,4]]`. The second starts at `0`, which is not at or before the collected end in the way the check expects, so it is absorbed and the result is `[[1,4]]`. The correct answer is `[[0,4]]`: the start at `0` is lost. On `[[1,4],[7,11],[0,4],[6,10]]` the output is `[[1,4],[7,11]]` against a correct `[[0,4],[6,11]]`. Sorting by start time is what lets a single pass look only at the last interval collected.
 
 ---
 

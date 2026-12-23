@@ -12,12 +12,48 @@ sidebar_class_name: sidebar-medium
 
 > **Problem Statement:** Given a list of meetings with start and end times, return the smallest number of rooms needed so that none of them clash.
 
+---
+
+### Examples
+
 ```text
-Input:  intervals = [[0, 30], [5, 10], [15, 20]]
+Input:  intervals = [[0,30],[5,10],[15,20]]
 Output: 2
+
+Explanation:
+  [0,30] runs the whole time and the other two
+  never overlap each other, so they share a
+  second room.
 ```
 
+```text
+Input:  intervals = [[7,10],[2,4]]
+Output: 1
+
+Explanation:
+  They do not overlap, so one room is enough.
+```
+
+```text
+Input:  intervals = [[1,2],[2,3]]
+Output: 1
+
+Explanation:
+  The first room frees up exactly when the
+  second meeting begins, which is in time.
+```
+
+The answer is the largest number of meetings running at any one moment, which is what the two sorted lists are measuring.
+
 ---
+
+### Constraints
+
+```text
+1 <= intervals.length <= 10^4
+0 <= start < end <= 10^6
+```
+
 
 ### Picture it
 
@@ -92,6 +128,22 @@ class Solution:
 
         return most
 ```
+
+---
+
+### Common mistakes
+
+**Using `<=` so a meeting that ends now does not free its room.** A room becomes available the moment its meeting finishes.
+
+Trace `intervals = [[1,2],[2,3]]`. With `start <= ends[e]` the test is `2 <= 2`, so a second room is opened and the answer is `2`. The correct answer is `1`. The first meeting is over at time 2, which is exactly when the second starts, so the handover works.
+
+**Not sorting the end times independently of the starts.** The two lists are read separately, so each has to be in its own order.
+
+Trace `intervals = [[8,16],[8,14],[9,15],[6,11],[6,7]]`. Sorting the meetings by start and then taking the ends in that order gives `5`. The correct answer is `4`. The end times in start order are `11, 7, 16, 14, 15`, which is not ascending, so the pointer into them compares against the wrong value. The method treats starts and ends as two separate streams of events; pairing them back up defeats it.
+
+**Decrementing the count when a room frees up.** The `else` branch means one meeting ended and this one took its place, so the number of rooms in use does not change.
+
+Trace `intervals = [[1,2],[9,16],[1,8],[10,16],[8,11]]`. Writing `live -= 1` alongside `e += 1` gives `2`. The correct answer is `3`. The count should stay where it is: a room was released and immediately reused, so the total in use is unchanged. Advancing the end pointer is the whole of what happens there.
 
 ---
 
