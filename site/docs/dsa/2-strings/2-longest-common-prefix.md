@@ -10,12 +10,57 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Strings</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Vertical Scanning</span>
 
-> **Problem Statement:** You are given a list of words `strs`. Return the longest piece of text that every word starts with. If the words share no common start, return an empty string.
+> **Problem Statement:** Return the longest string that every word in `strs` begins with. If the words share no common start, return an empty string.
+
+---
+
+### Examples
 
 ```text
 Input:  strs = ["flower", "flow", "flight"]
 Output: "fl"
+
+Explanation:
+  Stack the words and read down the columns.
+  Column 0 is f, f, f and column 1 is l, l, l.
+  Column 2 is o, o, i, which disagrees, so the
+  prefix stops after two characters.
 ```
+
+```text
+Input:  strs = ["dog", "racecar", "car"]
+Output: ""
+
+Explanation:
+  The very first column is d, r, c. Nothing is
+  shared even at position 0, so there is no
+  common prefix and the answer is empty.
+```
+
+```text
+Input:  strs = ["abc", "ab"]
+Output: "ab"
+
+Explanation:
+  Nothing ever disagrees here. The second word
+  simply runs out, and a prefix can never be
+  longer than the shortest word. A scan that
+  only looks for disagreement reads off the end.
+```
+
+That third one is the case that breaks most first attempts, and we come back to it below.
+
+---
+
+### Constraints
+
+```text
+1 <= strs.length <= 200
+0 <= strs[i].length <= 200
+strs[i] consists of lowercase English letters.
+```
+
+A word is allowed to be empty. One empty word in the list forces the answer to be empty too, which the scan handles on its own by running out at position `0`.
 
 ---
 
@@ -82,6 +127,22 @@ class Solution:
 
         return ruler
 ```
+
+---
+
+### Common mistakes
+
+**Reading `word[i]` without checking the word is that long.** A prefix is capped by the shortest word, so the scan meets the end of a word before it meets a disagreement.
+
+Trace `strs = ["abc", "ab"]` with only `word[i] != ch` as the test. Position `0` compares `a` with `a` and position `1` compares `b` with `b`, both fine. At position `2` the ruler has `c`, and the code reaches for `"ab"[2]`, which raises `IndexError: string index out of range`. The answer should have been `"ab"`. Test `i == len(word)` first, and let `or` short-circuit before the index happens.
+
+**Using `break` instead of `return`.** This one is worth tracing carefully, because it does not fail the way you would expect. `break` leaves the inner loop only, so the outer loop carries on to the next column with nothing recorded.
+
+Trace `strs = ["flower", "flow", "flight"]`. At position `2` the `i` in `"flight"` disagrees, and `break` ends the inner loop. The outer loop moves to position `3`, then `4`. At position `4`, `"flow"` has length `4`, so `i == len(word)` is true and it breaks again. At position `5` that guard no longer matches, because it tests for equality and `i` is now past the end, so the code reads `"flow"[5]` and raises `IndexError`. It does not return the wrong prefix. It crashes two columns later. Returning straight out of the inner loop is what stops the scan at the break.
+
+**Returning the shortest word.** The shortest word is an upper bound on the length of the answer, not the answer.
+
+Trace `strs = ["ab", "cd"]`. Both are two characters, so this returns `"ab"`. The correct answer is `""`, because the words disagree at the very first column and share nothing at all.
 
 ---
 

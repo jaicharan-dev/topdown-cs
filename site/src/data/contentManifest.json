@@ -3184,7 +3184,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 1,
-      "words": 645,
+      "words": 1046,
       "url": "/docs/dsa/strings/1-valid-anagram",
       "leetcode": {
         "number": 242,
@@ -3199,7 +3199,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 2,
-      "words": 672,
+      "words": 1151,
       "url": "/docs/dsa/strings/2-longest-common-prefix",
       "leetcode": {
         "number": 14,
@@ -3214,7 +3214,7 @@
       "difficulty": "easy",
       "points": 1,
       "position": 3,
-      "words": 614,
+      "words": 1187,
       "url": "/docs/dsa/strings/3-first-unique-character-in-a-string",
       "leetcode": {
         "number": 387,
@@ -3229,7 +3229,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 4,
-      "words": 696,
+      "words": 1116,
       "url": "/docs/dsa/strings/4-reverse-words-in-a-string",
       "leetcode": {
         "number": 151,
@@ -3244,7 +3244,7 @@
       "difficulty": "medium",
       "points": 2,
       "position": 5,
-      "words": 888,
+      "words": 1390,
       "url": "/docs/dsa/strings/5-string-to-integer-atoi",
       "leetcode": {
         "number": 8,

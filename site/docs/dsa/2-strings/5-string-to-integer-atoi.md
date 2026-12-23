@@ -10,12 +10,66 @@ sidebar_class_name: sidebar-medium
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Strings</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Simulation & Parsing</span>
 
-> **Problem Statement:** Convert a string to a 32-bit signed integer by hand. Skip any spaces at the front, take an optional `+` or `-`, then read digits until something that is not a digit appears. Anything that does not fit the 32-bit range gets pulled back to the nearest end of it. Return `0` if there are no digits to read.
+> **Problem Statement:** Convert `s` to a 32-bit signed integer without using a built-in parser. Skip the spaces at the front, take at most one `+` or `-`, then read digits until a character that is not a digit appears. Return `0` if no digits are read, and clamp anything outside the range $[-2^{31}, 2^{31} - 1]$ to the nearest end of it.
+
+---
+
+### Examples
 
 ```text
 Input:  s = "   -042"
 Output: -42
+
+Explanation:
+  Three spaces are skipped, the minus is taken,
+  then 0, 4 and 2 are read. Leading zeros need
+  no special handling: 0 * 10 + 4 is just 4.
 ```
+
+```text
+Input:  s = "1337c0d3"
+Output: 1337
+
+Explanation:
+  Digits are read until c, which is not one.
+  Reading stops there and the 0 and 3 further
+  along are never reached.
+```
+
+```text
+Input:  s = "words and 987"
+Output: 0
+
+Explanation:
+  The first character is w. It is not a space,
+  not a sign and not a digit, so nothing is
+  read at all. The 987 later in the string does
+  not count, because the scan never goes back.
+```
+
+```text
+Input:  s = "-91283472332"
+Output: -2147483648
+
+Explanation:
+  The digits parse to a number far below the
+  32-bit floor, so the answer is pulled up to
+  the floor itself, -2147483648.
+```
+
+That last one is the case Python will not catch for you, and we come back to it below.
+
+---
+
+### Constraints
+
+```text
+0 <= s.length <= 200
+s consists of English letters, digits, ' ',
+'+', '-' and '.'.
+```
+
+The string can be empty, in which case there is nothing to read and the answer is `0`. Note the `.` in the allowed characters: it is not a digit, so it simply ends the reading like any other character.
 
 ---
 
@@ -24,7 +78,8 @@ Output: -42
 This is less of a puzzle and more of a machine with four stations, and the string passes through them in a fixed order:
 
 ```text
-skip spaces  ->  take a sign  ->  read digits  ->  clamp to range
+skip spaces  ->  take a sign  ->
+read digits  ->  clamp to range
 ```
 
 Each station gets one go, and once the string has moved past a station it never returns. That single rule settles almost every tricky input on its own.
@@ -100,6 +155,22 @@ class Solution:
 ```
 
 Testing membership in `"0123456789"` is deliberate. Python's `isdigit` also accepts characters such as superscript digits, which then blow up when converted, so spelling out the ten characters you actually want is the safer check.
+
+---
+
+### Common mistakes
+
+**Clamping before applying the sign.** The range is not symmetric. Its floor is `-2147483648` and its ceiling is `2147483647`, so the magnitude `2147483648` is legal going down and illegal going up. Checking it before you know the direction cannot tell those apart.
+
+Trace `s = "-2147483648"`, the smallest value the problem allows. The digit loop builds `2147483648`. A clamp placed here sees that this is above `2147483647` and returns the ceiling, so the answer comes back as `2147483647`. The correct answer is `-2147483648`, the exact value that was typed. Apply the sign first, then clamp.
+
+**Allowing more than one sign.** Writing the sign step as a loop rather than a single `if` lets a run of signs through.
+
+Trace `s = "+-12"`. The loop takes the `+`, then takes the `-` and flips the sign to negative, then meets `1` and stops. The digit loop reads `12`, and the code returns `-12`. The correct answer is `0`, because once the sign station has been visited the `-` is just another character that is not a digit, so no digits are ever read.
+
+**Leaving the clamp out in Python.** In C++ or Java the value wraps on its own and you are forced to deal with it. Python integers grow as large as they need to, so nothing ever goes wrong by itself and the bug is silent.
+
+Trace `s = "91283472332"` with no clamp. The digit loop builds `91283472332` quite happily, and that is what gets returned. The correct answer is `2147483647`. The range is part of the problem, not a property of the language, so it has to be written down.
 
 ---
 

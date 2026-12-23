@@ -10,12 +10,55 @@ sidebar_class_name: sidebar-easy
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Strings</span>
 <span className="badge badge--secondary margin-left--sm margin-bottom--md">Frequency Array</span>
 
-> **Problem Statement:** You are given two strings `s` and `t`. Return `true` if `t` is an anagram of `s`, meaning it uses exactly the same letters the same number of times, just in a different order.
+> **Problem Statement:** Return `true` if `t` is a rearrangement of `s`, using exactly the same letters the same number of times. Order does not matter, so `"nagaram"` counts as a rearrangement of `"anagram"`.
+
+---
+
+### Examples
 
 ```text
 Input:  s = "anagram", t = "nagaram"
 Output: true
+
+Explanation:
+  Both words use three a, and one each of n, g,
+  r and m. Same letters and same counts, so one
+  is a rearrangement of the other.
 ```
+
+```text
+Input:  s = "rat", t = "car"
+Output: false
+
+Explanation:
+  Both are three letters long, but t has a c
+  that s never had. One letter out of place is
+  enough to settle it.
+```
+
+```text
+Input:  s = "aa", t = "a"
+Output: false
+
+Explanation:
+  t is shorter, so it cannot use every letter
+  of s. This is the case that catches a solution
+  which only checks that t never asks for a
+  letter s does not have.
+```
+
+That last one is small but it is the one worth remembering, and we come back to it below.
+
+---
+
+### Constraints
+
+```text
+1 <= s.length, t.length <= 5 * 10^4
+s and t consist of lowercase English letters.
+```
+
+Only 26 letters are possible, so the counts fit in a fixed amount of memory no matter how long the strings are.
 
 ---
 
@@ -72,6 +115,22 @@ class Solution:
 
         return True
 ```
+
+---
+
+### Common mistakes
+
+**Leaving out the length check.** Subtracting alone is not enough, because it only ever catches `t` asking for too much of a letter. It cannot catch `t` asking for too little.
+
+Trace `s = "aa"`, `t = "a"` without the check. The count starts at `a: 2`. Walking `t` subtracts one `a`, leaving `a: 1`. Nothing went negative, so the loop ends and the code returns `true`. The correct answer is `false`. The length check is what makes one-sided subtraction sufficient: with equal lengths, nothing over-spent means nothing under-spent either.
+
+**Comparing sets instead of counts.** A set records which letters appear and throws away how many times.
+
+Trace `s = "aab"`, `t = "abb"`. Both give the set `{a, b}`, so the comparison succeeds and the code returns `true`. The correct answer is `false`, because `s` has two `a` and one `b` while `t` has the reverse.
+
+**Using a plain dictionary instead of `Counter`.** `Counter` returns `0` for a key it has never seen. A plain dictionary raises instead.
+
+Trace `s = "ab"`, `t = "ac"`. The counts are `{a: 1, b: 1}`. Walking `t`, the `a` subtracts cleanly to `0`. Then `c` is looked up, is not there, and `counts[ch] -= 1` raises `KeyError: 'c'`. The answer should have been `false`, not a crash. Either use `Counter`, or reach for the key with `counts.get(ch, 0)`.
 
 ---
 
