@@ -23,6 +23,7 @@ import { ProgressProvider } from '@site/src/hooks/useProgress';
 import useCurrentPage from '@site/src/hooks/useCurrentPage';
 import useSession from '@site/src/hooks/useSession';
 import useTimeOnSite from '@site/src/hooks/useTimeOnSite';
+import RankUp from '@site/src/components/RankUp';
 
 export default function Root({ children }) {
   return (
@@ -54,5 +55,15 @@ function Recorder({ children }) {
   // button the reader presses, so the only thing that writes a row is the
   // press. Forty glanced-at pages burying the four that were read was the
   // whole complaint.
-  return <>{children}</>;
+
+  // The rank announcement mounts here for the same reason as everything
+  // else in this file. A rank is earned by pressing the tick at the foot of
+  // a doc page, so hanging it off the progress page would mean a reader
+  // only ever heard about it the next time they went looking.
+  return (
+    <>
+      {children}
+      <RankUp />
+    </>
+  );
 }

@@ -25,6 +25,8 @@ const CURRENT_VERSION = 4;
  * is now two short fields rather than five, so two hundred of them cost
  * about 9KB where the old visit log cost 25KB for the same count.
  */
+import { RANKS } from '@site/src/lib/ranks';
+
 export const HISTORY_LIMIT = 200;
 
 /**
@@ -217,6 +219,25 @@ export function emptyStore() {
      * is no undo: this is the one thing in the store a reader asks to lose.
      */
     historyCleared: {},
+    /**
+     * The highest rank index already announced to the reader, or null for a
+     * store that has never recorded one.
+     *
+     * Null rather than 0, and this is the whole reason the field can be
+     * added without a version bump. migrate() builds every store from
+     * emptyStore(), so a default of 0 would read, on a blob written before
+     * this field existed, as "nothing has been announced" and would
+     * congratulate a reader who is already Expert II on their next page
+     * load. Null means "not recorded", which the announcement treats as a
+     * store to seed quietly rather than a rank to celebrate. A new reader
+     * comes out of the same branch at Beginner, so there is no second case
+     * to write.
+     *
+     * An index, not a name or a point total. Names and thresholds are
+     * RANKS's to change, and a rename would otherwise re-announce a rank
+     * somebody already has.
+     */
+    rankSeen: null,
     /** what the reader calls themselves, and their picture */
     profile: emptyProfile(),
   };
@@ -474,6 +495,12 @@ export function migrate(raw) {
     }
   }
 
+  // Clamped to a real rank: a corrupt large number would otherwise silence
+  // every announcement from then on, and there is no way back from it.
+  if (Number.isInteger(raw.rankSeen) && raw.rankSeen >= 0) {
+    store.rankSeen = Math.min(raw.rankSeen, RANKS.length - 1);
+  }
+
   if (raw.profile && typeof raw.profile === 'object') {
     const text = (value, max) =>
       typeof value === 'string' ? value.slice(0, max) : '';
@@ -523,6 +550,7 @@ function carry(store) {
     ),
     history: base.history.slice(),
     historyCleared: { ...base.historyCleared },
+    rankSeen: base.rankSeen,
     profile: { ...base.profile },
   };
 }
@@ -1081,6 +1109,20 @@ export function activityStats(store) {
 export function secondsOn(store, day) {
   if (!day) return 0;
   return Number(store?.activity?.[day]?.seconds) || 0;
+}
+
+/**
+ * Records that a rank has been announced. Never lowers the mark: a rank
+ * that has been celebrated stays celebrated, including after an untick
+ * drops the reader back below its threshold, because the alternative is
+ * congratulating them a second time for reaching it again.
+ */
+export function setRankSeen(store, index) {
+  const next = Number(index);
+  if (!Number.isInteger(next) || next < 0) return store;
+  const now = Math.min(next, RANKS.length - 1);
+  if (store.rankSeen !== null && store.rankSeen >= now) return store;
+  return { ...store, rankSeen: now };
 }
 
 export const __internal = { STORAGE_KEY, CURRENT_VERSION };

@@ -47,6 +47,7 @@ import {
   isComplete as storeIsComplete,
   readStore,
   setProfile as storeSetProfile,
+  setRankSeen as storeSetRankSeen,
   subscribe,
   summarise,
   toggleCheckpoint as storeToggleCheckpoint,
@@ -221,6 +222,23 @@ function useProgressState() {
   // Read, modify, write against storage rather than the React copy: the time
   // tracker may have flushed since this component last rendered, and saving a
   // name from a stale store would throw that away.
+  /**
+   * Records that a rank has been announced, against storage rather than the
+   * React copy for the reason updateProfile does it.
+   *
+   * The account check is the caller's, not this function's. Writing a mark
+   * is only ever correct when it is computed from a real store, and the
+   * store a signed out reader is handed is empty, so the decision needs
+   * something this writer cannot see.
+   */
+  const markRankSeen = useCallback((index) => {
+    setStore((current) => {
+      const live = readStore();
+      const next = storeSetRankSeen(live, index);
+      return next === live ? current : writeStore(next);
+    });
+  }, []);
+
   const updateProfile = useCallback(
     (patch) => {
       if (!canSave) return false;
@@ -253,6 +271,7 @@ function useProgressState() {
       isCheckpointDone,
       reset,
       updateProfile,
+      markRankSeen,
       summarise,
       activityStats,
     }),
@@ -269,6 +288,7 @@ function useProgressState() {
       isCheckpointDone,
       reset,
       updateProfile,
+      markRankSeen,
     ]
   );
 }
@@ -307,6 +327,7 @@ const NO_PROVIDER = Object.freeze({
   isCheckpointDone: () => false,
   reset: () => {},
   updateProfile: () => false,
+  markRankSeen: () => {},
   summarise,
   activityStats,
 });

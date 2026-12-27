@@ -1,0 +1,193 @@
+/* The rank announcement.
+   Timings are the demo's: the old mark lifts away, the new one rises into
+   its place and a sweep crosses it as it settles. The sweep is the same
+   flash the progress bars and the badges already use, so the moment reads
+   as part of this site rather than as an effect built for one popup. */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  /* Above the navbar, which Docusaurus puts at 200. */
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(8, 8, 10, 0.82);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: csf-rankup-scrim 0.22s ease-out both;
+}
+
+@keyframes csf-rankup-scrim {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.card {
+  width: 248px;
+  max-width: 100%;
+  padding: 1.1rem 1rem 1rem;
+  border-radius: 16px;
+  text-align: center;
+  background: var(--csf-surface-raised, #1b1b1f);
+  border: 1px solid var(--csf-border, rgba(255, 255, 255, 0.09));
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  animation: csf-rankup-card 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+@keyframes csf-rankup-card {
+  0% { opacity: 0; transform: scale(0.92); }
+  60% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.42;
+}
+
+/* Both marks are absolutely placed in one box so the card does not change
+   height as one leaves and the other arrives. */
+.stage {
+  position: relative;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.old,
+.new {
+  position: absolute;
+  line-height: 0;
+}
+
+.old {
+  animation: csf-rankup-old 0.75s ease-in-out both;
+}
+
+@keyframes csf-rankup-old {
+  0%, 20% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-26px) scale(0.78); }
+}
+
+.new {
+  animation: csf-rankup-new 1.1s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+@keyframes csf-rankup-new {
+  0%, 36% { opacity: 0; transform: translateY(26px) scale(0.8); }
+  68% { opacity: 1; transform: translateY(0) scale(1.1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Screen rather than the heatmap's dodge: this passes over one mark on a
+   dark card, where the point is a highlight travelling across metal, not a
+   lift applied in proportion to what is already bright. */
+.sweep {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 50%;
+  width: 40px;
+  margin-left: -20px;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.75),
+    transparent
+  );
+  mix-blend-mode: screen;
+  animation: csf-rankup-sweep 1.9s ease-in-out both;
+}
+
+@keyframes csf-rankup-sweep {
+  0%, 55% { opacity: 0; transform: translateX(-70px) skewX(-12deg); }
+  62% { opacity: 1; }
+  80%, 100% { opacity: 0; transform: translateX(70px) skewX(-12deg); }
+}
+
+/* The metal is painted into the glyphs, the same way the rail and the
+   navbar do it. The colour under it is the fallback, so a browser without
+   background-clip:text shows readable text rather than nothing. */
+.name {
+  margin: 0.25rem 0 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ifm-font-color-base);
+  background-image: var(--csf-metal, none);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: csf-rankup-late 0.5s ease-out 0.55s both;
+}
+
+.points {
+  margin: 0.15rem 0 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.4;
+  animation: csf-rankup-late 0.5s ease-out 0.72s both;
+}
+
+@keyframes csf-rankup-late {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Its own keyframes: .points settles at 0.4 and this one at 1, and sharing
+   one animation would have faded the button to the same four tenths. */
+.button {
+  display: block;
+  width: 100%;
+  margin-top: 0.9rem;
+  padding: 0.42rem 0.7rem;
+  border-radius: 9px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: background-color 0.15s ease;
+  animation: csf-rankup-button 0.5s ease-out 0.88s both;
+}
+
+.button:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+@keyframes csf-rankup-button {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Asked for less motion, they get the result rather than the journey: the
+   new rank, already in place, with nothing moving and the old mark gone.
+   The announcement itself still happens, because it is information. */
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .card,
+  .new,
+  .name,
+  .points,
+  .button {
+    animation: none;
+  }
+
+  .old,
+  .sweep {
+    display: none;
+  }
+}

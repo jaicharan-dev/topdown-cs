@@ -273,8 +273,27 @@ export function mergeStores(a, b) {
     checkpointsCleared: canonical(checkpointsCleared),
     history,
     historyCleared: canonical(historyCleared),
+    /**
+     * The higher mark wins, and null loses to any number.
+     *
+     * The one merge in here that needs no timestamp, because the value only
+     * ever climbs. Taking the larger is also what stops the announcement
+     * firing twice: a reader who passed a rank on their phone and then
+     * opens their laptop, where the mark is still lower, would otherwise be
+     * congratulated a second time for the same rank the moment the two
+     * copies met.
+     */
+    rankSeen: higherRank(a.rankSeen, b.rankSeen),
     profile,
   };
+}
+
+function higherRank(a, b) {
+  const na = Number.isInteger(a) ? a : null;
+  const nb = Number.isInteger(b) ? b : null;
+  if (na === null) return nb;
+  if (nb === null) return na;
+  return Math.max(na, nb);
 }
 
 function pickProfile(a, b) {
