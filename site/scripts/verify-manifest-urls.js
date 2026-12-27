@@ -112,6 +112,41 @@ if (!thresholds.length) {
   }
 }
 
+/**
+ * Every content group has to name the flowchart the Home button sends its
+ * readers back to. Without this a new subject quietly inherits the bare
+ * homepage, which opens on DSA, and the one group of readers who would
+ * notice are the ones reading the new subject.
+ */
+const homeTabs = JSON.parse(
+  fs.readFileSync(path.resolve(__dirname, '../src/data/homeTabs.json'), 'utf8')
+);
+
+for (const group of Object.keys(manifest.groups)) {
+  if (!homeTabs.byGroup[group]) {
+    problems.push(
+      `the group "${group}" has no entry in src/data/homeTabs.json, so the ` +
+        `home button would send its readers to the default flowchart`
+    );
+  }
+}
+
+for (const [group, tab] of Object.entries(homeTabs.byGroup)) {
+  if (!homeTabs.tabs[tab]) {
+    problems.push(
+      `src/data/homeTabs.json maps "${group}" to the tab "${tab}", which is ` +
+        `not one of its own tabs: ${Object.keys(homeTabs.tabs).join(', ')}`
+    );
+  }
+}
+
+if (!homeTabs.tabs[homeTabs.default]) {
+  problems.push(
+    `src/data/homeTabs.json names "${homeTabs.default}" as the default tab, ` +
+      `which is not one of its tabs`
+  );
+}
+
 if (problems.length) {
   console.error(`[verify-manifest] ${problems.length} problem(s):`);
   for (const p of problems) console.error(`  ${p}`);
@@ -120,5 +155,6 @@ if (problems.length) {
 
 console.log(
   `[verify-manifest] OK: ${manifest.totalPages} pages, every id and url ` +
-    `matches the built routes.`
+    `matches the built routes, and all ` +
+    `${Object.keys(manifest.groups).length} groups name a home flowchart.`
 );
