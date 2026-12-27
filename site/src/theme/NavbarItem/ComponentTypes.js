@@ -10,11 +10,13 @@
 import ComponentTypes from '@theme-original/NavbarItem/ComponentTypes';
 import NavbarAccount from '@site/src/components/NavbarAccount';
 import NavbarHeatmap from '@site/src/components/NavbarHeatmap';
+import NavbarHome from '@site/src/components/NavbarHome';
 import NavbarProgress from '@site/src/components/NavbarProgress';
 import NavbarStats from '@site/src/components/NavbarStats';
 
 export default {
   ...ComponentTypes,
+  'custom-home': NavbarHome,
   'custom-progress': NavbarProgress,
   'custom-stats': NavbarStats,
   'custom-heatmap': NavbarHeatmap,

@@ -3438,3 +3438,48 @@ li.tabs__item--active {
     opacity: 0.8 !important;
   }
 }
+
+/* ===================================================================
+   HOME, AT THE LEFT END OF THE BAR
+
+   Docusaurus renders the brand first inside .navbar__items and offers no
+   slot before it, so the button is placed by `order` instead. That moves
+   it in the flex row without replacing the theme's own markup, which is
+   what putting it there any other way would cost.
+
+   The menu toggle keeps the very left on a phone. A hamburger that is not
+   the first thing in the bar is a hamburger nobody finds, and the point of
+   this button is to stop making readers hunt, not to start.
+   =================================================================== */
+.csf-home-item {
+  order: -1;
+  margin-right: 0.55rem;
+}
+
+.navbar__toggle {
+  order: -2;
+}
+
+/* A little tighter on a phone, where the toggle, this button and the
+   wordmark share a bar that the mobile row below was built to relieve in
+   the first place. */
+@media screen and (max-width: 996px) {
+  .csf-home-item {
+    margin-right: 0.4rem;
+  }
+}
+
+/* Below about 340 pixels the button's 36 are the 12 that push TopDown CS
+   into an ellipsis. Measured: the wordmark wants 89 and still has 89 at
+   344, and 87 at 330.
+
+   So it stands down rather than clipping the name of the site. Every
+   phone in ordinary use is 360 or wider, the five flowcharts are listed
+   by name in the drawer at every width, and a button that costs the
+   wordmark its last three letters is not an improvement to a bar whose
+   complaint was already that it is crowded. */
+@media screen and (max-width: 340px) {
+  .csf-home-item {
+    display: none;
+  }
+}

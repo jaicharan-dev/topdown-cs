@@ -316,6 +316,13 @@ const config = {
         // left to the theme, which appends it last: the account belongs in
         // the far corner, and that is the only way to put anything after it.
         items: [
+          // Home, before the wordmark. A component rather than a link
+          // because where it goes depends on the page it is pressed from:
+          // the SQL pages go back to the SQL map, not to the one the
+          // homepage happens to open on. Placed at the left end by the
+          // order property in custom.css, since the theme always renders
+          // the brand first.
+          { type: 'custom-home', position: 'left' },
           // The homepage sections, as links. They are hidden from the bar on
           // every width and exist for the mobile drawer, which is where the
           // tab strip went: the theme already has a menu and a button to

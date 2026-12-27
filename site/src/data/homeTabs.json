@@ -1,0 +1,29 @@
+{
+  "default": "dsa",
+  "tabs": {
+    "dsa": "DSA",
+    "cs": "CS Fundamentals",
+    "db-design": "DB Design",
+    "system-design": "System Design",
+    "sql": "SQL"
+  },
+  "byGroup": {
+    "dsa": "dsa",
+    "sql": "sql",
+    "database-design": "db-design",
+    "sd-essential": "system-design",
+    "sd-designs": "system-design",
+    "oop-essential": "cs",
+    "oop-additional": "cs",
+    "design-patterns": "cs",
+    "code-tracing": "cs",
+    "dbms-essential": "cs",
+    "dbms-additional": "cs",
+    "os-essential": "cs",
+    "os-additional": "cs",
+    "os-problems": "cs",
+    "cn-essential": "cs",
+    "cn-additional": "cs",
+    "cn-problems": "cs"
+  }
+}

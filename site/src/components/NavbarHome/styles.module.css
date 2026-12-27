@@ -1,0 +1,13 @@
+/* The circle itself comes from .csf-nav-item--icon in custom.css, which is
+   what the account button and the theme toggle already wear. Only the mark
+   inside it belongs here. */
+.home {
+  flex: none;
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  display: block;
+}
