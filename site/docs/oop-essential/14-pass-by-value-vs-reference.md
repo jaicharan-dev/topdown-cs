@@ -41,7 +41,7 @@ That is the whole of Java's behaviour. The thing handed over is a **copy of the 
 
 For a **primitive**, the value is the number itself, so a copy of it is passed.
 
-For an **object**, the variable does not hold the object. It holds a **reference**, which is a handle to an object living on the **heap**. What gets passed is a copy of that reference. Both the caller's variable and the parameter now refer to the same object.
+For an **object**, the variable does not hold the object. It holds a **<T>reference</T>**, which is a handle to an object living on the **<T>heap</T>**. What gets passed is a copy of that reference. Both the caller's variable and the parameter now refer to the same object.
 
 So the two observed behaviours follow from one rule. Mutation is visible because both references lead to the same object. Reassignment is not visible because the method reassigns only its own copy of the reference.
 

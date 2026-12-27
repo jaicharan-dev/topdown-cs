@@ -29,7 +29,7 @@ The certificate is an interface. The half-built model is an abstract class. One 
 
 #### Interface
 
-An **interface** is a **contract**: a list of method signatures that any class claiming it must provide. A class that takes it on **implements** the interface, and a class may implement **any number** of them.
+An **<T>interface</T>** is a **contract**: a list of method signatures that any class claiming it must provide. A class that takes it on **implements** the interface, and a class may implement **any number** of them.
 
 Because it only names operations, an interface traditionally holds no **state**. Fields declared in one are implicitly `public static final`, which makes them shared constants, not per-object data.
 
@@ -37,17 +37,17 @@ The relationship it models is **CAN-DO**, or a capability. `Driveable`, `Compara
 
 #### Abstract class
 
-An **abstract class** is a partially built base. It can hold ordinary fields, **concrete methods** with bodies, and **abstract methods** that are declared without a body for subclasses to fill in. A class joins it by using **extends**, and it may extend only **one** class.
+An **<T>abstract class</T>** is a partially built base. It can hold ordinary fields, **concrete methods** with bodies, and **abstract methods** that are declared without a body for subclasses to fill in. A class joins it by using **extends**, and it may extend only **one** class.
 
 That single-parent limit is not arbitrary. Allowing several parents, each with its own fields, raises the question of which copy of the state a child should get, which is the **diamond problem**. Java sidesteps it by permitting many interfaces and only one superclass.
 
-The relationship it models is **IS-A**, the same as ordinary inheritance.
+The relationship it models is **<T>IS-A</T>**, the same as ordinary inheritance.
 
 #### Why an abstract class has a constructor
 
 This part trips people up because "cannot be instantiated" sounds like "never runs".
 
-An abstract class cannot be instantiated on its own, but it still owns fields, and those fields have to be initialised before any subclass code can rely on them. When you create a subclass, its constructor implicitly calls the parent's constructor first through **constructor chaining**. The abstract class's constructor runs as part of building the subclass instance.
+An abstract class cannot be instantiated on its own, but it still owns fields, and those fields have to be initialised before any subclass code can rely on them. When you create a subclass, its constructor implicitly calls the parent's constructor first through **<T>constructor chaining</T>**. The abstract class's constructor runs as part of building the subclass instance.
 
 So the constructor exists not to create an object of that class, but to initialise the part of a subclass object that this class contributes.
 

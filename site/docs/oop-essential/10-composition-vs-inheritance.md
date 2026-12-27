@@ -29,9 +29,9 @@ Inheritance says a car **is a** vehicle. Composition says a car **has an** engin
 
 #### The two relationships
 
-**Inheritance** models an **IS-A** relationship. A subclass **extends** a superclass, receiving its fields and methods. It is decided at **compile time** and cannot be changed while the program runs.
+**<T>Inheritance</T>** models an **<T>IS-A</T>** relationship. A subclass **extends** a superclass, receiving its fields and methods. It is decided at **compile time** and cannot be changed while the program runs.
 
-**Composition** models a **HAS-A** relationship. One class holds another as a field and **delegates** work to it. Because that field is an ordinary reference, it can be swapped at **runtime**, which is what makes composition flexible.
+**<T>Composition</T>** models a **<T>HAS-A</T>** relationship. One class holds another as a field and **delegates** work to it. Because that field is an ordinary reference, it can be swapped at **runtime**, which is what makes composition flexible.
 
 #### Why composition is usually preferred
 
@@ -43,7 +43,7 @@ Inheritance says a car **is a** vehicle. Composition says a car **has an** engin
 
 **Behaviour can change at runtime.** Swapping a strategy object changes behaviour while running. Swapping a superclass is impossible.
 
-The principle is **favour composition over inheritance**. Reach for inheritance when the subtype is genuinely substitutable for the supertype, which is what the **Liskov Substitution Principle** requires, and when you control both sides of the relationship.
+The principle is **favour composition over inheritance**. Reach for inheritance when the subtype is genuinely substitutable for the supertype, which is what the **<T>Liskov Substitution Principle</T>** requires, and when you control both sides of the relationship.
 
 #### Association, aggregation, composition
 

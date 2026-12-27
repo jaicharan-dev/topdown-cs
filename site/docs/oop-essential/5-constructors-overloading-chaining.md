@@ -39,7 +39,7 @@ A **constructor** is a special block that runs once, when an object is created, 
 
 #### Chaining with this() and super()
 
-**Constructor chaining** is one constructor calling another so the setup is written once.
+**<T>Constructor chaining</T>** is one constructor calling another so the setup is written once.
 
 **`this(...)`** calls another constructor in the same class, which is how a short form delegates to the full one.
 

@@ -39,7 +39,7 @@ A **static method** can be called on the class itself. Because no instance is in
 
 #### Where they live
 
-Since Java 8, static fields are stored in the **Metaspace**, the native-memory area holding class metadata. The objects they point at still live on the **heap** like any other object; only the variable slot itself sits with the class.
+Since Java 8, static fields are stored in the **Metaspace**, the native-memory area holding class metadata. The objects they point at still live on the **<T>heap</T>** like any other object; only the variable slot itself sits with the class.
 
 Before Java 8 this area was the **PermGen** space, which had a fixed size and produced the familiar `OutOfMemoryError: PermGen space`. Metaspace grows into native memory instead, which is the headline change worth naming.
 
@@ -47,7 +47,7 @@ Before Java 8 this area was the **PermGen** space, which had a fixed size and pr
 
 #### Why a static method cannot be overridden
 
-**Overriding** is resolved by **dynamic dispatch**: the JVM follows the object to its class and looks the method up there. A static method is not reached through an object, so there is nothing to follow. The call is bound at **compile time** from the **reference type**.
+**Overriding** is resolved by **<T>dynamic dispatch</T>**: the JVM follows the object to its class and looks the method up there. A static method is not reached through an object, so there is nothing to follow. The call is bound at **compile time** from the **reference type**.
 
 Declaring a static method in a subclass with the same signature is legal, but it is **method hiding**, not overriding. Both methods exist, and which one runs depends on the declared type of the reference, not the object it holds. This is why calling a static method through an instance variable is discouraged and usually flagged by linters.
 

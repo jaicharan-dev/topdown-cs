@@ -37,7 +37,7 @@ Because it is a reference to an instance, it does not exist in a **static** cont
 
 **Resolving shadowing.** When a parameter or local variable has the same name as a field, the nearer declaration wins, which is called **variable shadowing**. Inside that scope the plain name refers to the parameter, so `this.name` is the only way to reach the field. This is why constructors and setters so often use it.
 
-**Constructor chaining.** `this(...)` as the first statement calls another constructor in the same class. This is a different use of the keyword, not a reference but a delegation.
+**<T>Constructor chaining</T>.** `this(...)` as the first statement calls another constructor in the same class. This is a different use of the keyword, not a reference but a delegation.
 
 **Passing the current object.** Registering a listener with `register(this)`, or returning the current object, both need an explicit reference. There is no implicit way to hand yourself over.
 

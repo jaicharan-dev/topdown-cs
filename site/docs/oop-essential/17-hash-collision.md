@@ -37,11 +37,11 @@ A good **hash function** therefore aims for **uniform distribution**, spreading 
 
 #### Separate chaining
 
-**Separate chaining** gives each bucket a secondary structure, traditionally a **linked list**, holding every entry that hashed there. Lookup finds the bucket then walks it comparing with `equals`.
+**<T>Separate chaining</T>** gives each bucket a secondary structure, traditionally a **linked list**, holding every entry that hashed there. Lookup finds the bucket then walks it comparing with `equals`.
 
 It degrades gracefully: with every key colliding, lookup is **O(n)** but the table still works. Java's HashMap converts long chains to a **red-black tree**, bounding that at **O(log n)**.
 
-It can also hold more entries than it has buckets, so the **load factor** may exceed 1. The costs are the memory for node objects and poorer **cache locality**, since list nodes are scattered in memory.
+It can also hold more entries than it has buckets, so the **<T>load factor</T>** may exceed 1. The costs are the memory for node objects and poorer **cache locality**, since list nodes are scattered in memory.
 
 #### Open addressing
 

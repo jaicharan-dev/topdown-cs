@@ -33,7 +33,7 @@ And then there are two words that sound related and are not: `finally` is about 
 
 A **final variable** can be assigned **once** and never reassigned. For a **primitive**, that genuinely freezes the value.
 
-For a **reference type**, it freezes only the **reference**, not the object it points at. The variable can never point somewhere else, while the object's own fields remain as mutable as they ever were. A `final List` can still have items added to it. This is the gap between a final reference and **immutability**.
+For a **reference type**, it freezes only the **<T>reference</T>**, not the object it points at. The variable can never point somewhere else, while the object's own fields remain as mutable as they ever were. A `final List` can still have items added to it. This is the gap between a final reference and **immutability**.
 
 A final field that is not assigned at its declaration is a **blank final**. It must be definitely assigned exactly once by the end of every constructor, which the compiler verifies. This is what lets a value depend on constructor arguments while staying final.
 
@@ -41,7 +41,7 @@ A local variable that is never reassigned, even without the keyword, is **effect
 
 #### final on a method
 
-A **final method** cannot be overridden. It removes that method from **dynamic dispatch**, so the implementation is fixed for every subclass.
+A **final method** cannot be overridden. It removes that method from **<T>dynamic dispatch</T>**, so the implementation is fixed for every subclass.
 
 The usual reason is correctness rather than speed: a method that a constructor calls, or one that enforces an invariant, is unsafe to let a subclass replace.
 

@@ -29,7 +29,7 @@ That pocket is a mutable field, and it is where most attempts at immutability le
 
 #### What makes a class immutable
 
-An **immutable** object cannot change state after construction. Java requires several things together:
+An **<T>immutable</T>** object cannot change state after construction. Java requires several things together:
 
 Make the class `final` so no subclass can add mutable state or override behaviour to fake a change.
 

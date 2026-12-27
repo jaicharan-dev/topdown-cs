@@ -39,9 +39,9 @@ Everything throwable descends from **`Throwable`**, which has two branches.
 
 #### Checked and unchecked
 
-A **checked exception** must be either caught or declared in the method's **`throws`** clause. The compiler enforces this, which is the **catch or specify** requirement. Examples are `IOException` and `SQLException`, representing conditions a correct program can still meet.
+A **<T>checked exception</T>** must be either caught or declared in the method's **`throws`** clause. The compiler enforces this, which is the **catch or specify** requirement. Examples are `IOException` and `SQLException`, representing conditions a correct program can still meet.
 
-An **unchecked exception** extends `RuntimeException` and needs no declaration. Examples are `NullPointerException`, `IllegalArgumentException` and `IndexOutOfBoundsException`, which generally signal **programming errors**.
+An **<T>unchecked exception</T>** extends `RuntimeException` and needs no declaration. Examples are `NullPointerException`, `IllegalArgumentException` and `IndexOutOfBoundsException`, which generally signal **programming errors**.
 
 The intended rule: use checked for recoverable conditions a caller can reasonably handle, and unchecked for violations of a method's contract.
 

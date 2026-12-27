@@ -29,9 +29,9 @@ The subtlety arrives when documents reference each other in a loop: 47 points to
 
 #### The two kinds of copy
 
-A **shallow copy** duplicates the object's own fields. For **primitives** the value is genuinely duplicated. For **reference** fields only the reference is duplicated, so the copy and the original point at the **same** nested object. The two share their contents, which is why modifying a nested object through one is visible through the other.
+A **<T>shallow copy</T>** duplicates the object's own fields. For **primitives** the value is genuinely duplicated. For **<T>reference</T>** fields only the reference is duplicated, so the copy and the original point at the **same** nested object. The two share their contents, which is why modifying a nested object through one is visible through the other.
 
-A **deep copy** recursively duplicates the nested objects too, so the result shares **nothing mutable** with the original. The two can be changed independently.
+A **<T>deep copy</T>** recursively duplicates the nested objects too, so the result shares **nothing mutable** with the original. The two can be changed independently.
 
 Nested immutable objects, such as `String`, need no copying. They cannot change, so sharing is harmless, which is why a deep copy only has to recurse through **mutable** fields.
 

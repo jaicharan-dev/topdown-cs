@@ -49,7 +49,7 @@ The fix in Java 8 is `h ^ (h >>> 16)`: take the hash, shift it right by sixteen 
 
 #### Collisions and treeification
 
-Two keys landing in the same bucket is a **collision**, resolved by **separate chaining**: the bucket holds a linked list and `get` walks it comparing with `equals`.
+Two keys landing in the same bucket is a **collision**, resolved by **<T>separate chaining</T>**: the bucket holds a linked list and `get` walks it comparing with `equals`.
 
 A long chain makes lookup **O(n)** in that bucket. Since Java 8, when a bucket's chain reaches the `TREEIFY_THRESHOLD` of 8 **and** the table is at least 64 entries, the chain is converted into a **red-black tree**, giving **O(log n)** within the bucket. If the table is smaller than 64, it resizes instead, since a small table is the more likely cause.
 
@@ -57,7 +57,7 @@ Shrinking back is the `UNTREEIFY_THRESHOLD` of 6. The gap between 8 and 6 provid
 
 #### Resizing
 
-The **load factor** defaults to **0.75**. When the number of entries exceeds capacity times load factor, the table **resizes** to double its length and entries are rehashed into the new table. The 0.75 default is a compromise between wasted space and collision frequency.
+The **<T>load factor</T>** defaults to **0.75**. When the number of entries exceeds capacity times load factor, the table **resizes** to double its length and entries are rehashed into the new table. The 0.75 default is a compromise between wasted space and collision frequency.
 
 Doubling has a neat consequence: since the table length is a power of two, an entry's new index is either the same as before or the old index plus the old capacity, decided by a single extra bit. Java 8 exploits this to split each bucket in two without recomputing hashes.
 

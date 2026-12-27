@@ -35,15 +35,15 @@ Those five are SOLID, in order.
 
 #### S: Single Responsibility Principle
 
-The **Single Responsibility Principle** says a class should have **one reason to change**. The emphasis is on reasons, not on counting methods: a class is doing too much when two unrelated forces, say a report's format and the database it reads from, can each force an edit.
+The **<T>Single Responsibility Principle</T>** says a class should have **one reason to change**. The emphasis is on reasons, not on counting methods: a class is doing too much when two unrelated forces, say a report's format and the database it reads from, can each force an edit.
 
 #### O: Open/Closed Principle
 
-The **Open/Closed Principle** says software should be **open for extension, closed for modification**. New behaviour should arrive as new code rather than as edits to tested code. In practice this means a growing `if`/`else` or `switch` over types is a signal to introduce **polymorphism**, so a new case becomes a new class.
+The **Open/Closed Principle** says software should be **open for extension, closed for modification**. New behaviour should arrive as new code rather than as edits to tested code. In practice this means a growing `if`/`else` or `switch` over types is a signal to introduce **<T>polymorphism</T>**, so a new case becomes a new class.
 
 #### L: Liskov Substitution Principle
 
-The **Liskov Substitution Principle** says a subtype must be usable anywhere its supertype is expected, without the caller noticing. It constrains behaviour, not just signatures, which is why the compiler cannot check it for you.
+The **<T>Liskov Substitution Principle</T>** says a subtype must be usable anywhere its supertype is expected, without the caller noticing. It constrains behaviour, not just signatures, which is why the compiler cannot check it for you.
 
 The classic violation is **Rectangle and Square**. A square is a rectangle in mathematics, so inheritance looks right. But `Rectangle` offers `setWidth` and `setHeight` independently, while a square must keep them equal, so `Square` has to make each setter change both. Now this test, written against `Rectangle`, passes for rectangles and fails for squares:
 
@@ -71,9 +71,9 @@ These three get used interchangeably and are not the same.
 
 **Dependency Inversion** is the **principle**: depend on abstractions.
 
-**Dependency Injection** is a **technique**: an object receives its collaborators from outside instead of constructing them. It is one way to achieve the principle.
+**<T>Dependency Injection</T>** is a **technique**: an object receives its collaborators from outside instead of constructing them. It is one way to achieve the principle.
 
-**Inversion of Control** is the broad **pattern** where a framework drives your code rather than your code driving the library, sometimes called the Hollywood principle, "don't call us, we'll call you". Dependency injection is one specific form of it.
+**<T>Inversion of Control</T>** is the broad **pattern** where a framework drives your code rather than your code driving the library, sometimes called the Hollywood principle, "don't call us, we'll call you". Dependency injection is one specific form of it.
 
 So: a principle, a technique that serves it, and the wider pattern that technique belongs to.
 

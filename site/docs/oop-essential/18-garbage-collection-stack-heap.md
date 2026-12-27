@@ -33,11 +33,11 @@ Those doors are the GC roots, and that walk is the whole idea.
 
 #### Stack and heap
 
-The **stack** holds one **stack frame** per method call, containing local variables and partial results. It is per-thread, allocated and freed in **LIFO** order, and deallocation is automatic when a method returns. It is fast, small, and overflowing it raises **StackOverflowError**, typically from unbounded recursion.
+The **<T>stack</T>** holds one **stack frame** per method call, containing local variables and partial results. It is per-thread, allocated and freed in **LIFO** order, and deallocation is automatic when a method returns. It is fast, small, and overflowing it raises **StackOverflowError**, typically from unbounded recursion.
 
-The **heap** holds all objects and arrays. It is shared across threads, objects live until collected, and exhausting it raises **OutOfMemoryError**.
+The **<T>heap</T>** holds all objects and arrays. It is shared across threads, objects live until collected, and exhausting it raises **OutOfMemoryError**.
 
-The connection is that a local variable on the stack holds a **reference**, while the object it names lives on the heap. Primitives declared locally live entirely on the stack.
+The connection is that a local variable on the stack holds a **<T>reference</T>**, while the object it names lives on the heap. Primitives declared locally live entirely on the stack.
 
 #### GC roots and reachability
 

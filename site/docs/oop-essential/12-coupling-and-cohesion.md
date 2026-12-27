@@ -29,17 +29,17 @@ You want each department to make sense on its own, and you want the connections 
 
 #### Cohesion
 
-**Cohesion** measures how closely the responsibilities inside a single module belong together. **High cohesion** is the goal and means the module does one well-defined job.
+**<T>Cohesion</T>** measures how closely the responsibilities inside a single module belong together. **High cohesion** is the goal and means the module does one well-defined job.
 
 The classic scale runs from worst to best:
 
 **Coincidental** cohesion is the worst: elements grouped for no reason at all, the `Utils` class everything gets dumped into. **Logical** groups things that sound similar but are unrelated in practice, like one class handling every kind of input device. **Temporal** groups things because they happen at the same time, such as a startup routine. **Procedural** and **communicational** group by sequence and by shared data respectively. **Functional** cohesion is the best: every element contributes to one single, well-defined task.
 
-High cohesion is what the **Single Responsibility Principle** asks for, stated as a design measure rather than a rule.
+High cohesion is what the **<T>Single Responsibility Principle</T>** asks for, stated as a design measure rather than a rule.
 
 #### Coupling
 
-**Coupling** measures how strongly one module depends on another. **Low coupling**, also called loose coupling, is the goal.
+**<T>Coupling</T>** measures how strongly one module depends on another. **Low coupling**, also called loose coupling, is the goal.
 
 Worst to best:
 

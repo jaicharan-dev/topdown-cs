@@ -33,9 +33,9 @@ The **rule** that the chef should depend on "an oven" rather than a specific mod
 
 The **Dependency Inversion Principle** is a **principle**, the D in SOLID. High-level modules should not depend on low-level modules; both should depend on **abstractions**. The "inversion" is the direction of the dependency arrow: normally policy points at detail, and here both point at an interface, which is usually owned by the policy side.
 
-**Dependency Injection** is a **technique**. An object receives its collaborators from outside rather than constructing them. It is one way, and the usual way, to satisfy the principle.
+**<T>Dependency Injection</T>** is a **technique**. An object receives its collaborators from outside rather than constructing them. It is one way, and the usual way, to satisfy the principle.
 
-**Inversion of Control** is a broad **pattern** in which a framework drives the flow and calls your code, rather than your code calling a library. It is sometimes called the **Hollywood Principle**, "don't call us, we'll call you". Dependency injection is one specific form of it; template methods, callbacks and event loops are others.
+**<T>Inversion of Control</T>** is a broad **pattern** in which a framework drives the flow and calls your code, rather than your code calling a library. It is sometimes called the **Hollywood Principle**, "don't call us, we'll call you". Dependency injection is one specific form of it; template methods, callbacks and event loops are others.
 
 In one line: DIP says what to depend on, DI is how the dependency arrives, and IoC is the wider shift in who is in charge. You can satisfy DIP without a framework, and you can use an IoC container that performs DI for you.
 

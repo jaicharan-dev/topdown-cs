@@ -35,7 +35,7 @@ Those four doors are `private`, package-private, `protected` and `public`. The t
 
 An **access modifier** controls the **visibility** of a class, field, method or constructor: which other code is permitted to refer to it.
 
-**`private`** is visible only inside the declaring class. This is the tool that makes **encapsulation** real, since it is what stops outside code reaching the data directly.
+**`private`** is visible only inside the declaring class. This is the tool that makes **<T>encapsulation</T>** real, since it is what stops outside code reaching the data directly.
 
 **Package-private**, also called **default access**, is what you get when you write no modifier at all. It is visible to any class in the same **package**, and invisible outside it. Note that it is not a keyword: the absence of one is the declaration.
 
@@ -57,7 +57,7 @@ In practice: inside `Child`, writing `this.protectedField` is fine, and so is ac
 
 Only `public` and package-private may be applied to a **top-level class**. A class cannot be `private` or `protected` at the top level, since there would be no enclosing scope for the restriction to mean anything. Nested classes, being members, may use all four.
 
-Members of an **interface** are implicitly `public`, so the restrictive modifiers have no place in a contract. Interface fields are additionally implicitly `static` and `final`.
+Members of an **<T>interface</T>** are implicitly `public`, so the restrictive modifiers have no place in a contract. Interface fields are additionally implicitly `static` and `final`.
 
 Access is also checked at **compile time** and is not a security mechanism. Reflection can reach private members, which is how frameworks and serialisation libraries work.
 

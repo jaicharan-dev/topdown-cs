@@ -37,7 +37,7 @@ Java 9 added **private methods** on interfaces, so that several default methods 
 
 **State.** This is the real line. An abstract class can hold **instance fields**, which give every object its own data. An interface cannot. Its fields are implicitly `public static final`, so they are shared constants, not per-object state. A default method can only work with what it is handed or what it can call, never with fields of its own.
 
-**Constructors.** An abstract class has one and takes part in **constructor chaining**. An interface has none, because there is no state to initialise.
+**Constructors.** An abstract class has one and takes part in **<T>constructor chaining</T>**. An interface has none, because there is no state to initialise.
 
 **Inheritance count.** One superclass, any number of interfaces. The reason is the same: multiple inheritance of **behaviour** is manageable, multiple inheritance of **state** is not.
 

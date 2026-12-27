@@ -29,17 +29,17 @@ The first is one name with several forms, sorted out at the counter. The second 
 
 #### Method overloading
 
-Several methods in the same class sharing a name but differing in their parameter lists is **method overloading**. The compiler picks one by matching the arguments you passed against each candidate, which is called **overload resolution**.
+Several methods in the same class sharing a name but differing in their parameter lists is **method overloading**. The compiler picks one by matching the arguments you passed against each candidate, which is called **<T>overload resolution</T>**.
 
-Because the compiler can finish that work by reading the source, overloading is settled before the program ever runs. That is **compile-time polymorphism**, also called **static binding** or **early binding**.
+Because the compiler can finish that work by reading the source, overloading is settled before the program ever runs. That is **<T>compile-time polymorphism</T>**, also called **<T>static binding</T>** or **early binding**.
 
-What counts as the difference matters. The compiler compares the **method signature**, which is the name plus the parameter types in order. The **return type is not part of the signature**, so two methods differing only in return type will not compile.
+What counts as the difference matters. The compiler compares the **<T>method signature</T>**, which is the name plus the parameter types in order. The **return type is not part of the signature**, so two methods differing only in return type will not compile.
 
 #### Method overriding
 
 A subclass replacing an inherited method with its own version is **method overriding**. Here the signature must match exactly, because the point is to substitute one behaviour for another.
 
-Which version runs depends on the object's real type, not on the type of the variable holding it, so it cannot be settled until the program runs. That is **runtime polymorphism**, also called **dynamic binding** or **late binding**. The act of choosing the right version at runtime is **dynamic method dispatch**.
+Which version runs depends on the object's real type, not on the type of the variable holding it, so it cannot be settled until the program runs. That is **<T>runtime polymorphism</T>**, also called **<T>dynamic binding</T>** or **late binding**. The act of choosing the right version at runtime is **dynamic method dispatch**.
 
 Overriding has rules the compiler enforces. The parameter list must be identical. The return type must be the same or a subtype, which is a **covariant return type**. Access cannot be narrower, so a `public` method cannot be overridden as `protected`. The override cannot declare broader checked exceptions than the method it replaces.
 

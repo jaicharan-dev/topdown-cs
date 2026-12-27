@@ -33,13 +33,13 @@ Those four paragraphs are the four pillars. The rest of this page gives each one
 
 #### Abstraction
 
-The ATM menu is **abstraction**: showing the caller only the essential operations and hiding the **implementation details** behind them. It answers the question "what can this object do?"
+The ATM menu is **<T>abstraction</T>**: showing the caller only the essential operations and hiding the **implementation details** behind them. It answers the question "what can this object do?"
 
-In code, the menu is written as an **interface** or an **abstract class**. It lists the operations, such as `deposit`, `withdraw` and `getBalance`, and says nothing about how they work.
+In code, the menu is written as an **<T>interface</T>** or an **<T>abstract class</T>**. It lists the operations, such as `deposit`, `withdraw` and `getBalance`, and says nothing about how they work.
 
 #### Encapsulation
 
-The guarded balance is **encapsulation**: bundling the data together with the methods that operate on it, and restricting direct access to that data. It answers the question "who is allowed to touch this?"
+The guarded balance is **<T>encapsulation</T>**: bundling the data together with the methods that operate on it, and restricting direct access to that data. It answers the question "who is allowed to touch this?"
 
 The restricting is done with **access modifiers**. The field is marked `private`, so outside code cannot reach it, and the `public` methods are the only way in. Keeping the data out of reach like this is what textbooks call **data hiding**. The payoff is that the object can never be pushed into an invalid state, like a negative savings balance, because every change has to pass through a method that checks the rules.
 
@@ -53,15 +53,15 @@ Put shortly: abstraction hides what you don't need to see, and encapsulation hid
 
 #### Inheritance
 
-The two kinds of account are **inheritance**: a **subclass** takes on the fields and methods of a **superclass** and changes only what is different. `SavingsAccount` and `CurrentAccount` both extend one shared account class.
+The two kinds of account are **<T>inheritance</T>**: a **subclass** takes on the fields and methods of a **superclass** and changes only what is different. `SavingsAccount` and `CurrentAccount` both extend one shared account class.
 
-Two phrases go with it. The relationship it models is called **IS-A**, since a savings account is an account. The benefit it gives is **code reuse**, since deposit and balance logic is written once and shared.
+Two phrases go with it. The relationship it models is called **<T>IS-A</T>**, since a savings account is an account. The benefit it gives is **code reuse**, since deposit and balance logic is written once and shared.
 
 Inheritance is easy to overuse. If two classes are not a true IS-A fit, forcing them into parent and child makes the code fragile. [Composition vs. Inheritance](/docs/oop-essential/10-composition-vs-inheritance) covers when to choose which.
 
 #### Polymorphism
 
-One request with different results is **polymorphism**: the same method call behaves differently depending on the object it is called on. The word means "many forms". It comes in two kinds, and interviewers expect both names.
+One request with different results is **<T>polymorphism</T>**: the same method call behaves differently depending on the object it is called on. The word means "many forms". It comes in two kinds, and interviewers expect both names.
 
 **Method overloading** is several methods with the same name and different parameter lists, such as `deposit(amount)` and `deposit(amount, note)`. The compiler picks one by looking at the arguments, so this is decided at **compile time**.
 
