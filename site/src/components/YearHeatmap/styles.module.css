@@ -33,6 +33,15 @@
   --month-gap: 5px;
 }
 
+/* What the readout and the light band are measured against. `isolate`
+   keeps the band's blend mode from reaching the page behind the card:
+   without it the blend composites against whatever happens to be under
+   the strip, which on a scrolled page is not the card. */
+.plate {
+  position: relative;
+  isolation: isolate;
+}
+
 /* Twelve months do not fit a phone at a legible square size, and shrinking
    them until they do makes a year of work look like grit. It scrolls. */
 .scroll {
@@ -115,6 +124,18 @@
   background: var(--heatmap-0);
 }
 
+/* Which square the readout belongs to. Without it the reader has a date
+   floating over a field of three hundred identical marks and no way to
+   tell which one it is naming, and at nine pixels the pointer itself
+   covers most of the answer. An outline rather than a border, so the
+   square does not change size and shunt the row along. */
+.cell[data-day]:hover {
+  outline: 1px solid rgba(255, 255, 255, 0.55);
+  outline-offset: 1px;
+  position: relative;
+  z-index: 3;
+}
+
 /* A day that has not happened yet is drawn flat rather than as a zero day,
    so the rest of the month does not read as a run of missed days. */
 .cell[data-future='true'] {
@@ -195,4 +216,94 @@
   --heatmap-2: #07a359;
   --heatmap-3: #16cd73;
   --heatmap-4: #5ceba4;
+}
+
+/* ===================================================================
+   THE READOUT
+
+   Replaces the browser's `title`, which waits a second, cannot be
+   styled, and does not exist on a phone.
+   =================================================================== */
+.readout {
+  position: absolute;
+  left: clamp(85px, var(--x), calc(100% - 85px));
+  top: var(--y);
+  transform: translate(-50%, -100%);
+  z-index: 5;
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--csf-border);
+  background: var(--csf-surface-raised);
+  color: var(--ifm-font-color-base);
+
+  /* The clamp above keeps it inside the card, which means it stops
+     tracking the square near either edge. That is the right trade: a
+     readout half off the card cannot be read at all, and nothing here
+     draws an arrow that would be left pointing at the wrong day. */
+}
+
+/* The first row has the year label above it and nothing else, so a
+   readout over those days would sit off the top of the card. */
+.readout[data-below='true'] {
+  transform: translate(-50%, 0);
+}
+
+/* ===================================================================
+   THE LIGHT BAND
+
+   One element for the whole strip. The blend mode is the point: it
+   lifts a colour in proportion to how bright it already is, so the
+   empty squares stay where they are and only the days with something
+   in them catch it. Doing that per square would mean animating three
+   hundred and sixty-five layers to get the same picture.
+   =================================================================== */
+@keyframes csf-heat-sweep {
+  0% {
+    transform: translateX(-140%);
+  }
+  26% {
+    transform: translateX(420%);
+  }
+  100% {
+    transform: translateX(420%);
+  }
+}
+
+.sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sweep span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 26%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  mix-blend-mode: color-dodge;
+  /* Slower than the progress bars on purpose. Those mark one thing that
+     is moving; this crosses a year of somebody's reading and has five
+     times the distance to cover. */
+  animation: csf-heat-sweep 11s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sweep span {
+    animation: none;
+    opacity: 0;
+  }
 }

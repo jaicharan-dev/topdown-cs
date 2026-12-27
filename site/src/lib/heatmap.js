@@ -38,15 +38,28 @@ export function levelFor(completed) {
 
 export const MAX_LEVEL = 4;
 
+const DAY_NAMES = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
 /**
- * A square's tooltip: "3 pages, 45m on 14 Mar".
+ * A square's readout: "SUN 27 DEC · 6 pages · 54m".
+ *
+ * The date leads. Somebody pointing at a square in the middle of a year is
+ * asking which day this is before they ask what they did on it, and the old
+ * wording made them read the whole sentence to find out. Short and upper
+ * case to match the history tab, so the two name a day the same way.
  *
  * Time is only mentioned when there is some, so a day spent reading without
- * ticking anything still reads as a day of work rather than an empty one.
+ * ticking anything still reads as a day of work rather than an empty one. A
+ * day with neither says so rather than going quiet, and a day that has not
+ * happened says it is not here yet rather than passing for a missed one.
  */
 export function describeDay(cell) {
   const date = fromDay(cell.day);
-  const when = `${date.getDate()} ${MONTH_NAMES[date.getMonth()]}`;
+  const when =
+    `${DAY_NAMES[date.getDay()]} ${date.getDate()} ` +
+    `${MONTH_NAMES[date.getMonth()].toUpperCase()}`;
+
+  if (cell.future) return `${when} · not yet`;
 
   const parts = [];
   if (cell.completed) {
@@ -54,8 +67,26 @@ export function describeDay(cell) {
   }
   if (cell.seconds) parts.push(formatDuration(cell.seconds));
 
-  if (!parts.length) return `Nothing on ${when}`;
-  return `${parts.join(', ')} on ${when}`;
+  return `${when} · ${parts.length ? parts.join(' · ') : 'nothing'}`;
+}
+
+/**
+ * The whole strip in one sentence, for a screen reader.
+ *
+ * The squares themselves carry no text. Three hundred and sixty-five
+ * labels is not an accessible graphic, it is an unreadable one, and the
+ * per-day detail is a pointing device's answer to a pointing device's
+ * question. The summary is what the strip is actually saying.
+ */
+export function describeYear(grid) {
+  if (!grid || !grid.days) return 'No reading recorded in the past year';
+
+  const read = grid.totalSeconds ? `, ${formatDuration(grid.totalSeconds)} read` : '';
+  return (
+    `Activity over the past year: ${grid.totalCompleted} ` +
+    `page${grid.totalCompleted === 1 ? '' : 's'} on ${grid.days} ` +
+    `active day${grid.days === 1 ? '' : 's'}${read}`
+  );
 }
 
 
