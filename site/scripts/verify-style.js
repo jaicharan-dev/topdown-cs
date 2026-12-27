@@ -61,6 +61,16 @@ const BANNED = [
   ['the catch', 'the cost, or the problem with this'],
 ];
 
+const GLOSSARY = require(path.join(__dirname, '..', 'src', 'data', 'glossary.json'));
+
+/** Must match keyFor() in src/components/Term. */
+function termKey(text) {
+  return String(text)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 function walk(dir) {
   const out = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -125,6 +135,41 @@ function checkFile(file) {
   lines.forEach((line, i) => {
     if (line.includes('\u2014')) {
       add(i + 1, 'em-dash', 'em dash: use a comma, a full stop or a colon');
+    }
+  });
+
+  // A bolded phrase that the glossary already defines, and that no <T>
+  // marks, on a page where that term has not been marked at all.
+  //
+  // A suggestion, never a rewrite. The bold in these pages does several
+  // jobs: it names a term, it labels a section, and it leans on a phrase
+  // like "otherwise it is a compile error". Only the author can tell which
+  // is which, so this hands over a worklist and stops there. Checking
+  // against the glossary rather than against every bolded phrase is what
+  // keeps the list short enough to act on.
+  const markedHere = new Set();
+  for (const m of text.matchAll(/<T(?:\s+id="([^"]*)")?\s*>([^<]*)<\/T>/g)) {
+    markedHere.add(m[1] || termKey(m[2]));
+  }
+
+  lines.forEach((line, i) => {
+    if (inAnyRange(i, fences)) return;
+    if (line.includes('<T>') || line.includes('<T ')) return;
+    for (const m of line.matchAll(/\*\*([^*\n]{2,45})\*\*/g)) {
+      const words = m[1].replace(/[.,:;!?]*$/, '');
+      // A term in code formatting needs <T id="..."> rather than the plain
+      // wrap, because the component reads its key from plain text. Rather
+      // than suggest something that would not work, say nothing.
+      if (words.includes('`')) continue;
+      const key = termKey(words);
+      if (!Object.prototype.hasOwnProperty.call(GLOSSARY.terms, key)) continue;
+      if (markedHere.has(key)) continue;
+      markedHere.add(key);
+      add(
+        i + 1,
+        'unmarked-term',
+        `"${words}" is in the glossary and is not marked. Wrap the first use: <T>${words}</T>`
+      );
     }
   });
 
@@ -204,12 +249,17 @@ let warnings = 0;
 
 for (const r of results) {
   if (!r.findings.length) continue;
-  const fatal = r.converted || r.findings.some((f) => f.rule === 'em-dash');
-  const label = fatal ? 'error' : 'warn';
+  const strict = r.converted || r.findings.some((f) => f.rule === 'em-dash');
   console.log(`\n${r.rel}${r.converted ? '' : '  (not yet converted)'}`);
   for (const f of r.findings) {
     const where = f.line ? `:${f.line}` : '';
-    console.log(`  ${label}${where}  [${f.rule}] ${f.message}`);
+    // An unmarked term is never an error, on any page. The others say a
+    // page breaks the style guide; this one says a term could be explained
+    // where it first appears, which is a judgement the author makes page by
+    // page. Failing a build over it would mean the glossary could not grow
+    // without breaking every page that already mentions the new word.
+    const fatal = strict && f.rule !== 'unmarked-term';
+    console.log(`  ${fatal ? 'error' : 'warn'}${where}  [${f.rule}] ${f.message}`);
     if (fatal) errors += 1;
     else warnings += 1;
   }
