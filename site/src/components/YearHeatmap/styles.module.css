@@ -2,21 +2,35 @@
    between months so the boundaries are visible without counting squares. */
 
 /* Sized so a whole year fits the column it sits in without scrolling.
-   The page narrowed and 11px squares no longer cleared it, which put a
-   fifth of the year behind a scrollbar; for a graphic whose one job is
-   showing a year at a glance, smaller squares cost less than a hidden
-   December. */
+   A year is 61 to 64 week columns depending on the month it ends in, so
+   the worst case is what has to fit, not the average one. Inside the
+   progress card there are 780 pixels, measured rather than reckoned: the
+   page carries 28px of padding either side of the 880 it is capped at,
+   which is easy to forget and is most of the difference.
+
+   At that budget a 9px square comes to 747, and 771 in the widest month.
+   A 10px one comes to 807 and would put December behind a scrollbar,
+   which for a graphic whose one job is showing a year at a glance is the
+   one thing it must not do. So the squares grow downwards instead, where
+   nothing is competing for the room: 9 wide and 11 tall reads as a bigger
+   mark without costing a single column. */
 .wrapper {
   --cell: 9px;
+  --cell-h: 11px;
   --gap: 2px;
-  --month-gap: 7px;
+  --month-gap: 6px;
   width: 100%;
 }
 
+/* The navbar panel. Its squares are the size they are on the page, so a
+   reader is not asked to learn the graphic twice. It has the room for
+   more, around 935 pixels against the card's 780, but a year that reads
+   one way in the bar and another on the page is two graphics. */
 .wrapper[data-compact='true'] {
-  --cell: 8px;
+  --cell: 9px;
+  --cell-h: 11px;
   --gap: 2px;
-  --month-gap: 6px;
+  --month-gap: 5px;
 }
 
 /* Twelve months do not fit a phone at a legible square size, and shrinking
@@ -38,7 +52,7 @@
 
 .weekdays {
   display: grid;
-  grid-template-rows: auto repeat(7, var(--cell));
+  grid-template-rows: auto repeat(7, var(--cell-h));
   row-gap: var(--gap);
   /* Matches the year row above the months, or the weekday labels sit one
      row higher than the squares they name. */
@@ -49,7 +63,7 @@
 
 .weekday {
   font-size: 9px;
-  line-height: var(--cell);
+  line-height: var(--cell-h);
   opacity: 0.45;
   white-space: nowrap;
   padding-right: 2px;
@@ -90,13 +104,13 @@
 
 .week {
   display: grid;
-  grid-template-rows: repeat(7, var(--cell));
+  grid-template-rows: repeat(7, var(--cell-h));
   row-gap: var(--gap);
 }
 
 .cell {
   width: var(--cell);
-  height: var(--cell);
+  height: var(--cell-h);
   border-radius: 2px;
   background: var(--heatmap-0);
 }
@@ -117,7 +131,7 @@
    the space keeps the weekday rows aligned and says nothing else. */
 .pad {
   width: var(--cell);
-  height: var(--cell);
+  height: var(--cell-h);
 }
 
 .monthLabel {
@@ -166,13 +180,19 @@
 
 /* Holds the height before the day is known, so nothing jumps when it is. */
 .placeholder {
-  height: 118px;
+  height: 132px;
 }
 
+/* The empty square used to be #2a2a2e, which is lighter than the
+   #1c1c21 card under it, so three hundred-odd nothing-days read as a
+   field of grey with green scattered through it. It is darker than the
+   card now, and the two lowest steps, which is where an ordinary day of
+   one or two pages lands, were lifted clear of it: #14532d sat 13 points
+   of L* above the old empty square and now the gap is 33. */
 [data-theme='dark'] .wrapper {
-  --heatmap-0: #2a2a2e;
-  --heatmap-1: #14532d;
-  --heatmap-2: #1d7a41;
-  --heatmap-3: #2fa65c;
-  --heatmap-4: #58d98a;
+  --heatmap-0: #212126;
+  --heatmap-1: #0a7039;
+  --heatmap-2: #07a359;
+  --heatmap-3: #16cd73;
+  --heatmap-4: #5ceba4;
 }

@@ -20,8 +20,11 @@
   /* 880 to match the block list, which is the other full-width page on the
      site. At 1100 the cards ran a hundred-odd pixels wider than anything
      else and read as a dashboard stretched to fill the monitor rather than
-     as a column of reading. The year strip no longer fits inside this and
-     scrolls, which is what its scroller was built for. */
+     as a column of reading. Mind the 28px of padding below when sizing
+     anything against this: the year strip has 780 to work with, not 880,
+     and at 9px squares it comes to 747, or 771 in the widest months,
+     which run 64 week columns rather than 61. Its scroller is for
+     phones. */
   max-width: 880px;
   margin: 0 auto;
   padding: 2.5rem 1.75rem 4rem;
