@@ -1,0 +1,197 @@
+{
+  "note": "Definitions for the terms marked with <T> in the pages. Hand written. 'more' is a page id from contentManifest.json, checked by scripts/verify-style.js; the card reads that page's real title, so a renamed page cannot leave a stale label behind.",
+  "terms": {
+    "method-signature": {
+      "term": "Method signature",
+      "says": "A method's name together with the types of its parameters, in order. It is what the compiler uses to tell two methods apart, and the return type is not part of it."
+    },
+    "parameter": {
+      "term": "Parameter",
+      "says": "A name listed in a method's declaration standing for a value the caller will supply. The value that actually arrives is the argument."
+    },
+    "argument": {
+      "term": "Argument",
+      "says": "The actual value you hand to a method when you call it. The name it lands in is the parameter."
+    },
+    "overload-resolution": {
+      "term": "Overload resolution",
+      "says": "The compiler's job of working out which of several same-named methods your call means, by comparing what you passed against each one.",
+      "more": "2-method-overloading-vs-overriding"
+    },
+    "compile-time-polymorphism": {
+      "term": "Compile-time polymorphism",
+      "says": "One name standing for several methods, with the choice made by the compiler before the program ever runs.",
+      "more": "19-static-binding-vs-dynamic-binding"
+    },
+    "runtime-polymorphism": {
+      "term": "Runtime polymorphism",
+      "says": "One name standing for several behaviours, with the choice made while the program runs, from the object actually in hand.",
+      "more": "19-static-binding-vs-dynamic-binding"
+    },
+    "static-binding": {
+      "term": "Static binding",
+      "says": "Settling which method a call will run while compiling, from the declared types alone.",
+      "more": "19-static-binding-vs-dynamic-binding"
+    },
+    "dynamic-binding": {
+      "term": "Dynamic binding",
+      "says": "Settling which method a call will run while the program is running, from the object actually in hand rather than from the type it was declared as.",
+      "more": "19-static-binding-vs-dynamic-binding"
+    },
+    "dynamic-dispatch": {
+      "term": "Dynamic method dispatch",
+      "says": "The runtime looking at the real object and picking that class's version of the method, even though the call was written against a parent type.",
+      "more": "19-static-binding-vs-dynamic-binding"
+    },
+    "encapsulation": {
+      "term": "Encapsulation",
+      "says": "Keeping an object's data to itself and letting the outside world reach it only through methods the object controls.",
+      "more": "1-four-pillars-of-oop"
+    },
+    "abstraction": {
+      "term": "Abstraction",
+      "says": "Showing what something does while hiding how it does it, so callers depend on the idea rather than on the machinery.",
+      "more": "1-four-pillars-of-oop"
+    },
+    "inheritance": {
+      "term": "Inheritance",
+      "says": "One class taking on the fields and methods of another, so it starts with that behaviour and can replace parts of it.",
+      "more": "10-composition-vs-inheritance"
+    },
+    "polymorphism": {
+      "term": "Polymorphism",
+      "says": "One name used for several different behaviours, with the right one chosen for the object in hand.",
+      "more": "1-four-pillars-of-oop"
+    },
+    "interface": {
+      "term": "Interface",
+      "says": "A list of methods a class promises to provide. It says what, and for the most part never how.",
+      "more": "3-interface-vs-abstract-class"
+    },
+    "abstract-class": {
+      "term": "Abstract class",
+      "says": "A class that cannot be made into an object on its own. It exists to be extended, and may hold both finished methods and ones it leaves to its subclasses.",
+      "more": "3-interface-vs-abstract-class"
+    },
+    "is-a": {
+      "term": "Is-a",
+      "says": "The test for inheritance. A Dog is an Animal, so Dog can extend Animal.",
+      "more": "10-composition-vs-inheritance"
+    },
+    "has-a": {
+      "term": "Has-a",
+      "says": "The test for composition. A Car has an Engine, so Car holds one rather than extending it.",
+      "more": "10-composition-vs-inheritance"
+    },
+    "composition": {
+      "term": "Composition",
+      "says": "Building a class by holding other objects inside it and handing work to them, instead of inheriting from them.",
+      "more": "10-composition-vs-inheritance"
+    },
+    "coupling": {
+      "term": "Coupling",
+      "says": "How much one piece of code leans on the inner details of another. Less of it is better.",
+      "more": "12-coupling-and-cohesion"
+    },
+    "cohesion": {
+      "term": "Cohesion",
+      "says": "How closely the things inside one class belong together. More of it is better.",
+      "more": "12-coupling-and-cohesion"
+    },
+    "immutable": {
+      "term": "Immutable",
+      "says": "An object whose state cannot change once it is made. Anything that looks like a change hands back a new object instead.",
+      "more": "13-immutable-class-string"
+    },
+    "reference": {
+      "term": "Reference",
+      "says": "A value that points at an object rather than being the object. Copying the reference does not copy what it points at.",
+      "more": "14-pass-by-value-vs-reference"
+    },
+    "heap": {
+      "term": "Heap",
+      "says": "The memory where objects live. It is shared across the program, and what is in it stays until nothing refers to it any more.",
+      "more": "18-garbage-collection-stack-heap"
+    },
+    "stack": {
+      "term": "Stack",
+      "says": "The memory where each running method keeps its own local variables. It is cleared as methods return.",
+      "more": "18-garbage-collection-stack-heap"
+    },
+    "garbage-collection": {
+      "term": "Garbage collection",
+      "says": "The runtime's own clean-up. It finds objects nothing refers to any more and takes their memory back.",
+      "more": "18-garbage-collection-stack-heap"
+    },
+    "checked-exception": {
+      "term": "Checked exception",
+      "says": "One the compiler makes you either handle or declare, because it stands for a problem a caller could reasonably do something about.",
+      "more": "33-exceptions-checked-unchecked"
+    },
+    "unchecked-exception": {
+      "term": "Unchecked exception",
+      "says": "One the compiler does not make you handle, because it usually stands for a bug rather than a situation to recover from.",
+      "more": "33-exceptions-checked-unchecked"
+    },
+    "load-factor": {
+      "term": "Load factor",
+      "says": "How full a hash table is allowed to get before it grows itself and redistributes what it holds.",
+      "more": "16-hashmap-internals"
+    },
+    "hash-collision": {
+      "term": "Hash collision",
+      "says": "Two different keys landing in the same bucket of a hash table.",
+      "more": "17-hash-collision"
+    },
+    "separate-chaining": {
+      "term": "Separate chaining",
+      "says": "Dealing with a collision by keeping several entries in the one bucket, in a list or a tree.",
+      "more": "16-hashmap-internals"
+    },
+    "constructor-chaining": {
+      "term": "Constructor chaining",
+      "says": "One constructor calling another, in the same class or in the parent, so shared setup is written once.",
+      "more": "5-constructors-overloading-chaining"
+    },
+    "upcasting": {
+      "term": "Upcasting",
+      "says": "Treating an object as one of its parent types. Always safe, because it already is one.",
+      "more": "21-upcasting-downcasting-instanceof"
+    },
+    "downcasting": {
+      "term": "Downcasting",
+      "says": "Treating an object as one of its child types. Safe only if the object really is that type.",
+      "more": "21-upcasting-downcasting-instanceof"
+    },
+    "single-responsibility-principle": {
+      "term": "Single responsibility principle",
+      "says": "A class should have one reason to change, which is to say one job that belongs to it alone.",
+      "more": "11-solid-principles"
+    },
+    "liskov-substitution-principle": {
+      "term": "Liskov substitution principle",
+      "says": "Anywhere a parent type is expected, any of its children must work without the caller having to know.",
+      "more": "11-solid-principles"
+    },
+    "dependency-injection": {
+      "term": "Dependency injection",
+      "says": "Handing a class the things it needs from outside, rather than letting it build them itself.",
+      "more": "39-dependency-injection"
+    },
+    "inversion-of-control": {
+      "term": "Inversion of control",
+      "says": "Letting something else decide when your code runs and what it is given, instead of your code driving.",
+      "more": "39-dependency-injection"
+    },
+    "shallow-copy": {
+      "term": "Shallow copy",
+      "says": "A copy that duplicates the object itself but shares whatever it points at, so both copies see the same inner objects.",
+      "more": "24-shallow-vs-deep-copy"
+    },
+    "deep-copy": {
+      "term": "Deep copy",
+      "says": "A copy that duplicates the object and everything it points at, all the way down, so the two share nothing.",
+      "more": "24-shallow-vs-deep-copy"
+    }
+  }
+}

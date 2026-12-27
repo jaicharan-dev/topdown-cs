@@ -9,8 +9,13 @@
 
 import MDXComponents from '@theme-original/MDXComponents';
 import Checkpoint from '@site/src/components/Checkpoint';
+import Term from '@site/src/components/Term';
 
 export default {
   ...MDXComponents,
   Checkpoint,
+  /* Marked terms are written <T>like this</T> in the pages. One letter
+     because it goes inside sentences: an author reading a paragraph back
+     should see the words, not the tag around them. */
+  T: Term,
 };

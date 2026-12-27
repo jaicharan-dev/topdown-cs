@@ -1,0 +1,112 @@
+/* The mark: a dotted underline in the body text colour.
+
+   Not a tinted chip. A colour on a term is a colour the eye stops at, and
+   these sit in the middle of paragraphs somebody is trying to read
+   straight through. The dot row is visible when looked for and quiet when
+   not, which is the whole brief. */
+
+button.mark {
+  /* It is a button so it can be reached from the keyboard, so all of the
+     button chrome has to be taken off again: it must sit in the line of
+     text as if it were the words themselves.
+
+     `display: inline` is asked for and does not win; measured on the built
+     page the term computes to inline-block whichever way the selector is
+     written. Left alone on purpose rather than forced with !important,
+     because the only thing inline-block changes is that a term cannot be
+     split across a line end, and a dotted underline broken in half across
+     two lines looks like a mistake. A three word term staying whole is the
+     better of the two, so this is the behaviour either way. */
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  line-height: inherit;
+
+  border-bottom: 1px dotted var(--csf-term-dots, rgba(0, 0, 0, 0.45));
+  cursor: help;
+}
+
+[data-theme='dark'] .mark {
+  --csf-term-dots: rgba(228, 228, 231, 0.55);
+}
+
+.mark:hover,
+.mark:focus-visible {
+  --csf-term-dots: currentColor;
+}
+
+.mark:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Fixed, not absolute: see the note in index.js. The component supplies
+   left and top; the transform does the rest, so one rule serves a card
+   above the word and one below it. */
+.card {
+  position: fixed;
+  z-index: 300;
+  width: 268px;
+  transform: translate(-50%, 0);
+  padding: 0.55rem 0.7rem 0.6rem;
+  border-radius: 10px;
+  background: var(--csf-surface-raised, #1f1f24);
+  border: 1px solid var(--csf-border, rgba(255, 255, 255, 0.11));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  text-align: left;
+  animation: csf-term-in 0.12s ease-out;
+}
+
+.card[data-above='true'] {
+  transform: translate(-50%, -100%);
+}
+
+@keyframes csf-term-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.name {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.45;
+}
+
+.says {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* The onward pointer, which is the only coloured thing in the card and is
+   the one thing in it you can act on. */
+.more {
+  display: block;
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--csf-border, rgba(255, 255, 255, 0.09));
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* The arrow leads rather than trails. Trailing, it is the last thing on
+   the line and the first thing to wrap: on a phone the title filled the
+   width and left the arrow alone on a line of its own. Leading, it has the
+   whole label after it and can never be orphaned. */
+.more::before {
+  content: '\2192  ';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { animation: none; }
+}
