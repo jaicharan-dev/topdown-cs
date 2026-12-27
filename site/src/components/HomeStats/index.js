@@ -11,7 +11,7 @@
  * numbers twice on one screen made neither of them worth reading.
  */
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from '@docusaurus/Link';
 import DifficultyRing from '@site/src/components/DifficultyRing';
 import GoogleMark from '@site/src/components/GoogleMark';
@@ -24,7 +24,9 @@ import { setGuest } from '@site/src/lib/guest';
 import {
   activityStats,
   difficultyBreakdown,
+  secondsOn,
   summarise,
+  today,
 } from '@site/src/lib/progressStore';
 import { formatDuration } from '@site/src/lib/timeTracker';
 import styles from './styles.module.css';
@@ -129,12 +131,21 @@ export default function HomeStats() {
   const { ready, store } = useProgress();
   const { canSave, resolving } = useSession();
 
+  // Today's date is read after mount, never during render. On a
+  // prerendered page the server would stamp the build's date here and the
+  // browser would stamp a different one, and React would find two trees.
+  // Until it arrives today's figure is simply absent, which is also what
+  // it looks like on a day with no reading yet.
+  const [day, setDay] = useState(null);
+  useEffect(() => setDay(today()), []);
+
   // Everything here comes from localStorage, so the prerendered version has
   // nothing to say. The box keeps its shape while that resolves rather than
   // appearing and shoving the page around.
   const summary = summarise(store, manifest);
   const stats = activityStats(store);
   const breakdown = difficultyBreakdown(store, manifest);
+  const todaySeconds = secondsOn(store, day);
 
   // Nothing is recorded without an account, so there is nothing true to put
   // here. The invitation goes in the same box, at the same width.
@@ -186,6 +197,19 @@ export default function HomeStats() {
               {formatDuration(stats.totalSeconds)}
             </dd>
           </div>
+          {/* Only on a day that has some. A row reading +0m says nothing
+              anybody wants to hear first thing in the morning, and the
+              panel is better off two rows long until there is something
+              to report. It climbs while they read: the tracker writes
+              every fifteen seconds and this is reading the same store. */}
+          {todaySeconds > 0 && (
+            <div className={styles.figure}>
+              <dt className={styles.label}>Today</dt>
+              <dd className={`${styles.value} ${styles.today}`}>
+                +{formatDuration(todaySeconds)}
+              </dd>
+            </div>
+          )}
           <div className={styles.figure}>
             <dt className={styles.label}>Active days</dt>
             <dd className={styles.value}>{stats.activeDays}</dd>

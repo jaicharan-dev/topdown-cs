@@ -210,6 +210,17 @@
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   }
 
+  /* Side by side, a figure's label and value have to stay together.
+     Pushed apart they end up a column's width from each other, and the
+     value of one figure sits closer to the next figure's label than to
+     its own: "3h 20m TODAY" reads as a phrase rather than as the end of
+     one number and the start of another. Stacked in the sidebar the
+     spread is what aligns the column, so this applies here only. */
+  .figure {
+    justify-content: flex-start;
+    gap: 0.5rem;
+  }
+
   .historyButton {
     margin-top: 0;
     align-self: center;
@@ -375,4 +386,14 @@
   [data-theme='dark'] .stripTrack {
     background-color: rgba(255, 255, 255, 0.09);
   }
+}
+
+/* Today's reading, which is the one figure in this box that can change
+   while somebody is looking at it.
+
+   Brighter than the site's #00a960. That green is right on a bar, which
+   is a wide block of it, but this is six bold characters at 0.86rem and
+   at that size it goes muddy against the panel. */
+.today {
+  color: #16cd73;
 }

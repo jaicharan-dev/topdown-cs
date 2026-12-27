@@ -1069,4 +1069,18 @@ export function activityStats(store) {
   };
 }
 
+/**
+ * Seconds read on one day.
+ *
+ * Takes the day rather than asking the clock, for the same reason the
+ * heatmap does: this site is prerendered, and anything that reads the date
+ * while rendering stamps the build's date into the markup and the browser's
+ * into the first client render, which is two different trees as far as
+ * React is concerned. The caller passes the day once it is in a browser.
+ */
+export function secondsOn(store, day) {
+  if (!day) return 0;
+  return Number(store?.activity?.[day]?.seconds) || 0;
+}
+
 export const __internal = { STORAGE_KEY, CURRENT_VERSION };
