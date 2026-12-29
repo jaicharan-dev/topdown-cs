@@ -957,6 +957,26 @@ html[data-theme='dark'] .prism-code .token.punctuation {
   border-radius: 999px;
 }
 
+/* Infima closes the right-hand navbar group with
+   `.navbar__items--right > :last-child { padding-right: 0 }`. That is right
+   for the bare text links it was written for, where dropping the padding
+   sits the last word flush with the edge of the bar. It is wrong for every
+   item in this row, because these are pills with a background and a
+   border: taking the padding off one side does not move the pill closer to
+   the edge, it squashes the label against its own border.
+
+   It only ever showed signed out. Signed in, the last thing in the row is
+   the round avatar, which has no padding to lose. Signed out it is the
+   Sign in button, and the words sat hard against the right edge of the
+   pill while the Google mark stayed properly inset on the left, so the
+   whole label looked pushed out of its box.
+
+   Icon buttons keep the zero. They are a fixed 30px circle and padding
+   would eat the picture inside them rather than the box around it. */
+.navbar__items--right > .csf-nav-item:last-child:not(.csf-nav-item--icon) {
+  padding-right: 0.7rem;
+}
+
 [data-theme='dark'] .csf-nav-item,
 [data-theme='dark'] .navbar__items--right [class*='navbarSearchContainer'] > button {
   background-color: rgba(255, 255, 255, 0.055);
