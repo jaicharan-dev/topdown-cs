@@ -46,11 +46,15 @@ button.mark {
   border-radius: 2px;
 }
 
-/* Fixed, not absolute: see the note in index.js. The component supplies
-   left and top; the transform does the rest, so one rule serves a card
-   above the word and one below it. */
+/* Absolute, in page coordinates, which is what carries the card along
+   with the paragraph when the page scrolls: see the note in index.js. It
+   was fixed, and a fixed card stands still while the text moves, so it had
+   to be hidden on the first pixel of scroll.
+
+   The component supplies left and top; the transform does the rest, so one
+   rule serves a card above the word and one below it. */
 .card {
-  position: fixed;
+  position: absolute;
   z-index: 300;
   width: 268px;
   transform: translate(-50%, 0);
