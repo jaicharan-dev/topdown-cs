@@ -1,5 +1,20 @@
+/* Matched to the progress page, which is the other full-width page on
+   the site. The number is set over there, by the year strip: a 10px
+   square across the widest year needs 827 and the card keeps 99 for
+   itself. Nothing on this page needs 950. It is here so the two pages
+   line up, because a reader moving between them should not see the
+   column jump. If the strip ever forces that number up again, this
+   follows it. */
 .page {
-  max-width: 880px;
+  /* width: 100% is load bearing, for the same reason it is on the progress
+     page, where the comment is longer. This is a flex item of Docusaurus's
+     column main-wrapper, and the auto margin below cancels the stretch that
+     would otherwise size it, so without this the page shrinks to fit its
+     content and the cap never applies. It had been doing exactly that: the
+     880 this used to say never once took effect, and the list rendered at
+     whatever its widest row happened to be, 446 at the time of writing. */
+  width: 100%;
+  max-width: 950px;
   margin: 0 auto;
   padding: 2.4rem 1rem 4rem;
 }

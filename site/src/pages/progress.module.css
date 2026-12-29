@@ -25,11 +25,13 @@
      hundred-odd pixels wider than anything else and read as a dashboard
      stretched to fill the monitor rather than as a column of reading.
 
-     This was 880 to match the block list, which is the other full-width
-     page on the site. The two no longer match. The strip is the harder
-     constraint of the two: a block list 70px narrower than the dashboard
-     costs nothing, and a December behind a scrollbar costs the one thing
-     the graphic exists to do. The strip's own scroller is for phones. */
+     This was 880, matching the block list, which is the other full-width
+     page on the site. The strip forced it up and the block list was moved
+     to 950 to follow, so the two still agree. They are kept in step on
+     purpose: a reader moving between them should not see the column jump
+     width. The number is decided here, by the strip, because this is the
+     page that cannot give any of it back. The strip's own scroller is for
+     phones. */
   max-width: 950px;
   margin: 0 auto;
   padding: 2.5rem 1.75rem 4rem;
@@ -44,13 +46,13 @@
 }
 
 /* Once the window can hold it, the rail moves out into the gutter the
-   880px cap was already leaving empty.
+   950px cap was already leaving empty.
 
    Three columns, and the first one is empty on purpose. A two column
    layout put the rail on the right of the pair and centred the pair, so
    the reading column itself sat left of the page's centre: the cards had
    been shoved aside to make room, which is not what spare space means.
-   Mirroring the rail's gutter on the left puts the 880 column back on the
+   Mirroring the rail's gutter on the left puts the 950 column back on the
    centre line, and the rail occupies width that was blank either way.
 
    That mirror is what sets the threshold. 1454 is the whole box: 200 and

@@ -3,17 +3,19 @@
 
 /* Sized so a whole year fits the column it sits in without scrolling.
    A year is 61 to 64 week columns depending on the month it ends in, so
-   the worst case is what has to fit, not the average one. Inside the
-   progress card there are 780 pixels, measured rather than reckoned: the
-   page carries 28px of padding either side of the 880 it is capped at,
-   which is easy to forget and is most of the difference.
+   the worst case is what has to fit, not the average one.
 
-   The card was widened to 950 to hold a 10px square, which in the worst
-   year comes to 827 against the 851 the card now hands over. Squares, not
-   rectangles: growing the cell downwards to 9 by 11 was tried, and a
-   calendar square stops looking like a date the moment it stops being
-   square. The three weekday labels that used to sit to the left are gone,
-   which paid for 28 of the width this needed. */
+   Inside the progress card there are 851 pixels, measured rather than
+   reckoned: the page is capped at 950 and 99 of that never reaches the
+   strip, 56 of page padding and 43 of the card's own. That subtraction is
+   easy to forget and is most of the difference between the two numbers.
+   A 10px square across 64 columns comes to 827, so the worst year clears
+   it by 24.
+
+   Squares, not rectangles: growing the cell downwards to 9 by 11 was
+   tried, and a calendar square stops looking like a date the moment it
+   stops being square. The three weekday labels that used to sit to the
+   left are gone, which paid for 28 of the width this needed. */
 .wrapper {
   --cell: 10px;
   --gap: 2px;

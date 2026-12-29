@@ -8,7 +8,7 @@
  * sees is not one.
  *
  * Vertical fixes it because the page had the room all along. The content
- * column is capped at 880px, so on a 1600px screen there are nearly 400
+ * column is capped at 950px, so on a 1600px screen there are over 300
  * pixels of dead gutter down each side. A 200px rail parked in the right
  * one costs the page nothing.
  *
