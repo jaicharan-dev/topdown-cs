@@ -999,44 +999,48 @@ html[data-theme='dark'] .prism-code .token.punctuation {
     display: none;
   }
 
-  /* Out of the way on the way down the page, back on the way up, off the
-     same hook as the bar along the bottom (src/hooks/useHideOnScroll), so
-     one flick clears both ends of the screen together.
-
-     Not while the drawer is open: the theme puts the drawer inside this
-     element, so hiding the bar with a menu open would slide the menu off
-     the top of the screen with somebody's finger in it. */
-  .navbar {
-    transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  /*
+   * Gone on a phone.
+   *
+   * By the end there were two things left in it: the wordmark and the
+   * face. The face is a tab along the bottom now, where a thumb reaches
+   * it, and the mark is a cell in the status row. Sixty pixels, seven per
+   * cent of a phone screen, was being spent on a bar whose last job was
+   * to hold two things that are both better placed somewhere else.
+   *
+   * Not display: none outright, because the theme draws the slide-out
+   * drawer inside this element, and the drawer is still opened from the
+   * breadcrumb on a lesson page. So the bar comes back for exactly as
+   * long as the drawer is open, and position: fixed while it does, so
+   * that returning does not push the page down sixty pixels behind a menu
+   * nobody can see past. */
+  .navbar:not(.navbar-sidebar--show) {
+    display: none;
   }
 
-  [data-csf-chrome='hidden'] .navbar:not(.navbar-sidebar--show) {
-    transform: translateY(-100%);
+  .navbar.navbar-sidebar--show {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    /* No height of its own either. The element is back only as the thing
+       the drawer is drawn inside; its own fill and padding would be a dark
+       strip across the top of the dimmed page. */
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
-  /* See-through, so the canvas runs under it and the bar reads as floating
-     on the page rather than as its ceiling. The blur is what keeps the
-     wordmark legible while a flowchart passes behind it. Not while the
-     drawer is open: the drawer is drawn inside this element and a menu you
-     can see the page through is a menu nobody can read. */
-  /* The tab bar's recipe exactly: 0.82 over an 8 pixel blur. That bar is
-     the one on this page that works, and what makes it work is that the
-     blur takes the detail out of whatever passes behind it while the fill
-     holds the contrast steady, so a mark stays a mark. The same two
-     numbers here, so the top of the screen and the bottom of it are the
-     same piece of glass rather than two guesses. */
-  [data-theme='dark'] .navbar:not(.navbar-sidebar--show) {
-    background-color: rgba(24, 24, 27, 0.82);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+  /* The bar's own contents. Without this the account button is left
+     peeking over the backdrop at the top right, half cut off by a bar
+     that has no height to show it in. The drawer is a sibling of this,
+     so hiding it does not touch the menu. */
+  .navbar.navbar-sidebar--show > .navbar__inner {
+    display: none;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .navbar {
-    transition: none;
-  }
-}
 
 /* ---------------------------------------------------------------------
    The headings, on the breadcrumb row
@@ -1782,6 +1786,11 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 
 @media screen and (max-width: 996px) {
   :root {
+    /* No bar at the top of a phone, so nothing to subtract for it. Several
+       heights are worked out from this, the one-screen homepage among
+       them, and they all stay right by changing the number rather than
+       each sum. */
+    --ifm-navbar-height: 0px;
     /* 46 for the tabs, 9 for the gap under the floating bar and 9 again so
        the page does not end flush against it, plus whatever the phone says
        its home indicator needs. Declared here rather than at the top of the
@@ -2747,38 +2756,11 @@ html[data-theme='dark'].docs-doc-page .theme-doc-sidebar-container {
   margin-left: auto !important;
 }
 
-/* Mobile navbar items layout (<= 996px) */
-@media screen and (max-width: 996px) {
-  .navbar__inner {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    width: 100% !important;
-    padding: 0 12px !important;
-  }
-
-  .navbar__brand {
-    margin-right: 0.5rem;
-    min-width: 0;
-    flex-shrink: 1;
-    display: flex;
-    align-items: center;
-  }
-
-  .navbar__title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .navbar__items {
-    display: flex;
-    align-items: center;
-    min-width: 0;
-  }
-}
+/* The block that laid the navbar's insides out at phone widths lived
+   here. The navbar is not drawn at phone widths any more, and on the one
+   occasion it comes back, to host the open drawer, its insides are hidden
+   (see the drawer breakpoint block above). Its display: flex !important
+   was also the reason that hiding did not take. */
 
 /* Ultra-compact screens (320px - 360px) */
 @media screen and (max-width: 360px) {

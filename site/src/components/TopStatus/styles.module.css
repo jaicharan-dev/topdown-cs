@@ -35,17 +35,28 @@
    hairline, same fill, so the top of a phone is made of the same thing as
    the rest of the site rather than of something invented for it. */
 .card {
-  display: grid;
-  /* Rank takes half as much again as the others. The ladder runs up to
-     "Practitioner II", which at an equal fifth of 355 pixels does not fit,
-     and shrinking every number to suit the longest word on the row is the
-     wrong trade. */
-  grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
   height: 38px;
   border-radius: 12px;
   border: 1px solid transparent;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+}
+
+/* 27 pixels for the mark, then the figures. Rank takes half as much again
+   as the others: the ladder runs up to "Practitioner II", which at an
+   equal share does not fit, and shrinking every number to suit the longest
+   word on the row is the wrong trade. */
+.card[data-shape='figures'] {
+  display: grid;
+  grid-template-columns: 27px 1.5fr 1fr 1fr 1fr 1fr;
+}
+
+/* Nobody signed in, so no figures. The row still says whose site this is,
+   and offers the one thing that would put figures in it. */
+.card[data-shape='brand'] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* The tab bar's fill, to the number. Both are glass over the same canvas
@@ -65,21 +76,81 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
+  /* Clear space at both ends. Without it a figure runs to within a pixel
+     or two of the hairline on each side, and a row that is mostly air
+     still reads as packed, which is what it looked like. */
+  padding: 0 6px;
   min-width: 0;
   color: var(--ifm-color-emphasis-600);
 }
 
-.cell + .cell {
+.cell + .cell,
+.brandCell + .cell {
   border-left: 1px solid transparent;
 }
 
-[data-theme='dark'] .cell + .cell {
+[data-theme='dark'] .cell + .cell,
+[data-theme='dark'] .brandCell + .cell {
   border-left-color: rgba(255, 255, 255, 0.07);
 }
 
+/* The mark's own cell, the same width in both shapes of the row. */
+.brandCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 27px;
+  width: 27px;
+}
+
+.logo {
+  display: block;
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+/* The same gradient the navbar name carried, because it is the same name
+   and this row is where it lives now. */
+.word {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.signIn {
+  flex: 0 0 auto;
+  margin-right: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 0.62rem;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ifm-font-color-base);
+  background-color: rgba(255, 255, 255, 0.07);
+  transition: background-color 0.14s ease;
+}
+
+.signIn:hover,
+.signIn:focus-visible {
+  text-decoration: none;
+  color: var(--ifm-font-color-base);
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
 .value {
-  font-size: 0.68rem;
+  font-size: 0.58rem;
   font-weight: 650;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -91,14 +162,16 @@
    below the figures so that "Practitioner II" and "Lv 23" can share a
    line without the word deciding how big the numbers are. */
 .rank {
-  font-size: 0.62rem;
+  font-size: 0.52rem;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
 }
 
+/* The longest word on the row gets its margins back by giving up two
+   pixels of the clearance the other cells keep. */
 .rankCell {
-  padding: 0 2px;
+  padding: 0 3px;
 }
 
 /* Brighter than the site's #00a960, which is right on a bar but goes muddy
@@ -108,9 +181,9 @@
 }
 
 .mark {
-  width: 12px;
-  height: 12px;
-  flex: 0 0 12px;
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;

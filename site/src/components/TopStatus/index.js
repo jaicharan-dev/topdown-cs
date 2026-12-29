@@ -30,7 +30,9 @@
  */
 
 import React, { useEffect } from 'react';
+import Link from '@docusaurus/Link';
 import { useLocation } from '@docusaurus/router';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import manifest from '@site/src/data/contentManifest.json';
 import useProgress from '@site/src/hooks/useProgress';
 import useSession from '@site/src/hooks/useSession';
@@ -41,14 +43,46 @@ import { rankProgress } from '@site/src/lib/ranks';
 import { formatDuration } from '@site/src/lib/timeTracker';
 import styles from './styles.module.css';
 
-/* Two chevrons, which is what a rank badge stacks to say the same thing.
-   The level is earned by time rather than by pages, so it gets a mark of
-   its own rather than sharing the rank's insignia. */
+/*
+ * A hexagon with a pip in it.
+ *
+ * This was two chevrons, sitting one cell away from a rank whose insignia
+ * is one chevron. The clash was not a coincidence waiting to be redrawn:
+ * the ladder's whole vocabulary is chevrons, then pips, bars, diamonds and
+ * stars (see RankInsignia), so any mark borrowed from that set collides
+ * with whatever the rank happens to be wearing, and collides differently
+ * at every rank. A hexagon belongs to none of it.
+ *
+ * It also survives being drawn at ten pixels, which the chevrons were
+ * starting not to, because it is one closed outline rather than two thin
+ * strokes that have to stay apart.
+ */
 function LevelMark() {
   return (
     <svg className={styles.mark} viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M3.4 8.6 8 4.2l4.6 4.4M3.4 12.2 8 7.8l4.6 4.4" />
+      <path d="M8 2.6 12.7 5.3v5.4L8 13.4 3.3 10.7V5.3Z" />
+      <circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none" />
     </svg>
+  );
+}
+
+/*
+ * The site's own mark, at the left end of the row.
+ *
+ * It is here because the bar it used to sit in is gone. That bar was sixty
+ * pixels of a phone screen holding a wordmark and a face, and the face has
+ * moved to the tab bar where a thumb can reach it. What was left was worth
+ * about one cell, so it gets one cell.
+ *
+ * Not a link. Everything else in this row is a number you read, Home is
+ * already the easiest thing on the screen to press, and a logo that
+ * navigates in a row that otherwise does not is a tap nobody meant.
+ */
+function BrandCell() {
+  return (
+    <span className={styles.brandCell}>
+      <img className={styles.logo} src={useBaseUrl('/img/logo.png')} alt="" />
+    </span>
   );
 }
 
@@ -92,7 +126,11 @@ export default function TopStatus() {
   // heard of is still a page somebody is reading.
   const onLesson = pathname.startsWith('/docs/');
   const show = ready && canSave && !onLesson;
-  const gone = onLesson || (ready && !canSave);
+  // Only a lesson page takes the row away now. A reader with no account
+  // used to lose it too, which was fine while the row held nothing but
+  // their figures; it is not fine now that the row is also the only place
+  // on a phone that says whose site this is.
+  const gone = onLesson;
 
   // The homepage stands one screen tall by subtracting this row, the navbar
   // and the bottom bar from the viewport, so on the pages and for the
@@ -114,17 +152,35 @@ export default function TopStatus() {
 
   if (onLesson) return null;
 
-  // Three states, not two, and the third is why the height is handled the
-  // way it is. While the store is still loading nobody knows whether there
-  // is anything to say, so the row holds its height rather than appearing
-  // under somebody's thumb a moment later. Once it is known that there is
-  // nothing to say, which is to say nobody is signed in, the row collapses
-  // instead of sitting there empty on every page for ever. That puts the
-  // one layout shift on the reader with no numbers to lose.
-  if (ready && !canSave) return null;
+  // Still loading. The row holds its height and shows the mark, so nothing
+  // arrives under somebody's thumb a moment later.
+  if (!ready) {
+    return (
+      <div className={`csf-top-status ${styles.strip}`} data-ready="false">
+        <div className={styles.card} data-shape="brand">
+          <BrandCell />
+        </div>
+      </div>
+    );
+  }
 
+  // No account, so there are no figures. The row stays, because on a phone
+  // this is the top of the screen and the top of the screen should say
+  // what you are looking at. A first visit lands here, and what it used to
+  // land on was a flowchart on a dotted canvas with the site's name
+  // nowhere above the fold.
   if (!show) {
-    return <div className={`csf-top-status ${styles.strip}`} data-ready="false" />;
+    return (
+      <div className={`csf-top-status ${styles.strip}`} data-ready="true">
+        <div className={styles.card} data-shape="brand">
+          <BrandCell />
+          <span className={styles.word}>TopDown CS</span>
+          <Link className={styles.signIn} to="/progress?at=profile">
+            Sign in
+          </Link>
+        </div>
+      </div>
+    );
   }
 
   const summary = summarise(store, manifest);
@@ -135,9 +191,11 @@ export default function TopStatus() {
 
   return (
     <div className={`csf-top-status ${styles.strip}`} data-ready="true">
-      <div className={styles.card}>
+      <div className={styles.card} data-shape="figures">
+        <BrandCell />
+
         <span className={`${styles.cell} ${styles.rankCell}`}>
-          <RankInsignia rank={ladder.rank} size={15} />
+          <RankInsignia rank={ladder.rank} size={12} />
           <span className={styles.sr}>Rank</span>
           <b className={styles.rank} style={{ color: ladder.rank.color }}>
             {ladder.rank.name}

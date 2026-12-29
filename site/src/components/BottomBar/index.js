@@ -1,16 +1,27 @@
 /**
- * The four destinations, at the bottom of a phone screen.
+ * The five destinations, at the bottom of a phone screen.
  *
  * Everything that navigated this site used to live in the top bar, which on
  * a phone is the furthest part of the screen from the thumb holding it. The
  * bottom 104 pixels, the easiest place on the whole screen to reach, held
  * nothing at all. This is that space put to work.
  *
- * Four places, and only places: Progress, Search, Topics and Home. The
- * profile is not among them because it is already an avatar in the bar
- * above, and a reader visits it about twice. Search is, because it was
- * reachable on a phone only from inside the menu button, which is to say
- * the best thing on this site was the hardest thing to find on it.
+ * Five places, and only places: Profile, Progress, Search, Topics and
+ * Home. Search is here because it was reachable on a phone only from
+ * inside the menu button, which is to say the best thing on this site was
+ * the hardest thing to find on it.
+ *
+ * The profile joined them when the bar at the top of the screen went. That
+ * bar was sixty pixels holding a wordmark and a face; the mark moved into
+ * the status row and the face came down here, which is the half of the
+ * screen a thumb can reach anyway.
+ *
+ * It sits at the far left, which is the seat nobody's thumb finds first,
+ * and that is deliberate. The reason Home is at the right is that a right
+ * thumb rests there and Home is pressed on the way to everything else. The
+ * same reasoning, run the other way, puts the page a reader opens about
+ * twice as far from that thumb as the row allows. So the row reads from
+ * least used to most used: face, figures, search, topics, home.
  *
  * Marks, no words. The words were kept at first on the argument that four
  * unlabelled marks cost the reader a guess; a house, a list, a lens and a
@@ -32,6 +43,7 @@
 
 import React from 'react';
 import Link from '@docusaurus/Link';
+import useIsBrowser from '@docusaurus/useIsBrowser';
 import { useLocation } from '@docusaurus/router';
 import useCurrentPage from '@site/src/hooks/useCurrentPage';
 import useHideOnScroll from '@site/src/hooks/useHideOnScroll';
@@ -72,6 +84,18 @@ function ProgressMark() {
   );
 }
 
+/* A head and shoulders, no surrounding ring. The ring is what every other
+   mark in this row does without, and at seventeen pixels it turns the
+   figure inside it into a smudge. */
+function ProfileMark() {
+  return (
+    <svg className={styles.iconStroke} viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="8" cy="5.3" r="2.9" />
+      <path d="M2.7 14.3a5.4 5.4 0 0 1 10.6 0" />
+    </svg>
+  );
+}
+
 /* A lens, at twenty pixels. The handle stops short of the rim so the two
    shapes read as one object rather than a circle with a line through it. */
 function SearchMark() {
@@ -85,8 +109,19 @@ function SearchMark() {
 
 export default function BottomBar() {
   const page = useCurrentPage();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const hidden = useHideOnScroll();
+  // The two tabs that share /progress are told apart by the query, and a
+  // query does not exist until there is a browser. Reading it during the
+  // server render, or during the first client one, is how an attribute
+  // ends up frozen at whatever the build guessed.
+  const isBrowser = useIsBrowser();
+
+  const onProgressPage = pathname.startsWith('/progress');
+  const onProfile =
+    isBrowser &&
+    onProgressPage &&
+    new URLSearchParams(search).get('at') === 'profile';
 
   return (
     <nav
@@ -95,8 +130,18 @@ export default function BottomBar() {
       aria-label="Main">
       <Link
         className={styles.tab}
+        to="/progress?at=profile"
+        data-active={onProfile ? 'true' : 'false'}>
+        <span className={styles.pill}>
+          <ProfileMark />
+        </span>
+        <span className={styles.sr}>Profile</span>
+      </Link>
+
+      <Link
+        className={styles.tab}
         to="/progress?at=standing"
-        data-active={pathname.startsWith('/progress') ? 'true' : 'false'}>
+        data-active={onProgressPage && !onProfile ? 'true' : 'false'}>
         {/* The mark sits in a box of its own so that the tab you are on can
             be filled behind it. Filling the whole cell instead puts an 87
             pixel block of colour in a 355 pixel bar, which reads as a
