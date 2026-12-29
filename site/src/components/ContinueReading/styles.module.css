@@ -1,0 +1,124 @@
+/* The card itself. Hidden above the drawer breakpoint by custom.css, which
+   also has to take it out of the grid rather than merely hide it: the home
+   page is a three column grid on a laptop and a fourth child would land in
+   the right hand gutter. */
+.card {
+  display: flex;
+  margin-bottom: 0.6rem;
+  /* The panels below are a stacking context of their own (z-index 1), and
+     the edge dissolve inside them is a fixed layer covering the screen, so
+     a static sibling above them is painted over. The graph bar solves the
+     same problem the same way. This is the second time this has caught
+     something on this page; anything placed on the homepage needs a layer. */
+  position: relative;
+  z-index: 2;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--csf-border-subtle);
+  background: var(--csf-surface);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    transform 0.12s ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  text-decoration: none;
+  color: inherit;
+  border-color: color-mix(in srgb, var(--csf-progress-accent) 45%, transparent);
+}
+
+/* The press answer the feel pass gave every other target on the site. */
+.card:active {
+  transform: scale(0.99);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.kicker {
+  display: block;
+  margin-bottom: 0.18rem;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--csf-progress-accent, #00a960);
+}
+
+/* One line, always. A question title is the one thing here that can run
+   long, and a card that grows a second line changes where the roadmap
+   starts depending on which question you happen to be on. */
+.title {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.66rem;
+  /* A mixed colour rather than opacity. Opacity on the line would take the
+     difficulty word down with it, and the whole point of that word being
+     coloured is that it is read at a glance. */
+  color: color-mix(in srgb, currentColor 62%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A comma in the markup for a screen reader, a dot on the screen. The
+   font-size is what hides the comma; the circle is drawn as a
+   background, which is the same trick the navbar panel uses. */
+.dot {
+  display: inline-block;
+  vertical-align: middle;
+  width: 2px;
+  height: 2px;
+  margin: 0 0.42rem;
+  border-radius: 50%;
+  background: currentColor;
+  font-size: 0;
+}
+
+.meta [data-band='easy'] {
+  color: var(--csf-easy);
+}
+
+.meta [data-band='medium'] {
+  color: var(--csf-medium);
+}
+
+.meta [data-band='hard'] {
+  color: var(--csf-hard);
+}
+
+.go {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid
+    color-mix(in srgb, var(--csf-progress-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--csf-progress-accent) 13%, transparent);
+  color: var(--csf-progress-accent, #00a960);
+}
+
+.go svg {
+  width: 15px;
+  height: 15px;
+}

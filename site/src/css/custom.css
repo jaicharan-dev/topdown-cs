@@ -3908,3 +3908,24 @@ li.tabs__item--active {
     display: none;
   }
 }
+
+/* Where you left off: a phone thing only.
+
+   Hidden by a min-width of its own rather than by a max-width beside
+   the rest of the phone rules, because the two then cannot both apply
+   and no source order has to be reasoned about: the module gives the
+   card its display and this takes it away above the breakpoint. Two
+   classes so it beats the module whichever way round they land.
+
+   Display rather than visibility, because above this width the home
+   page is a three column grid, and a hidden child that is still in the
+   flow would take the right hand gutter rather than nothing.
+
+   Why only a phone: the laptop carries the same resume behind the
+   navbar Progress button, and the rule this whole mobile pass has
+   worked to is that nothing appears in two places at once. */
+@media screen and (min-width: 997px) {
+  .homepage .csf-continue {
+    display: none;
+  }
+}

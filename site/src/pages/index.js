@@ -1,4 +1,5 @@
 import Layout from '@theme/Layout';
+import ContinueReading from '@site/src/components/ContinueReading';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { useHistory, useLocation } from '@docusaurus/router';
 import React, { useCallback, useEffect, useState } from 'react';
@@ -233,6 +234,13 @@ export default function Home() {
             })}
           </div>
         </div>
+
+        {/* Where you left off. Before the panels so that stacked on a
+            phone it reads above the map, and taken out of the grid
+            entirely above the drawer breakpoint, because this grid has
+            three columns on a laptop and a third child would land in
+            the right hand gutter rather than nowhere. */}
+        <ContinueReading />
 
         {/* Every panel stays in the markup and is hidden rather than
             unmounted, so all of the content is in the prerendered HTML for
