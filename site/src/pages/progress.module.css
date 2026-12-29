@@ -17,15 +17,20 @@
      the page sideways on a phone. With an explicit width it fills, max-width
      caps it, and the auto margins go back to merely centring it. */
   width: 100%;
-  /* 880 to match the block list, which is the other full-width page on the
-     site. At 1100 the cards ran a hundred-odd pixels wider than anything
-     else and read as a dashboard stretched to fill the monitor rather than
-     as a column of reading. Mind the 28px of padding below when sizing
-     anything against this: the year strip has 780 to work with, not 880,
-     and at 9px squares it comes to 747, or 771 in the widest months,
-     which run 64 week columns rather than 61. Its scroller is for
-     phones. */
-  max-width: 880px;
+  /* Set by the year strip, which is the widest thing on the site that is
+     not allowed to scroll. At 10px squares the worst year, the ones that
+     run 64 week columns rather than this year's 61, comes to 827, and the
+     card hands the strip 99 less than this number: 56 of page padding and
+     43 of the card's own. 950 leaves 24 spare. At 1100 the cards ran a
+     hundred-odd pixels wider than anything else and read as a dashboard
+     stretched to fill the monitor rather than as a column of reading.
+
+     This was 880 to match the block list, which is the other full-width
+     page on the site. The two no longer match. The strip is the harder
+     constraint of the two: a block list 70px narrower than the dashboard
+     costs nothing, and a December behind a scrollbar costs the one thing
+     the graphic exists to do. The strip's own scroller is for phones. */
+  max-width: 950px;
   margin: 0 auto;
   padding: 2.5rem 1.75rem 4rem;
   min-width: 0;
@@ -48,8 +53,8 @@
    Mirroring the rail's gutter on the left puts the 880 column back on the
    centre line, and the rail occupies width that was blank either way.
 
-   That mirror is what sets the threshold. 1384 is the whole box: 200 and
-   200 for the gutters, 24 of gap each side, 880 for the column, and the
+   That mirror is what sets the threshold. 1454 is the whole box: 200 and
+   200 for the gutters, 24 of gap each side, 950 for the column, and the
    page's own 28px of padding. Below it there is no symmetric room, so the
    rail drops back into the flow under the standing card and goes full
    width, where it reads as a section of the page rather than a margin
@@ -57,10 +62,10 @@
    under about 200px "Practitioner II" no longer fits beside its badge and
    its point total, and a rail of truncated rank names is worse than a
    rail that waits for the room. */
-@media screen and (min-width: 1390px) {
+@media screen and (min-width: 1460px) {
   .page {
-    max-width: 1384px;
-    grid-template-columns: 200px minmax(0, 880px) 200px;
+    max-width: 1454px;
+    grid-template-columns: 200px minmax(0, 950px) 200px;
     gap: 1rem 1.5rem;
     align-items: start;
   }
@@ -564,35 +569,6 @@
   margin: 0.45rem 0 0;
   font-size: 0.74rem;
   opacity: 0.5;
-}
-
-/* ----- Activity figures ----- */
-.figures {
-  display: flex;
-  align-items: baseline;
-  gap: 1.5rem;
-  margin: 0;
-}
-
-.figure {
-  display: flex;
-  align-items: baseline;
-  gap: 0.4rem;
-}
-
-.figure dt {
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0.45;
-}
-
-.figure dd {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
 }
 
 /* ----- History ----- */
