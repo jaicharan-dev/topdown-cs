@@ -261,11 +261,25 @@
    in them catch it. Doing that per square would mean animating three
    hundred and sixty-five layers to get the same picture.
    =================================================================== */
+/* Measured on the built page rather than worked out: the first square
+   lights at 225ms, the last goes dark at 925ms, so the light is on the
+   strip for 0.70s and its leading edge crosses the 787px of a year in
+   0.56s. Reckoning it from the distance gives 870 pixels a second and
+   0.90s, which is wrong, because the easing spends the middle of the
+   crossing at about 1410 and the ends much slower.
+
+   The travel is a share of the band's width and the band is a share of
+   the strip, so a wider year is crossed faster rather than for longer:
+   the widest year and this one both flash for the same 0.70s. That is
+   the right way round. A year of harder work should not sit through a
+   slower animation for it.
+
+   The rest of the cycle is the band parked off the right edge. */
 @keyframes csf-heat-sweep {
   0% {
     transform: translateX(-140%);
   }
-  26% {
+  12% {
     transform: translateX(420%);
   }
   100% {
@@ -306,9 +320,10 @@
     rgba(255, 255, 255, 0.55),
     transparent
   );
-  /* Slower than the progress bars on purpose. Those mark one thing that
-     is moving; this crosses a year of somebody's reading and has five
-     times the distance to cover. */
+  /* Two numbers doing different jobs. The 11s is how often the light
+     comes round, and it is long because this sits on a page a reader
+     stays on. The crossing is the 12% in the keyframes below. It was
+     26%, which read as a drift rather than a flash. */
   animation: csf-heat-sweep 11s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
