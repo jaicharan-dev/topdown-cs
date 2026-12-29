@@ -957,6 +957,115 @@ html[data-theme='dark'] .prism-code .token.punctuation {
   border-radius: 999px;
 }
 
+/* ---------------------------------------------------------------------
+   A press that the screen answers
+   ---------------------------------------------------------------------
+
+   A phone has no hover. This site had 39 hover rules and one active rule,
+   and `-webkit-tap-highlight-color` is transparent, so the grey flash the
+   browser would have drawn was switched off and nothing put back. Tapping
+   anything did nothing at all until the next page arrived, which is most
+   of why the site felt slower on a phone than it is.
+
+   A press is answered in one frame. The scale is small on purpose: enough
+   to read as the surface giving way under a finger, not enough to look
+   like an animation. Links inside prose are left out, because a paragraph
+   whose words flinch when touched is worse than one that does not.
+
+   These also apply on a desktop, where they sit under the hover states
+   and cost nothing. */
+.csf-nav-item,
+.csf-mobile-bar a,
+.menu__link,
+.pagination-nav__link,
+.breadcrumbs__link,
+.clean-btn {
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.csf-nav-item:active,
+.csf-mobile-bar a:active,
+.menu__link:active,
+.pagination-nav__link:active,
+.clean-btn:active {
+  transform: scale(0.97);
+}
+
+[data-theme='dark'] .csf-nav-item:active,
+[data-theme='dark'] .csf-mobile-bar a:active,
+[data-theme='dark'] .menu__link:active,
+[data-theme='dark'] .pagination-nav__link:active,
+[data-theme='dark'] .breadcrumbs__link:active,
+[data-theme='dark'] .clean-btn:active {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* A breadcrumb is a word in a line of words, so it lights rather than
+   moves. The scale above would shuffle the row it sits in. */
+.breadcrumbs__link {
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csf-nav-item:active,
+  .csf-mobile-bar a:active,
+  .menu__link:active,
+  .pagination-nav__link:active,
+  .clean-btn:active {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Hit areas, without moving anything
+   ---------------------------------------------------------------------
+
+   The controls in the bar are 30px and Apple asks for 44. Measured at
+   375px, the bar has 15px of empty space above and below each one and as
+   little as 5px between Progress and the avatar beside it. So the target
+   grows downward and upward, where the room is, and barely sideways,
+   where it would start stealing presses from its neighbour.
+
+   The result is 30 by 44 rather than 44 by 44. Reaching 44 in both
+   directions means respacing the bar itself, which is a visual change and
+   a separate decision. This one is invisible and takes most of the win:
+   the thumb misses vertically far more often than horizontally, because
+   the bar is a horizontal row and the finger arrives from below.
+
+   Touch only. On a desktop the pointer is exact and a hit area reaching
+   past the pill would swallow presses meant for the gap. */
+@media (hover: none) {
+  .csf-nav-item,
+  .csf-mobile-bar a {
+    position: relative;
+  }
+
+  .csf-nav-item::after,
+  .csf-mobile-bar a::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+
+  /* The zoom pair is the worst offender on the site at 27 by 24, and it
+     sits on open canvas rather than in a packed row, so this one can have
+     the room properly rather than borrow it. The icons inside stay 15px:
+     the button grows, the drawing does not. */
+  .csf-graph-zoom button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .csf-graph-reset {
+    width: 44px;
+    height: 44px;
+  }
+}
+
 /* Infima closes the right-hand navbar group with
    `.navbar__items--right > :last-child { padding-right: 0 }`. That is right
    for the bare text links it was written for, where dropping the padding
@@ -1272,7 +1381,14 @@ html[data-theme='dark'] .prism-code .token.punctuation {
      A whole screen less the navbar, with nothing taken off for the padding:
      that subtraction is what left the legal links showing in the bottom 28
      pixels, which is exactly the peeking this is here to prevent. */
+  /* Two declarations, and the second is the one that matters. On a phone
+     100vh is the height with the address bar hidden, which is taller than
+     what you can actually see, so the box ran under the fold and the page
+     shifted every time the bar slid in or out. 100dvh is re-measured as the
+     bar comes and goes. The vh line stays first as the fallback for a
+     browser too old to know dvh, where it is no worse than before. */
   min-height: calc(100vh - var(--ifm-navbar-height, 60px));
+  min-height: calc(100dvh - var(--ifm-navbar-height, 60px));
   width: 100%;
   max-width: 1404px;
   margin: 0 auto;
@@ -1548,6 +1664,7 @@ html[data-theme='dark'] .prism-code .token.punctuation {
        44 the page is a row too tall and the legal links show at the bottom
        of it, which is the peeking the min-height exists to prevent. */
     min-height: calc(100vh - var(--ifm-navbar-height, 60px) - 44px);
+    min-height: calc(100dvh - var(--ifm-navbar-height, 60px) - 44px);
     /* A grid's rows stretch to fill a container taller than its content, and
        with the page held open to a full screen that put a couple of hundred
        pixels of nothing between the standing strip and the graph. The space
@@ -2122,6 +2239,7 @@ html[data-theme='dark'].docs-doc-page .theme-doc-sidebar-container {
 /* Same preview on hover as the subject cards. The hover drop-shadow lives
    on .csf-graph-node-card, a child, so the two filters do not fight. */
 .csf-graph-node-group:hover,
+.csf-graph-node-group:active,
 .csf-graph-node-group.is-hovered {
   filter: saturate(1);
 }
@@ -2142,6 +2260,7 @@ html[data-theme='dark'].docs-doc-page .theme-doc-sidebar-container {
 
 /* Hover State - Pure Visual Elevation without Coordinate Jitter */
 [data-theme='dark'] .csf-graph-node-group:hover .csf-graph-node-card,
+[data-theme='dark'] .csf-graph-node-group:active .csf-graph-node-card,
 [data-theme='dark'] .csf-graph-node-group.is-hovered .csf-graph-node-card {
   fill: rgba(255, 255, 255, 0.065);
   stroke: color-mix(in srgb, var(--node-accent, #38bdf8) 85%, transparent);
@@ -2223,16 +2342,23 @@ html[data-theme='dark'].docs-doc-page .theme-doc-sidebar-container {
     line-height: 1.35;
   }
 
+  /* 1.03rem is 16.5px. It was 0.95rem, 15.2px, which is below what every
+     reading app on a phone settles on and below what iOS uses for body
+     text. The line height comes down a touch to keep the paragraph from
+     growing taller than it needs to at the larger size. */
   .markdown p, .markdown li {
-    font-size: 0.95rem;
-    line-height: 1.68;
+    font-size: 1.03rem;
+    line-height: 1.62;
   }
 
   /* Interview Question Blockquotes */
+  /* The interview question at the head of a DSA page. It follows the body
+     up: left behind it would be the smallest text on the page and it is one
+     of the first things anybody reads. */
   [data-theme='dark'] .markdown blockquote {
     padding: 14px 16px;
     margin: 1.25rem 0;
-    font-size: 0.95rem;
+    font-size: 1.03rem;
   }
 
   /* Code blocks */

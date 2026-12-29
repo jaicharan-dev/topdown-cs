@@ -355,7 +355,7 @@
   gap: 0.75rem;
   padding: 0.72rem 0.85rem;
   color: inherit;
-  transition: background-color 0.14s ease;
+  transition: background-color 0.14s ease, transform 0.12s ease;
 }
 
 .row:hover,
@@ -363,6 +363,23 @@
   text-decoration: none;
   color: inherit;
   background-color: var(--csf-surface-raised);
+}
+
+/* The press. A phone never sees the hover above, so without this a row is
+   the longest thing on the page that answers a tap with nothing at all. It
+   lights further than the hover and gives slightly, which together read as
+   the row taking the press rather than the page having frozen. */
+.row:active,
+.blockRow:active {
+  background-color: var(--csf-surface-raised);
+  transform: scale(0.992);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row:active,
+  .blockRow:active {
+    transform: none;
+  }
 }
 
 /* Keyboard users get the same answer as mouse users, which the old rows
@@ -632,7 +649,7 @@
   gap: 0.75rem;
   padding: 0.75rem 0.85rem;
   color: inherit;
-  transition: background-color 0.14s ease;
+  transition: background-color 0.14s ease, transform 0.12s ease;
 }
 
 .blockRow:hover {
