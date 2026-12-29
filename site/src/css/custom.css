@@ -1872,7 +1872,10 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 
 @media screen and (max-width: 600px) {
   .csf-tabs {
-    padding: 0.3rem 0.7rem 3rem;
+    /* 0.2rem above, not 0.3: the status card already carries six pixels of
+       its own padding, so this gap is measured from the card's edge rather
+       than from the row's. */
+    padding: 0.2rem 0.7rem 3rem;
   }
 }
 
@@ -1985,16 +1988,22 @@ html[data-theme='dark'] .prism-code .token.punctuation {
     background-size: 18px 18px;
   }
 
-  /* Top and bottom. Solid to just under the status card, clear by the time
-     the graph's own top edge starts, and the same again above the tab bar,
+  /* Top and bottom. Solid to just under the status card, clear again by
+     the time the reading card ends, and the same above the tab bar,
      measured from the bottom so a phone with a home bar moves the band up
-     with it. */
+     with it.
+
+     The top band used to run to 172, because the roadmap's title took a row
+     between the chrome and the map and there was no map worth showing up
+     there anyway. With that row floating it does, so the band ends at 118:
+     the fade now happens behind the reading card, which has a surface of
+     its own, and the map is sharp from the moment the card stops. */
   .homepage .csf-graph-wrapper::before {
     -webkit-mask-image: linear-gradient(
       to bottom,
       #000 0,
-      #000 112px,
-      transparent 172px,
+      #000 54px,
+      transparent 118px,
       transparent calc(100% - 130px - env(safe-area-inset-bottom, 0px)),
       #000 calc(100% - 60px - env(safe-area-inset-bottom, 0px)),
       #000 100%
@@ -2002,8 +2011,8 @@ html[data-theme='dark'] .prism-code .token.punctuation {
     mask-image: linear-gradient(
       to bottom,
       #000 0,
-      #000 112px,
-      transparent 172px,
+      #000 54px,
+      transparent 118px,
       transparent calc(100% - 130px - env(safe-area-inset-bottom, 0px)),
       #000 calc(100% - 60px - env(safe-area-inset-bottom, 0px)),
       #000 100%
@@ -2033,12 +2042,45 @@ html[data-theme='dark'] .prism-code .token.punctuation {
     );
   }
 
-  /* Above the dissolve, so the roadmap's name and its zoom buttons stay
-     sharp while the map behind them fades out. Without this the band over
-     the top of the screen would take them with it. */
+  /* Above the dissolve, so the roadmap's name stays sharp while the map
+     behind it fades out. Without this the band over the top of the screen
+     would take it too. */
   .homepage .csf-graph-bar {
     position: relative;
     z-index: 2;
+    /* The row is the title alone now, so it is a line of text rather than
+       a 46 pixel control row, and there is no reason to hold the map a
+       further seven pixels down. */
+    margin: 0 0 0.15rem;
+    min-height: 0;
+  }
+
+  /* Zoom goes to the thumb.
+
+     It used to share a row with the title at the top of the map, and that
+     row was 46 pixels tall because a touch target is 44. Those 46 pixels
+     were the last thing between the reading card and the roadmap, and they
+     were spent on two buttons sitting where nobody's thumb reaches.
+
+     Fixed to the bottom right instead, just above the tab bar, over the
+     part of the map the dissolve has already faded out. The map gets the
+     row back, the buttons get a better place, and the page keeps the rule
+     the rest of this phone layout follows: what you look at is at the top,
+     what you press is at the bottom.
+
+     z-index 5 and not 150: this is inside the panels' own stacking
+     context, so it only has to beat the dissolve, and it should stay
+     under the tab bar rather than over it. */
+  .homepage .csf-graph-controls {
+    position: fixed;
+    right: 0.7rem;
+    bottom: calc(46px + 1.1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 5;
+  }
+
+  /* Nothing at all between the reading card and the map. */
+  .homepage .csf-graph-wrapper {
+    margin-top: 0;
   }
 }
 

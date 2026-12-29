@@ -4,7 +4,7 @@
    the right hand gutter. */
 .card {
   display: flex;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.35rem;
   /* The panels below are a stacking context of their own (z-index 1), and
      the edge dissolve inside them is a fixed layer covering the screen, so
      a static sibling above them is painted over. The graph bar solves the
