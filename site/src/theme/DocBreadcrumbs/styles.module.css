@@ -1,0 +1,71 @@
+/* Carried over from the theme's own module, since overriding the component
+   means overriding the stylesheet that came with it. */
+.breadcrumbsContainer {
+  --ifm-breadcrumb-size-multiplier: 0.8;
+  margin-bottom: 0.8rem;
+}
+
+/* The section as text: what a wide screen shows, where the sidebar is
+   already down the left and there is no drawer to open. */
+.label {
+  display: inline-flex;
+}
+
+/* The section as a control. Hidden above the drawer breakpoint rather than
+   rendered conditionally, so the markup is the same before and after
+   hydration and only one of the two is ever in the accessibility tree. */
+.contents {
+  display: none;
+  align-items: center;
+  gap: 0.22rem;
+  border: 1px solid var(--csf-border-subtle, #e3dcce);
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-theme='dark'] .contents {
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.chevron {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.75;
+  transition: transform 0.16s ease;
+}
+
+.contents[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+@media screen and (max-width: 996px) {
+  .label {
+    display: none;
+  }
+
+  .contents {
+    display: inline-flex;
+  }
+}
+
+/* The crumb that exists only to carry the control, on the pages whose trail
+   has no category to put it on. Hidden rather than skipped above the
+   breakpoint, because an empty item would still draw Infima's separator
+   after itself and leave a chevron pointing at nothing. */
+.inserted {
+  display: none;
+}
+
+@media screen and (max-width: 996px) {
+  .inserted {
+    display: inline-block;
+  }
+}

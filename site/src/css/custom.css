@@ -976,6 +976,20 @@ html[data-theme='dark'] .prism-code .token.punctuation {
   .navbar__title {
     display: none;
   }
+
+  /* The theme's own toggle, three lines labelled "Toggle navigation bar".
+     What it opens on a doc page is the section's page list, and the section
+     is named forty pixels below it in the breadcrumb, where the name is now
+     the control that opens it (src/theme/DocBreadcrumbs). Off a doc page
+     there is no page list, and what was left in the drawer was a search box
+     and a Progress row that are both tabs along the bottom, so there was
+     nothing behind it worth a button.
+
+     The drawer draws its own close button, so hiding this does not trap
+     anybody inside it. */
+  .navbar__toggle {
+    display: none;
+  }
 }
 
 /* ---------------------------------------------------------------------
@@ -1140,19 +1154,6 @@ html[data-theme='dark'] .prism-code .token.punctuation {
    The far corner is where a reader looks for their own account. */
 .navbar__items--right .csf-navbar-account {
   order: 1;
-}
-
-/* ----- What the phone navbar keeps -----
-   Six controls and a wordmark did not fit across a phone, so the bar keeps
-   the two that answer "who am I and how am I doing" and the drawer takes the
-   rest. The theme builds that drawer from the same item list, so Progress,
-   Activity and the sections are already in it; these rules only stop them
-   being in both places at once.
-
-   The search container and the colour mode toggle are matched on a partial
-   class name because the theme hashes both. */
-.navbar__items .csf-drawer-only {
-  display: none;
 }
 
 /* ----- The drawer -----

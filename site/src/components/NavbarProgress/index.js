@@ -55,22 +55,12 @@ export default function NavbarProgress({ mobile }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  // In the drawer this is a plain row to the dashboard, like the rest of the
-  // menu. A hover panel has no meaning on a phone, and the homepage already
-  // carries a Progress button of its own there.
-  //
-  // The li and the class are what the theme's own mobile item renders, and
-  // this has to match it by hand: a custom type is handed `mobile` and left
-  // to draw itself, so nothing wraps this for us. Without the li it is an
-  // anchor loose in a <ul>.
+  // Nothing in the drawer. This was a plain row to the dashboard there,
+  // which was right while the drawer was the site's menu on a phone, and is
+  // a second Progress the moment the bottom bar carries one. The drawer is
+  // a lesson's contents now, and a dashboard is not part of a lesson.
   if (mobile) {
-    return (
-      <li className="menu__list-item">
-        <Link to="/progress" className="menu__link">
-          Progress
-        </Link>
-      </li>
-    );
+    return null;
   }
 
   const trigger = (

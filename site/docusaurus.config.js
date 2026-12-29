@@ -342,85 +342,22 @@ const config = {
           // order property in custom.css, since the theme always renders
           // the brand first.
           { type: 'custom-home', position: 'left' },
-          // The homepage sections, as links. They are hidden from the bar on
-          // every width and exist for the mobile drawer, which is where the
-          // tab strip went: the theme already has a menu and a button to
-          // open it, and a second row of tabs under a navbar on a phone is
-          // one row too many. The homepage reads ?tab and opens the one it
-          // names.
+          // The five roadmaps used to be listed here, hidden from the bar at
+          // every width and existing only for the mobile drawer, because the
+          // drawer was the only place on a phone that could hold them. The
+          // Topics page carries them now, with a page count and progress
+          // against each, so the drawer does not have to be a site menu.
           //
-          // A query rather than a hash because onBrokenAnchors only knows
-          // about headings in MDX: an id that a React page owns is reported
-          // as broken on every build, on every page that links to it.
-          //
-          // DSA leads, and is what the bare homepage opens on. It is the
-          // section people come here for, and it was third behind two they
-          // had to scroll past.
-          {
-            to: '/',
-            label: 'DSA',
-            position: 'left',
-            className: 'csf-drawer-only',
-            // Every one of these is the homepage, so a path match marks all of
-            // them as the page you are on. A base nothing can match leaves
-            // them all unmarked, which is the honest of the two answers: the
-            // tab is a query, and the strip on the page says which one.
-            activeBasePath: '/__no_match',
-          },
-          {
-            to: '/?tab=cs',
-            label: 'CS Fundamentals',
-            position: 'left',
-            className: 'csf-drawer-only',
-            // Every one of these is the homepage, so a path match marks all of
-            // them as the page you are on. A base nothing can match leaves
-            // them all unmarked, which is the honest of the two answers: the
-            // tab is a query, and the strip on the page says which one.
-            activeBasePath: '/__no_match',
-          },
-          {
-            to: '/?tab=db-design',
-            label: 'DB Design',
-            position: 'left',
-            className: 'csf-drawer-only',
-            // Every one of these is the homepage, so a path match marks all of
-            // them as the page you are on. A base nothing can match leaves
-            // them all unmarked, which is the honest of the two answers: the
-            // tab is a query, and the strip on the page says which one.
-            activeBasePath: '/__no_match',
-          },
-          {
-            to: '/?tab=system-design',
-            label: 'System Design',
-            position: 'left',
-            className: 'csf-drawer-only',
-            // Every one of these is the homepage, so a path match marks all of
-            // them as the page you are on. A base nothing can match leaves
-            // them all unmarked, which is the honest of the two answers: the
-            // tab is a query, and the strip on the page says which one.
-            activeBasePath: '/__no_match',
-          },
-          {
-            to: '/?tab=sql',
-            label: 'SQL',
-            position: 'left',
-            className: 'csf-drawer-only',
-            activeBasePath: '/__no_match',
-          },
           // A component rather than a link, because the button now carries
           // a panel: where you left off, and the one page to open next. The
           // link it draws is the same destination with the same pill and the
           // same hover note it had as a plain item here.
           { type: 'custom-progress', position: 'right' },
-          // History has a button of its own on the homepage, which a phone
-          // does not show, so in the drawer it is a row like the rest.
-          {
-            to: '/progress?at=history',
-            label: 'History',
-            position: 'right',
-            className: 'csf-drawer-only',
-            activeBasePath: '/__no_match',
-          },
+          // History was a drawer row here for the same reason the roadmaps
+          // were: a phone had nowhere else to reach it from. It is a section
+          // of the progress page, which the bottom bar opens, so it is one
+          // press further in rather than gone.
+          //
           // Custom kinds, defined in src/theme/NavbarItem/ComponentTypes.js.
           // Level and rank follow the reader around the site rather than
           // living only on a dashboard they have to go and find. On a phone
