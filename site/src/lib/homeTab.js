@@ -22,15 +22,21 @@ import homeTabs from '@site/src/data/homeTabs.json';
 
 export const HOME_TABS = homeTabs.tabs;
 
-/** Where Home should point for a manifest page, or null for anywhere else. */
-export function homeHrefFor(page) {
-  const tab = page ? homeTabs.byGroup[page.group] : null;
-
-  // The default tab is what a bare `/` opens, so naming it in the query
-  // would be a longer way of writing the same URL. The homepage strips it
-  // from the address bar anyway when that tab is selected.
+/**
+ * Where a tab lives.
+ *
+ * The default tab is what a bare `/` opens, so naming it in the query would
+ * be a longer way of writing the same URL. The homepage strips it from the
+ * address bar anyway when that tab is selected.
+ */
+export function tabHref(tab) {
   if (!tab || tab === homeTabs.default) return '/';
   return `/?tab=${tab}`;
+}
+
+/** Where Home should point for a manifest page, or null for anywhere else. */
+export function homeHrefFor(page) {
+  return tabHref(page ? homeTabs.byGroup[page.group] : null);
 }
 
 /** What the button is called from here, for a screen reader and the tooltip. */

@@ -11,9 +11,10 @@
  * MDX and warns about every id a React page writes for itself. Block keys
  * also hold a slash for DSA, which a path would have to escape.
  *
- * With no block named, or one the manifest does not know, this lists every
- * block instead of showing an error. A wrong link should land somewhere
- * useful.
+ * With no block named, or one the manifest does not know, this lists the
+ * five roadmaps instead of showing an error. A wrong link should land
+ * somewhere useful, and that state is no longer only a fallback: it is
+ * where the Topics tab in the bottom bar goes.
  *
  * ---- What the page is for ----
  *
@@ -31,7 +32,7 @@ import { useLocation } from '@docusaurus/router';
 import React, { useMemo, useState } from 'react';
 import manifest from '@site/src/data/contentManifest.json';
 import useProgress from '@site/src/hooks/useProgress';
-import { timesLabel } from '@site/src/lib/progressStore';
+import { summarise, timesLabel } from '@site/src/lib/progressStore';
 import {
   BLOCK_FOR_SLUG,
   blockInfo,
@@ -39,8 +40,8 @@ import {
   mapForGroup,
   minutesFor,
   pagesInBlock,
+  roadmaps,
   siblingBlocks,
-  topicUrl,
 } from '@site/src/lib/topics';
 import styles from './topics.module.css';
 
@@ -163,27 +164,74 @@ function Row({ page, index, state, times, next }) {
   );
 }
 
-/** The fallback, and a decent page in its own right. */
-function AllBlocks() {
+/**
+ * Where you land with no block named: the five roadmaps.
+ *
+ * This used to list all fifty-three blocks and collections at once, in
+ * whatever order Object.entries handed them over, which reads as
+ * alphabetical and means a reader looking for arrays meets CN Additional
+ * first. It was written as a fallback for a bad link and then became the
+ * page the Topics tab opens, which is a different job and a worse fit.
+ *
+ * A block is chosen from a roadmap, where its place in the order and what
+ * leads into it are the whole point of the picture. Naming all of them
+ * again in a flat list says less and takes more scrolling. So this names
+ * the five maps instead, and the map does the rest.
+ */
+function Roadmaps() {
+  const { ready, store } = useProgress();
+  const maps = useMemo(() => roadmaps(), []);
+
+  // Nothing is counted until the store has loaded. Rendering a 0 / 169 that
+  // becomes 8 / 169 a moment later is a worse answer than the page total on
+  // its own, and the server has no store at all, so the first paint here
+  // has to match what it sent.
+  const summary = ready ? summarise(store, manifest) : null;
+
   return (
     <>
-      <h1 className={styles.heading}>Every block</h1>
-      <p className={styles.lede}>Pick a block to see what is in it.</p>
+      <h1 className={styles.heading}>Topics</h1>
+      <p className={styles.lede}>
+        Pick a roadmap. The blocks are on the map, in the order they are
+        meant to be met.
+      </p>
       <ul className={styles.blockList}>
-        {[
-          ...Object.entries(manifest.blocks),
-          ...Object.entries(manifest.collections),
-        ].map(([key, block]) => (
-          <li key={key}>
-            <Link className={styles.blockRow} to={topicUrl(key)}>
-              <span className={styles.blockLabel}>{block.label}</span>
-              <span className={styles.blockCount}>
-                {block.pages} page{block.pages === 1 ? '' : 's'}
-              </span>
-              <Chevron className={styles.chevron} />
-            </Link>
-          </li>
-        ))}
+        {maps.map((map) => {
+          const done = summary
+            ? map.groups.reduce(
+                (sum, group) =>
+                  sum + ((summary.groups[group] || {}).completedPages || 0),
+                0
+              )
+            : null;
+          const percent =
+            done !== null && map.pages ? Math.round((done / map.pages) * 100) : 0;
+
+          return (
+            <li key={map.tab}>
+              <Link className={styles.mapRow} to={map.href}>
+                <span className={styles.mapMain}>
+                  <span className={styles.blockLabel}>{map.label}</span>
+                  {/* The bar only appears once there is something true to
+                      say with it. An empty track under every roadmap is
+                      five reminders that nobody is signed in. */}
+                  {done !== null && (
+                    <span className={styles.meter} aria-hidden="true">
+                      <span
+                        className={styles.meterFill}
+                        style={{ width: `${percent}%` }}
+                      />
+                    </span>
+                  )}
+                </span>
+                <span className={styles.blockCount}>
+                  {done !== null ? `${done} / ${map.pages}` : `${map.pages} pages`}
+                </span>
+                <Chevron className={styles.chevron} />
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </>
   );
@@ -411,14 +459,18 @@ export default function Topics() {
   const slug = new URLSearchParams(search).get('b') || '';
   const blockKey = BLOCK_FOR_SLUG.get(slug) || '';
   const known = Boolean(blockKey && blockInfo(blockKey));
-  const title = known ? blockInfo(blockKey).label : 'Every block';
+  const title = known ? blockInfo(blockKey).label : 'Topics';
 
   return (
     <Layout
       title={title}
-      description="The pages in this block, and which of them you have finished.">
+      description={
+        known
+          ? 'The pages in this block, and which of them you have finished.'
+          : 'The five roadmaps, and how far through each of them you are.'
+      }>
       <main className={styles.page}>
-        {known ? <Block blockKey={blockKey} /> : <AllBlocks />}
+        {known ? <Block blockKey={blockKey} /> : <Roadmaps />}
       </main>
     </Layout>
   );

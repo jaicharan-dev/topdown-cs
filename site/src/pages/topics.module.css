@@ -735,3 +735,52 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- A roadmap row ------------------------------------------------- */
+
+/* The same three columns as a block row, but the first one holds a name
+   with a progress bar under it rather than a name alone. */
+.mapRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 14px;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  color: inherit;
+  transition: background-color 0.14s ease, transform 0.12s ease;
+}
+
+.mapRow:hover,
+.mapRow:focus-visible {
+  text-decoration: none;
+  color: inherit;
+  background-color: var(--csf-surface-raised);
+}
+
+.mapRow:active {
+  background-color: var(--csf-surface-raised);
+  transform: scale(0.992);
+}
+
+.mapRow:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.mapMain {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+/* Thinner than the one at the top of a block, which is the page's headline
+   number. Five of these in a column is a texture, not five headlines. */
+.mapMain .meter {
+  height: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mapRow:active {
+    transform: none;
+  }
+}

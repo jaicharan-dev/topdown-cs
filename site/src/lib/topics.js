@@ -13,6 +13,8 @@
  */
 
 import manifest from '@site/src/data/contentManifest.json';
+import homeTabs from '@site/src/data/homeTabs.json';
+import { tabHref } from '@site/src/lib/homeTab';
 
 /** Words a minute, for the estimate beside each page. */
 const WPM = 200;
@@ -102,6 +104,35 @@ export function minutesFor(words) {
  * Which homepage tab a block belongs to, so the list can offer the way
  * back to the map it was reached from.
  */
+/**
+ * The five roadmaps, in the order the homepage puts its tabs in.
+ *
+ * Built from homeTabs.json rather than written out again, because that file
+ * is the one scripts/verify-manifest-urls.js already checks every group
+ * against, so a sixth roadmap cannot be added without this list knowing.
+ *
+ * A roadmap is a tab, and a tab holds one group or twelve: DSA is one, CS
+ * Fundamentals is operating systems, networks, databases, object
+ * orientation, design patterns and code tracing. Totals are summed over
+ * whichever groups belong to it.
+ */
+export function roadmaps() {
+  const byTab = new Map();
+
+  for (const [tab, label] of Object.entries(homeTabs.tabs)) {
+    byTab.set(tab, { tab, label, href: tabHref(tab), groups: [], pages: 0 });
+  }
+
+  for (const [group, tab] of Object.entries(homeTabs.byGroup)) {
+    const entry = byTab.get(tab);
+    if (!entry) continue;
+    entry.groups.push(group);
+    entry.pages += (manifest.groups[group] || {}).pages || 0;
+  }
+
+  return [...byTab.values()];
+}
+
 export function mapForGroup(group) {
   if (group === 'dsa') return { url: '/', label: 'DSA' };
   if (group === 'database-design') {
