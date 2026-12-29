@@ -2,15 +2,24 @@
    page subtracts it from a screen to work out how tall to stand. Two places
    holding the same number is how the footer ends up peeking.
 
-   52: a 40 pixel card with 6 pixels of canvas above and below it.
+   50: a 38 pixel card with 6 pixels of canvas above and below it.
 
    No background of its own. The card is what you see; the strip is the
    space it floats in, and the page's dot grid runs behind both now that
    the canvas starts at the top of the screen rather than under here. */
 .strip {
   box-sizing: border-box;
-  height: var(--csf-top-status, 52px);
+  height: var(--csf-top-status, 50px);
   padding: 6px 10px;
+  /* The same layer the tab bar sits on. The page lays a canvas over the
+     flowchart to dissolve it at the edges of the screen, and that canvas
+     is fixed and positioned, which puts it above anything in the page
+     that is not. This row is not part of the page: it is chrome, like the
+     bar at the other end, and it belongs on the chrome's layer. Without
+     this the card is painted over by the very band that is there to keep
+     the map off it. */
+  position: relative;
+  z-index: 150;
   /* Nothing here is a control, and a long press that selects "Lv 7" is the
      phone offering to copy a number nobody wants. */
   user-select: none;
@@ -32,8 +41,8 @@
      and shrinking every number to suit the longest word on the row is the
      wrong trade. */
   grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
-  height: 40px;
-  border-radius: 13px;
+  height: 38px;
+  border-radius: 12px;
   border: 1px solid transparent;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -70,7 +79,7 @@
 }
 
 .value {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 650;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -82,7 +91,7 @@
    below the figures so that "Practitioner II" and "Lv 23" can share a
    line without the word deciding how big the numbers are. */
 .rank {
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -99,9 +108,9 @@
 }
 
 .mark {
-  width: 13px;
-  height: 13px;
-  flex: 0 0 13px;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;

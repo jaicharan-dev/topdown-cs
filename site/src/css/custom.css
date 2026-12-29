@@ -1787,8 +1787,8 @@ html[data-theme='dark'] .prism-code .token.punctuation {
        its home indicator needs. Declared here rather than at the top of the
        file because it is only true below the drawer breakpoint, which is
        the only place the bar exists. */
-    --csf-bottom-bar: calc(64px + env(safe-area-inset-bottom, 0px));
-    --csf-top-status: 52px;
+    --csf-bottom-bar: calc(62px + env(safe-area-inset-bottom, 0px));
+    --csf-top-status: 50px;
   }
 
   /* The page ends where the bar begins, so the footer cannot hide behind
