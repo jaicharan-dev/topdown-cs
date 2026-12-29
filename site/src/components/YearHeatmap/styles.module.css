@@ -329,8 +329,53 @@
   animation: csf-heat-sweep 11s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+/* In the navbar panel the light waits for the panel.
+
+   That strip is in the DOM from the moment the page loads, hidden behind
+   opacity rather than display so it has a real width to measure and does
+   not reflow the first time it is opened. The animation was running the
+   whole time too, and its one pass every eleven seconds had almost always
+   gone by before anyone hovered. The panel is glanced at, not watched: you
+   open it, read your year, and leave inside a couple of seconds, so the
+   odds of being there for the pass were about one in eight.
+
+   Naming the animation on hover starts it from the beginning each time.
+   Pausing and resuming was the other option and it is wrong here, because
+   it would carry on from wherever the last glance left it, so the second
+   look would often open on a band already gone past.
+
+   The resting transform is frame zero's, which is what makes the switch
+   seamless: with no animation the span would otherwise sit at its static
+   position, a white band across the left of the year.
+
+   The 0.3s is the point of the whole rule. The panel fades in over 0.16s,
+   and the light enters 0.225s after its own start, so this puts it about a
+   third of a second after the box has settled: long enough to read as a
+   thing that happens to the year rather than part of the box opening, and
+   short enough that it is still there in a two second glance. */
+.wrapper[data-compact='true'] .sweep span {
+  animation: none;
+  transform: translateX(-140%);
+}
+
+:global(.csf-navbar-activity):hover .wrapper[data-compact='true'] .sweep span,
+:global(.csf-navbar-activity):focus-within
+  .wrapper[data-compact='true']
+  .sweep
+  span {
+  animation: csf-heat-sweep 11s cubic-bezier(0.4, 0, 0.2, 1) 0.3s infinite;
+}
+
+/* The compact selectors are repeated here on purpose. They outrank a bare
+   .sweep span, so without them a reader who asks for less motion would
+   still get the panel's light. */
 @media (prefers-reduced-motion: reduce) {
-  .sweep span {
+  .sweep span,
+  :global(.csf-navbar-activity):hover .wrapper[data-compact='true'] .sweep span,
+  :global(.csf-navbar-activity):focus-within
+    .wrapper[data-compact='true']
+    .sweep
+    span {
     animation: none;
     opacity: 0;
   }
