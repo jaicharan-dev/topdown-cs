@@ -87,27 +87,41 @@ import { useHistory } from '@docusaurus/router';
 const MIN_ZOOM = 0.55;
 const MAX_ZOOM = 2.6;
 
+/** What one press of either zoom button is worth. */
+const ZOOM_STEP = 1.25;
+
 /**
- * How far out the graph sits when you arrive.
+ * How far out the graph sits when you arrive, on a screen with room.
  *
  * Not 1. Fitted exactly to the width, the blocks are as large as they can
  * be and the whole thing reads as pressed up against the edges of the page
  * with no air around it. A notch out and it sits on the canvas instead,
  * which is what the dot grid is there for.
  *
- * 0.8 is one press of the minus button, which is 1 / 1.25, and that is the
- * whole reasoning: it is the size people were already reaching for.
+ * 0.8 is one press of the minus button, and that is the whole reasoning:
+ * it is the size people were already reaching for.
  */
-const HOME_ZOOM = 1 / 1.25;
+const HOME_ZOOM = 1 / ZOOM_STEP;
 
 /**
- * Below this panel width the graph arrives one press of plus larger.
+ * Below this panel width the graph arrives four presses of plus larger.
  *
  * The notch of air that 0.8 buys costs almost nothing when the panel is
  * wide: at 756px the graph still draws at 605. On a 375px phone the panel
  * is 353 and the graph draws at 282, so the same notch throws away 70px of
  * the only 353 there are, and the labels were already at the edge of
  * readable. A phone has no air to spare, so there the graph fits exactly.
+ *
+ * Fitting exactly turned out not to be enough. Measured on a 375px screen,
+ * a fitted graph draws its block cards at 75 by 15 pixels, and the smallest
+ * at 44 by 14. That is not small, it is unreadable: the labels are set at
+ * 16.5px and then scaled down with everything else. Fitting the whole
+ * roadmap on one phone screen was a decision worth reversing, because a
+ * roadmap you cannot read is not showing you anything.
+ *
+ * So on a phone it arrives at roughly twice the width of the screen and is
+ * panned with a finger, the way a map is. Three presses past the fitted
+ * view, which is the point at which the blocks stop being a squint.
  *
  * The panel, not the page. The panel runs about 25px narrower than the
  * page until the column's own maximum caps it around 756, so by 768 it is
@@ -122,9 +136,22 @@ const HOME_ZOOM = 1 / 1.25;
  */
 const MOBILE_MAX_PANEL = 500;
 
-/** 1 on a phone, 0.8 elsewhere. Null panel width means not yet measured. */
+/**
+ * Three presses past a width fit on a phone, one press out elsewhere.
+ *
+ * HOME_ZOOM is 1 / 1.25, so one step up from it is exactly 1, the width
+ * fit, and three more is 1.25 cubed: 1.953125, comfortably under the 2.6
+ * ceiling, so plus still has somewhere to go for anyone who wants more.
+ *
+ * Written as steps from the fitted view rather than as the number itself,
+ * because the number only means anything as a count of button presses.
+ *
+ * Null panel width means not yet measured.
+ */
 const homeZoomFor = (panelWidth) =>
-  panelWidth && panelWidth <= MOBILE_MAX_PANEL ? HOME_ZOOM * 1.25 : HOME_ZOOM;
+  panelWidth && panelWidth <= MOBILE_MAX_PANEL
+    ? HOME_ZOOM * ZOOM_STEP ** 4
+    : HOME_ZOOM;
 
 /**
  * Where that leaves the view.
@@ -701,7 +728,7 @@ export default function RoadmapGraph({
           <div className="csf-graph-zoom">
             <button
               type="button"
-              onClick={() => zoomFromButton(1 / 1.25)}
+              onClick={() => zoomFromButton(1 / ZOOM_STEP)}
               disabled={view.k <= MIN_ZOOM + 0.001}
               aria-label={`Zoom out of the ${title}`}>
               <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -710,7 +737,7 @@ export default function RoadmapGraph({
             </button>
             <button
               type="button"
-              onClick={() => zoomFromButton(1.25)}
+              onClick={() => zoomFromButton(ZOOM_STEP)}
               disabled={view.k >= MAX_ZOOM - 0.001}
               aria-label={`Zoom into the ${title}`}>
               <svg viewBox="0 0 16 16" aria-hidden="true">
