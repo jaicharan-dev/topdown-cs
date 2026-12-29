@@ -1,0 +1,121 @@
+/* ---- The bar ------------------------------------------------------- */
+
+/* Fixed to the viewport, not to the page. The navbar's own background, so
+   the two ends of the screen match rather than nearly match.
+
+   z-index sits below the drawer, which Docusaurus puts at the fixed layer:
+   when the menu is open it covers the whole screen, and tabs floating over
+   it would be two navigations at once. */
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 150;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background-color: var(--ifm-navbar-background-color);
+  border-top: 1px solid var(--ifm-toc-border-color);
+  /* The home indicator on a notched phone sits in the bottom 34 pixels and
+     the system swipe owns them. Without this the labels are under it and
+     the tabs are a third of the way up the gesture area. */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bar[data-hidden='true'] {
+  /* The padding is inside the element, so a full translate takes the safe
+     area with it and nothing is left peeking. */
+  transform: translateY(100%);
+}
+
+/* Above the drawer breakpoint the navbar carries all of this. */
+@media screen and (min-width: 997px) {
+  .bar {
+    display: none;
+  }
+}
+
+/* ---- A tab --------------------------------------------------------- */
+
+/* 52 tall before the safe area, which clears 44 with room for the label
+   under the mark. A tab is the easiest thing on the screen to hit and it
+   should not be the thing that misses. */
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 52px;
+  padding: 6px 2px 7px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 0.63rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--ifm-color-emphasis-600);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.14s ease, background-color 0.12s ease;
+}
+
+.tab:hover,
+.tab:focus-visible {
+  text-decoration: none;
+  color: var(--ifm-color-emphasis-800);
+}
+
+/* The press, same as everywhere else since the feel pass. */
+.tab:active {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--csf-progress-accent, #126b50);
+  outline-offset: -3px;
+}
+
+/* The site's own accent, which is #00a960 in the dark theme the site
+   actually runs in. The tab you are on should be the one green thing in
+   the row, not a second shade of it. */
+.tab[data-active='true'] {
+  color: var(--csf-progress-accent, #00a960);
+}
+
+.word {
+  white-space: nowrap;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.iconStroke {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The dots in the topics mark are solid, unlike the rules beside them. */
+.iconStroke circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+
+  .tab {
+    transition: none;
+  }
+}

@@ -139,6 +139,11 @@
   --csf-complete-accent: #126b50;
   --csf-progress-accent: #126b50;
   --csf-checkpoint-accent: #126b50;
+  /* How much of the bottom of the screen the navigation bar owns. Zero on
+     a laptop, where there is no such bar, so every rule that subtracts it
+     can be written once instead of twice. The mobile value is set in the
+     drawer breakpoint's own block further down. */
+  --csf-bottom-bar: 0px;
   /* What goes on top of a filled accent. The deep light-theme green
      carries white at 6.5:1; the muted dark-theme one carries it at 2.5,
      so there it takes dark ink instead. */
@@ -975,7 +980,6 @@ html[data-theme='dark'] .prism-code .token.punctuation {
    These also apply on a desktop, where they sit under the hover states
    and cost nothing. */
 .csf-nav-item,
-.csf-mobile-bar a,
 .menu__link,
 .pagination-nav__link,
 .breadcrumbs__link,
@@ -984,7 +988,6 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 }
 
 .csf-nav-item:active,
-.csf-mobile-bar a:active,
 .menu__link:active,
 .pagination-nav__link:active,
 .clean-btn:active {
@@ -992,7 +995,6 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 }
 
 [data-theme='dark'] .csf-nav-item:active,
-[data-theme='dark'] .csf-mobile-bar a:active,
 [data-theme='dark'] .menu__link:active,
 [data-theme='dark'] .pagination-nav__link:active,
 [data-theme='dark'] .breadcrumbs__link:active,
@@ -1008,7 +1010,6 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 
 @media (prefers-reduced-motion: reduce) {
   .csf-nav-item:active,
-  .csf-mobile-bar a:active,
   .menu__link:active,
   .pagination-nav__link:active,
   .clean-btn:active {
@@ -1035,13 +1036,11 @@ html[data-theme='dark'] .prism-code .token.punctuation {
    Touch only. On a desktop the pointer is exact and a hit area reaching
    past the pill would swallow presses meant for the gap. */
 @media (hover: none) {
-  .csf-nav-item,
-  .csf-mobile-bar a {
+  .csf-nav-item {
     position: relative;
   }
 
-  .csf-nav-item::after,
-  .csf-mobile-bar a::after {
+  .csf-nav-item::after {
     content: '';
     position: absolute;
     left: -2px;
@@ -1659,12 +1658,36 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 }
 
 @media screen and (max-width: 996px) {
+  :root {
+    /* 52 for the tabs plus whatever the phone says its home indicator
+       needs. Declared here rather than at the top of the file because it
+       is only true below the drawer breakpoint, which is the only place
+       the bar exists. */
+    --csf-bottom-bar: calc(52px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* The page ends where the bar begins, so the footer cannot hide behind
+     it. The bar is fixed, so nothing else would have made room. */
+  .main-wrapper {
+    padding-bottom: var(--csf-bottom-bar);
+  }
+
   .csf-tabs {
-    /* A screen, less the bar and the row of buttons under it. Without the
-       44 the page is a row too tall and the legal links show at the bottom
-       of it, which is the peeking the min-height exists to prevent. */
-    min-height: calc(100vh - var(--ifm-navbar-height, 60px) - 44px);
-    min-height: calc(100dvh - var(--ifm-navbar-height, 60px) - 44px);
+    /* A screen, less the navbar and less the bar across the bottom. The
+       44 that used to be here was the row of level and rank buttons under
+       the navbar, which the bottom bar replaced. Without the subtraction
+       the page is taller than the screen and the legal links show at the
+       foot of it, which is the peeking the min-height exists to prevent.
+
+       The main wrapper's padding above is the same number, so the two
+       together come to exactly one screen below the navbar: the bar
+       overlays the padding, and nothing of the page is under it. */
+    min-height: calc(
+      100vh - var(--ifm-navbar-height, 60px) - var(--csf-bottom-bar)
+    );
+    min-height: calc(
+      100dvh - var(--ifm-navbar-height, 60px) - var(--csf-bottom-bar)
+    );
     /* A grid's rows stretch to fill a container taller than its content, and
        with the page held open to a full screen that put a couple of hundred
        pixels of nothing between the standing strip and the graph. The space

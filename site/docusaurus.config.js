@@ -51,6 +51,25 @@ const config = {
   // was being thrown away before it reached a page. The theme script that used
   // to live in that second key is at the end of this array instead.
   headTags: [
+    // viewport-fit=cover, without which env(safe-area-inset-*) reports zero
+    // on every phone: the page stops short of the rounded corners and the
+    // bottom bar's padding for the home indicator is padding for nothing.
+    //
+    // This is the second viewport tag on the page and it is meant to be.
+    // The theme writes its own through Helmet, from a component nested
+    // deeper than src/theme/Root.js, so a Head override there loses on
+    // every render. Helmet's tags land near the top of the head and this
+    // array lands after them, and where a page declares the viewport twice
+    // the browser reads the later one. Keep it in this array for that
+    // reason: moved into Root it silently stops working, with nothing to
+    // see on a desktop either way.
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'viewport',
+        content: 'width=device-width, initial-scale=1, viewport-fit=cover',
+      },
+    },
     // The browser opens a connection to each of these before it has even
     // parsed the stylesheet that needs it. Without the hint it finds the
     // link, then does a DNS lookup, then a TLS handshake, then fetches,

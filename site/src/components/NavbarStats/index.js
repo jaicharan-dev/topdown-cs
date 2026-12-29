@@ -31,9 +31,11 @@ export default function NavbarStats({ mobile }) {
   const { ready, store } = useProgress();
   const { canSave } = useSession();
 
-  // On a phone level and rank are a row under the bar, drawn by
-  // MobileBar, so neither the drawer nor the bar wants a second copy. The
-  // drawer is this early return; the bar is a rule on the class below.
+  // On a phone level and rank live on the progress page, one tap away on
+  // the bottom bar, so neither the drawer nor the navbar wants a copy. The
+  // drawer is this early return; the navbar is a rule on the class below.
+  // Both predate the bottom bar and were first written when a row under
+  // the navbar carried these numbers.
   if (mobile) return null;
 
   // Nothing to report without an account, and a level 1 beside an empty

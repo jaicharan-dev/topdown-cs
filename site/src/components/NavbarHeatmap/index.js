@@ -39,9 +39,11 @@ export default function NavbarHeatmap({ mobile }) {
     );
   }
 
-  // Nothing on a phone: Activity is a button on the row under the bar,
-  // drawn by MobileBar, and a menu entry for it as well would be the same
-  // destination twice on one screen.
+  // Nothing on a phone: Activity is the Progress tab in the bottom bar,
+  // and a menu entry for it as well would be the same destination twice on
+  // one screen. The bar itself is hidden at this width by a rule in this
+  // component's stylesheet, which is older than the bottom bar and was
+  // first written when a row under the navbar carried these instead.
   if (mobile) return null;
 
   return (
