@@ -6,10 +6,11 @@
  * bottom 104 pixels, the easiest place on the whole screen to reach, held
  * nothing at all. This is that space put to work.
  *
- * It replaces the level and rank row that used to sit under the navbar.
- * That row was a status readout rather than a way to go anywhere, and the
- * Progress tab here carries the same numbers one tap away in a place that
- * never moves, so keeping both would have been paying twice.
+ * Four places, and only places: Home, Topics, Search and Progress. The
+ * profile is not among them because it is already an avatar in the bar
+ * above, and a reader visits it about twice. Search is, because it was
+ * reachable on a phone only from inside the menu button, which is to say
+ * the best thing on this site was the hardest thing to find on it.
  *
  * It hides while you are reading. Scrolling down takes it away, scrolling
  * up brings it straight back, which is the behaviour every reading app on a
@@ -25,10 +26,7 @@ import React, { useEffect, useState } from 'react';
 import Link from '@docusaurus/Link';
 import { useLocation } from '@docusaurus/router';
 import useIsBrowser from '@docusaurus/useIsBrowser';
-import useCloudSync from '@site/src/hooks/useCloudSync';
 import useCurrentPage from '@site/src/hooks/useCurrentPage';
-import useSession from '@site/src/hooks/useSession';
-import { setGuest } from '@site/src/lib/guest';
 import { homeHrefFor, homeLabelFor } from '@site/src/lib/homeTab';
 import styles from './styles.module.css';
 
@@ -66,23 +64,20 @@ function ProgressMark() {
   );
 }
 
-/* The same figure the account control falls back to. Anything but a
-   question mark. */
-function PersonMark() {
+/* A lens, at twenty pixels. The handle stops short of the rim so the two
+   shapes read as one object rather than a circle with a line through it. */
+function SearchMark() {
   return (
-    <svg className={styles.iconStroke} viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="8.5" r="3.6" />
-      <path d="M4.8 20c0-3.6 3.2-5.8 7.2-5.8s7.2 2.2 7.2 5.8" />
+    <svg className={styles.iconStroke} viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="7" cy="7" r="4.4" />
+      <path d="M10.3 10.3 13.6 13.6" />
     </svg>
   );
 }
 
 export default function BottomBar() {
   const page = useCurrentPage();
-  const { pathname, search } = useLocation();
-  const isBrowser = useIsBrowser();
-  const { signIn } = useCloudSync();
-  const { enabled, signedIn, resolving } = useSession();
+  const { pathname } = useLocation();
   const [hidden, setHidden] = useState(false);
 
   // Every page opens with the bar showing. Arriving somewhere new with the
@@ -125,20 +120,6 @@ export default function BottomBar() {
     };
   }, []);
 
-  const onProgress = pathname.startsWith('/progress');
-
-  // Which half of the progress page is behind the query string, and the
-  // query string is the one part of a URL the build cannot know: every page
-  // is rendered to static HTML at a path, with no search. So the server
-  // says Progress and the browser says You, and React keeps the server's
-  // answer when a hydrated attribute disagrees rather than correcting it,
-  // which left You dead on a cold load of /progress?at=profile.
-  //
-  // The guard makes the first render on the client match the server, and
-  // the second one, after mount, tells the truth.
-  const atProfile = isBrowser && onProgress && search.includes('at=profile');
-  const signedOut = enabled && !signedIn && !resolving;
-
   return (
     <nav
       className={`csf-bottom-bar ${styles.bar}`}
@@ -161,39 +142,24 @@ export default function BottomBar() {
         <span className={styles.word}>Topics</span>
       </Link>
 
+      {/* The search plugin ships a page of its own, so this is a link like
+          the others rather than something that reaches into the navbar to
+          press the box hidden in there. */}
+      <Link
+        className={styles.tab}
+        to="/search"
+        data-active={pathname.startsWith('/search') ? 'true' : 'false'}>
+        <SearchMark />
+        <span className={styles.word}>Search</span>
+      </Link>
+
       <Link
         className={styles.tab}
         to="/progress?at=standing"
-        data-active={onProgress && !atProfile ? 'true' : 'false'}>
+        data-active={pathname.startsWith('/progress') ? 'true' : 'false'}>
         <ProgressMark />
         <span className={styles.word}>Progress</span>
       </Link>
-
-      {/* Signed out, the fourth tab is the way in rather than a page about
-          somebody the site has never met. Signing in also ends guest mode,
-          for the same reason as in the navbar: asking for an account is the
-          opposite of having decided not to have one. */}
-      {signedOut ? (
-        <button
-          type="button"
-          className={styles.tab}
-          data-active="false"
-          onClick={() => {
-            setGuest(false);
-            signIn();
-          }}>
-          <PersonMark />
-          <span className={styles.word}>Sign in</span>
-        </button>
-      ) : (
-        <Link
-          className={styles.tab}
-          to="/progress?at=profile"
-          data-active={atProfile ? 'true' : 'false'}>
-          <PersonMark />
-          <span className={styles.word}>You</span>
-        </Link>
-      )}
     </nav>
   );
 }

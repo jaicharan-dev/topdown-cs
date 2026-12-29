@@ -1,32 +1,39 @@
 /* ---- The bar ------------------------------------------------------- */
 
-/* Fixed to the viewport, not to the page. The navbar's own background, so
-   the two ends of the screen match rather than nearly match.
+/* Floating, rounded and translucent, which is this site's own language for
+   a control that sits over the page: the same 10px radius, the same 8px
+   backdrop blur and the same dark fill as the flowchart's zoom buttons.
+   Welded flat to the bottom edge it read as the browser's furniture rather
+   than as one of our own.
 
-   z-index sits below the drawer, which Docusaurus puts at the fixed layer:
-   when the menu is open it covers the whole screen, and tabs floating over
-   it would be two navigations at once. */
+   Fixed to the viewport, not to the page. z-index sits below the drawer,
+   which Docusaurus puts at the fixed layer: when the menu is open it covers
+   the whole screen, and tabs floating over it would be two navigations at
+   once. */
 .bar {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 10px;
+  right: 10px;
+  /* The home indicator on a notched phone owns the bottom 34 pixels and the
+     system swipe goes with them. The gap is measured from the top of that,
+     not from the glass. */
+  bottom: calc(9px + env(safe-area-inset-bottom, 0px));
   z-index: 150;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background-color: var(--ifm-navbar-background-color);
-  border-top: 1px solid var(--ifm-toc-border-color);
-  /* The home indicator on a notched phone sits in the bottom 34 pixels and
-     the system swipe owns them. Without this the labels are under it and
-     the tabs are a third of the way up the gesture area. */
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background-color: rgba(30, 30, 34, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--ifm-toc-border-color);
+  border-radius: 17px;
   transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .bar[data-hidden='true'] {
-  /* The padding is inside the element, so a full translate takes the safe
-     area with it and nothing is left peeking. */
-  transform: translateY(100%);
+  /* Far enough to clear the gap and the safe area underneath, since a
+     floating bar translated by its own height alone leaves a strip of
+     itself showing at the bottom of the screen. */
+  transform: translateY(calc(100% + 9px + env(safe-area-inset-bottom, 0px)));
 }
 
 /* Above the drawer breakpoint the navbar carries all of this. */
@@ -38,16 +45,21 @@
 
 /* ---- A tab --------------------------------------------------------- */
 
-/* 52 tall before the safe area, which clears 44 with room for the label
-   under the mark. A tab is the easiest thing on the screen to hit and it
-   should not be the thing that misses. */
+/* 46 tall, which with the 9px gap under the bar gives a thumb 55 pixels of
+   target at the very bottom of the screen where it is already resting. The
+   label stays: four unlabelled marks save four pixels of height and cost
+   the reader a guess at which one is which. */
 .tab {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-  min-height: 52px;
+  min-height: 46px;
+  /* Inside a rounded container a square highlight on press corners out past
+     the curve. One less than the container's own radius keeps the two
+     concentric. */
+  border-radius: 16px;
   padding: 6px 2px 7px;
   border: 0;
   background: none;
@@ -75,6 +87,15 @@
 .tab:focus-visible {
   outline: 2px solid var(--csf-progress-accent, #126b50);
   outline-offset: -3px;
+}
+
+/* The press, kept inside the rounded corners. */
+.tab:first-child {
+  border-radius: 16px 4px 4px 16px;
+}
+
+.tab:last-child {
+  border-radius: 4px 16px 16px 4px;
 }
 
 /* The site's own accent, which is #00a960 in the dark theme the site

@@ -8,20 +8,23 @@
  * navbar is already the one thing on every page that is about getting
  * somewhere else.
  *
- * What used to be here was MobileBar, a second row of level, rank and
- * activity under the bar. The bottom bar replaced it: see
- * src/components/BottomBar/index.js for why keeping both would have been
- * paying twice for the same three numbers.
+ * Two additions, one at each end of a phone screen, and the split between
+ * them is the point: TopStatus is what you look at and BottomBar is what
+ * you press. Nothing is in both. What used to be here was MobileBar, which
+ * was half of each, and so ended up duplicating the bottom bar's Progress
+ * tab while being the only place the reader's rank appeared.
  */
 
 import React from 'react';
 import Navbar from '@theme-original/Navbar';
 import BottomBar from '@site/src/components/BottomBar';
+import TopStatus from '@site/src/components/TopStatus';
 
 export default function NavbarWrapper(props) {
   return (
     <>
       <Navbar {...props} />
+      <TopStatus />
       <BottomBar />
     </>
   );

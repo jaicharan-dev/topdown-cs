@@ -1,0 +1,66 @@
+/* The row's height is a variable the stylesheet shares, because the home
+   page subtracts it from a screen to work out how tall to stand. Two places
+   holding the same number is how the footer ends up peeking. */
+.strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: var(--csf-top-status, 30px);
+  padding: 0 0.85rem;
+  background-color: var(--ifm-navbar-background-color);
+  border-bottom: 1px solid var(--ifm-toc-border-color);
+  font-size: 0.64rem;
+  line-height: 1;
+  color: var(--ifm-color-emphasis-600);
+  /* Nothing here is a control, and a long press that selects "Lv 7" is the
+     phone offering to copy a number nobody wants. */
+  user-select: none;
+}
+
+@media screen and (min-width: 997px) {
+  .strip {
+    display: none;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.value {
+  font-weight: 500;
+  color: var(--ifm-font-color-base);
+}
+
+.rank {
+  font-weight: 500;
+}
+
+.mark {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Said to a screen reader, drawn for nobody. Without these the row is four
+   numbers and no nouns. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

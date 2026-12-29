@@ -139,11 +139,13 @@
   --csf-complete-accent: #126b50;
   --csf-progress-accent: #126b50;
   --csf-checkpoint-accent: #126b50;
-  /* How much of the bottom of the screen the navigation bar owns. Zero on
-     a laptop, where there is no such bar, so every rule that subtracts it
-     can be written once instead of twice. The mobile value is set in the
+  /* How much of each end of the screen the phone's own chrome owns: the
+     navigation bar at the foot, and the status row under the navbar. Zero
+     on a laptop, where neither exists, so every rule that subtracts them
+     can be written once instead of twice. The mobile values are set in the
      drawer breakpoint's own block further down. */
   --csf-bottom-bar: 0px;
+  --csf-top-status: 0px;
   /* What goes on top of a filled accent. The deep light-theme green
      carries white at 6.5:1; the muted dark-theme one carries it at 2.5,
      so there it takes dark ink instead. */
@@ -962,6 +964,20 @@ html[data-theme='dark'] .prism-code .token.punctuation {
   border-radius: 999px;
 }
 
+/* The mark without the name, below the drawer breakpoint. Nine letters of
+   wordmark next to a menu button, a home button, a Progress pill and an
+   avatar was the bar's whole width spent saying where you already know you
+   are. The logo keeps the corner; the name is on the tab, the page title
+   and every link that got you here.
+
+   Hidden rather than removed from the config, because above this width
+   there is room for it and the desktop bar is not the one with a problem. */
+@media screen and (max-width: 996px) {
+  .navbar__title {
+    display: none;
+  }
+}
+
 /* ---------------------------------------------------------------------
    A press that the screen answers
    ---------------------------------------------------------------------
@@ -1238,7 +1254,17 @@ html[data-theme='dark'] .prism-code .token.punctuation {
   .navbar .navbar__items--right > .navbar__item,
   .navbar .navbar__items--right [class*='navbarSearchContainer'],
   .navbar .navbar__items--right .csf-navbar-stats,
-  .navbar .navbar__items--right .csf-navbar-activity {
+  .navbar .navbar__items--right .csf-navbar-activity,
+  /* Both of these are now tabs in the bar across the bottom, which is the
+     whole point of that bar: the places you go are down where the thumb is,
+     and saying them twice on one screen is what made the top feel crowded.
+     The avatar stays, because the profile has no tab and wants one about as
+     often as a reader edits their own name. */
+  .navbar .navbar__items--right .csf-navbar-progress,
+  /* The left group is plain .navbar__items with no modifier of its own, so
+     a --left in this selector matches nothing and the home icon stayed
+     visible next to a Home tab for one build. */
+  .navbar .navbar__items .csf-home-item {
     display: none;
   }
 
@@ -1300,12 +1326,25 @@ html[data-theme='dark'] .prism-code .token.punctuation {
   }
 }
 
-/* On a phone the wordmark is the brand. The logo is 44px of decoration
-   beside a name that was being truncated to "TopD...", and the name is now
-   the only place the site says what it is called. */
-@media screen and (max-width: 767px) {
+/* The mark is the brand on a phone, which is the reverse of what this rule
+   used to say. It hid the logo because the wordmark beside it was being
+   truncated to "TopD..." and two half-brands were worse than one whole one.
+   The wordmark is the one that went in the end, so hiding the logo as well
+   left the corner of the bar empty.
+
+   26px rather than the 44 it had: a mark that size next to a menu button
+   reads as a mark, and the brand is not what anybody opened the site to
+   look at. */
+@media screen and (max-width: 996px) {
   .navbar__logo {
-    display: none;
+    display: flex;
+    height: 1.6rem;
+    margin-right: 0;
+  }
+
+  .navbar__logo img {
+    height: 1.6rem;
+    width: auto;
   }
 }
 
@@ -1659,11 +1698,13 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 
 @media screen and (max-width: 996px) {
   :root {
-    /* 52 for the tabs plus whatever the phone says its home indicator
-       needs. Declared here rather than at the top of the file because it
-       is only true below the drawer breakpoint, which is the only place
-       the bar exists. */
-    --csf-bottom-bar: calc(52px + env(safe-area-inset-bottom, 0px));
+    /* 46 for the tabs, 9 for the gap under the floating bar and 9 again so
+       the page does not end flush against it, plus whatever the phone says
+       its home indicator needs. Declared here rather than at the top of the
+       file because it is only true below the drawer breakpoint, which is
+       the only place the bar exists. */
+    --csf-bottom-bar: calc(64px + env(safe-area-inset-bottom, 0px));
+    --csf-top-status: 30px;
   }
 
   /* The page ends where the bar begins, so the footer cannot hide behind
@@ -1683,10 +1724,12 @@ html[data-theme='dark'] .prism-code .token.punctuation {
        together come to exactly one screen below the navbar: the bar
        overlays the padding, and nothing of the page is under it. */
     min-height: calc(
-      100vh - var(--ifm-navbar-height, 60px) - var(--csf-bottom-bar)
+      100vh - var(--ifm-navbar-height, 60px) - var(--csf-top-status) -
+        var(--csf-bottom-bar)
     );
     min-height: calc(
-      100dvh - var(--ifm-navbar-height, 60px) - var(--csf-bottom-bar)
+      100dvh - var(--ifm-navbar-height, 60px) - var(--csf-top-status) -
+        var(--csf-bottom-bar)
     );
     /* A grid's rows stretch to fill a container taller than its content, and
        with the page held open to a full screen that put a couple of hundred

@@ -87,14 +87,16 @@ export default function NavbarProgress({ mobile }) {
   // panel that says "start at Arrays & Hashing" and then corrects itself to
   // question 94 a moment later is worse than one that waits.
   if (!ready || !canSave || !mounted) {
-    return <div className={styles.wrapper}>{trigger}</div>;
+    return (
+      <div className={`csf-navbar-progress ${styles.wrapper}`}>{trigger}</div>
+    );
   }
 
   const { last, lastAt, next, nextBlock, carryOn, allDone } = resumeFor(store);
   const summary = summarise(store, manifest);
 
   return (
-    <div className={styles.wrapper}>
+    <div className={`csf-navbar-progress ${styles.wrapper}`}>
       {trigger}
 
       <div className={styles.panel} role="group" aria-label="Where you left off">
