@@ -16,8 +16,7 @@ import Link from '@docusaurus/Link';
 import YearHeatmap from '@site/src/components/YearHeatmap';
 import useProgress from '@site/src/hooks/useProgress';
 import useSession from '@site/src/hooks/useSession';
-import { activityStats, today } from '@site/src/lib/progressStore';
-import { formatDuration } from '@site/src/lib/timeTracker';
+import { today } from '@site/src/lib/progressStore';
 import styles from './styles.module.css';
 
 export default function NavbarHeatmap({ mobile }) {
@@ -45,8 +44,6 @@ export default function NavbarHeatmap({ mobile }) {
   // destination twice on one screen.
   if (mobile) return null;
 
-  const stats = activityStats(store);
-
   return (
     <div className={`csf-navbar-activity ${styles.wrapper}`}>
       <Link
@@ -64,12 +61,13 @@ export default function NavbarHeatmap({ mobile }) {
       </Link>
 
       <div className={styles.panel} role="group" aria-label="Activity">
+        {/* A title and nothing else. The hours and the active-day count
+            used to sit on the right, and they are the same two numbers the
+            home panel carries, one hover away. The grid already says which
+            days and how hard; a reader who wants them added up is going to
+            the progress page, not squinting at a corner of a tooltip. */}
         <div className={styles.panelHead}>
           <span className={styles.panelTitle}>Past year</span>
-          <span className={styles.panelMeta}>
-            {formatDuration(stats.totalSeconds)} over {stats.activeDays} day
-            {stats.activeDays === 1 ? '' : 's'}
-          </span>
         </div>
         <YearHeatmap activity={store?.activity} endDay={endDay} compact />
       </div>

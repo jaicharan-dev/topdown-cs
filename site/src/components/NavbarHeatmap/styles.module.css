@@ -53,8 +53,6 @@
 .panelHead {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
   margin-bottom: 0.6rem;
 }
 
@@ -64,12 +62,6 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   opacity: 0.5;
-}
-
-.panelMeta {
-  font-size: 0.72rem;
-  opacity: 0.55;
-  font-variant-numeric: tabular-nums;
 }
 
 [data-theme='dark'] .panel {
