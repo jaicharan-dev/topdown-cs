@@ -21,12 +21,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { buildYearHeatmap, describeDay, describeYear } from '@site/src/lib/heatmap';
 import styles from './styles.module.css';
 
-const WEEKDAY_ROWS = [
-  { row: 1, label: 'Mon' },
-  { row: 3, label: 'Wed' },
-  { row: 5, label: 'Fri' },
-];
-
 /** Room a readout needs above a square before it has to go underneath. */
 const ABOVE_CLEARANCE = 34;
 
@@ -37,6 +31,8 @@ export default function YearHeatmap({ activity, endDay, compact = false }) {
   const grid = buildYearHeatmap(activity, endDay);
 
   const plate = useRef(null);
+  const strip = useRef(null);
+  const band = useRef(null);
 
   // Which square the readout is for, rather than the readout's text: the
   // pointer crosses the same square many times and rebuilding the string
@@ -95,6 +91,59 @@ export default function YearHeatmap({ activity, endDay, compact = false }) {
     [cells]
   );
 
+  // The light is cut to the shape of the squares.
+  //
+  // CSS has no way to say "only where a square is", so the shape is
+  // measured once after layout and handed over as a mask. The geometry
+  // depends on which months are shown and how big a square is, and on
+  // nothing else: a day changing colour does not move anything, so this
+  // does not re-cut every time the reading clock flushes.
+  //
+  // Set on the node rather than through a style prop deliberately. The
+  // mask is tens of kilobytes of SVG, and a style prop would write every
+  // byte of it into the prerendered HTML of every page on the site,
+  // because the navbar panel carries one of these too.
+  useEffect(() => {
+    const host = strip.current;
+    const light = band.current;
+    if (!host || !light || typeof ResizeObserver === 'undefined') return undefined;
+
+    const cut = () => {
+      const squares = host.querySelectorAll('[data-day]');
+      if (!squares.length) return;
+      const frame = host.getBoundingClientRect();
+      let shapes = '';
+      for (const square of squares) {
+        const box = square.getBoundingClientRect();
+        shapes +=
+          "<rect x='" + Math.round(box.left - frame.left) +
+          "' y='" + Math.round(box.top - frame.top) +
+          "' width='" + Math.round(box.width) +
+          "' height='" + Math.round(box.height) +
+          "' rx='2'/>";
+      }
+      // Rounded corners in the mask as well as on the square. Square
+      // corners here would let the light through the 2px the square
+      // itself rounds away, and the squares would go sharp-cornered for
+      // the moment the band crossed them.
+      const svg =
+        "<svg xmlns='http://www.w3.org/2000/svg' width='" + Math.ceil(frame.width) +
+        "' height='" + Math.ceil(frame.height) + "'>" + shapes + '</svg>';
+      const url = 'url("data:image/svg+xml,' + svg.replace(/%/g, '%25').replace(/#/g, '%23') + '")';
+      light.style.webkitMaskImage = url;
+      light.style.maskImage = url;
+    };
+
+    cut();
+
+    // The strip is a different width in the navbar panel than on the
+    // page, and a webfont landing late moves the labels under it. Either
+    // way the squares move and the mask has to be cut again.
+    const watch = new ResizeObserver(cut);
+    watch.observe(host);
+    return () => watch.disconnect();
+  }, [endDay, compact]);
+
   // A pointer leaving the strip takes the readout with it, which covers
   // every mouse. It does not cover a finger: a tap has nothing to leave,
   // so without this the readout would sit there for the rest of the
@@ -131,20 +180,9 @@ export default function YearHeatmap({ activity, endDay, compact = false }) {
         <div className={styles.scroll}>
           <div
             className={styles.strip}
+            ref={strip}
             role="img"
             aria-label={describeYear(grid)}>
-            {/* Three labels, not seven: at this square size the rest collide. */}
-            <div className={styles.weekdays} aria-hidden="true">
-              {WEEKDAY_ROWS.map(({ row, label }) => (
-                <span
-                  key={label}
-                  className={styles.weekday}
-                  style={{ gridRow: row + 1 }}>
-                  {label}
-                </span>
-              ))}
-            </div>
-
             {grid.months.map((month, monthIndex) => (
               <div
                 key={month.key}
@@ -183,18 +221,20 @@ export default function YearHeatmap({ activity, endDay, compact = false }) {
                 <div className={styles.monthLabel}>{month.label}</div>
               </div>
             ))}
-          </div>
-        </div>
 
-        {/* One band for the whole strip rather than an animation per square.
-            Three hundred and sixty-five of those is three hundred and sixty
-            five composited layers, which is how you drop frames on a cheap
-            phone for the sake of a flourish. The blend mode is what makes it
-            land on the days that have something in them: it lifts a colour
-            in proportion to how bright it already is, so an empty square
-            barely moves and a full one catches the light. */}
-        <div className={styles.sweep} aria-hidden="true">
-          <span />
+            {/* One band, cut to the squares by the mask above.
+
+                The obvious way to write this is an animation per square,
+                staggered by column. It was measured on the built page and
+                it is not cheap: 365 CSS animations tick on every frame
+                for the whole eleven second cycle, not just while the band
+                is crossing, and they take a 90fps page down to 30. One
+                masked band is one animation and lands at 45. The two look
+                the same. */}
+            <div className={styles.sweep} ref={band} aria-hidden="true">
+              <span />
+            </div>
+          </div>
         </div>
 
         {note && (

@@ -8,24 +8,27 @@
    page carries 28px of padding either side of the 880 it is capped at,
    which is easy to forget and is most of the difference.
 
-   At that budget a 9px square comes to 747, and 771 in the widest month.
-   A 10px one comes to 807 and would put December behind a scrollbar,
-   which for a graphic whose one job is showing a year at a glance is the
-   one thing it must not do. So 9, and square. Growing the cell downwards
-   to 9 by 11 was tried and read as a smudge rather than a day: a calendar
-   square stops looking like a date the moment it stops being square. */
+   The card was widened to 950 to hold a 10px square, which in the worst
+   year comes to 827 against the 851 the card now hands over. Squares, not
+   rectangles: growing the cell downwards to 9 by 11 was tried, and a
+   calendar square stops looking like a date the moment it stops being
+   square. The three weekday labels that used to sit to the left are gone,
+   which paid for 28 of the width this needed. */
 .wrapper {
-  --cell: 9px;
+  --cell: 10px;
   --gap: 2px;
   --month-gap: 7px;
   width: 100%;
 }
 
-/* The navbar panel, a pixel smaller. It has the room for more, around
-   935 pixels against the card's 780, but it is a glance on the way
-   somewhere else rather than something a reader stops in front of. */
+/* The navbar panel. The same square as the page, because a year that
+   reads one way in the bar and another on the page is two graphics to
+   learn. The panel is sized by its content up to 1000px, so the 816 the
+   widest year comes to here costs nothing. Under about 850px of window
+   the cap becomes the window instead and the strip scrolls, which is
+   what it does on a phone regardless. */
 .wrapper[data-compact='true'] {
-  --cell: 8px;
+  --cell: 10px;
   --gap: 2px;
   --month-gap: 6px;
 }
@@ -33,10 +36,8 @@
 /* What the readout and the light band are measured against. `isolate`
    keeps the band's blend mode from reaching the page behind the card:
    without it the blend composites against whatever happens to be under
-   the strip, which on a scrolled page is not the card. */
 .plate {
   position: relative;
-  isolation: isolate;
 }
 
 /* Twelve months do not fit a phone at a legible square size, and shrinking
@@ -48,30 +49,16 @@
   padding-bottom: 2px;
 }
 
+/* The band lives in here rather than over the card, so that on a phone,
+   where the strip is wider than the screen and scrolls, the light and the
+   squares it is cut to travel together. Positioned on the card instead,
+   the mask would slide out of register with the first swipe. */
 .strip {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: var(--month-gap);
   width: max-content;
-  padding-right: 2px;
-}
-
-.weekdays {
-  display: grid;
-  grid-template-rows: auto repeat(7, var(--cell));
-  row-gap: var(--gap);
-  /* Matches the year row above the months, or the weekday labels sit one
-     row higher than the squares they name. */
-  margin-top: 16px;
-  margin-right: 4px;
-  flex: none;
-}
-
-.weekday {
-  font-size: 9px;
-  line-height: var(--cell);
-  opacity: 0.45;
-  white-space: nowrap;
   padding-right: 2px;
 }
 
@@ -165,7 +152,9 @@
    here, so it reads from the left edge of its own first month. */
 .yearLabel {
   height: 13px;
-  margin-bottom: 3px;
+  /* 3px put the year on top of January. The label belongs to the run of
+     months under it and needs to read as a heading, not as a row. */
+  margin-bottom: 8px;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -180,25 +169,34 @@
   margin-top: 0.6rem;
 }
 
+/* The fade is on the two words, not the row. It used to be on the row,
+   which halved the five swatches along with them, so the legend went on
+   showing a muted ramp for days after the squares themselves were made
+   fluorescent: the one place a reader goes to check what a colour means
+   was the one place not showing it. */
 .legend {
   display: flex;
   align-items: center;
   gap: 3px;
   font-size: 0.7rem;
-  opacity: 0.5;
 }
 
 .legend > span:first-child {
   margin-right: 2px;
+  opacity: 0.5;
 }
 
 .legend > span:last-child {
   margin-left: 2px;
+  opacity: 0.5;
 }
 
-/* Holds the height before the day is known, so nothing jumps when it is. */
+/* Holds the height before the day is known, so nothing jumps when it is.
+   Measured on the built page at a 10px square: 21 for the year and its
+   margin, 82 for seven rows and their gaps, 18 for the month label, and
+   the scroller's own 2 and some rounding. */
 .placeholder {
-  height: 118px;
+  height: 127px;
 }
 
 /* Deliberately fluorescent. The rest of this site is careful not to
@@ -281,8 +279,21 @@
   overflow: hidden;
   pointer-events: none;
   z-index: 2;
+  /* The mask is cut to this element's exact size in the component, so a
+     repeat never shows. Set anyway: the default is repeat, and the one
+     time the element outgrows its mask the light would tile. */
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
+/* Plain white at 55%, no blend mode. The blend was there to make the
+   light land on the days with something in them and miss the rest, which
+   it only half did: colour dodge lifts a dark pixel less than a bright
+   one, but it does lift it, so the card between the squares and the grey
+   month labels came up with them and the whole rectangle brightened. The
+   mask does that job exactly now, which leaves the alpha free to set the
+   brightness and nothing else. 55% is bright enough to read across the
+   room without washing a heavy day and a light one to the same white. */
 .sweep span {
   position: absolute;
   top: 0;
@@ -292,10 +303,9 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.55),
     transparent
   );
-  mix-blend-mode: color-dodge;
   /* Slower than the progress bars on purpose. Those mark one thing that
      is moving; this crosses a year of somebody's reading and has five
      times the distance to cover. */
