@@ -249,23 +249,18 @@
     text-decoration: none;
   }
 
-  /* It scrolls sideways rather than wrapping. Wrapped, a second line appears
-     and disappears as the counts pass ten, which moves the graph under it. */
+  /* This used to scroll sideways rather than wrap, because a wrapped second
+     line appeared and disappeared as the counts passed ten and moved the
+     graph under it. With the difficulty counts and the reading time gone
+     there are two short items left that cannot reach the end of a 353 pixel
+     strip, so there is nothing to scroll. */
   .stripRow {
     display: flex;
     align-items: baseline;
     gap: 0.75rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .stripRow::-webkit-scrollbar {
-    display: none;
   }
 
   .stripTotal,
-  .chip,
-  .stripTime,
   .stripPitch {
     flex: none;
     white-space: nowrap;
@@ -285,35 +280,18 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* One line per difficulty. Stacked, the label above its count, the row
-     was 37 pixels tall for the sake of three words, which is most of the
-     height this strip exists to save. The colour does the separating. */
-  .chip {
-    display: flex;
-    align-items: baseline;
-    gap: 0.25rem;
-  }
+  /* Says what the figure counts, since on its own "0/421" could be any of
+     the numbers this site keeps. Sized with .stripOf rather than the figure,
+     so the count stays the thing you read first.
 
-  .chipLabel {
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .chipCount {
-    font-size: 0.74rem;
-    font-weight: 650;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Read time goes to the far end, which is where the eye stops. */
-  .stripTime {
-    margin-left: auto;
+     Inside .stripTotal rather than beside it, because the row's gap is also
+     the gap in the signed-out strip between its pitch and its button, and
+     the word belongs to the figure anyway. */
+  .stripLabel {
+    margin-left: 0.3rem;
     font-size: 0.72rem;
-    font-weight: 600;
-    opacity: 0.55;
-    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    opacity: 0.45;
   }
 
   /* The proportion the ring used to carry, in two pixels. */

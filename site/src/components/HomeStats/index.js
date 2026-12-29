@@ -32,28 +32,29 @@ import { formatDuration } from '@site/src/lib/timeTracker';
 import styles from './styles.module.css';
 
 
-/* The same three difficulties the ring uses, and the same colours. */
-const BANDS = [
-  { key: 'easy', label: 'Easy', color: '#2dd4bf' },
-  { key: 'medium', label: 'Med', color: '#fbbf24' },
-  { key: 'hard', label: 'Hard', color: '#fb7185' },
-];
-
 /**
- * The same standing, as one line, for a phone.
+ * How far through, as one line, for a phone.
  *
  * The panel version is a ring, two figures and a button, and on a phone that
  * took the top third of the screen and pushed the flowchart off the bottom
  * of it. That is the wrong way round: the graph is what the page is for.
  *
- * So the numbers lose their panel and become a line of them, the way a
- * scoreboard reads. A thin bar under the counts carries the proportion that
- * the ring used to, which is the one thing a row of digits cannot show.
+ * This was a scoreboard: the total, then easy, medium and hard, then the
+ * reading time. The per-difficulty counts have gone, because a phone has no
+ * room to spend on the breakdown of a number it is already showing, and
+ * because the breakdown is the progress page's job and this is a link to it.
  *
- * It is a link rather than a readout: the figures the panel dropped are all
- * on the progress page, one tap away, instead of crowding the line.
+ * The reading time has gone for a different reason. The strip under the
+ * navbar carries it, and today's, on every page: at 375px the two sat 44
+ * pixels apart, both reading 10s. The top of a phone holds what you look at
+ * and nothing appears twice, so the copy that moved on is the one here.
+ *
+ * What is left is the one thing neither of those shows and nothing else on
+ * this screen answers, the rail being hidden at this width: how far through
+ * the whole thing you are. The bar under it carries the proportion the ring
+ * used to, which is the one thing a figure cannot show.
  */
-function StandingStrip({ breakdown, done, total, seconds }) {
+function StandingStrip({ done, total }) {
   const percent = total ? Math.round((done / total) * 100) : 0;
 
   return (
@@ -65,24 +66,8 @@ function StandingStrip({ breakdown, done, total, seconds }) {
         <span className={styles.stripTotal}>
           <strong className={styles.stripDone}>{done}</strong>
           <span className={styles.stripOf}>/{total}</span>
+          <span className={styles.stripLabel}>done</span>
         </span>
-
-        {BANDS.map((band) => {
-          const entry = breakdown[band.key] || { done: 0, total: 0 };
-          return (
-            <span key={band.key} className={styles.chip}>
-              <span className={styles.chipLabel} style={{ color: band.color }}>
-                {band.label}
-              </span>
-              <span className={styles.chipCount}>
-                {entry.done}
-                <span className={styles.stripOf}>/{entry.total}</span>
-              </span>
-            </span>
-          );
-        })}
-
-        <span className={styles.stripTime}>{formatDuration(seconds)}</span>
       </span>
 
       <span className={styles.stripTrack} aria-hidden="true">
@@ -224,10 +209,8 @@ export default function HomeStats() {
       </div>
 
       <StandingStrip
-        breakdown={breakdown}
         done={summary.completedPages}
         total={summary.totalPages}
-        seconds={stats.totalSeconds}
       />
     </aside>
   );
