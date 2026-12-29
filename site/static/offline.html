@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Not saved for offline | TopDown CS</title>
+    <!--
+      Deliberately a bare file and not a page of the site.
+
+      This is what a reader sees when they open a page they have never
+      opened before and there is no signal, so it is the one page that
+      cannot rely on the site's scripts, stylesheet or fonts having been
+      cached. Everything it needs is in this file.
+    -->
+    <style>
+      html {
+        background: #0f0f12;
+        color: #ececf1;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        box-sizing: border-box;
+      }
+      main {
+        max-width: 22rem;
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 0.75rem;
+        font-size: 1.15rem;
+        font-weight: 650;
+      }
+      p {
+        margin: 0 0 1.5rem;
+        font-size: 0.92rem;
+        line-height: 1.6;
+        color: #9a9aa4;
+      }
+      a {
+        display: inline-block;
+        padding: 0.6rem 1.1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 169, 96, 0.45);
+        background: rgba(0, 169, 96, 0.14);
+        color: #4ec98c;
+        font-size: 0.88rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>This page is not saved</h1>
+      <p>
+        You are offline, and this is a page you have not opened before.
+        Everything you have already read is still here.
+      </p>
+      <a href="/">Back to the roadmaps</a>
+    </main>
+  </body>
+</html>

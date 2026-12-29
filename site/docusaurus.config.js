@@ -218,6 +218,74 @@ const config = {
   ],
 
   plugins: [
+    /*
+     * Offline reading.
+     *
+     * Turned on for any screen 996px or narrower, which is the same
+     * breakpoint the rest of the mobile work uses, and for the site
+     * installed as an app. A laptop gets no service worker behaviour: the
+     * plugin's own worker only acts when offline mode is on, and src/sw.js
+     * returns immediately otherwise.
+     *
+     * The precache is cut down to the bone. By default this plugin lists
+     * every file in the build, which here is 63 MB, including a 19.7 MB
+     * search index and 429 pages of HTML. What is left in the list is the
+     * stylesheet, the fonts, the icons, the manifest and the fallback
+     * page: enough for a first paint and nothing a reader did not ask for.
+     * Everything else is cached as it is read, by the rules in src/sw.js.
+     *
+     * Note on globPatterns: the plugin writes its own over anything passed
+     * in injectManifestConfig, so the filtering has to be a transform. The
+     * plugin's documentation shows globPatterns in this object, and it
+     * does nothing.
+     */
+    [
+      '@docusaurus/plugin-pwa',
+      {
+        debug: false,
+        offlineModeActivationStrategies: [
+          'mobile',
+          'appInstalled',
+          'standalone',
+          'queryString',
+        ],
+        swCustom: require.resolve('./src/sw.js'),
+        injectManifestConfig: {
+          manifestTransforms: [
+            (entries) => ({
+              manifest: entries.filter(({ url }) =>
+                /^(assets\/css\/|assets\/fonts\/|img\/(favicon|logo)|manifest\.json$|offline\.html$|favicon\.ico$)/.test(
+                  url.replace(/^\//, '')
+                )
+              ),
+              warnings: [],
+            }),
+          ],
+        },
+        pwaHead: [
+          { tagName: 'link', rel: 'manifest', href: '/manifest.json' },
+          { tagName: 'meta', name: 'theme-color', content: '#0f0f12' },
+          { tagName: 'meta', name: 'mobile-web-app-capable', content: 'yes' },
+          {
+            tagName: 'meta',
+            name: 'apple-mobile-web-app-status-bar-style',
+            content: 'black-translucent',
+          },
+          {
+            tagName: 'link',
+            rel: 'apple-touch-icon',
+            href: '/img/apple-touch-icon.png',
+          },
+          {
+            tagName: 'link',
+            rel: 'mask-icon',
+            href: '/img/logo.svg',
+            color: '#0f0f12',
+          },
+        ],
+      },
+    ],
+
     function dsaStatsPlugin() {
       return {
         name: 'dsa-stats-generator',

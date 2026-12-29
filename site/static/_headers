@@ -39,3 +39,20 @@
 
 /js/*
   Cache-Control: public, max-age=86400
+
+# The service worker, and the chunk it imports, must never be held.
+#
+# A worker is the stickiest thing on the site: a reader keeps running the
+# copy their browser has until it fetches a newer one, so a cached worker
+# is a reader pinned to an old build. Browsers already bypass their cache
+# for a worker script older than a day, but a day is a long time to leave
+# somebody on a build that is being replaced.
+/sw.js
+  Cache-Control: no-cache
+
+/*.sw.js
+  Cache-Control: no-cache
+
+# Rebuilt on every deploy and read before anything is installed.
+/manifest.json
+  Cache-Control: public, max-age=0, must-revalidate
