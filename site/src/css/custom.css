@@ -1019,14 +1019,16 @@ html[data-theme='dark'] .prism-code .token.punctuation {
      wordmark legible while a flowchart passes behind it. Not while the
      drawer is open: the drawer is drawn inside this element and a menu you
      can see the page through is a menu nobody can read. */
+  /* The tab bar's recipe exactly: 0.82 over an 8 pixel blur. That bar is
+     the one on this page that works, and what makes it work is that the
+     blur takes the detail out of whatever passes behind it while the fill
+     holds the contrast steady, so a mark stays a mark. The same two
+     numbers here, so the top of the screen and the bottom of it are the
+     same piece of glass rather than two guesses. */
   [data-theme='dark'] .navbar:not(.navbar-sidebar--show) {
-    background-color: rgba(24, 24, 27, 0.62);
-    /* 6, not the 12 the desktop bar uses. The grid is 1 pixel dots 18
-       apart, and a 12 pixel blur smears them into one flat tone, which is
-       a translucent bar with nothing showing through it. At 6 the dots
-       survive as dots. */
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background-color: rgba(24, 24, 27, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 }
 
@@ -1927,6 +1929,107 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 @media screen and (max-width: 996px) {
   [data-theme='dark'] .homepage::before {
     opacity: 0.17;
+  }
+}
+
+/* ----- Dissolving the map at the edges of the screen -----
+
+   The map is bigger than the phone it is on, by design: it is the page's
+   background and it overflows. What it should not do is run into the two
+   bars, or end at a hard line where the screen does.
+
+   So a second copy of the canvas is laid OVER the map, masked away in the
+   middle and solid at the four edges. Where the mask is solid you see
+   canvas; where it is clear you see the map; in between the map dissolves
+   into the canvas. Both copies are fixed at the same origin with the same
+   18 pixel tile, so the dots line up exactly and the seam is not there to
+   find: in the gaps between blocks the two images are identical, and the
+   dissolve shows only where there was something to dissolve.
+
+   Why not mask the graph itself. The surface is 280 pixels tall while the
+   map paints over the whole screen, so a mask on it would have to clip
+   everything outside that box, which is the framed window this page is
+   deliberately not. And a mask on the layer that moves is a mask the
+   browser re-rasterises every frame of a drag. This one never moves and
+   never repaints: it costs one composited layer and nothing per frame.
+
+   Two pseudo-elements rather than one with mask-composite: one gradient
+   each, no compositing mode to get wrong in a browser that spells it
+   differently. They overlap at the corners, which is where a corner
+   should be strongest anyway. */
+@media screen and (max-width: 996px) {
+  .homepage .csf-graph-wrapper::before,
+  .homepage .csf-graph-wrapper::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-color: var(--ifm-background-color);
+    /* The same dots as the canvas. color-mix carries the 0.17 the canvas
+       gets from its own opacity, which cannot be used here because the
+       fill underneath has to stay solid. */
+    background-image: radial-gradient(
+      color-mix(in srgb, currentColor 17%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 18px 18px;
+  }
+
+  /* Top and bottom. Solid to just under the status card, clear by the time
+     the graph's own top edge starts, and the same again above the tab bar,
+     measured from the bottom so a phone with a home bar moves the band up
+     with it. */
+  .homepage .csf-graph-wrapper::before {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0,
+      #000 112px,
+      transparent 172px,
+      transparent calc(100% - 130px - env(safe-area-inset-bottom, 0px)),
+      #000 calc(100% - 60px - env(safe-area-inset-bottom, 0px)),
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0,
+      #000 112px,
+      transparent 172px,
+      transparent calc(100% - 130px - env(safe-area-inset-bottom, 0px)),
+      #000 calc(100% - 60px - env(safe-area-inset-bottom, 0px)),
+      #000 100%
+    );
+  }
+
+  /* Left and right. Narrower, because the screen is 375 wide and every
+     pixel spent dissolving is a pixel of map nobody can read. */
+  .homepage .csf-graph-wrapper::after {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0,
+      #000 4px,
+      transparent 34px,
+      transparent calc(100% - 34px),
+      #000 calc(100% - 4px),
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0,
+      #000 4px,
+      transparent 34px,
+      transparent calc(100% - 34px),
+      #000 calc(100% - 4px),
+      #000 100%
+    );
+  }
+
+  /* Above the dissolve, so the roadmap's name and its zoom buttons stay
+     sharp while the map behind them fades out. Without this the band over
+     the top of the screen would take them with it. */
+  .homepage .csf-graph-bar {
+    position: relative;
+    z-index: 2;
   }
 }
 

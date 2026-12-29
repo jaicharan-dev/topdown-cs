@@ -39,10 +39,12 @@
   -webkit-backdrop-filter: blur(8px);
 }
 
-/* A shade more see-through than the standing panel it copies, because this
-   one has a dot grid behind it that is worth seeing. */
+/* The tab bar's fill, to the number. Both are glass over the same canvas
+   and over the same map, and the tab bar is the one that already reads
+   well: the blur softens whatever is behind it and the fill keeps the
+   contrast where a mark and a figure need it. */
 [data-theme='dark'] .card {
-  background-color: rgba(30, 30, 34, 0.72);
+  background-color: rgba(30, 30, 34, 0.82);
   border-color: rgba(255, 255, 255, 0.08);
 }
 
