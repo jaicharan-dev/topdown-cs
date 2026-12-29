@@ -40,7 +40,9 @@ export default function RankRail({ points }) {
   const index = current.index;
 
   return (
-    <aside className={styles.rail} aria-label="Rank ladder">
+    <aside
+      className={`csf-rank-rail ${styles.rail}`}
+      aria-label="Rank ladder">
       {/* The visible card is a child, not the aside itself. Out in the
           gutter the aside is a bare full height shell so the card inside
           it can be sticky and travel the whole page; the aside carries no

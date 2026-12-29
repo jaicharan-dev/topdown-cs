@@ -1117,3 +1117,63 @@
     flex: 1;
   }
 }
+
+/* The profile fold, phones only.
+
+   Measured at 375: the form is 863 pixels and it is the first thing on
+   the page, so a reader who came for their figures met a screenful of
+   empty text boxes and reached the first number at 957. Folded, the head
+   stays and the fields go.
+
+   The control is placed by order rather than by markup at the end of the
+   row, because the head is read out in the order it is written and the
+   name should be read before the control that edits it. */
+.profileToggle {
+  order: 3;
+  margin-left: auto;
+  align-self: flex-start;
+  flex: 0 0 auto;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--csf-border);
+  background: transparent;
+  color: inherit;
+  font-size: 0.72rem;
+  font-weight: 650;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  opacity: 0.75;
+  transition:
+    opacity 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.profileToggle:hover,
+.profileToggle[data-on] {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--csf-progress-accent) 55%, transparent);
+  color: var(--csf-progress-accent);
+}
+
+/* Folded, the head is the whole card, so the room it was leaving for the
+   fields underneath is dead space. */
+.profileForm[data-folded] .profileHead {
+  margin-bottom: 0;
+}
+
+/* The rank ladder is the full list of all fifteen ranks, 591 pixels of
+   it, and in the markup it follows the standing card it belongs to.
+   Stacked on a phone that puts it between the standing card and the
+   heatmap, so the two cards a reader came for are pushed a thousand
+   pixels down. The standing card already carries the rank and its bar,
+   and the full list is reference, so it reads last.
+
+   One order rather than five: everything else keeps the default 0 and
+   stays in the order it is written. */
+@media screen and (max-width: 996px) {
+  .page > :global(.csf-rank-rail) {
+    order: 1;
+  }
+}

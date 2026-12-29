@@ -18,6 +18,7 @@
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import { useLocation } from '@docusaurus/router';
+import { useWindowSize } from '@docusaurus/theme-common';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import DifficultyRing from '@site/src/components/DifficultyRing';
 import GoogleMark from '@site/src/components/GoogleMark';
@@ -345,7 +346,25 @@ function Hint({ show, children }) {
 }
 
 /** The editable profile. Everything in it is optional except turning up. */
-function ProfileForm({ profile, onSave, user, cloud }) {
+/*
+ * The fold keeps the head and hides the eight fields behind it.
+ *
+ * Measured on a 375 pixel screen, this form is 863 pixels tall, which
+ * is more than the screen it is on, and it is the first thing on the
+ * page. A reader opening their own progress scrolled past a page of
+ * empty text boxes before reaching a single figure, and the first one
+ * did not appear until 957.
+ *
+ * Folded rather than moved to the bottom. Moving it only makes the
+ * same 863 pixels arrive later, and the head is worth keeping at the
+ * top: it is your page, so your face and your name belong on it.
+ * Nothing is lost by folding, because the tab that exists to reach
+ * this form passes at=profile, and that opens it on the way in.
+ *
+ * Phones only. On a laptop there is room for the whole thing, so no
+ * control to unfold it is drawn and the fields are always out.
+ */
+function ProfileForm({ profile, onSave, user, cloud, folded, onToggle }) {
   const [draft, setDraft] = useState(profile);
   const [error, setError] = useState('');
   const [saved, setSaved] = useState('');
@@ -427,7 +446,10 @@ function ProfileForm({ profile, onSave, user, cloud }) {
   const initials = initialsFor(profile.name || profile.username, '');
 
   return (
-    <form className={styles.profileForm} onSubmit={submit}>
+    <form
+      className={styles.profileForm}
+      onSubmit={submit}
+      data-folded={folded || undefined}>
       <div className={styles.profileHead}>
         <button
           type="button"
@@ -447,6 +469,20 @@ function ProfileForm({ profile, onSave, user, cloud }) {
             {busy ? 'Resizing' : 'Change'}
           </span>
         </button>
+
+        {/* Phones only. Named Edit rather than Expand because editing
+            is what is behind it, and because the history section two
+            cards down already calls its own version of this Edit. */}
+        {onToggle && (
+          <button
+            type="button"
+            className={styles.profileToggle}
+            data-on={folded ? undefined : true}
+            aria-expanded={folded ? 'false' : 'true'}
+            onClick={onToggle}>
+            {folded ? 'Edit' : 'Close'}
+          </button>
+        )}
 
         <div className={styles.profileWho}>
           <h2 className={styles.profileName}>{displayNameFor(profile, user)}</h2>
@@ -528,96 +564,100 @@ function ProfileForm({ profile, onSave, user, cloud }) {
         </p>
       )}
 
-      <div className={styles.fields}>
-        <label className={styles.field}>
-          <span className={styles.fieldLabel}>Display name</span>
-          <Hint show={!draft.name}>optional</Hint>
-          <input
-            className={styles.input}
-            value={draft.name}
-            maxLength={40}
-            placeholder="Jaicharan Y"
-            onChange={set('name')}
-          />
-        </label>
+      {!folded && (
+        <>
+          <div className={styles.fields}>
+            <label className={styles.field}>
+              <span className={styles.fieldLabel}>Display name</span>
+              <Hint show={!draft.name}>optional</Hint>
+              <input
+                className={styles.input}
+                value={draft.name}
+                maxLength={40}
+                placeholder="Jaicharan Y"
+                onChange={set('name')}
+              />
+            </label>
 
-        <label className={styles.field}>
-          <span className={styles.fieldLabel}>Username</span>
-          {/* The one field with a rule worth knowing before you type. */}
-          <Hint show={!draft.username}>unique</Hint>
-          <div className={styles.prefixed}>
-            <span className={styles.prefix}>@</span>
-            <input
-              className={styles.input}
-              value={draft.username}
-              maxLength={20}
-              placeholder="jaicharan"
-              autoComplete="off"
-              spellCheck="false"
-              onChange={set('username')}
-            />
+            <label className={styles.field}>
+              <span className={styles.fieldLabel}>Username</span>
+              {/* The one field with a rule worth knowing before you type. */}
+              <Hint show={!draft.username}>unique</Hint>
+              <div className={styles.prefixed}>
+                <span className={styles.prefix}>@</span>
+                <input
+                  className={styles.input}
+                  value={draft.username}
+                  maxLength={20}
+                  placeholder="jaicharan"
+                  autoComplete="off"
+                  spellCheck="false"
+                  onChange={set('username')}
+                />
+              </div>
+            </label>
+
+            <label className={styles.field}>
+              <span className={styles.fieldLabel}>Location</span>
+              <Hint show={!draft.location}>optional</Hint>
+              <input
+                className={styles.input}
+                value={draft.location}
+                maxLength={60}
+                placeholder="Bengaluru, India"
+                onChange={set('location')}
+              />
+            </label>
+
+            <label className={styles.field}>
+              <span className={styles.fieldLabel}>Bio</span>
+              <Hint show={!draft.bio}>optional</Hint>
+              <input
+                className={styles.input}
+                value={draft.bio}
+                maxLength={280}
+                placeholder="swe @ solarwinds"
+                onChange={set('bio')}
+              />
+            </label>
+
+            {/* One box per place somebody might be, rather than one box called
+                Contact that asks them to invent a format. */}
+            {PROFILE_LINKS.map((link) => (
+              <label key={link.key} className={styles.field}>
+                <span className={styles.fieldLabel}>{link.label}</span>
+                <Hint show={!draft[link.key]}>optional</Hint>
+                <input
+                  className={styles.input}
+                  value={draft[link.key] || ''}
+                  maxLength={200}
+                  placeholder={link.placeholder}
+                  autoComplete="off"
+                  spellCheck="false"
+                  onChange={set(link.key)}
+                />
+              </label>
+            ))}
           </div>
-        </label>
 
-        <label className={styles.field}>
-          <span className={styles.fieldLabel}>Location</span>
-          <Hint show={!draft.location}>optional</Hint>
-          <input
-            className={styles.input}
-            value={draft.location}
-            maxLength={60}
-            placeholder="Bengaluru, India"
-            onChange={set('location')}
-          />
-        </label>
+          {error && <p className={styles.error}>{error}</p>}
 
-        <label className={styles.field}>
-          <span className={styles.fieldLabel}>Bio</span>
-          <Hint show={!draft.bio}>optional</Hint>
-          <input
-            className={styles.input}
-            value={draft.bio}
-            maxLength={280}
-            placeholder="swe @ solarwinds"
-            onChange={set('bio')}
-          />
-        </label>
-
-        {/* One box per place somebody might be, rather than one box called
-            Contact that asks them to invent a format. */}
-        {PROFILE_LINKS.map((link) => (
-          <label key={link.key} className={styles.field}>
-            <span className={styles.fieldLabel}>{link.label}</span>
-            <Hint show={!draft[link.key]}>optional</Hint>
-            <input
-              className={styles.input}
-              value={draft[link.key] || ''}
-              maxLength={200}
-              placeholder={link.placeholder}
-              autoComplete="off"
-              spellCheck="false"
-              onChange={set(link.key)}
-            />
-          </label>
-        ))}
-      </div>
-
-      {error && <p className={styles.error}>{error}</p>}
-
-      <div className={styles.formFoot}>
-        <button type="submit" className={styles.save} disabled={saving}>
-          {saving ? 'Saving' : 'Save profile'}
-        </button>
-        {saved && <span className={styles.savedNote}>{saved}</span>}
-        {profile.avatar && (
-          <button
-            type="button"
-            className={styles.quiet}
-            onClick={() => onSave({ avatar: '' })}>
-            Remove picture
-          </button>
-        )}
-      </div>
+          <div className={styles.formFoot}>
+            <button type="submit" className={styles.save} disabled={saving}>
+              {saving ? 'Saving' : 'Save profile'}
+            </button>
+            {saved && <span className={styles.savedNote}>{saved}</span>}
+            {profile.avatar && (
+              <button
+                type="button"
+                className={styles.quiet}
+                onClick={() => onSave({ avatar: '' })}>
+                Remove picture
+              </button>
+            )}
+          </div>
+        </>
+      )}
     </form>
   );
 }
@@ -639,6 +679,14 @@ export default function Progress() {
    * turns editing on, or the one that names a single entry.
    */
   const [editing, setEditing] = useState(false);
+
+  // The profile form is folded on a phone and open on a laptop, so this
+  // is a width question rather than a touch one. useWindowSize answers
+  // "ssr" while prerendering, which is not "mobile", so the server draws
+  // the unfolded form; nothing hydrates against it, because the whole
+  // dashboard waits for the store to load before it renders at all.
+  const narrow = useWindowSize() === 'mobile';
+  const [profileOpen, setProfileOpen] = useState(false);
   const [prompt, setPrompt] = useState(null);
 
   // Deleting the last entry takes the Done button away with the list, so
@@ -662,6 +710,7 @@ export default function Progress() {
     if (!ready) return;
     const wanted = new URLSearchParams(location.search).get('at');
     if (!SECTIONS.includes(wanted)) return;
+    if (wanted === 'profile') setProfileOpen(true);
     const target = document.getElementById(`csf-${wanted}`);
     if (target) target.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }, [location.search, ready]);
@@ -704,6 +753,8 @@ export default function Progress() {
             onSave={updateProfile}
             user={user}
             cloud={cloud}
+            folded={narrow && !profileOpen}
+            onToggle={narrow ? () => setProfileOpen((open) => !open) : null}
           />
         </section>
 
