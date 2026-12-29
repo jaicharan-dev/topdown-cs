@@ -32,6 +32,7 @@ export default function YearHeatmap({ activity, endDay, compact = false }) {
 
   const plate = useRef(null);
   const strip = useRef(null);
+  const scroller = useRef(null);
   const band = useRef(null);
 
   // Which square the readout is for, rather than the readout's text: the
@@ -144,6 +145,32 @@ export default function YearHeatmap({ activity, endDay, compact = false }) {
     return () => watch.disconnect();
   }, [endDay, compact]);
 
+  // The strip is twelve months ENDING with the one the reader is in, so
+  // the month they are actually living in is the last block, off the
+  // right edge of any screen too narrow to hold a year. Left alone the
+  // scroller opens at zero, which is the month furthest from them: in
+  // December that means a phone opens this on January.
+  //
+  // Keyed off whether it overflows rather than off the width of the
+  // screen. Where the whole year fits, which is the case on the page at
+  // full width, scrollWidth equals clientWidth and this does nothing.
+  //
+  // Twice, the second time on the next frame: the squares are sized in
+  // CSS and the month labels are text, so a webfont arriving after the
+  // first paint moves the right edge. Once, not on every resize, or it
+  // would drag a reader who had scrolled back to spring to the end
+  // again every time the phone turned.
+  useEffect(() => {
+    const host = scroller.current;
+    if (!host) return undefined;
+    const toTheEnd = () => {
+      host.scrollLeft = host.scrollWidth;
+    };
+    toTheEnd();
+    const frame = requestAnimationFrame(toTheEnd);
+    return () => cancelAnimationFrame(frame);
+  }, [endDay, compact]);
+
   // A pointer leaving the strip takes the readout with it, which covers
   // every mouse. It does not cover a finger: a tap has nothing to leave,
   // so without this the readout would sit there for the rest of the
@@ -177,7 +204,7 @@ export default function YearHeatmap({ activity, endDay, compact = false }) {
            same handler forced through, because on touch the pointer never
            moved and the square under it has not changed. */
         onClick={(event) => point(event.target, true)}>
-        <div className={styles.scroll}>
+        <div className={styles.scroll} ref={scroller}>
           <div
             className={styles.strip}
             ref={strip}
