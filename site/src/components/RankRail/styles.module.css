@@ -30,7 +30,12 @@
    reader is down in their history. Stacked in the flow it is a section of
    the page like any other, and a full width band that followed the scroll
    would be in the way rather than to hand. */
-@media screen and (min-width: 1390px) {
+/* This threshold is the progress page's, not the rail's own: it is the
+   width at which .page there switches to three columns and hands the rail
+   a gutter. The two must match. They did not for a day, 1390 here against
+   1460 there, which left a 70px band of window widths where the rail went
+   sticky while it was still a full width block in the flow. */
+@media screen and (min-width: 1460px) {
   .inner {
     position: sticky;
     top: calc(var(--ifm-navbar-height, 60px) + 1.1rem);
