@@ -1013,6 +1013,21 @@ html[data-theme='dark'] .prism-code .token.punctuation {
   [data-csf-chrome='hidden'] .navbar:not(.navbar-sidebar--show) {
     transform: translateY(-100%);
   }
+
+  /* See-through, so the canvas runs under it and the bar reads as floating
+     on the page rather than as its ceiling. The blur is what keeps the
+     wordmark legible while a flowchart passes behind it. Not while the
+     drawer is open: the drawer is drawn inside this element and a menu you
+     can see the page through is a menu nobody can read. */
+  [data-theme='dark'] .navbar:not(.navbar-sidebar--show) {
+    background-color: rgba(24, 24, 27, 0.62);
+    /* 6, not the 12 the desktop bar uses. The grid is 1 pixel dots 18
+       apart, and a 12 pixel blur smears them into one flat tone, which is
+       a translucent bar with nothing showing through it. At 6 the dots
+       survive as dots. */
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1770,8 +1785,8 @@ html[data-theme='dark'] .prism-code .token.punctuation {
        its home indicator needs. Declared here rather than at the top of the
        file because it is only true below the drawer breakpoint, which is
        the only place the bar exists. */
-    --csf-bottom-bar: calc(70px + env(safe-area-inset-bottom, 0px));
-    --csf-top-status: 54px;
+    --csf-bottom-bar: calc(64px + env(safe-area-inset-bottom, 0px));
+    --csf-top-status: 52px;
   }
 
   /* The page ends where the bar begins, so the footer cannot hide behind
@@ -1818,8 +1833,18 @@ html[data-theme='dark'] .prism-code .token.punctuation {
        content, so the roadmap could force the column wider than the screen
        and the whole page scrolled sideways instead of just the graph. */
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
-    padding: 1rem 0.85rem 3.5rem;
+    /* No row gap, because the row above the graph is the standing box and
+       on a phone a signed-in reader does not have one. A grid row that is
+       display:none is still a row, and its gap was 12 pixels of nothing
+       pushing the roadmap down the screen. The gap is the box's own margin
+       now, so it goes when the box does. */
+    column-gap: 0.75rem;
+    row-gap: 0;
+    padding: 0.45rem 0.85rem 3.5rem;
+  }
+
+  .csf-home-stats {
+    margin-bottom: 0.75rem;
   }
 
   /* Where you stand, then the graph. */
@@ -1836,7 +1861,7 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 
 @media screen and (max-width: 600px) {
   .csf-tabs {
-    padding: 0.85rem 0.7rem 3rem;
+    padding: 0.3rem 0.7rem 3rem;
   }
 }
 
@@ -1862,9 +1887,17 @@ html[data-theme='dark'] .prism-code .token.punctuation {
 
 /* Tighter on a phone. The spacing was set against a canvas three times this
    wide; at 375 pixels the same gap leaves about a dozen dots across the
-   screen, which reads as a few specks rather than as a grid. */
+   screen, which reads as a few specks rather than as a grid.
+
+   Fixed rather than absolute, so the canvas is the whole screen and starts
+   at the very top of it instead of below the status card. The card and the
+   navbar are see-through above it, which is what makes them read as
+   floating on the canvas rather than as a lid on top of it. Fixed also
+   keeps the dots still while the map moves over them, which is the right
+   way round: the grid is the table, not the thing on it. */
 @media screen and (max-width: 996px) {
   .homepage::before {
+    position: fixed;
     background-size: 18px 18px;
   }
 }
@@ -2300,6 +2333,34 @@ html[data-theme='dark'].docs-doc-page .theme-doc-sidebar-container {
 .csf-graph-node-card {
   pointer-events: none;
   transition: fill 0.25s ease, stroke 0.25s ease, stroke-width 0.25s ease, filter 0.25s ease;
+}
+
+/* The block the last press lit, on a phone. The press brought it to the
+   middle of the screen; this says which of the blocks now in the middle of
+   the screen it was, and that a second press opens it. The site's own
+   accent, at the width hover already uses, so it reads as the same family
+   of state rather than as a new kind of thing. */
+.csf-graph-node-group.is-focused .csf-graph-node-card {
+  stroke: var(--csf-progress-accent, #00a960);
+  stroke-width: 1.8px;
+}
+
+[data-theme='dark'] .csf-graph-node-group.is-focused .csf-graph-node-card {
+  stroke: var(--csf-glow-green, #00a960);
+  filter: drop-shadow(0 0 7px rgba(var(--csf-halo-green), 0.45));
+}
+
+/* Only while the graph is moving itself. During a drag the transform is
+   written straight to the attribute once a frame, and a transition on top
+   of that is the map lagging a finger by four hundred milliseconds. */
+.csf-graph-viewport[data-gliding='true'] {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csf-graph-viewport[data-gliding='true'] {
+    transition: none;
+  }
 }
 
 [data-theme='dark'] .csf-graph-node-card {

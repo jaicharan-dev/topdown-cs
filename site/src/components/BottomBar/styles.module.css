@@ -45,15 +45,15 @@
 
 /* ---- A tab --------------------------------------------------------- */
 
-/* 52 tall, which with the 9px gap under the bar gives a thumb 61 pixels of
-   target at the very bottom of the screen where it is already resting. Six
-   more than the labelled version: the words went, and what the row bought
-   with the room was a bigger mark rather than a shorter bar. */
+/* 46 tall, which with the 9px gap under the bar gives a thumb 55 pixels of
+   target at the very bottom of the screen where it is already resting. The
+   words went and the marks grew into some of the room; the rest went back
+   to the page, because a lighter bar is the point of dropping the words. */
 .tab {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
+  min-height: 46px;
   /* Inside a rounded container a square highlight on press corners out past
      the curve. One less than the container's own radius keeps the two
      concentric. */
@@ -104,9 +104,9 @@
 .pill {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 32px;
-  border-radius: 10px;
+  width: 42px;
+  height: 28px;
+  border-radius: 9px;
   transition: background-color 0.14s ease;
 }
 
@@ -115,14 +115,14 @@
 }
 
 .icon {
-  width: 23px;
-  height: 23px;
+  width: 20px;
+  height: 20px;
   fill: currentColor;
 }
 
 .iconStroke {
-  width: 23px;
-  height: 23px;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;

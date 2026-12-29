@@ -219,6 +219,8 @@ export default function RoadmapGraph({
   segmented = false,
 }) {
   const [hoveredNode, setHoveredNode] = useState(null);
+  // Which block the last press lit, on a phone. Null everywhere else.
+  const [focused, setFocused] = useState(null);
   // A function, so the arithmetic runs once rather than on every render.
   // Deterministic from a prop, so the server and the browser agree.
   const [view, setView] = useState(() => homeView(width, null));
@@ -231,6 +233,7 @@ export default function RoadmapGraph({
   const surfaceRef = useRef(null);
   /** The one <g> that carries the whole view. Written to during a gesture. */
   const layerRef = useRef(null);
+  const glideRef = useRef(0);
   const gestureRef = useRef(null);
   /** Every pointer currently down on the surface, by id. Two means a pinch. */
   const pointersRef = useRef(new Map());
@@ -357,6 +360,7 @@ export default function RoadmapGraph({
   useEffect(
     () => () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      window.clearTimeout(glideRef.current);
     },
     []
   );
@@ -534,6 +538,10 @@ export default function RoadmapGraph({
   const onPointerDown = (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     movedRef.current = false;
+    // A hand on the map ends any glide still running, so a finger is never
+    // dragging something that is also moving by itself.
+    window.clearTimeout(glideRef.current);
+    if (layerRef.current) layerRef.current.removeAttribute('data-gliding');
     pointersRef.current.set(event.pointerId, {
       id: event.pointerId,
       x: event.clientX,
@@ -543,13 +551,107 @@ export default function RoadmapGraph({
     else startPan({ id: event.pointerId, x: event.clientX, y: event.clientY });
   };
 
+  /**
+   * The band of screen a reader can actually see the map in.
+   *
+   * Not the surface: the surface is the box the graph was fitted into and
+   * the graph is painted well outside it. Not the window either, because
+   * the top of it is behind the navbar and the status card and the bottom
+   * of it is behind the tab bar. What is left between those is where a
+   * block has to land for somebody to be looking at it.
+   *
+   * Measured rather than read from the stylesheet, because the navbar
+   * tucks itself away on the way down the page and when it has, that
+   * strip of screen is the reader's again.
+   */
+  const bandCentre = () => {
+    const vh = window.innerHeight;
+    let top = 0;
+    let bottom = vh;
+    const nav = document.querySelector('.navbar');
+    const status = document.querySelector('.csf-top-status');
+    const bar = document.querySelector('.csf-bottom-bar');
+    if (nav) top = Math.max(top, nav.getBoundingClientRect().bottom);
+    if (status) top = Math.max(top, status.getBoundingClientRect().bottom);
+    if (bar) bottom = Math.min(bottom, bar.getBoundingClientRect().top);
+    // Something is wrong with the measurement rather than with the screen.
+    if (bottom - top < 120) {
+      top = 0;
+      bottom = vh;
+    }
+    return { x: window.innerWidth / 2, y: (top + bottom) / 2 };
+  };
+
+  /** Let the next transform animate rather than jump to its new place. */
+  const glide = () => {
+    const layer = layerRef.current;
+    if (!layer) return;
+    layer.setAttribute('data-gliding', 'true');
+    window.clearTimeout(glideRef.current);
+    glideRef.current = window.setTimeout(() => {
+      const el = layerRef.current;
+      if (el) el.removeAttribute('data-gliding');
+    }, 480);
+  };
+
+  /**
+   * Slide the map until this block sits in the middle of that band.
+   *
+   * toLocal turns the screen point into the coordinates the layer's own
+   * transform is written in, and from there it is one subtraction: the
+   * offset that puts the block's centre on that point. The pan limit still
+   * applies, so a block near a corner of the map stops where the map runs
+   * out of travel rather than being dragged off its own edge.
+   */
+  const centreOn = (node) => {
+    const point = bandCentre();
+    const target = toLocal(point.x, point.y);
+    glide();
+    setView((current) =>
+      limit({
+        k: current.k,
+        x: target.x - node.x * current.k,
+        y: target.y - node.y * current.k,
+      })
+    );
+  };
+
   const openNode = (node) => {
     // A drag that ends on a node is a drag, not a click on that node.
     if (movedRef.current) {
       movedRef.current = false;
       return;
     }
-    if (node.href) history.push(node.href);
+    if (!node.href) return;
+
+    /*
+     * Two presses on a phone, one everywhere else.
+     *
+     * A map wider and taller than the screen is a map most of which is
+     * somewhere off the side of it, and the block a thumb lands on is as
+     * likely to be half under the tab bar as anywhere. So the first press
+     * brings it to the middle and lights it, and the second one opens it.
+     *
+     * The first press is not a wasted one. It answers where this block
+     * sits among the others, which is the whole reason the roadmap is a
+     * map, and it leaves what you want to press next in the easiest place
+     * on the screen to hit.
+     *
+     * The light stays on until another block takes it, so a reader who
+     * pans away and comes back still opens the block on one press. A
+     * laptop keeps the single click: the map fits there, and the sidebar
+     * is already on the page.
+     */
+    const f = frameRef.current;
+    const phone = Boolean(f && f.panelW && f.panelW <= MOBILE_MAX_PANEL);
+
+    if (phone && focused !== node.id) {
+      setFocused(node.id);
+      centreOn(node);
+      return;
+    }
+
+    history.push(node.href);
   };
 
   // Endpoints of a connector: bottom of the source, top of the target.
@@ -748,7 +850,11 @@ export default function RoadmapGraph({
           <button
             type="button"
             className="csf-graph-reset"
-            onClick={() => setView(homeView(width, frame ? frame.panelW : null))}
+            onClick={() => {
+              setFocused(null);
+              glide();
+              setView(homeView(width, frame ? frame.panelW : null));
+            }}
             disabled={isHome(view, width, frame ? frame.panelW : null)}
             aria-label={`Reset the ${title}`}>
             <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -883,7 +989,9 @@ export default function RoadmapGraph({
                       node.kind ? `is-${node.kind}` : ''
                     } ${isHovered ? 'is-hovered' : ''} ${
                       isConnected ? 'is-connected' : ''
-                    } ${isDimmed ? 'is-dimmed' : ''}`}
+                    } ${isDimmed ? 'is-dimmed' : ''} ${
+                      focused === node.id ? 'is-focused' : ''
+                    }`}
                     transform={`translate(${node.x}, ${node.y})`}
                     style={{
                       '--node-accent': node.accent,

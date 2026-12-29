@@ -2,12 +2,15 @@
    page subtracts it from a screen to work out how tall to stand. Two places
    holding the same number is how the footer ends up peeking.
 
-   54: a 46 pixel card and the 8 pixels of page under it. */
+   52: a 40 pixel card with 6 pixels of canvas above and below it.
+
+   No background of its own. The card is what you see; the strip is the
+   space it floats in, and the page's dot grid runs behind both now that
+   the canvas starts at the top of the screen rather than under here. */
 .strip {
   box-sizing: border-box;
-  height: var(--csf-top-status, 54px);
-  padding: 0 10px 8px;
-  background-color: var(--ifm-navbar-background-color);
+  height: var(--csf-top-status, 52px);
+  padding: 6px 10px;
   /* Nothing here is a control, and a long press that selects "Lv 7" is the
      phone offering to copy a number nobody wants. */
   user-select: none;
@@ -29,16 +32,18 @@
      and shrinking every number to suit the longest word on the row is the
      wrong trade. */
   grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
-  height: 46px;
-  border-radius: 14px;
+  height: 40px;
+  border-radius: 13px;
   border: 1px solid transparent;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
+/* A shade more see-through than the standing panel it copies, because this
+   one has a dot grid behind it that is worth seeing. */
 [data-theme='dark'] .card {
-  background-color: rgba(30, 30, 34, 0.68);
-  border-color: rgba(255, 255, 255, 0.07);
+  background-color: rgba(30, 30, 34, 0.72);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 /* The mark above the number rather than beside it. Side by side at this
@@ -49,7 +54,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 2px;
   min-width: 0;
   color: var(--ifm-color-emphasis-600);
 }
@@ -63,7 +68,7 @@
 }
 
 .value {
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 650;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -75,7 +80,7 @@
    below the figures so that "Practitioner II" and "Lv 23" can share a
    line without the word deciding how big the numbers are. */
 .rank {
-  font-size: 0.72rem;
+  font-size: 0.66rem;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -92,9 +97,9 @@
 }
 
 .mark {
-  width: 15px;
-  height: 15px;
-  flex: 0 0 15px;
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
