@@ -235,6 +235,13 @@
     display: none;
   }
 
+  /* Signed in there is nothing left of this on a phone, so the shell goes
+     too rather than standing as an empty element between the navbar and the
+     flowchart. Signed out the strip below is still the whole point of it. */
+  .shell[data-shape='box'] {
+    display: none;
+  }
+
   .strip {
     display: block;
     padding: 0.4rem 0.7rem 0.45rem;
@@ -249,79 +256,15 @@
     text-decoration: none;
   }
 
-  /* This used to scroll sideways rather than wrap, because a wrapped second
-     line appeared and disappeared as the counts passed ten and moved the
-     graph under it. With the difficulty counts and the reading time gone
-     there are two short items left that cannot reach the end of a 353 pixel
-     strip, so there is nothing to scroll. */
   .stripRow {
     display: flex;
     align-items: baseline;
     gap: 0.75rem;
   }
 
-  .stripTotal,
   .stripPitch {
     flex: none;
     white-space: nowrap;
-  }
-
-  .stripDone {
-    font-size: 0.95rem;
-    font-weight: 750;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .stripOf {
-    font-size: 0.72rem;
-    font-weight: 500;
-    opacity: 0.45;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Says what the figure counts, since on its own "0/421" could be any of
-     the numbers this site keeps. Sized with .stripOf rather than the figure,
-     so the count stays the thing you read first.
-
-     Inside .stripTotal rather than beside it, because the row's gap is also
-     the gap in the signed-out strip between its pitch and its button, and
-     the word belongs to the figure anyway. */
-  .stripLabel {
-    margin-left: 0.3rem;
-    font-size: 0.72rem;
-    font-weight: 500;
-    opacity: 0.45;
-  }
-
-  /* The proportion the ring used to carry, in two pixels. */
-  .stripTrack {
-    display: block;
-    position: relative;
-    height: 2px;
-    margin-top: 0.35rem;
-    border-radius: 2px;
-    overflow: hidden;
-  }
-
-  .stripFill {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    border-radius: 2px;
-    background: var(--csf-progress-accent, #126b50);
-    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  [data-theme='dark'] .stripFill {
-    background: var(--csf-glow-green);
-    box-shadow:
-      0 0 3px rgba(var(--csf-halo-green), 0.6),
-      0 0 9px rgba(var(--csf-halo-green), 0.4);
-  }
-
-  .stripPitch {
     font-size: 0.78rem;
     font-weight: 600;
   }
@@ -361,9 +304,6 @@
     border-color: rgba(255, 255, 255, 0.07);
   }
 
-  [data-theme='dark'] .stripTrack {
-    background-color: rgba(255, 255, 255, 0.09);
-  }
 }
 
 /* Today's reading, which is the one figure in this box that can change

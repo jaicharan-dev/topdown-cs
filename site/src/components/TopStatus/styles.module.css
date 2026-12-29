@@ -1,18 +1,13 @@
 /* The row's height is a variable the stylesheet shares, because the home
    page subtracts it from a screen to work out how tall to stand. Two places
-   holding the same number is how the footer ends up peeking. */
+   holding the same number is how the footer ends up peeking.
+
+   54: a 46 pixel card and the 8 pixels of page under it. */
 .strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  height: var(--csf-top-status, 30px);
-  padding: 0 0.85rem;
+  box-sizing: border-box;
+  height: var(--csf-top-status, 54px);
+  padding: 0 10px 8px;
   background-color: var(--ifm-navbar-background-color);
-  border-bottom: 1px solid var(--ifm-toc-border-color);
-  font-size: 0.64rem;
-  line-height: 1;
-  color: var(--ifm-color-emphasis-600);
   /* Nothing here is a control, and a long press that selects "Lv 7" is the
      phone offering to copy a number nobody wants. */
   user-select: none;
@@ -24,26 +19,82 @@
   }
 }
 
-.item {
+/* The standing panel's own card, at a phone's width. Same corner, same
+   hairline, same fill, so the top of a phone is made of the same thing as
+   the rest of the site rather than of something invented for it. */
+.card {
+  display: grid;
+  /* Rank takes half as much again as the others. The ladder runs up to
+     "Practitioner II", which at an equal fifth of 355 pixels does not fit,
+     and shrinking every number to suit the longest word on the row is the
+     wrong trade. */
+  grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+[data-theme='dark'] .card {
+  background-color: rgba(30, 30, 34, 0.68);
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+/* The mark above the number rather than beside it. Side by side at this
+   width every number had to shrink to make room for its own mark; stacked,
+   they keep the size the laptop gives them. */
+.cell {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 4px;
-  white-space: nowrap;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.cell + .cell {
+  border-left: 1px solid transparent;
+}
+
+[data-theme='dark'] .cell + .cell {
+  border-left-color: rgba(255, 255, 255, 0.07);
 }
 
 .value {
-  font-weight: 500;
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   color: var(--ifm-font-color-base);
 }
 
+/* A word, not a number, and the longest one on the row. It sits a step
+   below the figures so that "Practitioner II" and "Lv 23" can share a
+   line without the word deciding how big the numbers are. */
 .rank {
-  font-weight: 500;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.rankCell {
+  padding: 0 2px;
+}
+
+/* Brighter than the site's #00a960, which is right on a bar but goes muddy
+   at six bold characters this size. Matches the laptop panel's own today. */
+.today {
+  color: #16cd73;
 }
 
 .mark {
-  width: 13px;
-  height: 13px;
-  flex: 0 0 13px;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
@@ -51,7 +102,7 @@
   stroke-linejoin: round;
 }
 
-/* Said to a screen reader, drawn for nobody. Without these the row is four
+/* Said to a screen reader, drawn for nobody. Without these the row is five
    numbers and no nouns. */
 .sr {
   position: absolute;

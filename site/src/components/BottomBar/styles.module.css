@@ -45,28 +45,22 @@
 
 /* ---- A tab --------------------------------------------------------- */
 
-/* 46 tall, which with the 9px gap under the bar gives a thumb 55 pixels of
-   target at the very bottom of the screen where it is already resting. The
-   label stays: four unlabelled marks save four pixels of height and cost
-   the reader a guess at which one is which. */
+/* 52 tall, which with the 9px gap under the bar gives a thumb 61 pixels of
+   target at the very bottom of the screen where it is already resting. Six
+   more than the labelled version: the words went, and what the row bought
+   with the room was a bigger mark rather than a shorter bar. */
 .tab {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  min-height: 46px;
+  min-height: 52px;
   /* Inside a rounded container a square highlight on press corners out past
      the curve. One less than the container's own radius keeps the two
      concentric. */
   border-radius: 16px;
-  padding: 6px 2px 7px;
+  padding: 4px 2px;
   border: 0;
   background: none;
-  font-family: inherit;
-  font-size: 0.63rem;
-  line-height: 1;
-  letter-spacing: 0.01em;
   color: var(--ifm-color-emphasis-600);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -105,22 +99,33 @@
   color: var(--csf-progress-accent, #00a960);
 }
 
-.word {
-  white-space: nowrap;
+/* Where you are, now that no word says it. A tint rather than a solid: the
+   mark has to stay the brightest thing in its own box. */
+.pill {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 32px;
+  border-radius: 10px;
+  transition: background-color 0.14s ease;
+}
+
+.tab[data-active='true'] .pill {
+  background-color: rgba(0, 169, 96, 0.15);
 }
 
 .icon {
-  width: 20px;
-  height: 20px;
+  width: 23px;
+  height: 23px;
   fill: currentColor;
 }
 
 .iconStroke {
-  width: 20px;
-  height: 20px;
+  width: 23px;
+  height: 23px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.7;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -131,12 +136,24 @@
   stroke: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .bar {
-    transition: none;
-  }
+/* The words are still here, for anything that reads the page aloud. Four
+   marks with no names at all would be four links called "link". */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
-  .tab {
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .tab,
+  .pill {
     transition: none;
   }
 }

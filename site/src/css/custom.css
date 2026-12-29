@@ -623,6 +623,19 @@ html[data-theme='dark'] {
 /* ===================================================================
    11. FOOTER - Subtle
    =================================================================== */
+/* The footer is a surface, not canvas. The roadmap is drawn on the page's
+   own dot grid and is meant to overflow its box, which is why nothing
+   clips it; what escapes already passes behind the section rail and the
+   standing panel, because those sit on a layer above the tab panels. The
+   footer did not, so it was the one thing on the page the map was drawn
+   on top of, and four zoom steps past the fit put a flowchart over Legal
+   and Privacy Policy. One layer, and the map runs behind it like
+   everything else. */
+.footer {
+  position: relative;
+  z-index: 3;
+}
+
 [data-theme='dark'] .footer {
   border-top: 1px solid var(--csf-border-subtle);
   background-color: #111113;
@@ -964,19 +977,14 @@ html[data-theme='dark'] .prism-code .token.punctuation {
   border-radius: 999px;
 }
 
-/* The mark without the name, below the drawer breakpoint. Nine letters of
-   wordmark next to a menu button, a home button, a Progress pill and an
+/* The wordmark was hidden here for a while, on the argument that nine
+   letters next to a menu button, a home button, a Progress pill and an
    avatar was the bar's whole width spent saying where you already know you
-   are. The logo keeps the corner; the name is on the tab, the page title
-   and every link that got you here.
-
-   Hidden rather than removed from the config, because above this width
-   there is room for it and the desktop bar is not the one with a problem. */
+   are. Every one of those went to the bottom bar afterwards, and what was
+   left was a 26 pixel logo at one end and an avatar at the other with 280
+   pixels of nothing between them. A gap that size is not restraint, so the
+   name is back in it. */
 @media screen and (max-width: 996px) {
-  .navbar__title {
-    display: none;
-  }
-
   /* The theme's own toggle, three lines labelled "Toggle navigation bar".
      What it opens on a doc page is the section's page list, and the section
      is named forty pixels below it in the breadcrumb, where the name is now
@@ -989,6 +997,64 @@ html[data-theme='dark'] .prism-code .token.punctuation {
      anybody inside it. */
   .navbar__toggle {
     display: none;
+  }
+
+  /* Out of the way on the way down the page, back on the way up, off the
+     same hook as the bar along the bottom (src/hooks/useHideOnScroll), so
+     one flick clears both ends of the screen together.
+
+     Not while the drawer is open: the theme puts the drawer inside this
+     element, so hiding the bar with a menu open would slide the menu off
+     the top of the screen with somebody's finger in it. */
+  .navbar {
+    transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-csf-chrome='hidden'] .navbar:not(.navbar-sidebar--show) {
+    transform: translateY(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   The headings, on the breadcrumb row
+   ---------------------------------------------------------------------
+
+   The theme stacks the trail and the table of contents as two full width
+   rows, one above the other, and the trail's right-hand half is empty on
+   every page. Below the drawer breakpoint the second row is lifted into
+   the first: the section control sits at the left-hand end of the trail
+   and the headings mark at the right-hand end of the same row.
+
+   Worth 49 pixels on a 812 pixel screen, which with the status strip gone
+   from lesson pages brings the first word of a problem from 210 pixels
+   down the screen to 131. The component is src/theme/DocItem/TOC/Mobile. */
+@media screen and (max-width: 996px) {
+  /* What the mark is positioned against. The article already establishes a
+     containing block through a transform of its own, but a layout that
+     depends on an animation's side effect is a layout waiting to break. */
+  article {
+    position: relative;
+  }
+
+  /* Room for the mark, so a long section name runs out before it reaches
+     it rather than underneath it. */
+  .theme-doc-breadcrumbs {
+    padding-right: 42px;
+  }
+
+  /* 3 pixels down, which centres a 34 pixel control in the 39 pixel row
+     the section control sets. */
+  .theme-doc-toc-mobile {
+    position: absolute;
+    top: 3px;
+    right: 0;
+    margin: 0;
   }
 }
 
@@ -1704,8 +1770,8 @@ html[data-theme='dark'] .prism-code .token.punctuation {
        its home indicator needs. Declared here rather than at the top of the
        file because it is only true below the drawer breakpoint, which is
        the only place the bar exists. */
-    --csf-bottom-bar: calc(64px + env(safe-area-inset-bottom, 0px));
-    --csf-top-status: 30px;
+    --csf-bottom-bar: calc(70px + env(safe-area-inset-bottom, 0px));
+    --csf-top-status: 54px;
   }
 
   /* The page ends where the bar begins, so the footer cannot hide behind

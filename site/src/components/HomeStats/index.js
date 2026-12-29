@@ -33,55 +33,6 @@ import styles from './styles.module.css';
 
 
 /**
- * How far through, as one line, for a phone.
- *
- * The panel version is a ring, two figures and a button, and on a phone that
- * took the top third of the screen and pushed the flowchart off the bottom
- * of it. That is the wrong way round: the graph is what the page is for.
- *
- * This was a scoreboard: the total, then easy, medium and hard, then the
- * reading time. The per-difficulty counts have gone, because a phone has no
- * room to spend on the breakdown of a number it is already showing, and
- * because the breakdown is the progress page's job and this is a link to it.
- *
- * The reading time has gone for a different reason. The strip under the
- * navbar carries it, and today's, on every page: at 375px the two sat 44
- * pixels apart, both reading 10s. The top of a phone holds what you look at
- * and nothing appears twice, so the copy that moved on is the one here.
- *
- * What is left is the one thing neither of those shows and nothing else on
- * this screen answers, the rail being hidden at this width: how far through
- * the whole thing you are. The bar under it carries the proportion the ring
- * used to, which is the one thing a figure cannot show.
- */
-function StandingStrip({ done, total }) {
-  const percent = total ? Math.round((done / total) * 100) : 0;
-
-  return (
-    <Link
-      className={styles.strip}
-      to="/progress?at=standing"
-      aria-label={`${done} of ${total} pages done. Your progress.`}>
-      <span className={styles.stripRow}>
-        <span className={styles.stripTotal}>
-          <strong className={styles.stripDone}>{done}</strong>
-          <span className={styles.stripOf}>/{total}</span>
-          <span className={styles.stripLabel}>done</span>
-        </span>
-      </span>
-
-      <span className={styles.stripTrack} aria-hidden="true">
-        <span
-          className={`${styles.stripFill}${percent > 0 ? ' csf-sheen' : ''}`}
-          style={{ width: `${percent}%` }}
-        />
-      </span>
-    </Link>
-  );
-}
-
-
-/**
  * The invitation, as one line, for the same reason as the strip above.
  *
  * Not the compact SignInPrompt: that is a heading, a sentence and a button,
@@ -159,12 +110,16 @@ export default function HomeStats() {
        explicitly once the reserved column goes, and a CSS module name is not
        something custom.css can name.
 
-       Both shapes are rendered and the stylesheet picks one. The alternative
-       is measuring the window in script, which cannot be done before the
-       first paint: the page would draw one shape and swap to the other, and
-       on the shape this replaces that swap is a third of the screen moving. */
+       data-shape says which of the two this is, because the phone keeps one
+       and drops the other. There used to be a strip here for a phone, the
+       whole thing cut down to "0/421 done" and a bar, and the judgement
+       that replaced it is the reader's: the flowchart below already says how
+       far through they are, block by block, and a total above it was the same
+       news twice. Signed out the strip stays, because an invitation is not a
+       figure and nothing else on that screen gives one. */
     <aside
       className={`csf-home-stats ${styles.shell}`}
+      data-shape="box"
       data-ready={ready ? 'true' : 'false'}>
       <div className={styles.box}>
         <DifficultyRing
@@ -207,11 +162,6 @@ export default function HomeStats() {
           History
         </Link>
       </div>
-
-      <StandingStrip
-        done={summary.completedPages}
-        total={summary.totalPages}
-      />
     </aside>
   );
 }

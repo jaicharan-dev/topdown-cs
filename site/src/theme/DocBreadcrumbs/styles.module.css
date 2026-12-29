@@ -68,4 +68,32 @@
   .inserted {
     display: inline-block;
   }
+
+  /* The page you are on, dropped. It is the heading in 24 point type
+     directly underneath, so on a phone the trail spent a line of a 343
+     pixel row saying what the next line says louder. With the headings
+     mark now sharing this row, keeping it wrapped the trail onto a second
+     line and gave back most of what the move had saved.
+
+     Infima draws the separator on every item but the last, so the item
+     before this one would otherwise end in a chevron pointing at nothing. */
+  .current {
+    display: none;
+  }
+
+  .breadcrumbsContainer ul > li:nth-last-child(2)::after {
+    content: none;
+  }
+
+  /* Long enough for "System Design Questions", which is the longest label
+     the manifest holds, without reaching the headings mark. */
+  .contents {
+    max-width: 232px;
+  }
+
+  .contents > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }

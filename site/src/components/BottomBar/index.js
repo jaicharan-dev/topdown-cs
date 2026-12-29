@@ -6,27 +6,35 @@
  * bottom 104 pixels, the easiest place on the whole screen to reach, held
  * nothing at all. This is that space put to work.
  *
- * Four places, and only places: Home, Topics, Search and Progress. The
+ * Four places, and only places: Progress, Search, Topics and Home. The
  * profile is not among them because it is already an avatar in the bar
  * above, and a reader visits it about twice. Search is, because it was
  * reachable on a phone only from inside the menu button, which is to say
  * the best thing on this site was the hardest thing to find on it.
  *
- * It hides while you are reading. Scrolling down takes it away, scrolling
- * up brings it straight back, which is the behaviour every reading app on a
- * phone has settled on. A lesson is the one page where the screen is most
- * precious, and a reader who wants to go somewhere flicks up by reflex.
+ * Marks, no words. The words were kept at first on the argument that four
+ * unlabelled marks cost the reader a guess; a house, a list, a lens and a
+ * bar chart turned out not to need the guess, and dropping them bought the
+ * marks three pixels each.
+ *
+ * Home sits at the right-hand end and Progress at the left, which is the
+ * reverse of the order these were built in. A right thumb rests nearest the
+ * right-hand end, and Home is the one of the four that gets pressed on the
+ * way to everything else.
+ *
+ * It hides while you are reading, on the same hook as the navbar, so one
+ * flick clears both ends of the screen together.
  *
  * Below the drawer breakpoint only. Above it the navbar has room for all of
  * this and a bar across the bottom of a laptop screen would be furniture
  * with nothing to do.
  */
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import Link from '@docusaurus/Link';
 import { useLocation } from '@docusaurus/router';
-import useIsBrowser from '@docusaurus/useIsBrowser';
 import useCurrentPage from '@site/src/hooks/useCurrentPage';
+import useHideOnScroll from '@site/src/hooks/useHideOnScroll';
 import { homeHrefFor, homeLabelFor } from '@site/src/lib/homeTab';
 import styles from './styles.module.css';
 
@@ -78,47 +86,7 @@ function SearchMark() {
 export default function BottomBar() {
   const page = useCurrentPage();
   const { pathname } = useLocation();
-  const [hidden, setHidden] = useState(false);
-
-  // Every page opens with the bar showing. Arriving somewhere new with the
-  // navigation already tucked away would mean the reader has to scroll to
-  // discover that the site has any.
-  useEffect(() => {
-    setHidden(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    let last = window.scrollY;
-    let frame = 0;
-
-    const read = () => {
-      frame = 0;
-      const y = window.scrollY;
-      const moved = y - last;
-
-      // Eight pixels of deadband. Without it the bar flickers on the small
-      // corrections a finger makes while it is resting on the screen, and
-      // on the rubber band at either end of the page.
-      if (Math.abs(moved) < 8) return;
-      last = y;
-
-      // The first screen never hides it. Near the top of a page there is
-      // nothing gained by the room and the reader has not committed to
-      // reading yet.
-      setHidden(moved > 0 && y > 120);
-    };
-
-    const onScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(read);
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
+  const hidden = useHideOnScroll();
 
   return (
     <nav
@@ -127,19 +95,16 @@ export default function BottomBar() {
       aria-label="Main">
       <Link
         className={styles.tab}
-        to={homeHrefFor(page)}
-        data-active={pathname === '/' ? 'true' : 'false'}
-        aria-label={homeLabelFor(page)}>
-        <HomeMark />
-        <span className={styles.word}>Home</span>
-      </Link>
-
-      <Link
-        className={styles.tab}
-        to="/topics"
-        data-active={pathname.startsWith('/topics') ? 'true' : 'false'}>
-        <TopicsMark />
-        <span className={styles.word}>Topics</span>
+        to="/progress?at=standing"
+        data-active={pathname.startsWith('/progress') ? 'true' : 'false'}>
+        {/* The mark sits in a box of its own so that the tab you are on can
+            be filled behind it. Filling the whole cell instead puts an 87
+            pixel block of colour in a 355 pixel bar, which reads as a
+            pressed button rather than as where you are. */}
+        <span className={styles.pill}>
+          <ProgressMark />
+        </span>
+        <span className={styles.sr}>Progress</span>
       </Link>
 
       {/* The search plugin ships a page of its own, so this is a link like
@@ -149,16 +114,31 @@ export default function BottomBar() {
         className={styles.tab}
         to="/search"
         data-active={pathname.startsWith('/search') ? 'true' : 'false'}>
-        <SearchMark />
-        <span className={styles.word}>Search</span>
+        <span className={styles.pill}>
+          <SearchMark />
+        </span>
+        <span className={styles.sr}>Search</span>
       </Link>
 
       <Link
         className={styles.tab}
-        to="/progress?at=standing"
-        data-active={pathname.startsWith('/progress') ? 'true' : 'false'}>
-        <ProgressMark />
-        <span className={styles.word}>Progress</span>
+        to="/topics"
+        data-active={pathname.startsWith('/topics') ? 'true' : 'false'}>
+        <span className={styles.pill}>
+          <TopicsMark />
+        </span>
+        <span className={styles.sr}>Topics</span>
+      </Link>
+
+      <Link
+        className={styles.tab}
+        to={homeHrefFor(page)}
+        data-active={pathname === '/' ? 'true' : 'false'}
+        aria-label={homeLabelFor(page)}>
+        <span className={styles.pill}>
+          <HomeMark />
+        </span>
+        <span className={styles.sr}>Home</span>
       </Link>
     </nav>
   );

@@ -1,0 +1,116 @@
+/* The box is lifted onto the breadcrumb row by custom.css, which owns the
+   row. Everything here is what the mark and its panel look like once they
+   are there. */
+.box {
+  position: relative;
+}
+
+@media screen and (min-width: 997px) {
+  .box {
+    display: none;
+  }
+}
+
+/* 34 square, which matches the section control at the other end of the
+   same row rather than the 44 a thumb would like. The row is 39 tall and a
+   control taller than its row sets the row's height instead of sitting in
+   it. */
+.trigger {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1px solid var(--csf-border-subtle, #e3dcce);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.14s ease;
+}
+
+[data-theme='dark'] .trigger {
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.trigger:active {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.trigger[aria-expanded='true'] {
+  background-color: rgba(255, 255, 255, 0.075);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--csf-progress-accent, #126b50);
+  outline-offset: -2px;
+}
+
+.dots {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  opacity: 0.8;
+}
+
+/* A panel that hangs off the mark rather than a list that opens in the
+   page. The whole point of the change is that reading what is on a page
+   should not move the page. */
+.panel {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  z-index: 20;
+  width: 254px;
+  max-height: 58vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.45rem 0.2rem;
+  border-radius: 12px;
+  border: 1px solid var(--csf-border-subtle, #e3dcce);
+  background-color: var(--ifm-background-surface-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='dark'] .panel {
+  border-color: rgba(255, 255, 255, 0.09);
+  background-color: rgba(26, 26, 30, 0.98);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+}
+
+.list ul {
+  margin: 0;
+  padding-left: 0.75rem;
+  list-style: none;
+}
+
+.link {
+  display: block;
+  padding: 0.38rem 0.6rem;
+  border-radius: 7px;
+  color: var(--ifm-color-emphasis-700);
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  background-color: rgba(255, 255, 255, 0.055);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger {
+    transition: none;
+  }
+}

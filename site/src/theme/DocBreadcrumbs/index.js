@@ -163,7 +163,9 @@ export default function DocBreadcrumbs() {
                     <ContentsButton label={insert} />
                   </BreadcrumbsItem>
                 )}
-                <BreadcrumbsItem active={isLast}>
+                <BreadcrumbsItem
+                  active={isLast}
+                  className={isLast ? styles.current : undefined}>
                   <BreadcrumbsItemLink href={href} isLast={isLast}>
                     {item.label}
                   </BreadcrumbsItemLink>
